@@ -7,6 +7,8 @@ import { lessonState, quizState } from "../learn/progress";
 import { SCHEMAS } from "../data/schemas";
 import { focusSchema, isResumable, last, retained, ticks, tickCount } from "../lib/state";
 import { Terms } from "../learn/Rich";
+import { continueTarget, listOrder, partLabel } from "../learn/liste";
+import { schemaBySlug } from "../data/schemas";
 
 /** Accueil : où j'en étais, quoi ensuite, et que faire si ça ne va pas. */
 export default function Home() {
@@ -20,7 +22,9 @@ export default function Home() {
   const done = LESSONS.filter((l) => st[l.id]?.done).length;
   const due = done > 0 ? dueToday(3, st) : [];
   const ticked = SCHEMAS.filter((s) => tickCount(t[s.slug]) > 0).length;
-  const focusS = SCHEMAS.find((s) => s.slug === focus);
+  const order = listOrder(kept, focus);
+  const cont = continueTarget(kept, focus, st);
+  const contS = cont ? schemaBySlug(cont.slug) : undefined;
   const pos = next ? st[next.id]?.pos ?? 0 : 0;
   const resumeOther = lastV && isResumable(lastV.path) && !lastV.path.startsWith("/apprendre/") && Date.now() - lastV.at < 1000 * 60 * 60 * 24 * 14;
 
@@ -34,6 +38,13 @@ export default function Home() {
           <h1>Comprendre ses schémas</h1>
           <Terms><p className="lead">Des leçons de quelques minutes pour comprendre ses façons de réagir, à son rythme. D’après la thérapie des schémas de Jeffrey Young.</p></Terms>
         </header>
+
+        {cont && contS && (
+          <Link to={`/schemas/${cont.slug}/${cont.part}`} className={`next-card home-list tone-b${contS.base}`}>
+            <span><small>Ma liste</small><b>Continuer : {contS.name} · {partLabel(cont.part)}</b><span>Mes schémas, un temps à la fois.</span></span>
+            <Icon name="arrowRight" size={26} />
+          </Link>
+        )}
 
         {next ? (
           <section className="next-lesson" aria-labelledby="nl-h">
@@ -86,10 +97,10 @@ export default function Home() {
         </section>
 
         <h2 className="h-sec">Mes schémas</h2>
-        {focusS ? (
-          <Link to={`/schemas/${focusS.slug}`} className={`act-card tone-b${focusS.base}`}>
-            <span className="act-ic"><Icon name="flag" size={26} /></span>
-            <span className="act-t"><b>Je commence par « {focusS.name} »</b><span>{focusS.phrase}</span></span>
+        {order.length > 0 ? (
+          <Link to="/schemas" className="act-card">
+            <span className="act-ic"><Icon name="layers" size={26} /></span>
+            <span className="act-t"><b>Ma liste</b><span>{order.map((x) => schemaBySlug(x)!.name).join(", ")}</span></span>
             <Icon name="arrowRight" size={24} className="act-go" />
           </Link>
         ) : (

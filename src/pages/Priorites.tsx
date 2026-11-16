@@ -6,6 +6,8 @@ import { BASES } from "../data/bases";
 import { CONTENT } from "../data/content";
 import { ticks, retained, focusSchema, situations, tickCount } from "../lib/state";
 import { Terms } from "../learn/Rich";
+import { lessonState } from "../learn/progress";
+import { addToList, continueTarget, LIST_MAX, partLabel, removeFromList } from "../learn/liste";
 
 const C = CONTENT.p5.priorites;
 
@@ -19,10 +21,11 @@ export default function Priorites() {
     .filter((r) => r.n > 0 || kept.includes(r.s.slug))
     .sort((a, b) => b.n - a.n || b.cout - a.cout || a.s.name.localeCompare(b.s.name, "fr"));
   const strong = rows.filter((r) => r.n >= 2).length;
-  const toggle = (slug: string) => {
-    if (kept.includes(slug)) { retained.set(kept.filter((x) => x !== slug)); if (focus === slug) focusSchema.set(null); }
-    else if (kept.length < 3) retained.set([...kept, slug]);
-  };
+  const st = lessonState.use();
+  const toggle = (slug: string) => { if (kept.includes(slug)) removeFromList(slug); else addToList(slug); };
+  const others = SCHEMAS.filter((s) => !rows.some((r) => r.s.slug === s.slug));
+  const cont = continueTarget(kept, focus, st);
+  const contS = cont ? SCHEMAS.find((x) => x.slug === cont.slug) : undefined;
   const perBase = BASES.map((b) => { const ss = schemasOfBase(b.id); return { b, n: ss.reduce((a, s) => a + tickCount(all[s.slug]), 0), max: ss.length * 3 }; });
   const focusS = SCHEMAS.find((s) => s.slug === focus);
 
@@ -70,7 +73,7 @@ export default function Priorites() {
                     <p className="prio-q">{s.phrase}</p>
                     <div className="prio-a">
                       <button type="button" className={`btn btn-sm ${k ? "btn-primary" : "btn-soft"}`} aria-pressed={k} disabled={full} onClick={() => toggle(s.slug)}>
-                        {k ? <><Icon name="check" size={18} /><span>Gardé</span></> : <span>{full ? "Trois déjà gardés" : "Garder"}</span>}
+                        {k ? <><Icon name="check" size={18} /><span>Dans ma liste</span></> : <span>{full ? "Ma liste est pleine" : "Ajouter à ma liste"}</span>}
                       </button>
                       {k && <label className="radio"><input type="radio" name="focus" checked={focus === s.slug} onChange={() => focusSchema.set(s.slug)} /> <span>Je commence par celui-ci</span></label>}
                     </div>
@@ -88,9 +91,27 @@ export default function Priorites() {
           </>
         )}
 
-        {focusS && (
-          <Link to={`/schemas/${focusS.slug}`} className={`next-card tone-b${focusS.base}`}>
-            <span><small>Mon schéma de départ</small><b>Commencer par « {focusS.name} »</b><span>Comprendre, dans le moment, au fil des semaines.</span></span>
+        <details className="prio-more">
+          <summary>Ajouter un schéma que je n’ai pas coché</summary>
+          <p className="small muted">Par exemple, un schéma repéré avec mon thérapeute.</p>
+          <ul className="ml-sugg-l">
+            {others.map((s) => {
+              const k = kept.includes(s.slug);
+              return (
+                <li key={s.slug} className={`tone-b${s.base}`}>
+                  <Link to={`/schemas/${s.slug}`} className="ml-sugg-n">{s.name}</Link>
+                  <button type="button" className={`btn btn-sm ${k ? "btn-primary" : "btn-soft"}`} aria-pressed={k} disabled={!k && kept.length >= LIST_MAX} onClick={() => toggle(s.slug)}>
+                    {k ? <><Icon name="check" size={18} /><span>Dans ma liste</span></> : <span>Ajouter</span>}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </details>
+
+        {cont && contS && (
+          <Link to={`/schemas/${cont.slug}/${cont.part}`} className={`next-card tone-b${contS.base}`}>
+            <span><small>Ma liste</small><b>{cont.slug === focusS?.slug && cont.part === "comprendre" && !st[`schema:${cont.slug}:comprendre`] ? "Commencer ma liste" : "Continuer ma liste"} : {contS.name} · {partLabel(cont.part)}</b><span>Un schéma à la fois, en trois temps. Je retrouve ma liste dans « Mes schémas ».</span></span>
             <Icon name="arrowRight" size={26} />
           </Link>
         )}

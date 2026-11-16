@@ -67,7 +67,11 @@ export type Card =
   | (CardBase & { kind: "fiche"; slug: string })
   | (CardBase & { kind: "retain"; items: string[] })
   | (CardBase & { kind: "rappel"; quiz: QuizItem; from: string })
-  | (CardBase & { kind: "end"; body?: string[]; links: LinkItem[]; primary?: LinkItem });
+  | (CardBase & { kind: "end"; body?: string[]; links: LinkItem[]; primary?: LinkItem;
+      /** Une deuxième voie, de même poids que la première (fin d'un schéma : comprendre le suivant, ou travailler celui-ci). */
+      primary2?: LinkItem;
+      /** Propose de garder une copie de mon travail. */
+      save?: boolean });
 
 export type ChapterId = "avant" | "comprendre" | "besoins" | "cercle" | "aide" | "action";
 

@@ -5,7 +5,8 @@ import { SchemaEmblem } from "../components/Emblem";
 import { Link } from "../lib/router";
 import { neighbours, schemaBySlug } from "../data/schemas";
 import { baseById } from "../data/bases";
-import { ticks, tickCount, retained } from "../lib/state";
+import { ticks, tickCount, retained, focusSchema } from "../lib/state";
+import { addToList, LIST_MAX, listOrder, nextEpisode, nextInList, partLabel, partsRead, partStatus, removeFromList } from "../learn/liste";
 import { lessonState } from "../learn/progress";
 import { SCHEMA_PARTS, schemaLesson, type SchemaPartId } from "../learn/schemaLessons";
 import { LessonPlayer } from "../learn/LessonPlayer";
@@ -31,12 +32,17 @@ function SchemaHub({ slug }: { slug: string }) {
   const st = lessonState.use();
   const t = ticks.use();
   const kept = retained.use();
+  const focus = focusSchema.use();
   const n = tickCount(t[slug]);
+  const inList = kept.includes(slug);
+  const full = !inList && kept.length >= LIST_MAX;
   const { prev, next } = neighbours(slug);
+  const nextMine = inList ? nextInList(slug, kept, focus, st) : null;
+  const nextMineS = nextMine ? schemaBySlug(nextMine) : undefined;
   return (
     <Page title={s.name} tone={`b${s.base}`}>
       <div className="wrap-narrow page-pad">
-        <Link to="/schemas" className="back"><Icon name="arrowLeft" size={18} /> Mes schémas</Link>
+        <Link to="/schemas" className="back"><Icon name="arrowLeft" size={18} /> {inList ? "Ma liste" : "Mes schémas"}</Link>
         <p className="base-tag"><span className="w-bases-n">{b.id}</span> {b.name}</p>
         <div className="sp-title"><span className="emb-disc emb-lg"><SchemaEmblem slug={slug} size={44} /></span><h1>{s.name}</h1></div>
         <blockquote className="lc-quote lc-quote-xl"><span className="lc-quote-l">Sa petite voix</span><p>{s.phrase}</p></blockquote>
@@ -44,7 +50,7 @@ function SchemaHub({ slug }: { slug: string }) {
         {(n > 0 || kept.includes(slug)) && (
           <p className="small muted">
             {n > 0 && <>Sur ma fiche : {n} case{n > 1 ? "s" : ""} sur 3. </>}
-            {kept.includes(slug) && <>Je l’ai gardé dans mes priorités.</>}
+            {inList && <>Il est dans ma liste.</>}
           </p>
         )}
 
@@ -65,13 +71,24 @@ function SchemaHub({ slug }: { slug: string }) {
         </ol>
 
         <div className="row mt">
-          <Link to={`/outils/carte-memo?schema=${slug}`} className="btn btn-soft"><Icon name="copy" size={20} /><span>Ma carte-mémo pour ce schéma</span></Link>
+          {inList
+            ? <button type="button" className="btn btn-ghost" onClick={() => removeFromList(slug)}><Icon name="close" size={20} /><span>Retirer de ma liste</span></button>
+            : <button type="button" className="btn btn-soft" onClick={() => addToList(slug)} disabled={full}><Icon name="plus" size={20} /><span>{full ? "Ma liste est pleine (trois schémas)" : "Ajouter à ma liste"}</span></button>}
+          <Link to={`/outils/carte-memo?schema=${slug}`} className="btn btn-ghost"><Icon name="copy" size={20} /><span>Ma carte-mémo pour ce schéma</span></Link>
         </div>
+        {full && <p className="small muted">Pour l’ajouter, je libère d’abord une place dans <Link to="/schemas">ma liste</Link>.</p>}
 
-        <nav className="pager" aria-label="Autres schémas">
-          {prev ? <Link to={`/schemas/${prev.slug}`} className="pager-l"><Icon name="arrowLeft" size={18} /><span><small>Précédent</small>{prev.name}</span></Link> : <span />}
-          {next ? <Link to={`/schemas/${next.slug}`} className="pager-r"><span><small>Suivant</small>{next.name}</span><Icon name="arrowRight" size={18} /></Link> : <span />}
-        </nav>
+        {inList ? (
+          <nav className="pager" aria-label="Ma liste">
+            <Link to="/schemas" className="pager-l"><Icon name="layers" size={18} /><span><small>Ma liste</small>Voir ma liste</span></Link>
+            {nextMineS ? <Link to={`/schemas/${nextMineS.slug}`} className="pager-r"><span><small>Suivant dans ma liste</small>{nextMineS.name}</span><Icon name="arrowRight" size={18} /></Link> : <span />}
+          </nav>
+        ) : (
+          <nav className="pager" aria-label="Autres schémas">
+            {prev ? <Link to={`/schemas/${prev.slug}`} className="pager-l"><Icon name="arrowLeft" size={18} /><span><small>Précédent</small>{prev.name}</span></Link> : <span />}
+            {next ? <Link to={`/schemas/${next.slug}`} className="pager-r"><span><small>Suivant</small>{next.name}</span><Icon name="arrowRight" size={18} /></Link> : <span />}
+          </nav>
+        )}
       </div>
     </Page>
   );
@@ -80,19 +97,83 @@ function SchemaHub({ slug }: { slug: string }) {
 function SchemaPart({ slug, part }: { slug: string; part: SchemaPartId }) {
   const s = schemaBySlug(slug)!;
   const lesson = schemaLesson(slug, part)!;
+  const kept = retained.use();
+  const focus = focusSchema.use();
+  const st = lessonState.use();
   const idx = SCHEMA_PARTS.findIndex((p) => p.id === part);
   const meta = SCHEMA_PARTS[idx];
   const nextPart = SCHEMA_PARTS[idx + 1];
-  const cards = useMemo<Card[]>(() => [
-    ...lesson.cards,
-    { id: "retenir", kind: "retain", title: "À retenir", items: lesson.retain },
-    { id: "fin", kind: "end", title: `${meta.label} : c’est lu`,
-      body: nextPart ? [`Prochain temps : « ${nextPart.label} ».`, "Je peux aussi m’arrêter là : je reprendrai quand je veux."] : ["J’ai lu les trois temps de ce schéma.", "Je choisis un seul pas, et je le tente pendant une semaine."],
-      primary: nextPart ? { to: `/schemas/${slug}/${nextPart.id}`, label: `Continuer : ${nextPart.label}`, icon: "arrowRight" } : { to: "/outils/plan", label: "Voir mon plan de la semaine", icon: "calendar" },
-      links: [{ to: `/schemas/${slug}`, label: `Retour à « ${s.name} »`, icon: "arrowLeft" }, { to: "/", label: "M’arrêter là pour aujourd’hui", icon: "home" }] },
-  ], [lesson, meta, nextPart, slug, s.name]);
+  const inList = kept.includes(slug);
+  // calculé une fois à l'ouverture : la carte de fin ne change pas pendant la lecture
+  const nextMine = useMemo(() => (inList ? nextInList(slug, kept, focus, lessonState.get()) : null), [inList, slug, kept, focus]);
+  const nextMineS = nextMine ? schemaBySlug(nextMine) : undefined;
+  const cards = useMemo<Card[]>(() => {
+    const stop = { to: "/", label: "M’arrêter là pour aujourd’hui", icon: "home" } as const;
+    const liste = { to: "/schemas", label: inList ? "Voir ma liste" : "Voir les 15 schémas", icon: "layers" } as const;
+    const fin: Card = nextPart
+      ? { id: "fin", kind: "end", title: `${meta.label} : c’est lu`,
+          body: [`Prochain temps : « ${nextPart.label} ».`, "Je peux aussi m’arrêter là : je reprendrai quand je veux."],
+          primary: { to: `/schemas/${slug}/${nextPart.id}`, label: `Continuer : ${nextPart.label}`, icon: "arrowRight" },
+          links: [liste, stop] }
+      // fin du troisième temps : deux voies, de même poids
+      : { id: "fin", kind: "end", title: "Les trois temps sont lus",
+          body: [`J’ai lu les trois temps de « ${s.name} ». Deux voies s’offrent à moi :`,
+            nextMineS ? `comprendre le schéma suivant de ma liste, « ${nextMineS.name} » ;` : "revenir à ma liste pour choisir la suite ;",
+            "ou travailler celui-ci cette semaine : un seul pas, pendant une semaine."],
+          primary: nextMineS ? { to: `/schemas/${nextMineS.slug}`, label: `Schéma suivant : ${nextMineS.name}`, icon: "arrowRight" } : liste,
+          primary2: { to: `/outils/plan?schema=${slug}`, label: "Travailler celui-ci cette semaine", icon: "calendar" },
+          links: nextMineS ? [liste, stop] : [stop], save: true };
+    return [...lesson.cards, { id: "retenir", kind: "retain", title: "À retenir", items: lesson.retain }, fin];
+  }, [lesson, meta, nextPart, slug, s.name, inList, nextMineS]);
+  const aside = {
+    label: "Ma liste",
+    content: (close: () => void) => <ListPanel slug={slug} part={part} st={st} kept={kept} focus={focus} close={close} />,
+  };
   return (
-    <LessonPlayer storeKey={`schema:${slug}:${part}`} path={`/schemas/${slug}/${part}`} title={s.name} kicker={`Temps ${idx + 1} sur 3 : ${meta.label.charAt(0).toLowerCase()}${meta.label.slice(1)}`}
-      cards={cards} tone={lesson.tone} exitTo={`/schemas/${slug}`} />
+    <LessonPlayer storeKey={`schema:${slug}:${part}`} path={`/schemas/${slug}/${part}`} title={s.name} kicker={`Temps ${idx + 1} sur 3 : ${meta.label.charAt(0).toLowerCase()}${meta.label.slice(1)}`}
+      cards={cards} tone={lesson.tone} exitTo={`/schemas/${slug}`} aside={aside} />
+  );
+}
+
+/** Le panneau « Ma liste », ouvert pendant la lecture : les trois temps de ce schéma, puis mes autres schémas. */
+function ListPanel({ slug, part, st, kept, focus, close }: { slug: string; part: SchemaPartId; st: ReturnType<typeof lessonState.get>; kept: string[]; focus: string | null; close: () => void }) {
+  const s = schemaBySlug(slug)!;
+  const others = listOrder(kept, focus).filter((x) => x !== slug);
+  return (
+    <div className="lp">
+      <h2 className="lp-h">{s.name}</h2>
+      <ol className="eps eps-col" aria-label={`Les trois temps de « ${s.name} »`}>
+        {SCHEMA_PARTS.map((p, i) => {
+          const ps = partStatus(slug, p.id, st);
+          const cur = p.id === part;
+          return (
+            <li key={p.id}>
+              <Link to={`/schemas/${slug}/${p.id}`} className={`ep is-${ps} ${cur ? "is-cur" : ""}`} aria-current={cur ? "page" : undefined} onClick={close}>
+                <span className="ep-n" aria-hidden="true">{ps === "lu" ? <Icon name="check" size={16} /> : i + 1}</span>
+                <span className="ep-t">{p.label}{cur && <small> · en ce moment</small>}<span className="sr-only">{ps === "lu" ? " (lu)" : ps === "en-cours" ? " (commencé)" : " (à voir)"}</span></span>
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
+      {others.length > 0 && <>
+        <h3 className="lp-h2">Mes autres schémas</h3>
+        <ul className="lp-others">
+          {others.map((o) => {
+            const os = schemaBySlug(o)!;
+            const ep = nextEpisode(o, st);
+            return (
+              <li key={o}>
+                <Link to={ep ? `/schemas/${o}/${ep}` : `/schemas/${o}`} className={`lp-o tone-b${os.base}`} onClick={close}>
+                  <span className="emb-disc"><SchemaEmblem slug={o} size={26} /></span>
+                  <span><b>{os.name}</b><small>{ep ? `Reprendre : ${partLabel(ep)}` : "Lu"} · {partsRead(o, st)} sur 3</small></span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </>}
+      <p className="lp-foot"><Link to="/schemas" className="btn btn-ghost btn-sm" onClick={close}><Icon name="layers" size={18} /><span>{kept.length ? "Voir toute ma liste" : "Voir les 15 schémas"}</span></Link></p>
+    </div>
   );
 }

@@ -25,7 +25,7 @@ export function collectBackup() {
   };
 }
 
-export const backupFileName = () => `autosoin-schemas-${new Date().toISOString().slice(0, 10)}.json`;
+export const backupFileName = () => `mes-schemas-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
 
 export type RestoreResult = { ok: true; restored: string[] } | { ok: false; error: string };
 

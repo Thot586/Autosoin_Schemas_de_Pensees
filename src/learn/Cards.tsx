@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type ReactNode } from "react";
+import { SaveBlock } from "../components/SaveBlock";
 import { Icon } from "../components/Icon";
 import { Pro } from "../components/ui";
 import { Link } from "../lib/router";
@@ -214,8 +215,10 @@ export function CardBody({ card, picked, onPick, gate }: {
           <Paras xs={card.body} />
           <div className="lc-links lc-end">
             {card.primary && <LinkBtn l={card.primary} variant="primary" />}
+            {card.primary2 && <LinkBtn l={card.primary2} variant="soft" />}
             {card.links.map((l) => <LinkBtn key={l.to} l={l} variant="ghost" />)}
           </div>
+          {card.save && <SaveBlock className="mt" />}
         </>
       );
   }

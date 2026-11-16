@@ -7,6 +7,8 @@ import { CONTENT } from "../data/content";
 import { SCHEMAS, schemaBySlug } from "../data/schemas";
 import { plan, emptyPlan, retained, focusSchema, type Plan as PlanT } from "../lib/state";
 import { buildIcs, downloadText, nextSunday, toDateInput } from "../lib/ics";
+import { useLocation } from "../lib/router";
+import { SaveBlock } from "../components/SaveBlock";
 
 const C = CONTENT.p6.plan;
 type LineId = "geste" | "quand" | "obstacle" | "soutien" | "recompense";
@@ -15,9 +17,14 @@ export default function PlanPage() {
   const p = plan.use();
   const kept = retained.use();
   const focus = focusSchema.use();
-  const slug = p.slug || focus || kept[0] || "";
+  // venue de la fin d'un schéma (?schema=…) : ce schéma est proposé tant que le plan n'a pas de geste
+  const { search } = useLocation();
+  const asked = new URLSearchParams(search).get("schema");
+  const want = asked && schemaBySlug(asked) ? asked : null;
+  const slug = (want && !p.geste ? want : p.slug) || focus || kept[0] || "";
   const s = slug ? schemaBySlug(slug) : undefined;
-  const set = (k: keyof PlanT, v: string) => plan.set((x) => ({ ...x, [k]: v, slug: x.slug || slug }));
+  const other = want && p.geste && p.slug && p.slug !== want ? schemaBySlug(want) : undefined;
+  const set = (k: keyof PlanT, v: string) => plan.set((x) => ({ ...x, [k]: v, slug: x.geste ? (x.slug || slug) : slug }));
   const sun = nextSunday();
   const [date, setDate] = useState(p.weekOf || toDateInput(sun));
   const [time, setTime] = useState("18:00");
@@ -40,6 +47,7 @@ export default function PlanPage() {
       <ToolHead title="Mon plan pour la semaine" current="/outils/plan" lead={C.chapeau} />
 
       <Section eyebrow="Le dimanche soir" title="Six lignes, un seul geste">
+        {other && s && <Callout tone="care" title="Un seul schéma par semaine" icon="info"><p>Mon plan de cette semaine porte sur « {s.name} ». Pour travailler « {other.name} », je le choisis dans la première ligne : le geste actuel sera remplacé.</p></Callout>}
         <div className="plan" id="plan-print">
           <div className="field">
             <label htmlFor="pl-schema">{C.lignes[0].titre}</label>
@@ -96,6 +104,7 @@ export default function PlanPage() {
           </div>
           <p className="small muted" role="status" aria-live="polite">{msg}</p>
         </div>
+        {p.geste && <SaveBlock className="mt" />}
 
         <div className="mt stack" style={{ ["--gap" as string]: "1.2rem" }}>
           <Callout tone="care" title="Un écart n’efface rien" icon="heart">{C.bilan.pied}</Callout>

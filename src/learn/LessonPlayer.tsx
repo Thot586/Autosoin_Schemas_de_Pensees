@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Sheet } from "../components/Sheet";
 import { Icon } from "../components/Icon";
 import { SchemaEmblem } from "../components/Emblem";
 import { Link } from "../lib/router";
@@ -14,8 +15,10 @@ import type { Card, Tone } from "./types";
  * Lecteur « une idée par écran » : une carte à la fois, Retour / Suivant en bas (zone du pouce),
  * Quitter en haut (la position est gardée), flèches du clavier, lecture à voix haute.
  */
-export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", exitTo, exitLabel = "Quitter", path, record = true }: {
+export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", exitTo, exitLabel = "Quitter", path, record = true, aside }: {
   storeKey: string; title: string; kicker?: string; cards: Card[]; tone?: Tone; exitTo: string; exitLabel?: string; path: string;
+  /** Un bouton en haut qui ouvre un panneau (ex. « Ma liste » pendant un temps d'un schéma). Le contenu reçoit de quoi refermer le panneau. */
+  aside?: { label: string; content: (close: () => void) => ReactNode };
   /** Faux pour les séances de rappel (pas de position à garder). */
   record?: boolean;
 }) {
@@ -26,6 +29,7 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
     return Math.max(0, Math.min(n - 2, pos));
   });
   const [picked, setPicked] = useState<Record<string, number>>({});
+  const [asideOpen, setAsideOpen] = useState(false);
   const [gates, setGates] = useState<Record<string, boolean[]>>({});
   const ratings = exoRatings.use();
   const head = useRef<HTMLHeadingElement>(null);
@@ -94,9 +98,16 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
   return (
     <div className={`lesson tone-${tone}`}>
       <header className="lesson-top">
-        <Link to={exitTo} className="lesson-quit" aria-label={`${exitLabel} : je reprendrai ici plus tard`}>
-          <Icon name="close" size={22} /><span>{exitLabel}</span>
-        </Link>
+        <div className="lesson-left">
+          <Link to={exitTo} className="lesson-quit" aria-label={`${exitLabel} : je reprendrai ici plus tard`}>
+            <Icon name="close" size={22} /><span>{exitLabel}</span>
+          </Link>
+          {aside && (
+            <button type="button" className="lesson-quit lesson-aside" onClick={() => setAsideOpen(true)} aria-haspopup="dialog" aria-label={aside.label}>
+              <Icon name="layers" size={22} /><span>{aside.label}</span>
+            </button>
+          )}
+        </div>
         <div className="lesson-meta">
           {kicker && <span className="lesson-kicker">{kicker}</span>}
           <h1 className="lesson-title">{title}</h1>
@@ -105,6 +116,7 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
           <Icon name="heart" size={18} /><span>Aide</span>
         </Link>
       </header>
+      {aside && <Sheet open={asideOpen} onClose={() => setAsideOpen(false)} label={aside.label} side="bottom">{aside.content(() => setAsideOpen(false))}</Sheet>}
       <div className="lesson-progress" role="progressbar" aria-label="Progression dans la leçon" aria-valuemin={1} aria-valuemax={n} aria-valuenow={i + 1} aria-valuetext={`Carte ${i + 1} sur ${n}`}>
         {cards.map((c, k) => <i key={c.id + k} className={k < i ? "is-done" : k === i ? "is-on" : ""} />)}
       </div>

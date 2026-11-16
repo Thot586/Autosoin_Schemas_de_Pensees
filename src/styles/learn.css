@@ -426,3 +426,69 @@
 .w-vague-range { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--accent); cursor: pointer; }
 :root[data-theme="dark"] .wv-shine { stroke-opacity: .22; }
 @media (prefers-color-scheme: dark) { :root[data-theme="auto"] .wv-shine { stroke-opacity: .22; } }
+
+/* ───────── Ma liste : un à trois schémas, chacun en trois temps (comme des épisodes) ───────── */
+.ml .next-card { margin-top: .4rem; }
+.ml-done { display: flex; gap: 8px; align-items: flex-start; padding: 14px 16px; border-radius: 16px; background: var(--ok-soft); color: var(--ink); margin: .4rem 0 0; }
+.ml-done .icon, .ml-done svg { color: var(--ok); flex: 0 0 auto; margin-top: 2px; }
+.ml-week { margin-top: 12px; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--accent); background: var(--surface); }
+.ml-week-t { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 10px; color: var(--accent-ink); }
+.ml-week-t svg { flex: 0 0 auto; margin-top: 3px; }
+.ml-week-t small { display: block; font-weight: 800; }
+.ml-week-t b { display: block; color: var(--ink); font-size: 1.05rem; }
+.ml-week-t span span { display: block; color: var(--ink-2); }
+.ml-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 12px; }
+.ml-item { margin: 0; padding: 12px; border-radius: 18px; background: var(--surface); border: 1.5px solid var(--edge); border-left: 6px solid var(--accent); }
+.ml-item.is-read { background: color-mix(in oklab, var(--accent-soft) 40%, var(--surface)); }
+.ml-head { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); min-height: 48px; }
+.ml-head:hover { text-decoration: none; }
+.ml-name { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
+.ml-name b { font-size: 1.08rem; }
+.tag-ok { background: var(--ok-soft); color: var(--ok); }
+.eps { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.eps li { margin: 0; min-width: 0; }
+.ep { display: flex; align-items: center; gap: 6px; min-height: 48px; padding: 6px 8px; border-radius: 12px; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink); text-decoration: none; font-size: .86rem; font-weight: 700; line-height: 1.2; }
+.ep:hover { text-decoration: none; border-color: var(--accent); }
+.ep-n { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--ink-2); font-size: .85rem; }
+.ep-t { min-width: 0; hyphens: manual; overflow-wrap: normal; }
+.ep.is-lu .ep-n { background: var(--accent); color: var(--on-brand); }
+.ep.is-en-cours { border-color: var(--accent); background: var(--accent-soft); }
+.ep.is-en-cours .ep-n { background: var(--surface); color: var(--accent-ink); box-shadow: inset 0 0 0 2px var(--accent); }
+.ml-free { margin-top: 10px; }
+.ml-sugg { margin-top: 16px; padding: 14px 16px; border-radius: 16px; border: 1.5px dashed var(--edge-strong); }
+.ml-sugg-h { font-size: 1rem; margin: 0 0 4px; }
+.ml-sugg-l { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+.ml-sugg-l li { margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ml-sugg-n { flex: 1; min-width: 8em; font-weight: 800; color: var(--accent-ink); min-height: 44px; display: inline-flex; align-items: center; }
+.ml-more { margin-top: 18px; }
+/* téléphone : le numéro au-dessus du nom, pour ne jamais couper un mot */
+@media (max-width: 560px) { .eps:not(.eps-col) .ep { flex-direction: column; justify-content: center; text-align: center; gap: 4px; padding: 8px 4px; } .eps:not(.eps-col) .ep-n { flex: 0 0 auto; width: 24px; height: 24px; } }
+@media (max-width: 300px) { .eps:not(.eps-col) { grid-template-columns: minmax(0, 1fr); } }
+
+/* Lecteur : bouton « Ma liste » à côté de Quitter, et son panneau */
+.lesson-left { display: flex; align-items: center; gap: 2px; }
+.lesson-aside { appearance: none; border: 0; background: none; font: inherit; cursor: pointer; }
+.lp { display: grid; gap: 10px; padding-top: 4px; }
+.lp-h { font-size: 1.2rem; margin: 0 48px 0 0; }
+.lp-h2 { font-size: 1rem; margin: 10px 0 0; color: var(--ink-2); }
+.eps-col { grid-template-columns: minmax(0, 1fr); margin: 0; }
+.ep.is-cur { border-width: 2px; border-color: var(--accent); }
+.ep small { font-weight: 600; color: var(--ink-3); }
+.lp-others { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.lp-others li { margin: 0; }
+.lp-o { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 10px; border-radius: 14px; border: 1.5px solid var(--edge); border-left: 5px solid var(--accent); text-decoration: none; color: var(--ink); background: var(--surface); }
+.lp-o:hover { text-decoration: none; border-color: var(--accent); }
+.lp-o b { display: block; }
+.lp-o small { display: block; color: var(--ink-2); }
+.lp-o .emb-disc { width: 40px; height: 40px; }
+.lp-foot { margin: 6px 0 0; }
+
+/* Garder une copie de mon travail (fin d'un schéma, plan de la semaine) */
+.saveblock { padding: 14px 16px; border-radius: 16px; background: var(--surface-2); border: 1.5px solid var(--edge); }
+.saveblock-t { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; }
+.saveblock .small { margin: 0 0 10px; color: var(--ink-2); }
+.saveblock-msg:empty { margin: 0 !important; }
+.saveblock-msg { margin: 10px 0 0 !important; color: var(--ink) !important; }
+.home-list { margin: 0 0 1.2rem; }
+.prio-more { margin-top: 1.4rem; padding: 12px 16px; border-radius: 16px; border: 1.5px dashed var(--edge-strong); }
+.prio-more summary { cursor: pointer; font-weight: 800; color: var(--brand-ink); min-height: 44px; display: flex; align-items: center; }

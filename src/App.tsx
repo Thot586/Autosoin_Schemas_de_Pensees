@@ -3,6 +3,7 @@ import { Routes, navigate, type RouteDef } from "./lib/router";
 import { Shell } from "./components/Shell";
 
 const Home = lazy(() => import("./pages/Home"));
+const Continuer = lazy(() => import("./pages/Continuer"));
 const Apprendre = lazy(() => import("./pages/Apprendre"));
 const Lecon = lazy(() => import("./pages/Lecon"));
 const LeconPage = lazy(() => import("./pages/LeconPage"));
@@ -57,6 +58,7 @@ const routes: RouteDef[] = [
   { path: "/outils/carnet", element: () => <Carnet /> },
   { path: "/outils/imagerie", element: () => <Exercice key="imagerie" kind="imagerie" /> },
   { path: "/outils/chaises", element: () => <Exercice key="chaises" kind="chaises" /> },
+  { path: "/outils/continuer", element: () => <Continuer /> },
   { path: "/aide", element: () => <Aide /> },
   { path: "/soutien", element: () => <Soutien /> },
   { path: "/therapie", element: () => <Therapie /> },

@@ -492,3 +492,29 @@
 .home-list { margin: 0 0 1.2rem; }
 .prio-more { margin-top: 1.4rem; padding: 12px 16px; border-radius: 16px; border: 1.5px dashed var(--edge-strong); }
 .prio-more summary { cursor: pointer; font-weight: 800; color: var(--brand-ink); min-height: 44px; display: flex; align-items: center; }
+
+/* Copie de mon travail : bouton, ligne discrète, reprise avec comparaison */
+.savebtn .saveblock-msg { margin: 8px 0 0 !important; }
+.copystatus { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 14px 0 0; }
+.copystatus svg { flex: 0 0 auto; }
+.copystatus a { font-weight: 700; }
+.resume { display: grid; gap: 10px; justify-items: start; }
+.resume .small { margin: 0; }
+.resume-err { color: var(--danger); font-weight: 700; }
+.resume-err:empty { display: none; }
+.resume-cmp { width: 100%; display: grid; gap: 10px; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--edge); }
+.resume-col { display: grid; gap: 2px; }
+.resume-col p { margin: 0; }
+.resume-h { display: flex; align-items: center; gap: 6px; font-weight: 800; color: var(--ink-2); }
+.resume-warn { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--care-soft); color: var(--ink); }
+.resume-warn svg { flex: 0 0 auto; margin-top: 2px; color: var(--care-ink); }
+.resume-ok { width: 100%; padding: 14px 16px; border-radius: 16px; background: var(--ok-soft); }
+.resume-ok p { margin: 0 0 10px; }
+.resume-ok svg { color: var(--ok); vertical-align: -3px; }
+.home-resume { display: flex; align-items: center; gap: 6px; margin: 4px 0 1.2rem; }
+.home-resume a { font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* L'astuce unique du lecteur : où trouver « Ma liste » */
+.lesson-hint { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px max(10px, calc(var(--gutter) - 6px)) 0; padding: 8px 10px 8px 12px; border-radius: 14px; background: var(--accent-soft); color: var(--ink); font-size: .95rem; line-height: 1.4; }
+.lesson-hint > span:nth-child(2) { flex: 1; min-width: 12em; }
+.lesson-hint-ic { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--surface); color: var(--accent-ink); flex: 0 0 auto; }

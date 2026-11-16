@@ -8,7 +8,7 @@ import { termById } from "../data/glossaire";
 import { CiteText } from "./Cite";
 
 /* ───────── Page ───────── */
-const UTILITY = new Set(["/mon-espace", "/glossaire", "/references", "/a-propos", "/commencer"]);
+const UTILITY = new Set(["/mon-espace", "/glossaire", "/references", "/a-propos", "/commencer", "/outils/continuer"]);
 export function Page({ title, tone, children, className = "" }: { title: string; tone?: string; children: ReactNode; className?: string }) {
   const { path } = useLocation();
   useDocTitle(title);

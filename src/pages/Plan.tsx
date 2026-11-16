@@ -104,7 +104,7 @@ export default function PlanPage() {
           </div>
           <p className="small muted" role="status" aria-live="polite">{msg}</p>
         </div>
-        {p.geste && <SaveBlock className="mt" />}
+        {(p.bilanQu.trim() || p.bilanGarde.trim()) && <SaveBlock className="mt" />}
 
         <div className="mt stack" style={{ ["--gap" as string]: "1.2rem" }}>
           <Callout tone="care" title="Un écart n’efface rien" icon="heart">{C.bilan.pied}</Callout>

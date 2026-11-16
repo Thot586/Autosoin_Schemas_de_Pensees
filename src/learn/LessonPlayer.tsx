@@ -4,7 +4,7 @@ import { Icon } from "../components/Icon";
 import { SchemaEmblem } from "../components/Emblem";
 import { Link } from "../lib/router";
 import { useDocTitle } from "../lib/hooks";
-import { last } from "../lib/state";
+import { astuces, last } from "../lib/state";
 import { CardBody, CardExtras, SpeakButton, speechOf } from "./Cards";
 import { Rich, TermScope } from "./Rich";
 import { exoRatings, lessonState, markLessonDone, recordAnswer, setLessonPos } from "./progress";
@@ -30,6 +30,10 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
   });
   const [picked, setPicked] = useState<Record<string, number>>({});
   const [asideOpen, setAsideOpen] = useState(false);
+  // une seule astuce, une seule fois : où trouver « Ma liste » pendant la lecture
+  const seen = astuces.use();
+  const showHint = !!aside && !seen.liste;
+  const hintSeen = () => astuces.set((x) => ({ ...x, liste: true }));
   const [gates, setGates] = useState<Record<string, boolean[]>>({});
   const ratings = exoRatings.use();
   const head = useRef<HTMLHeadingElement>(null);
@@ -103,7 +107,7 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
             <Icon name="close" size={22} /><span>{exitLabel}</span>
           </Link>
           {aside && (
-            <button type="button" className="lesson-quit lesson-aside" onClick={() => setAsideOpen(true)} aria-haspopup="dialog" aria-label={aside.label}>
+            <button type="button" className="lesson-quit lesson-aside" onClick={() => { setAsideOpen(true); hintSeen(); }} aria-haspopup="dialog" aria-label={aside.label}>
               <Icon name="layers" size={22} /><span>{aside.label}</span>
             </button>
           )}
@@ -120,6 +124,13 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
       <div className="lesson-progress" role="progressbar" aria-label="Progression dans la leçon" aria-valuemin={1} aria-valuemax={n} aria-valuenow={i + 1} aria-valuetext={`Carte ${i + 1} sur ${n}`}>
         {cards.map((c, k) => <i key={c.id + k} className={k < i ? "is-done" : k === i ? "is-on" : ""} />)}
       </div>
+      {showHint && (
+        <p className="lesson-hint" role="note">
+          <span className="lesson-hint-ic" aria-hidden="true"><Icon name="layers" size={18} /></span>
+          <span>Le bouton <b>Ma liste</b>, en haut à gauche, montre mes trois temps et mes autres schémas, à tout moment.</span>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={hintSeen}>Compris</button>
+        </p>
+      )}
 
       <div className="lesson-stage">
         <TermScope card={card}>

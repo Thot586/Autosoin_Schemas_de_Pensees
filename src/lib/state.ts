@@ -32,6 +32,12 @@ export const notes = persisted<Record<string, string>>("notes", {});
 export const stepsDone = persisted<Record<string, boolean[]>>("steps", {});
 export const onboarded = persisted<boolean>("onboarded", false);
 export const last = persisted<{ path: string; title: string; at: number } | null>("last", null);
+/** Ma dernière copie de sauvegarde sur cet appareil (date, empreinte des données, « plus tard » jusqu'à).
+ *  Propre à l'appareil : elle ne part pas dans la copie elle-même. */
+export interface CopieInfo { at: number | null; hash: string; snoozeUntil: number }
+export const copieInfo = persisted<CopieInfo>("copie", { at: null, hash: "", snoozeUntil: 0 });
+/** Astuces déjà montrées : chacune ne s'affiche qu'une fois. */
+export const astuces = persisted<Record<string, boolean>>("astuces", {});
 /** Une page où « Reprendre » a un sens : une leçon, un temps de schéma, la fiche, un outil. */
 export const isResumable = (p: string) =>
   /^\/apprendre\/[^/]+$/.test(p) || /^\/schemas\/[^/]+\/(comprendre|moment|semaines)$/.test(p) || p === "/trouver" || p === "/trouver/priorites" || /^\/outils\/[^/]+$/.test(p);

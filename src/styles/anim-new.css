@@ -141,3 +141,20 @@
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-motion="full"]) .im-walking .im-adult :is(.ch-thigh-a, .ch-thigh-b) { animation: none; }
 }
+
+/* Continuer sur un autre appareil : téléphone, ordinateur, et la copie qui passe de l'un à l'autre */
+.dv-device { fill: var(--surface); stroke: var(--ink-2); stroke-width: 3; stroke-linejoin: round; }
+.dv-screen { fill: color-mix(in oklab, var(--brand-soft) 70%, var(--surface)); stroke: none; }
+.dv-line { stroke: var(--edge-strong); stroke-width: 4; stroke-linecap: round; }
+.dv-home { stroke: var(--ink-3); stroke-width: 3; }
+.dv-dot { fill: var(--edge-strong); }
+.dv-list .dv-line, .dv-list .dv-dot { transition: stroke .8s var(--ease), fill .8s var(--ease); }
+.dv-list.is-lit .dv-line { stroke: var(--brand); }
+.dv-list.is-lit .dv-dot { fill: var(--brand); }
+.dv-path { fill: none; stroke: var(--ink-3); stroke-width: 2.4; stroke-dasharray: 6 7; stroke-linecap: round; transition: opacity .8s var(--ease); }
+.dv-file { transition: transform 1.4s var(--ease), opacity .6s var(--ease) .9s; }
+.dv-file-b { fill: var(--surface); stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; }
+.dv-file-f { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linejoin: round; }
+.dv-file-l { stroke: var(--brand); stroke-width: 2.4; stroke-linecap: round; }
+.dv-ok { fill: var(--ok); }
+.dv-ok-t { fill: none; stroke: var(--surface); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }

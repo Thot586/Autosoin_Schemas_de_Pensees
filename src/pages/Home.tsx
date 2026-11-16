@@ -8,6 +8,7 @@ import { SCHEMAS } from "../data/schemas";
 import { focusSchema, isResumable, last, retained, ticks, tickCount } from "../lib/state";
 import { Terms } from "../learn/Rich";
 import { continueTarget, listOrder, partLabel } from "../learn/liste";
+import { hasWork } from "../lib/backup";
 import { schemaBySlug } from "../data/schemas";
 
 /** Accueil : où j'en étais, quoi ensuite, et que faire si ça ne va pas. */
@@ -65,6 +66,10 @@ export default function Home() {
             <p>Je peux les revoir quand je veux, et avancer sur un schéma à la fois.</p>
             <div className="row"><Link to="/schemas" className="btn btn-primary btn-lg"><span>Mes schémas</span><Icon name="arrowRight" size={22} /></Link></div>
           </section>
+        )}
+
+        {done === 0 && order.length === 0 && !hasWork() && (
+          <p className="home-resume small"><Icon name="replay" size={16} /> <Link to="/outils/continuer?reprendre">J’ai déjà commencé sur un autre appareil : reprendre mon travail</Link></p>
         )}
 
         {done > 0 && (

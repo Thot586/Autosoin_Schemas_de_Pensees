@@ -1,5 +1,5 @@
 import { printPage } from "../lib/print";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Page, Section, Callout, Button, Card, Pill } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { Link, navigate } from "../lib/router";
@@ -7,8 +7,10 @@ import { schemaBySlug } from "../data/schemas";
 import { CarteView } from "../components/SchemaBits";
 import { ticks, retained, focusSchema, situations, notes, cartes, plan, carnet, last, tickCount, isResumable } from "../lib/state";
 import { clearPersonalData } from "../lib/store";
-import { collectBackup, backupFileName, restoreBackup } from "../lib/backup";
+import { collectBackup, backupFileName, markCopied, askPersist } from "../lib/backup";
 import { downloadText } from "../lib/ics";
+import { Resume } from "../components/Resume";
+import { CopyStatus } from "../components/SaveBlock";
 import { LESSONS } from "../learn/lessons";
 import { lessonState } from "../learn/progress";
 
@@ -50,25 +52,10 @@ export default function MonEspace() {
   const planSchema = pl.slug ? schemaBySlug(pl.slug) : undefined;
   const empty = !nPartsDone && !kept.length && !ticked && !carteList.length && !planFilled && !car.length && !noteList.length;
 
-  const fileRef = useRef<HTMLInputElement>(null);
-  const [pending, setPending] = useState<string | null>(null);
   const [msg, setMsg] = useState("");
   const [erase, setErase] = useState(false);
 
-  const exportAll = () => { downloadText(backupFileName(), "application/json", JSON.stringify(collectBackup(), null, 2)); setMsg("Fichier téléchargé. Je le range à un endroit sûr : il contient mes notes."); };
-  const pick = async (f: File | undefined) => {
-    if (!f) return;
-    if (f.size > 2_000_000) { setMsg("Ce fichier est trop volumineux pour être une sauvegarde de ce site."); return; }
-    setPending(await f.text()); setMsg("");
-  };
-  const apply = () => {
-    if (pending == null) return;
-    const r = restoreBackup(pending);
-    setPending(null);
-    if (fileRef.current) fileRef.current.value = "";
-    setMsg(r.ok ? `Sauvegarde restaurée${r.restored.length ? " : " + r.restored.join(", ") : ""}.` : r.error);
-  };
-
+  const exportAll = () => { askPersist(); downloadText(backupFileName(), "application/json", JSON.stringify(collectBackup(), null, 2)); markCopied(); setMsg("Fichier téléchargé. Je le range à un endroit sûr : il contient mes notes."); };
   return (
     <Page title="Mon espace">
       <header className="page-head">
@@ -190,18 +177,12 @@ export default function MonEspace() {
             <h3><Icon name="download" size={22} /> Sauvegarder dans un fichier</h3>
             <p className="small muted">Pour garder mes notes en changeant de téléphone ou de navigateur, ou si je vide les données de mon navigateur. Le fichier se crée sur mon appareil, rien n’est envoyé nulle part.</p>
             <Button icon="download" onClick={exportAll}>Télécharger ma sauvegarde</Button>
+            <CopyStatus className="mt" />
           </Card>
           <Card>
-            <h3><Icon name="save" size={22} /> Restaurer une sauvegarde</h3>
-            <p className="small muted">Je choisis un fichier créé par ce site. Il remplace ce qui est enregistré sur cet appareil.</p>
-            <input ref={fileRef} id="me-file" type="file" accept="application/json,.json" className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />
-            <label htmlFor="me-file" className="btn btn-soft"><Icon name="plus" size={20} /><span>Choisir un fichier</span></label>
-            {pending != null && (
-              <Callout tone="care" title="Ce fichier va remplacer mes données actuelles" icon="info" className="mt">
-                <p>Continuer ?</p>
-                <div className="row"><Button onClick={apply}>Oui, restaurer</Button><Button variant="ghost" onClick={() => { setPending(null); if (fileRef.current) fileRef.current.value = ""; }}>Non</Button></div>
-              </Callout>
-            )}
+            <h3><Icon name="save" size={22} /> Reprendre mon travail</h3>
+            <p className="small muted">Depuis une copie faite ici ou sur un autre appareil. Avant de remplacer quoi que ce soit, je vois ce que contient le fichier.</p>
+            <Resume inputId="me-file" compact />
           </Card>
           <Card>
             <h3><Icon name="print" size={22} /> Imprimer mon espace</h3>

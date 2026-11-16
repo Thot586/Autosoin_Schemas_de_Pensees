@@ -9,6 +9,7 @@ import { lessonState } from "../learn/progress";
 import { SCHEMA_PARTS } from "../learn/schemaLessons";
 import { addToList, continueTarget, isSchemaRead, LIST_MAX, listOrder, partLabel, partsRead, partStatus, removeFromList, suggestions } from "../learn/liste";
 import { Terms } from "../learn/Rich";
+import { CopyStatus } from "../components/SaveBlock";
 
 /** « Mes schémas » : ma liste de un à trois schémas, travaillés un par un en trois temps, puis les quinze. */
 export default function Schemas() {
@@ -53,6 +54,7 @@ export default function Schemas() {
               </Link>
             )}
             <p className="small muted">Je connais déjà mon schéma ? J’ouvre sa page plus bas, puis « Ajouter à ma liste ».</p>
+            <p className="small muted">J’ai déjà commencé sur un autre appareil ? <Link to="/outils/continuer?reprendre">Reprendre mon travail</Link></p>
           </section>
         ) : (
           <section className="ml" aria-labelledby="ml-h">
@@ -103,6 +105,7 @@ export default function Schemas() {
             )}
 
             <div className="hub-cards ml-more">{ficheCard}</div>
+            <CopyStatus />
           </section>
         )}
 

@@ -425,11 +425,13 @@ task("carnet et sauvegarde", async (check) => {
   check(JSON.parse(readFileSync(file, "utf8")).data.carnet.length === 1, "Mon espace : sauvegarde JSON");
   await page.click("text=Effacer mes données"); await page.click("text=Oui, tout effacer");
   check((await page.evaluate(() => localStorage.getItem("autosoin:v1:carnet"))) === null, "Mon espace : effacement");
-  await page.setInputFiles("#me-file", file); await page.click("text=Oui, restaurer");
+  await page.setInputFiles("#me-file", file);
+  check(await page.locator(".resume-cmp").waitFor({ state: "visible", timeout: 4000 }).then(() => true, () => false), "Mon espace : le contenu du fichier s’affiche avant de reprendre");
+  await page.click("text=Oui, reprendre ce fichier");
   check((await page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:carnet")).length)) === 1, "Mon espace : restauration");
   const bad = path.join(tmp, "autre.json"); writeFileSync(bad, JSON.stringify({ app: "autre", version: 1, data: {} }));
-  await page.setInputFiles("#me-file", bad); await page.click("text=Oui, restaurer");
-  check(await page.locator("text=ne vient pas de ce site").isVisible(), "Mon espace : un fichier étranger est refusé");
+  await page.setInputFiles("#me-file", bad);
+  check(await page.locator("text=ne vient pas de ce site").waitFor({ state: "visible", timeout: 4000 }).then(() => true, () => false), "Mon espace : un fichier étranger est refusé");
   await ctx.close();
 });
 

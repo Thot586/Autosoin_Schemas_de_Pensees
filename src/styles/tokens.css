@@ -48,6 +48,9 @@
   --font-title: var(--font-body);
 
   --text-scale: 1;
+  /* Tailles : tout texte lu fait 19 px au moins (règle du facile à lire) ; 16 px pour les étiquettes de navigation et les numéros. */
+  --t: 1.1875rem;
+  --t-chrome: 1rem;
   /* Longueur de ligne du texte courant : 70 signes environ, 80 au plus (recommandation : moins de 80).
      En em, pas en ch : dans cette police, 1ch (la largeur du « 0 ») vaut environ 1,5 signe. */
   --measure: 31em;

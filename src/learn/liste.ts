@@ -1,5 +1,5 @@
-import { SCHEMAS, schemaBySlug } from "../data/schemas";
-import { focusSchema, retained, tickCount, type Tick } from "../lib/state";
+import { schemaBySlug } from "../data/schemas";
+import { focusSchema, retained } from "../lib/state";
 import type { LessonState } from "./progress";
 import { SCHEMA_PARTS, type SchemaPartId } from "./schemaLessons";
 
@@ -52,14 +52,6 @@ export function continueTarget(kept: string[], focus: string | null, st: St): { 
     if (part) return { slug, part };
   }
   return null;
-}
-
-/** Aide au choix : les schémas les plus cochés dans ma fiche, hors de ma liste et pas encore lus (du plus coché au moins coché). */
-export function suggestions(ticks: Record<string, Tick | undefined>, kept: string[], st: St = {}, n = 3) {
-  return SCHEMAS.map((s) => ({ s, n: tickCount(ticks[s.slug]), cout: ticks[s.slug]?.cout ? 1 : 0 }))
-    .filter((r) => r.n > 0 && !kept.includes(r.s.slug) && !isSchemaRead(r.s.slug, st))
-    .sort((a, b) => b.n - a.n || b.cout - a.cout || a.s.name.localeCompare(b.s.name, "fr"))
-    .slice(0, n);
 }
 
 export const partLabel = (part: SchemaPartId) => SCHEMA_PARTS.find((p) => p.id === part)!.label;

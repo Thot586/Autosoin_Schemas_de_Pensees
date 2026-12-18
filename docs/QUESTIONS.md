@@ -14,45 +14,38 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. M’arrêter et faire une pause ✔
 
 > Je peux m’arrêter à tout moment, et reprendre plus tard. Si ça ne passe pas, j’en parle à un professionnel ; le bouton « Aide » donne les numéros utiles.
-**Les questions à la fin des leçons servent à…**
-
-- A. Me donner une note
-- B. Mieux retenir les idées ✔
-- C. Repérer mes schémas
-
-> Elles portent sur les idées du support, pas sur moi, et ce n’est pas un examen. Chercher la réponse aide la mémoire, même quand on se trompe.
 ### La thérapie des schémas (`therapie`)
 
 **La thérapie des schémas, c’est…**
 
 - A. Un traitement par médicaments
-- B. Un questionnaire pour repérer ses schémas
-- C. Une psychothérapie, avec un thérapeute formé ✔
+- B. Une psychothérapie, avec un thérapeute formé ✔
+- C. Un questionnaire pour repérer ses schémas
 
 > C’est une psychothérapie : un travail en séances, avec un thérapeute formé à cette approche. Un questionnaire peut servir au début, mais ce n’est qu’un outil.
 **Une thérapie des schémas dure en général…**
 
-- A. Plusieurs mois, parfois plusieurs années ✔
-- B. Une dizaine de séances
-- C. Jusqu’à ce que je comprenne mon schéma
+- A. Une dizaine de séances
+- B. Jusqu’à ce que je comprenne mon schéma
+- C. Plusieurs mois, parfois plusieurs années ✔
 
 > C’est un travail long : souvent deux à trois ans dans les grandes études sur le trouble borderline [@giesenbloo2006; @arntz2022]. Comprendre son schéma ne suffit pas : le changement prend du temps.
 **Ce support peut-il remplacer une thérapie ?**
 
-- A. Oui, avec les exercices guidés en plus
-- B. Non : il prépare ou complète un suivi ✔
+- A. Non : il prépare ou complète un suivi ✔
+- B. Oui, avec les exercices guidés en plus
 - C. Oui, si je fais toutes les leçons
 
 > Il aide à comprendre et à s’entraîner. Le travail sur les émotions anciennes se fait avec un professionnel, même avec les exercices guidés.
 ### Ce que ce support ne fait pas (`limites`)
 
-**J’ai coché « Ça sonne vrai » pour un schéma. Cela veut dire…**
+**Je me reconnais dans la phrase d’un schéma. Cela veut dire…**
 
 - A. Que ce schéma est confirmé chez moi
-- B. Que je dois travailler tous les schémas cochés
-- C. Que cette phrase me parle : c’est un point de départ ✔
+- B. Que cette phrase me parle : c’est un point de départ ✔
+- C. Que je dois travailler tous les schémas qui me parlent
 
-> Cocher n’est pas un test : un vrai repérage se fait avec un professionnel. C’est un repère pour choisir par où commencer, avec un seul schéma d’abord.
+> Ce n’est pas un test : un vrai repérage se fait avec un professionnel. C’est un repère pour choisir par où commencer, avec un seul schéma d’abord.
 **Je vais très mal en ce moment. Le mieux est de…**
 
 - A. Demander de l’aide d’abord ✔
@@ -65,61 +58,61 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 
 **Un schéma, c’est…**
 
-- A. Une façon de voir, apprise tôt ✔
-- B. Une maladie, qui se diagnostique
-- C. Un défaut de caractère
+- A. Une maladie, qui se diagnostique
+- B. Un défaut de caractère
+- C. Une façon de voir, apprise tôt ✔
 
 > Un schéma n’est ni un diagnostic ni un défaut de caractère. C’est une façon apprise de se voir, de voir les autres et le monde.
 **Un schéma se réveille surtout…**
 
-- A. Quand je repense à mon enfance
-- B. Dans une situation qui rappelle une ancienne ✔
+- A. Dans une situation qui rappelle une ancienne ✔
+- B. Quand je repense à mon enfance
 - C. Seulement lors d’un événement grave
 
 > Une situation d’aujourd’hui, même petite, qui rappelle l’ancienne le rallume, souvent sans qu’on le remarque.
 **Une fois que j’ai compris mon schéma…**
 
 - A. Il disparaît de lui-même
-- B. Je peux le faire taire en raisonnant
-- C. Il peut encore s’allumer : j’apprends à y répondre ✔
+- B. Il peut encore s’allumer : j’apprends à y répondre ✔
+- C. Je peux le faire taire en raisonnant
 
 > On ne l’efface pas d’un coup : on apprend à le reconnaître et à y répondre autrement. Il se ressent avant de se penser : raisonner ne suffit pas toujours.
 ### D’où viennent les schémas ? (`origines`)
 
 **À l’époque, le schéma…**
 
-- A. Aidait l’enfant à tenir ✔
-- B. Ne lui servait à rien
-- C. Montrait un défaut de caractère
+- A. Ne lui servait à rien
+- B. Montrait un défaut de caractère
+- C. Aidait l’enfant à tenir ✔
 
 > Le schéma était une adaptation : il aidait à tenir dans l’environnement d’alors.
 **Je n’ai aucun souvenir précis d’une enfance difficile. Avoir un schéma…**
 
-- A. Est impossible
-- B. Reste possible ✔
+- A. Reste possible ✔
+- B. Est impossible
 - C. Veut dire que j’ai oublié un événement grave
 
 > C’est possible : un schéma peut venir d’un manque répété, jour après jour, sans événement marquant dont on se souvienne. Je n’ai pas à chercher un souvenir oublié.
 **Quand on cherche d’où vient un schéma, on cherche…**
 
 - A. Ce que j’ai fait de travers
-- B. Le jour précis où tout a commencé
-- C. Le besoin qui n’a pas été comblé ✔
+- B. Le besoin qui n’a pas été comblé ✔
+- C. Le jour précis où tout a commencé
 
 > On cherche le besoin qui n’a pas été comblé, pour apprendre à y répondre aujourd’hui. L’enfant n’y est pour rien, et le schéma vient souvent de manques répétés, pas d’un seul jour.
 ### Les 5 besoins (`besoins`)
 
 **Lequel fait partie des cinq besoins de base ?**
 
-- A. Spontanéité et jeu ✔
-- B. Réussite et performance
-- C. Obéissance et discipline
+- A. Réussite et performance
+- B. Obéissance et discipline
+- C. Spontanéité et jeu ✔
 
 > Les cinq bases : sécurité et attachement ; autonomie et compétence ; exprimer besoins et émotions ; spontanéité et jeu ; limites et maîtrise de soi. On parle de confiance en ses capacités, pas de performance ; de limites bienveillantes, pas d’obéissance.
 **Un groupe de schémas peut se former quand un besoin…**
 
-- A. Manque une seule fois
-- B. Manque durablement ✔
+- A. Manque durablement ✔
+- B. Manque une seule fois
 - C. Est trop fort chez l’enfant
 
 > Le plus souvent, pas une fois : de façon répétée, sur une longue période. Et un besoin n’est jamais « trop fort » : il est légitime.
@@ -128,17 +121,33 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 **Me reconnaître dans plusieurs schémas, c’est…**
 
 - A. Rare : en général, on n’en a qu’un
-- B. Le signe d’un trouble grave
-- C. Fréquent : ils se réveillent selon les situations ✔
+- B. Fréquent : ils se réveillent selon les situations ✔
+- C. Le signe d’un trouble grave
 
 > Plusieurs schémas peuvent coexister ; ils se réveillent selon les situations. Et je ne me reconnais pas dans tous : c’est normal aussi.
 **Les quinze schémas sont rangés en cinq familles, selon…**
 
-- A. Le besoin dont ils naissent ✔
-- B. Leur fréquence
-- C. Leur gravité
+- A. Leur fréquence
+- B. Leur gravité
+- C. Le besoin dont ils naissent ✔
 
 > Chaque famille correspond à une base, c’est-à-dire à un besoin d’enfant : le classement suit le besoin, pas la gravité.
+### Choisir un schéma, puis un pas à la fois (`methode`)
+
+**Combien de schémas je travaille à la fois ?**
+
+- A. Un seul, pour commencer ✔
+- B. Trois, pour aller plus vite
+- C. Tous ceux qui me parlent
+
+> Je garde un à trois schémas, et je commence par un seul : à égalité, celui qui me coûte le plus. Les autres attendent.
+**Combien de temps je tente un même geste ?**
+
+- A. Un jour
+- B. Une semaine ✔
+- C. Un mois
+
+> Je le tente pendant une semaine, puis je note ce qui s’est vraiment passé.
 ## Les 5 besoins, un par un
 
 ### 1. Sécurité et attachement (`base-securite-attachement`)
@@ -146,46 +155,46 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 **Quand le schéma « Méfiance, abus » s’allume, que me souffle-t-il ?**
 
 - A. « Si on me connaissait vraiment, on ne m’aimerait pas. »
-- B. « On va me blesser, me tromper ou profiter de moi. » ✔
-- C. « Les personnes que j’aime finiront par partir. »
+- B. « Les personnes que j’aime finiront par partir. »
+- C. « On va me blesser, me tromper ou profiter de moi. » ✔
 
 > C’est ce que répète le schéma « Méfiance, abus » : « On va me blesser, me tromper ou profiter de moi. » Cela sonne comme un fait, mais ce n’en est pas un.
 **Un parent est tantôt très tendre, tantôt froid, sans qu’on sache pourquoi. Quel besoin de l’enfant reste sans réponse ?**
 
-- A. Être encouragé(e) à essayer seul(e)
-- B. Des limites claires et bienveillantes
-- C. Une affection stable et prévisible ✔
+- A. Une affection stable et prévisible ✔
+- B. Être encouragé(e) à essayer seul(e)
+- C. Des limites claires et bienveillantes
 
 > Il manque ceci : une affection stable et prévisible. C’est un besoin de la base « sécurité et attachement » : être en sécurité, protégé(e) ; une affection stable et prévisible ; être écouté(e) et accepté(e) tel(le) qu’il est.
 ### 2. Autonomie et compétence (`base-autonomie-competence`)
 
 **Quand le schéma « Relation fusionnelle » s’allume, que me souffle-t-il ?**
 
-- A. « Je n’existe pas vraiment sans mon parent ou mon partenaire. » ✔
-- B. « Je suis moins capable que les autres ; je vais échouer. »
+- A. « Je suis moins capable que les autres ; je vais échouer. »
+- B. « Je n’existe pas vraiment sans mon parent ou mon partenaire. » ✔
 - C. « Une catastrophe peut arriver à tout moment : maladie, accident, ruine. »
 
 > C’est ce que répète le schéma « Relation fusionnelle » : « Je n’existe pas vraiment sans mon parent ou mon partenaire. » Cela sonne comme un fait, mais ce n’en est pas un.
 **Un parent fait tout à la place de l’enfant, même ce qu’il sait déjà faire. Quel besoin de l’enfant reste sans réponse ?**
 
 - A. Jouer, rire, être spontané(e)
-- B. Être encouragé(e) à essayer seul(e) ✔
-- C. Une affection stable et prévisible
+- B. Une affection stable et prévisible
+- C. Être encouragé(e) à essayer seul(e) ✔
 
 > Il manque ceci : être encouragé(e) à essayer seul(e). C’est un besoin de la base « autonomie et compétence » : être encouragé(e) à essayer seul(e) ; avoir confiance en ses capacités ; devenir soi, distinct(e) de ses parents.
 ### 3. Exprimer besoins et émotions (`base-exprimer-besoins-emotions`)
 
 **Quand le schéma « Assujettissement » s’allume, que me souffle-t-il ?**
 
-- A. « Les besoins des autres passent avant les miens. »
-- B. « Ce n’est jamais assez bien ; je dois faire mieux. »
-- C. « Si je dis ce que je veux, on va se fâcher ou me rejeter. » ✔
+- A. « Si je dis ce que je veux, on va se fâcher ou me rejeter. » ✔
+- B. « Les besoins des autres passent avant les miens. »
+- C. « Ce n’est jamais assez bien ; je dois faire mieux. »
 
 > C’est ce que répète le schéma « Assujettissement » : « Si je dis ce que je veux, on va se fâcher ou me rejeter. » Cela sonne comme un fait, mais ce n’en est pas un.
 **Un enfant console souvent son parent, et garde ses propres soucis pour lui. Quel besoin de l’enfant reste sans réponse ?**
 
-- A. Ne pas avoir à porter les adultes ✔
-- B. Être encouragé(e) à essayer seul(e)
+- A. Être encouragé(e) à essayer seul(e)
+- B. Ne pas avoir à porter les adultes ✔
 - C. Avoir droit à l’erreur
 
 > Il manque ceci : ne pas avoir à porter les adultes. C’est un besoin de la base « exprimer besoins et émotions » : pouvoir dire ce qu’il ressent et ce qu’il veut ; que ses besoins comptent autant que ceux des autres ; ne pas avoir à porter les adultes.
@@ -194,31 +203,31 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 **Quand le schéma « Idéaux exigeants » s’allume, que me souffle-t-il ?**
 
 - A. « Montrer mes émotions est gênant ou dangereux. »
-- B. « Ce n’est jamais assez bien ; je dois faire mieux. » ✔
-- C. « Les règles ne devraient pas s’appliquer à moi. »
+- B. « Les règles ne devraient pas s’appliquer à moi. »
+- C. « Ce n’est jamais assez bien ; je dois faire mieux. » ✔
 
 > C’est ce que répète le schéma « Idéaux exigeants » : « Ce n’est jamais assez bien ; je dois faire mieux. » Cela sonne comme un fait, mais ce n’en est pas un.
 **À la maison, chaque erreur est relevée, et il reste peu de temps pour jouer. Quel besoin de l’enfant reste sans réponse ?**
 
-- A. Tenir compte des autres
-- B. Être encouragé(e) à essayer seul(e)
-- C. Avoir droit à l’erreur ✔
+- A. Avoir droit à l’erreur ✔
+- B. Tenir compte des autres
+- C. Être encouragé(e) à essayer seul(e)
 
 > Il manque ceci : avoir droit à l’erreur. C’est un besoin de la base « spontanéité et jeu » : jouer, rire, être spontané(e) ; avoir droit à l’erreur ; un climat détendu, pas seulement exigeant.
 ### 5. Limites et maîtrise de soi (`base-limites-maitrise-de-soi`)
 
 **Quand le schéma « Droits exagérés » s’allume, que me souffle-t-il ?**
 
-- A. « Les règles ne devraient pas s’appliquer à moi. » ✔
-- B. « Si on me connaissait vraiment, on ne m’aimerait pas. »
+- A. « Si on me connaissait vraiment, on ne m’aimerait pas. »
+- B. « Les règles ne devraient pas s’appliquer à moi. » ✔
 - C. « Je ne supporte ni l’effort ni la frustration. »
 
 > C’est ce que répète le schéma « Droits exagérés » : « Les règles ne devraient pas s’appliquer à moi. » Cela sonne comme un fait, mais ce n’en est pas un.
 **Un enfant obtient tout, tout de suite, et n’entend jamais « non ». Quel besoin de l’enfant reste sans réponse ?**
 
 - A. Avoir droit à l’erreur
-- B. Apprendre à tolérer la frustration ✔
-- C. Une affection stable et prévisible
+- B. Une affection stable et prévisible
+- C. Apprendre à tolérer la frustration ✔
 
 > Il manque ceci : apprendre à tolérer la frustration. C’est un besoin de la base « limites et maîtrise de soi » : des limites claires et bienveillantes ; apprendre à tolérer la frustration ; tenir compte des autres.
 ## Comment un schéma agit
@@ -227,15 +236,15 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 
 **Dans le cercle, qu’est-ce qui confirme souvent le schéma ?**
 
-- A. La situation, à elle seule
-- B. Ce que les autres pensent de moi
-- C. Ma réaction automatique ✔
+- A. Ma réaction automatique ✔
+- B. La situation, à elle seule
+- C. Ce que les autres pensent de moi
 
 > La réaction automatique provoque souvent ce qu’on redoutait. Par exemple : par peur d’être rejeté(e), je ne propose jamais rien… et personne ne m’invite. « Tu vois, c’est toujours pareil. »
 **Où peut-on interrompre le cercle ?**
 
-- A. À chaque étape ✔
-- B. Avant la situation, en l’évitant
+- A. Avant la situation, en l’évitant
+- B. À chaque étape ✔
 - C. Seulement en séance, avec un thérapeute
 
 > Repérer la situation, nommer l’émotion, choisir une autre réaction : chaque étape est une porte de sortie, et je peux m’y exercer. Éviter la situation soulage, mais entretient le schéma.
@@ -244,21 +253,21 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 **Avec un schéma d’échec, je ne postule jamais à un nouveau poste. C’est…**
 
 - A. Capituler
-- B. Éviter ✔
-- C. Surcompenser
+- B. Surcompenser
+- C. Éviter ✔
 
 > Éviter, c’est fuir ce qui réveille le schéma : ici, ne jamais se présenter. Cela soulage sur le moment, mais le schéma n’est jamais démenti.
 **Je me dévalorise sans cesse : « De toute façon, je suis nul(le). » C’est…**
 
-- A. Éviter
-- B. Surcompenser
-- C. Capituler ✔
+- A. Capituler ✔
+- B. Éviter
+- C. Surcompenser
 
 > Capituler, c’est faire comme si le schéma disait vrai : par exemple se dévaloriser, choisir des proches critiques.
 **Avec un schéma d’imperfection, je veux paraître parfait(e) et je critique vite les autres. C’est…**
 
-- A. Surcompenser ✔
-- B. Éviter
+- A. Éviter
+- B. Surcompenser ✔
 - C. Capituler
 
 > Surcompenser, c’est faire l’inverse, en excès. Cela peut ressembler à de la confiance en soi, mais c’est rigide. Comme les deux autres réactions, cela soulage sur le moment et entretient le schéma.
@@ -267,15 +276,15 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 **Lequel est un signe qu’un schéma s’est allumé ?**
 
 - A. Une émotion à la mesure de la situation
-- B. Une émotion plus forte que la situation ✔
-- C. Une émotion qui retombe vite
+- B. Une émotion qui retombe vite
+- C. Une émotion plus forte que la situation ✔
 
 > Une émotion trop forte, ou trop longue, pour la situation : c’est le moment de ralentir.
 **« Il ne me répond jamais. Personne ne m’écoute. » Quel signe se repère ici ?**
 
-- A. Un air de déjà-vu
-- B. Le pilote automatique
-- C. Des mots absolus ✔
+- A. Des mots absolus ✔
+- B. Un air de déjà-vu
+- C. Le pilote automatique
 
 > « Toujours », « jamais », « personne », « tout le monde » : ce sont des mots absolus.
 ## Ce qui aide
@@ -284,31 +293,31 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 
 **L’adulte sain, c’est…**
 
-- A. La part de moi qui voit le besoin et y répond ✔
-- B. Une voix qui me pousse, avec sévérité
+- A. Une voix qui me pousse, avec sévérité
+- B. La part de moi qui voit le besoin et y répond ✔
 - C. Une voix qui voit tout en positif
 
 > Ni sévère, ni « positif à tout prix » : il voit le besoin de l’enfant et y répond, avec bienveillance et fermeté.
 **L’adulte sain se renforce…**
 
 - A. Avec le temps, sans rien faire de spécial
-- B. Avec l’entraînement, comme un muscle ✔
-- C. En comprenant d’où viennent mes schémas
+- B. En comprenant d’où viennent mes schémas
+- C. Avec l’entraînement, comme un muscle ✔
 
 > Comprendre aide, mais ne suffit pas. Chaque petit geste choisi l’entraîne un peu plus.
 ### Ce qui aide à s’en sortir (`leviers`)
 
 **Quel levier se travaille surtout en séance, avec un professionnel ?**
 
-- A. Comprendre : repérer mes schémas
-- B. Agir autrement : un geste par semaine
-- C. Ressentir : revenir aux émotions d’origine ✔
+- A. Ressentir : revenir aux émotions d’origine ✔
+- B. Comprendre : repérer mes schémas
+- C. Agir autrement : un geste par semaine
 
 > Revenir aux émotions anciennes se fait surtout en séance, dans un cadre sécurisant. Comprendre et agir autrement se travaillent aussi de mon côté.
 **« Agir autrement », c’est…**
 
-- A. Remplacer la réaction automatique par un nouveau geste ✔
-- B. Comprendre pourquoi je réagis ainsi
+- A. Comprendre pourquoi je réagis ainsi
+- B. Remplacer la réaction automatique par un nouveau geste ✔
 - C. Éviter les situations qui réveillent le schéma
 
 > Un geste par semaine, à petits pas, noté dans le carnet. Comprendre, c’est un autre levier ; éviter soulage, mais entretient le schéma.
@@ -317,15 +326,15 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 **Dans la réécriture en imagination, qui entre dans la scène ?**
 
 - A. Personne : on revoit la scène telle quelle
-- B. Le thérapeute, puis l’adulte que je suis devenu(e) ✔
-- C. L’enfant seul(e), qui apprend à se défendre
+- B. L’enfant seul(e), qui apprend à se défendre
+- C. Le thérapeute, puis l’adulte que je suis devenu(e) ✔
 
 > D’abord le thérapeute, ensuite l’adulte d’aujourd’hui : ils protègent l’enfant et répondent à son besoin. L’enfant n’a pas à se débrouiller seul(e).
 **Après une réécriture en imagination, le passé…**
 
-- A. Est remplacé par la nouvelle scène
-- B. Est oublié peu à peu
-- C. Reste le même : son sens peut changer ✔
+- A. Reste le même : son sens peut changer ✔
+- B. Est remplacé par la nouvelle scène
+- C. Est oublié peu à peu
 
 > Je sais que c’est de l’imagination. Les faits restent ; ce que la scène veut dire pour moi peut changer.
 **Un souvenir de violence me revient. Le revivre seul(e), les yeux fermés, c’est…**
@@ -338,16 +347,16 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 
 **Par quelle voix termine-t-on un dialogue des chaises ?**
 
-- A. Celle de l’adulte sain ✔
-- B. Celle de la part qui a mal
+- A. Celle de la part qui a mal
+- B. Celle de l’adulte sain ✔
 - C. Celle de la petite voix critique
 
 > On finit toujours avec l’adulte sain : c’est sa voix qu’on veut garder en soi.
 **Mettre la petite voix sur une autre chaise, ça aide à…**
 
 - A. La faire taire pour de bon
-- B. Voir qu’elle n’est qu’une partie de moi ✔
-- C. Mieux l’écouter, pour savoir quoi faire
+- B. Mieux l’écouter, pour savoir quoi faire
+- C. Voir qu’elle n’est qu’une partie de moi ✔
 
 > On la regarde au lieu de l’entendre de l’intérieur : elle n’est pas toute la vérité. Elle ne disparaît pas d’un coup : on apprend à lui répondre.
 **Seul(e), sur une chaise, je peux faire parler…**
@@ -366,9 +375,9 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 > Le 3114 (prévention du suicide) est gratuit, 24 h/24. En danger immédiat : le 15 ou le 112.
 **Pour être orienté(e), la première porte d’entrée est souvent…**
 
-- A. Un moteur de recherche
-- B. Les urgences de l’hôpital
-- C. Mon médecin traitant ✔
+- A. Mon médecin traitant ✔
+- B. Un moteur de recherche
+- C. Les urgences de l’hôpital
 
 > Il connaît mon histoire et peut m’orienter, par exemple vers un CMP. Les urgences, le 15 ou le 112, c’est pour un danger immédiat.
 ## Passer à l’action
@@ -377,63 +386,47 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 
 **« Personne n’attend ce que j’ai à dire. » C’est…**
 
-- A. La petite voix ✔
-- B. Un fait, que je constate
+- A. Un fait, que je constate
+- B. La petite voix ✔
 - C. Le besoin
 
 > La petite voix : la phrase que le schéma répète dans ma tête. Elle parle comme si c’était un fait, mais ce n’en est pas un.
 **Je lis un groupe de messagerie sans jamais y écrire. Lequel est un geste ?**
 
 - A. Me promettre de participer davantage
-- B. Écrire un mot sous un message ✔
-- C. Quitter le groupe, pour ne plus y penser
+- B. Quitter le groupe, pour ne plus y penser
+- C. Écrire un mot sous un message ✔
 
 > Un geste est un petit pas concret, choisi à l’avance : un seul à la fois. Une promesse reste vague ; quitter le groupe, c’est éviter.
-### Trouver mon schéma, puis un pas à la fois (`methode`)
-
-**Combien de schémas je travaille à la fois ?**
-
-- A. Trois, pour aller plus vite
-- B. Tous ceux que j’ai cochés
-- C. Un seul, pour commencer ✔
-
-> Je garde un à trois schémas, et je commence par un seul : à égalité, celui qui me coûte le plus. Les autres attendent.
-**Combien de temps je tente un même geste ?**
-
-- A. Une semaine ✔
-- B. Un jour
-- C. Un mois
-
-> Je le tente pendant une semaine, puis je note ce qui s’est vraiment passé.
 ### La pause en trois temps (`pause`)
 
 **La pause en trois temps commence par…**
 
-- A. Choisir un geste
-- B. Stop : je m’arrête et je respire ✔
+- A. Stop : je m’arrête et je respire ✔
+- B. Choisir un geste
 - C. Nommer le schéma
 
 > Stop, nommer, choisir. Vingt secondes suffisent.
 **Pendant la pause, je respire…**
 
 - A. En inspirant plus longtemps que j’expire
-- B. En retenant mon souffle
-- C. En expirant plus longtemps que j’inspire ✔
+- B. En expirant plus longtemps que j’inspire ✔
+- C. En retenant mon souffle
 
 > Pieds au sol, trois respirations lentes : l’expiration plus longue que l’inspiration.
 ### Dire ce qui ne va pas, sans attaquer (`dire`)
 
 **Pour dire ce qui ne va pas, le bon moment, c’est…**
 
-- A. Une fois calme, en tête-à-tête ✔
-- B. Par message, pour éviter la discussion
-- C. Tout de suite, tant que c’est frais
+- A. Par message, pour éviter la discussion
+- B. Tout de suite, tant que c’est frais
+- C. Une fois calme, en tête-à-tête ✔
 
 > Pas à chaud, pas devant les autres : j’attends d’être calme, puis je demande un court moment en tête-à-tête.
 **Quelle phrase décrit un fait, sans jugement ?**
 
-- A. « Tu annules toujours tout. »
-- B. « Samedi, notre sortie a été annulée le jour même. » ✔
+- A. « Samedi, notre sortie a été annulée le jour même. » ✔
+- B. « Tu annules toujours tout. »
 - C. « Nos sorties ne t’intéressent pas. »
 
 > Un fait précis, sans « toujours » ni « jamais », et sans deviner ce que l’autre pense. Puis ce que je ressens, en disant « je ».

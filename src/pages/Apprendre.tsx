@@ -9,11 +9,12 @@ export default function Apprendre() {
   const st = lessonState.use();
   const done = LESSONS.filter((l) => st[l.id]?.done).length;
   const next = nextToDo(st);
+  const cur = next?.chapter;
   return (
     <Page title="Mon parcours">
       <div className="wrap page-pad">
         <h1>Mon parcours</h1>
-        <p className="lead">{LESSONS.length} leçons de 2 à 5 minutes, en six étapes. Une par jour suffit, dans l’ordre si possible.</p>
+        <p className="lead">{LESSONS.length} leçons de 2 à 5 minutes. Une par jour suffit.</p>
         <div className="course-sum">
           <div className="meter" role="img" aria-label={`${done} leçons terminées sur ${LESSONS.length}`}><i style={{ width: `${(done / LESSONS.length) * 100}%` }} /></div>
           <p><b>{done}</b> leçon{done > 1 ? "s" : ""} terminée{done > 1 ? "s" : ""} sur {LESSONS.length} · environ {Math.round(TOTAL_MINUTES / 5) * 5} minutes en tout</p>
@@ -26,10 +27,12 @@ export default function Apprendre() {
             const cd = ls.filter((l) => st[l.id]?.done).length;
             return (
               <li key={c.id} className="chapter">
-                <h2 className="chapter-h">
+                <details name="chapitre" open={c.id === cur}>
+                <summary className="chapter-h">
                   <span className="chapter-n" aria-hidden="true">{ci + 1}</span>
-                  <span><span className="chapter-t">{c.title}</span><small>{c.short} · {cd} sur {ls.length}</small></span>
-                </h2>
+                  <span><h2 className="chapter-t">{c.title}</h2><small>{cd === ls.length ? "Terminé" : `${cd} sur ${ls.length}`}</small></span>
+                  <Icon name="chevronRight" size={22} />
+                </summary>
                 <ol className="lessons">
                   {ls.map((l) => {
                     const s = st[l.id];
@@ -52,6 +55,7 @@ export default function Apprendre() {
                     );
                   })}
                 </ol>
+                </details>
               </li>
             );
           })}

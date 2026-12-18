@@ -7,7 +7,6 @@ import { notes, plan } from "../lib/state";
 import { Rich } from "./Rich";
 import { Widget } from "./Widgets";
 import { Anim } from "./Anims";
-import { FicheItem } from "./Fiche";
 import { canSpeak, speak, stopSpeaking, useSpeaking, useVoicesReady } from "./speech";
 import type { Card, LinkItem, QuizItem } from "./types";
 
@@ -205,8 +204,6 @@ export function CardBody({ card, picked, onPick, gate }: {
       return <QuizView quiz={card.quiz} picked={picked} onPick={onPick} labelledBy="lcard-h" />;
     case "rappel":
       return <QuizView quiz={card.quiz} picked={picked} onPick={onPick} labelledBy="lcard-h" label={`Une idée de la leçon « ${card.from} »`} />;
-    case "fiche":
-      return <FicheItem slug={card.slug} />;
     case "retain":
       return <ul className="lc-retain">{card.items.map((x, i) => <li key={i}><Icon name="star" size={20} /><span><Rich text={x} /></span></li>)}</ul>;
     case "end":

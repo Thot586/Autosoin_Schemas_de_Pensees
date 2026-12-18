@@ -15,6 +15,7 @@
     "typecheck": "tsc --noEmit",
     "fonts": "node scripts/fetch-fonts.mjs",
     "test:e2e": "node scripts/e2e.mjs",
+    "check:text": "node scripts/check-text.mjs src/pages/Home.tsx src/pages/Outils.tsx src/pages/Schemas.tsx src/pages/FaireLePoint.tsx src/nav.ts",
     "docs:questions": "node scripts/export-questions.mjs"
   },
   "dependencies": {

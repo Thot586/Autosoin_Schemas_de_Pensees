@@ -29,11 +29,12 @@ Application web de psychoéducation et d’autosoin autour des **15 schémas de 
   - « Ce que j’ai retenu » dans Mon espace.
 - **Mots expliqués** : les termes techniques et les notions difficiles sont surlignés. Au survol (ou au clavier), une phrase simple ; au clic ou au toucher, le détail s’ouvre dans un volet, sans quitter la page. La page « Les mots du support » (55 mots) a un bouton « Revenir à ma page ». Un mot n’est surligné qu’une fois par carte ; la page « Besoin d’aide ? » n’en a aucun.
 - **Références** : chaque source est citée dans le texte au format APA 7 (adaptation française), par exemple « (Kip et al., 2023) ». Un clic mène à sa fiche dans la page « Références » (56 sources), puis « Revenir à ma page » ramène à la même carte. Une pastille de couleur dit la fiabilité : preuve solide, modérée, préliminaire ou indirecte, avis d’experts, source officielle (échelle de la HAS ; GRADE seulement quand les auteurs l’ont utilisé). Les corrections publiées (errata) sont signalées.
-- **Mode accompagnant(e)** : activé par défaut, il affiche les repères pour le professionnel ; il se coupe dans les réglages.
-- **Questions** : 85 au total. Elles portent sur les idées, jamais sur la personne. Il n’y a ni note ni rouge, et une explication suit chaque réponse.
+- **Mode accompagnant(e)** : coupé par défaut, il affiche les repères pour le professionnel ; il s’active dans les réglages.
+- **Questions** : 84 au total. Elles portent sur les idées, jamais sur la personne. Il n’y a ni note ni rouge, et une explication suit chaque réponse.
 - **Mes schémas** :
-  - la fiche « Retrouver mes schémas », un schéma par écran ;
-  - mes priorités (un à trois schémas) ;
+  - cinq familles à ouvrir, une à la fois, puis un schéma à choisir ; aucun score (voir [`docs/QUESTIONNAIRE.md`](docs/QUESTIONNAIRE.md)) ;
+  - « Ma liste » (un à trois schémas) ;
+  - « Faire le point avec un professionnel » ;
   - chaque schéma en trois temps : comprendre, dans le moment, au fil des semaines.
 - **Animations** : dix au total. Les sept du diaporama ont été ajustées. Trois sont nouvelles : le parapluie, les trois réactions et le chemin d’une thérapie. Elles se lancent avec « Lire », avancent pas à pas et ont une transcription ; elles sont désactivées si les animations sont réduites.
 - **Outils** :
@@ -68,7 +69,7 @@ npm run typecheck   # tsc --noEmit
 npm run docs:questions   # régénère docs/QUESTIONS.md après une modification des questions
 ```
 
-Test de bout en bout : il parcourt toutes les pages à 320 px, 390 px (texte normal et agrandi à 140 %), 1 366 px et 3 840 px, chaque carte des 24 leçons, des 45 temps de schémas, de la fiche et des deux exercices guidés (avec chaque étape d’animation, et de nouveau sur ordinateur, petit téléphone et texte agrandi), puis les rappels, le carnet, la sauvegarde et la restauration.
+Test de bout en bout : il parcourt toutes les pages à 320 px, 390 px (texte normal et agrandi à 140 %), 1 366 px et 3 840 px, chaque carte des 24 leçons, des 45 temps de schémas et des deux exercices guidés (avec chaque étape d’animation, et de nouveau sur ordinateur, petit téléphone et texte agrandi), puis les rappels, le carnet, la sauvegarde et la restauration.
 
 Sur chaque page et chaque carte, [`scripts/layout-check.mjs`](scripts/layout-check.mjs) vérifie la mise en page et fait échouer le test si deux éléments se chevauchent ou se collent (moins de 3 px), si un texte déborde de sa boîte ou est coupé, si un paragraphe centré est décalé, si une zone de clic fait moins de 24 px ou en recouvre une autre, ou si un contenu reste caché sous une barre fixe. Les zones de clic entre 24 et 44 px (taille recommandée) sont seulement comptées. Sur ordinateur et sur écran géant (en thème sombre), le test vérifie aussi la longueur des lignes (80 signes au plus) et le contraste du texte. Le même fichier sait repérer les textes trop petits, mais le test ne s’en sert pas.
 

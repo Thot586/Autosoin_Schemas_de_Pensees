@@ -2,6 +2,7 @@
 //   npm run build && npm run test:e2e
 // Nécessite Playwright (non installé par défaut, pour garder le dépôt léger) :
 //   npm i --no-save playwright && npx playwright install chromium
+// Avec un Chrome déjà installé : CHROME_PATH=/chemin/vers/chrome npm run test:e2e
 // Les vérifications tournent en parallèle (E2E_CONCURRENCY, 4 par défaut) ; chacune a son propre navigateur isolé
 // (stockage séparé) et ses résultats s'affichent dans l'ordre, à la fin. La progression s'écrit sur stderr.
 import { createRequire } from "node:module";
@@ -19,7 +20,7 @@ catch { console.error("Playwright est absent : npm i --no-save playwright && npx
 const PORT = 4190;
 const server = await serve(fileURLToPath(new URL("../dist", import.meta.url)), PORT, "/");
 const origin = `http://127.0.0.1:${PORT}`;
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 let failures = 0;
 const tasks = [];
 /** Une vérification indépendante : `fn(check)` ; ses lignes s'affichent groupées, dans l'ordre de déclaration. */
@@ -32,9 +33,9 @@ const layout = async (page, opts = {}) => {
   const all = await page.evaluate(layoutProblems, { minGap: 3, ...opts });
   return { bad: all.filter((p) => BLOCK.has(p.type)).map((p) => `${p.type} : ${p.a} / ${p.b}`), small: all.filter((p) => p.type === "cible<44").length };
 };
-const withTextSize = (ctx, size) => ctx.addInitScript((size) => { try { localStorage.setItem("autosoin:v1:prefs", JSON.stringify({ theme: "auto", motion: "auto", size, pro: true })); } catch {} }, size);
+const withTextSize = (ctx, size) => ctx.addInitScript((size) => { try { localStorage.setItem("autosoin:v1:prefs", JSON.stringify({ theme: "auto", motion: "auto", size, pro: true })); localStorage.setItem("autosoin:v1:pro-coupe-par-defaut", "true"); } catch {} }, size);
 
-// Les parcours de cartes : chaque leçon, chaque temps de chaque schéma, la fiche, les deux exercices guidés.
+// Les parcours de cartes : chaque leçon, chaque temps de chaque schéma, les deux exercices guidés.
 const routes = await (async () => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
@@ -43,7 +44,7 @@ const routes = await (async () => {
   await page.goto(origin + "/schemas", { waitUntil: "networkidle" });
   const schemas = [...new Set(await page.$$eval(".sgroup a.srow", (as) => as.map((a) => a.getAttribute("href"))))];
   await ctx.close();
-  return [...lessons, ...schemas.flatMap((h) => ["comprendre", "moment", "semaines"].map((p) => `${h}/${p}`)), "/trouver", "/outils/imagerie", "/outils/chaises"];
+  return [...lessons, ...schemas.flatMap((h) => ["comprendre", "moment", "semaines"].map((p) => `${h}/${p}`)), "/outils/imagerie", "/outils/chaises"];
 })();
 
 // 0. Motifs du glossaire : pas de « lookbehind » (Safari < 16.4 refuserait de charger l'application).
@@ -137,16 +138,74 @@ task("une leçon en entier", async (check) => {
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:lecons") || "{}"));
   check(!!st.bienvenue?.done, "leçon : marquée terminée");
   const q = await page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:rappels") || "{}"));
-  check(Object.keys(q).length === 2, "leçon : deux réponses gardées pour les rappels");
+  check(Object.keys(q).length === 1, "leçon : la réponse est gardée pour les rappels");
   await page.goto(origin + "/", { waitUntil: "networkidle" });
   check(await page.locator(".next-lesson h2").innerText() === "La thérapie des schémas", "accueil : propose la leçon suivante");
   await page.goto(origin + "/apprendre/therapie", { waitUntil: "networkidle" });
   check(await page.locator(".lcard-rappel").count() === 1, "leçon suivante : commence par un petit rappel");
-  await page.goto(origin + "/trouver", { waitUntil: "networkidle" });
-  await page.click(".lesson-next"); await page.click(".lesson-next");
-  await page.locator(".fiche-c").nth(0).click(); await page.locator(".fiche-c").nth(2).click();
-  const t = await page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:ticks") || "{}"));
-  check(t["carence-affective"]?.vrai && t["carence-affective"]?.cout && !t["carence-affective"]?.souvent, "fiche : deux repères cochés pour le premier schéma");
+  await ctx.close();
+});
+
+// 2 bis. Ne pas se perdre : peu de choix, la touche Retour, un seul chemin vers un schéma, des textes lisibles.
+task("ne pas se perdre", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  const go = (r) => page.goto(origin + r, { waitUntil: "networkidle" });
+  const count = () => page.locator(".lcard-count").innerText();
+  await go("/");
+  const first = await page.locator("main a, main button").count();
+  check(first <= 5, `accueil, première visite : ${first} choix (5 au plus)`);
+
+  await page.click(".next-lesson .btn-primary"); await page.waitForSelector(".lesson-next");
+  for (let k = 0; k < 2; k++) await page.click(".lesson-next");
+  check((await count()).startsWith("3 "), "leçon : 3e carte");
+  await page.goBack();
+  check((await count()).startsWith("2 ") && page.url().endsWith("/apprendre/bienvenue"), "touche Retour : la carte d’avant, pas la sortie de la leçon");
+  await page.goForward();
+  check((await count()).startsWith("3 "), "touche Suivant du navigateur : la carte d’après");
+  await page.click(".lesson-prev"); await page.waitForFunction(() => document.querySelector(".lcard-count").textContent.startsWith("2 "));
+  await page.goBack(); check((await count()).startsWith("1 "), "bouton « Retour » puis touche Retour : première carte");
+  await page.goBack(); await page.waitForSelector(".home-hero");
+  check(new URL(page.url()).pathname === "/", "touche Retour sur la première carte : l’accueil");
+
+  await go("/apprendre/schema");
+  await page.keyboard.press("Enter"); check((await count()).startsWith("2 "), "clavier : Entrée avance d’une carte");
+  await page.locator(".lcard-tools button").first().focus(); await page.keyboard.press("Tab");
+  await go("/apprendre/schema"); await page.locator(".lesson-quit").first().focus(); await page.keyboard.press("Enter");
+  await page.waitForURL(/\/apprendre$/); check(true, "clavier : Entrée sur « Quitter » quitte");
+
+  for (const old of ["/trouver", "/trouver/priorites", "/trouver/fiche"]) { await go(old); await page.waitForURL(/\/schemas$/); }
+  check(true, "anciennes adresses de la fiche : elles mènent à « Mes schémas »");
+  await page.locator(".bneed > summary").nth(0).click(); await page.locator(".bneed > summary").nth(1).click();
+  check((await page.locator(".bneed[open]").count()) === 1, "Mes schémas : une seule famille ouverte à la fois");
+  await page.locator(".bneed[open] a.srow").first().click(); await page.waitForSelector(".sp-go");
+  const b = await page.locator(".sp-go .btn-primary").boundingBox();
+  check(!!b && b.y + b.height < 844 - 66, "page d’un schéma : « Commencer » visible sans défiler");
+  await page.click(".sp-go button");
+  await go("/");
+  check((await page.locator(".next-lesson h2").innerText()) === "Échec", "accueil : le schéma gardé devient la prochaine étape");
+  await page.evaluate(() => localStorage.setItem("autosoin:v1:lecons", JSON.stringify({ bienvenue: { pos: 5, done: 1, at: 1 } })));
+  await go("/");
+  const later = await page.locator("main a, main button").count();
+  check(later <= 5, `accueil, ensuite : ${later} choix (5 au plus)`);
+  await page.evaluate(() => localStorage.setItem("autosoin:v1:retained", JSON.stringify(["echec", "imperfection-honte", "dependance-incompetence"])));
+  for (const w of [320, 360, 390, 430, 600, 768, 1024]) {
+    await page.setViewportSize({ width: w, height: 844 }); await go("/schemas");
+    const lay = await layout(page); check(lay.bad.length === 0, `Mes schémas avec une liste de trois, ${w} px ${JSON.stringify(lay.bad.slice(0, 3))}`);
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
+  check((await page.locator(".pro").count()) === 0, "repères de l’accompagnant : cachés par défaut");
+
+  const small = [];
+  for (const r of ["/", "/apprendre", "/schemas", "/schemas/abandon", "/outils", "/outils/plan", "/outils/carnet", "/outils/dire", "/faire-le-point", "/aide"]) {
+    await go(r);
+    small.push(...(await page.evaluate((r) => {
+      const out = []; const w = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
+      while (w.nextNode()) { const e = w.currentNode.parentElement; if (w.currentNode.textContent.trim().length < 2 || !e.getClientRects().length || e.closest("svg, .sr-only")) continue; const f = parseFloat(getComputedStyle(e).fontSize); if (f < 15.9) out.push(`${r} ${f}px ${w.currentNode.textContent.trim().slice(0, 30)}`); }
+      return out;
+    }, r)));
+  }
+  check(small.length === 0, `textes : aucun sous 16 px ${JSON.stringify(small.slice(0, 5))}`);
   await ctx.close();
 });
 
@@ -195,7 +254,7 @@ task("toutes les cartes, téléphone", async (check) => {
     }
     if (!reached || !navOk || errs.length) { bad++; check(false, `${r} : ${JSON.stringify({ fin: reached, barre: navOk, errs: errs.slice(0, 3) })}`); }
   }
-  check(bad === 0 && routes.length >= 22 + 45 + 3, `toutes les cartes : ${routes.length} parcours, ${cards} cartes, ${steps} étapes d’animation, ${terms} mots expliqués, ${bad} problème(s)`);
+  check(bad === 0 && routes.length >= 24 + 45 + 2, `toutes les cartes : ${routes.length} parcours, ${cards} cartes, ${steps} étapes d’animation, ${terms} mots expliqués, ${bad} problème(s)`);
   await ctx.close();
 });
 

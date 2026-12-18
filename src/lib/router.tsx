@@ -51,6 +51,21 @@ export function navigate(to: string, opts: { replace?: boolean } = {}) {
   emit();
 }
 
+/* Cartes d'une leçon : chacune est une étape de l'historique, à la même adresse. */
+const onCard = (key: string) => history.state?.lesson === key && typeof history.state?.card === "number";
+/** La carte notée dans l'étape courante de l'historique, pour cette leçon. */
+export const historyCard = (key: string): number | null => (onCard(key) ? history.state.card : null);
+/** Note la carte affichée dans l'étape courante, sans en créer une. */
+export function stampCard(key: string, card: number) {
+  try { history.replaceState({ ...history.state, idx: depth(), lesson: key, card }, ""); } catch { /* ignore */ }
+}
+/** Vrai si l'étape précédente de l'historique est une carte de la même leçon. */
+export const fromPrevCard = () => history.state?.fromCard === true;
+/** Crée une étape pour la carte suivante. */
+export function pushCard(key: string, card: number) {
+  try { history.pushState({ y: 0, idx: depth() + 1, lesson: key, card, fromCard: true }, ""); } catch { /* ignore */ }
+}
+
 export function useLocation(): Loc {
   return useSyncExternalStore(subscribe, () => current, () => current);
 }

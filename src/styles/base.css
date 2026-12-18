@@ -2,16 +2,15 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; font-size: calc(100% * var(--text-scale)); scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
 body {
   margin: 0; background: var(--bg); color: var(--ink);
-  font-family: var(--font-body); font-size: 1.125rem; line-height: 1.6;
+  font-family: var(--font-body); font-size: var(--t); line-height: 1.6;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   min-height: calc(100dvh / var(--zoom)); overflow-x: hidden;
 }
-@media (min-width: 900px) { body { font-size: 1.1875rem; } }
 h1, h2, h3, h4 { font-family: var(--font-title); font-weight: 800; line-height: 1.2; margin: 0 0 .5em; color: var(--ink); text-wrap: balance; letter-spacing: -.005em; }
 h1 { font-size: clamp(1.9rem, 1.4rem + 2.4vw, 2.9rem); letter-spacing: -.015em; }
 h2 { font-size: clamp(1.45rem, 1.2rem + 1.2vw, 1.95rem); }
 h3 { font-size: clamp(1.2rem, 1.05rem + .7vw, 1.45rem); }
-h4 { font-size: 1.1rem; }
+h4 { font-size: var(--t); }
 p { margin: 0 0 1em; text-wrap: pretty; }
 /* texte courant : environ 70 signes par ligne, 80 au plus, sur tous les écrans (sans priorité : une règle de composant l'emporte) */
 :where(p, dd, ul:not([class]) > li, ol:not([class]) > li) { max-width: var(--measure); }
@@ -40,11 +39,11 @@ hr { border: 0; border-top: 1px solid var(--edge); margin: 2rem 0; }
 .wrap { width: min(100% - 2 * var(--gutter), 1120px); margin-inline: auto; }
 .wrap-narrow { width: min(100% - 2 * var(--gutter), 760px); margin-inline: auto; }
 .muted { color: var(--ink-2); }
-.small { font-size: .9rem; }
+.small, small { font-size: var(--t); }
 .center { text-align: center; }
 .stack > * + * { margin-top: var(--gap, 1rem); }
 .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
-.eyebrow { font-size: .95rem; font-weight: 700; color: var(--accent-ink, var(--brand-ink)); margin: 0 0 .5rem; }
+.eyebrow { font-size: var(--t); font-weight: 700; color: var(--accent-ink, var(--brand-ink)); margin: 0 0 .5rem; }
 .lead { font-size: clamp(1.1rem, 1rem + .5vw, 1.3rem); color: var(--ink-2); line-height: 1.55; max-width: var(--measure); }
 .quote { font-weight: 700; }
 

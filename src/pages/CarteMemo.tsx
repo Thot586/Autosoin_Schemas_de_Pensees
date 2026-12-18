@@ -35,7 +35,7 @@ export default function CarteMemo() {
 
   return (
     <Page title="Ma carte-mémo" tone={`b${s.base}`}>
-      <ToolHead title="Ma carte-mémo" current="/outils/carte-memo" lead={C.resume} />
+      <ToolHead title="Ma carte-mémo" lead={C.resume} />
 
       <Section eyebrow="Mode d’emploi" title={C.titre}>
         <ol className="steps3 steps3-s">

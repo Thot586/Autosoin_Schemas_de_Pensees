@@ -10,8 +10,7 @@ const LeconPage = lazy(() => import("./pages/LeconPage"));
 const Rappel = lazy(() => import("./pages/Rappel"));
 const Schemas = lazy(() => import("./pages/Schemas"));
 const SchemaPage = lazy(() => import("./pages/SchemaPage"));
-const Trouver = lazy(() => import("./pages/Trouver"));
-const Priorites = lazy(() => import("./pages/Priorites"));
+const FaireLePoint = lazy(() => import("./pages/FaireLePoint"));
 const Outils = lazy(() => import("./pages/Outils"));
 const CarteMemo = lazy(() => import("./pages/CarteMemo"));
 const Pause = lazy(() => import("./pages/Pause"));
@@ -35,7 +34,7 @@ function Redirect({ to }: { to: string }) {
 }
 const OLD: [string, string][] = [
   ["/commencer", "/apprendre"], ["/comprendre", "/apprendre/schema"], ["/besoins", "/apprendre/besoins"],
-  ["/entretien", "/apprendre/cercle"], ["/s-en-sortir", "/apprendre/adulte-sain"], ["/trouver/fiche", "/trouver"],
+  ["/entretien", "/apprendre/cercle"], ["/s-en-sortir", "/apprendre/adulte-sain"], ["/trouver/fiche", "/schemas"], ["/trouver/priorites", "/schemas"], ["/trouver", "/schemas"],
   ["/pour-la-suite", "/aide"], ["/pour-la-suite/aide", "/aide"], ["/pour-la-suite/soutien", "/soutien"],
   ["/pour-la-suite/carnet", "/outils/carnet"], ["/pour-la-suite/lectures", "/soutien"],
 ];
@@ -48,8 +47,7 @@ const routes: RouteDef[] = [
   { path: "/rappel", element: () => <Rappel /> },
   { path: "/schemas", element: () => <Schemas /> },
   { path: "/schemas/:slug/:tab?", element: (p) => <SchemaPage key={`${p.slug}/${p.tab ?? ""}`} slug={p.slug} tab={p.tab} /> },
-  { path: "/trouver", element: () => <Trouver /> },
-  { path: "/trouver/priorites", element: () => <Priorites /> },
+  { path: "/faire-le-point", element: () => <FaireLePoint /> },
   { path: "/outils", element: () => <Outils /> },
   { path: "/outils/carte-memo", element: () => <CarteMemo /> },
   { path: "/outils/pause", element: () => <Pause /> },

@@ -34,39 +34,6 @@ export const ACTION: Lesson[] = [
     ],
   },
   {
-    id: "methode", chapter: "action", minutes: 3, icon: "search",
-    title: "Trouver mon schéma, puis un pas à la fois",
-    short: "Trois étapes, à mon rythme.",
-    cards: [
-      { id: "e1", kind: "steps", title: "Trois étapes, à mon rythme", steps: P5.comment.etapes.map((e) => ({ title: e.titre, text: e.texte })), pro: P5.comment.pro },
-      { id: "e2", kind: "text", icon: "check", title: "Une fiche à cocher",
-        body: ["Je lis chaque phrase. Si elle me parle, je coche, même si les exemples diffèrent."],
-        list: P5.fiche.reperes.map((r) => `**${r.court}** : ${r.def}`) },
-      { id: "e3", kind: "text", icon: "flag", title: "Un seul schéma pour commencer",
-        body: ["Je garde un à trois schémas, jamais plus.", "Je commence par un seul : à égalité, celui qui me coûte le plus."] },
-      { id: "e4", kind: "tiles", title: "Mes outils, ensuite",
-        tiles: [
-          { icon: "copy", title: "La carte-mémo", text: "Six lignes, dont un seul geste. Je la relis le matin." },
-          { icon: "wind", title: "La pause en trois temps", text: "Stop, nommer, choisir : vingt secondes." },
-          { icon: "chat", title: "Dire ce qui ne va pas", text: "Quatre temps, sans attaquer." },
-          { icon: "calendar", title: "Mon plan de la semaine", text: "Un schéma, un geste, un moment." },
-        ] },
-      { id: "eq1", kind: "quiz", title: "Une question", quiz: {
-        id: "methode-un", q: "Combien de schémas je travaille à la fois ?",
-        options: ["Un seul, pour commencer", "Tous ceux que j’ai cochés", "Trois, pour aller plus vite"], answer: 0,
-        explain: "Je garde un à trois schémas, et je commence par un seul : à égalité, celui qui me coûte le plus. Les autres attendent." } },
-      { id: "eq2", kind: "quiz", title: "Une question", quiz: {
-        id: "methode-semaine", q: "Combien de temps je tente un même geste ?",
-        options: ["Une semaine", "Un jour", "Un mois"], answer: 0,
-        explain: "Je le tente pendant une semaine, puis je note ce qui s’est vraiment passé." } },
-    ],
-    retain: [
-      "Je coche ce qui me ressemble, puis je garde un à trois schémas.",
-      "Je commence par un seul, avec un seul geste par semaine.",
-      "Un vrai repérage se fait avec un professionnel.",
-    ],
-  },
-  {
     id: "pause", chapter: "action", minutes: 3, icon: "wind",
     title: "La pause en trois temps",
     short: "Stop, nommer, choisir : vingt secondes.",

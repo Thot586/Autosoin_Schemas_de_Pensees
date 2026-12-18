@@ -64,7 +64,6 @@ export type Card =
   | (CardBase & { kind: "reflect"; body?: string[]; prompt: string; hint?: string; noteId: string })
   | (CardBase & { kind: "links"; icon?: IconName; body?: string[]; list?: string[]; after?: string[]; links: LinkItem[] })
   | (CardBase & { kind: "quiz"; quiz: QuizItem })
-  | (CardBase & { kind: "fiche"; slug: string })
   | (CardBase & { kind: "retain"; items: string[] })
   | (CardBase & { kind: "rappel"; quiz: QuizItem; from: string })
   | (CardBase & { kind: "end"; body?: string[]; links: LinkItem[]; primary?: LinkItem;

@@ -55,7 +55,7 @@ export default function CarnetPage() {
 
   return (
     <Page title="Mon carnet de schémas">
-      <ToolHead title="Mon carnet de schémas" current="/outils/carnet" lead={C.chapeau} />
+      <ToolHead title="Mon carnet de schémas" lead={C.chapeau} />
 
       <Section eyebrow="Un exemple" title="À quoi ressemble une ligne">
         <Card className="crow-ex">

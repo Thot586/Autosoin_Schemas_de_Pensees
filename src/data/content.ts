@@ -8,7 +8,7 @@ const C = {
   utiliser: {
     chapeau: "Ce support se lit seul(e) ou avec un professionnel. Il aide à comprendre, pas à poser un diagnostic.",
     cartes: [
-      { titre: "Un schéma à la fois", texte: "Je lis les pages d’explication, je coche ce qui me ressemble sur ma fiche « Retrouver mes schémas », puis je commence par un seul schéma." },
+      { titre: "Un schéma à la fois", texte: "Je lis les pages d’explication, je choisis un schéma qui me parle, et je le lis en trois temps." },
       { titre: "Un geste par semaine", texte: "Je choisis un geste, je le tente pendant une semaine et je note ce qui s’est vraiment passé." },
       { titre: "À mon rythme", texte: "Je peux m’arrêter à tout moment. Si un exercice me bouleverse, j’arrête et je fais la pause en trois temps." },
       { titre: "Seul(e) ou accompagné(e)", texte: "Seul(e), en attendant ou en complément d’une thérapie. Avec un thérapeute, je lui montre ma carte-mémo et mon carnet." },
@@ -71,7 +71,8 @@ const C = {
 
   // ───────── Partie 2 : Les 5 besoins (diapo 7)
   p2: {
-    chapeau: "Quand l’une de ces bases manque durablement, un groupe de schémas peut se former.",
+    chapeau: "Quand l’une de ces bases manque durablement, un groupe de schémas peut se former.",
+
     complet: "Les trois schémas du modèle complet absents du questionnaire abrégé : recherche d’approbation, négativité, punition [@isst-schema; @mauchand2011].",
     pro: "Notion centrale du parcours : à chaque besoin de l’enfant (la base) correspond un domaine de schémas, qui se développe quand ce besoin manque. Les besoins sont universels et légitimes : on ne « guérit » pas d’un besoin, on apprend à y répondre. La sécurité de l’attachement est la base des autres : c’est souvent là que se trouvent les schémas les plus profonds.",
     invite: "Repérer la base dont les phrases sonnent le plus vrai ; elle sert de point de départ, sans chercher à tout traiter.",
@@ -198,44 +199,13 @@ const C = {
     },
     comment: {
       titre: "Comment ?",
-      chapeau: "Trois étapes, à mon rythme. Un professionnel peut aussi proposer un questionnaire (YSQ-2) pour confirmer mon schéma.",
+      chapeau: "Trois étapes, à mon rythme. Un professionnel peut proposer un questionnaire pour confirmer mon schéma.",
       etapes: [
-        { titre: "Trouver mon schéma", texte: "Sur ma fiche « Retrouver mes schémas », je coche ce qui me ressemble et je garde un schéma, vérifié sur une situation récente." },
+        { titre: "Choisir un schéma", texte: "J’ouvre la famille où je me reconnais le plus, je lis les phrases, et je garde celle qui me parle. Je la vérifie sur une situation récente." },
         { titre: "Repérer ce que ça fait sur moi", texte: "Quand il s’allume : ce que je ressens, ce que je me dis, ce que je fais ensuite. Je le note dans mon carnet." },
         { titre: "Un seul pas à la fois", texte: "Je choisis un geste, je le tente pendant une semaine, puis je note ce qui s’est vraiment passé." },
       ],
       pro: "Présenter la structure : chaque schéma a trois temps. « Comprendre » explique d’où il vient ; « Dans le moment » répond à « que faire quand ça se déclenche ? » ; « Au fil des semaines » à « comment avancer sur plusieurs semaines ? ». Insister sur le fait qu’un seul geste à la fois suffit, et qu’on peut commencer par le moins difficile. Les exemples sont des pistes, pas des prescriptions.",
-    },
-    fiche: {
-      titre: "Retrouver mes schémas",
-      consigne: "Je lis la phrase : si elle me parle, je coche, même si les exemples diffèrent. Ni test, ni diagnostic.",
-      colonnes: { schema: "Le schéma", exemple: "Par exemple… (il y en a d’autres)", pousse: "Il me pousse à… (ça varie)", repere: "Mon repère" },
-      reperes: [
-        { id: "vrai", court: "Ça sonne vrai", def: "la phrase me parle" },
-        { id: "souvent", court: "Ça revient souvent", def: "plusieurs fois ces derniers mois" },
-        { id: "cout", court: "Ça me coûte", def: "ça me gêne au quotidien" },
-      ],
-      pro: "Le critère, c’est la phrase : on peut s’y reconnaître sans reconnaître les exemples, et un exemple banal ne suffit pas à retenir un schéma. La colonne « Par exemple » donne une situation et un ressenti ; la colonne « Il me pousse à… » décrit deux réflexes possibles du schéma (ce ne sont pas des conseils), car un même schéma peut produire des conduites opposées. Ce n’est ni un test ni un diagnostic : les cases aident à choisir où consacrer du temps, pas à étiqueter la personne. Ne pas commenter les choix en groupe, sauf si la personne le souhaite.",
-      notesBase: [
-        "Les cinq schémas de cette base se ressemblent : plusieurs peuvent sonner vrai. Le choix se fait ensuite sur ce qui coûte le plus.",
-        "Un schéma d’échec peut coexister avec une compétence réelle : le schéma parle de ce qu’on ressent, pas des faits. Pour la vulnérabilité, distinguer la prudence raisonnable de la crainte envahissante : la case « ça me coûte » aide à le faire.",
-        "Ces schémas passent souvent pour des qualités (gentillesse, disponibilité). La case « ça me coûte » aide à distinguer une générosité choisie d’un effacement subi.",
-        "Le contrôle des émotions et l’exigence sont souvent valorisés (sang-froid, sérieux). La case « ça me coûte » est ici la plus utile.",
-        "Ces schémas sont plus souvent repérés par l’entourage que par la personne : partir d’une situation de frustration récente, sans reproche. Les droits exagérés protègent parfois d’un manque vécu ailleurs.",
-      ],
-      ysqLong: "Pour un vrai repérage : le YSQ-2 (Young Schema Questionnaire, 2e version ; forme courte S2 : 75 questions et 15 schémas, comme ce support), passé et interprété avec un professionnel formé. C’est un auto-questionnaire de repérage, pas un diagnostic. Version française validée [@mauchand2011]. Ces pages servent à s’orienter, pas à mesurer.",
-    },
-    priorites: {
-      titre: "Mes priorités",
-      consigne: "Je reprends mes cases. Ce n’est pas un classement de mes défauts : je choisis où mettre mon énergie.",
-      etapes: [
-        { titre: "Je compte mes cases", texte: "Pour chaque schéma, je compte 0, 1, 2 ou 3 cases cochées. Ceux qui en ont le plus sont mes candidats." },
-        { titre: "Je garde un à trois schémas", texte: "Trois au maximum. À égalité, je garde d’abord celui qui me coûte le plus." },
-        { titre: "Je commence par un seul", texte: "Je le vérifie sur une situation récente, puis je remplis ma carte-mémo. Les autres attendent." },
-      ],
-      rien: "Rien ne ressort, ou tout ressort ? C’est possible. Je relis dans quelques semaines avec mon carnet, ou j’en parle à mon thérapeute. Pour un vrai repérage : le questionnaire YSQ-2, avec un(e) professionnel(le).",
-      pro: "Synthèse : chaque case cochée vaut un point ; les schémas qui en cumulent le plus sont les candidats. Garder un à trois schémas, jamais plus : on les travaille un par un, avec la carte-mémo (trois cartes au maximum). En cas d’égalité, privilégier « ça me coûte ». Si rien ne ressort, ou si tout ressort, c’est possible : relire plus tard avec le carnet, ou en parler à un thérapeute, qui peut proposer le questionnaire des schémas de Young pour confirmer. Ce repérage ne remplace pas une évaluation.",
-      invite: "Faire cette page au calme, puis la relire quelques jours plus tard : ce qui sonne encore vrai est plus fiable. Noter ensuite une situation récente pour chaque schéma gardé.",
     },
   },
 

@@ -18,7 +18,7 @@ export default function Dire() {
   const [spoken, setSpoken] = useState<Record<string, boolean>>({});
   return (
     <Page title="Dire ce qui ne va pas">
-      <ToolHead title="Dire ce qui ne va pas, sans attaquer" current="/outils/dire" lead={C.chapeau} />
+      <ToolHead title="Dire ce qui ne va pas, sans attaquer" lead={C.chapeau} />
 
       <Section eyebrow="Quatre temps" title="La méthode, en bref" lead={<>Inspirée de la méthode <Term id="desc">DESC</Term> : décrire, exprimer, spécifier, conclure.</>}>
         <ol className="desc">

@@ -1,0 +1,111 @@
+/* ───────── Relief, appui et petits mouvements ─────────
+   Trois hauteurs (posé --sh-1, soulevé --sh-2, flottant --sh-3) et un état enfoncé (--sh-in).
+   Un bouton est une touche : une épaisseur dessous, qui s'écrase sous le doigt.
+   Un mouvement accompagne toujours un geste ou une progression. Durées : 100, 150, 200 ou 300 ms.
+   Tout est coupé si les animations sont réduites (base.css). */
+
+/* ── Touches ── */
+.btn, .btn:active { --k: var(--key); --d: 3px; }
+.btn { transition: transform .1s var(--ease-soft), box-shadow .1s var(--ease-soft), background-color .15s; -webkit-tap-highlight-color: transparent; margin-bottom: var(--d); }
+.btn-primary { --k: color-mix(in oklab, var(--accent, var(--brand)) 68%, var(--shade)); --glow: color-mix(in oklab, var(--accent, var(--brand)) 34%, transparent); background-image: linear-gradient(rgb(255 255 255 / .13), rgb(255 255 255 / 0) 60%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 var(--d) 0 var(--k), 0 calc(var(--d) + 7px) 16px -6px var(--glow); }
+.btn-care { --k: color-mix(in oklab, var(--care) 68%, var(--shade)); background-image: linear-gradient(rgb(255 255 255 / .13), rgb(255 255 255 / 0) 60%); box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 var(--d) 0 var(--k), 0 calc(var(--d) + 7px) 16px -6px color-mix(in oklab, var(--care) 34%, transparent); }
+.btn-danger { --k: color-mix(in oklab, var(--danger) 68%, var(--shade)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .28), 0 var(--d) 0 var(--k), var(--sh-1); }
+.btn-soft { --k: color-mix(in oklab, var(--accent, var(--brand)) 34%, var(--accent-soft, var(--brand-soft))); box-shadow: var(--lip), 0 var(--d) 0 var(--k), 0 calc(var(--d) + 6px) 12px -8px rgb(21 37 44 / .3); }
+.btn-ghost, .btn-raised { background: var(--surface); color: var(--ink); border-color: var(--edge-strong); box-shadow: var(--lip), 0 var(--d) 0 var(--k), 0 calc(var(--d) + 6px) 12px -8px rgb(21 37 44 / .28); }
+@media (hover: hover) {
+  .btn:hover:not(:disabled) { transform: translateY(-1px); --d: 4px; }
+  .btn-ghost:hover:not(:disabled) { background: var(--surface); border-color: var(--accent, var(--brand)); }
+  .btn:hover:not(:disabled) > .icon:last-child:not(:first-child) { transform: translateX(3px); }
+}
+.btn:active:not(:disabled) { transform: translateY(2px); --d: 1px; margin-bottom: 3px; }
+.btn[aria-pressed="true"] { transform: translateY(2px); --d: 1px; background: var(--accent-soft, var(--brand-soft)); color: var(--accent-ink, var(--brand-ink)); }
+.btn:disabled { --d: 0px; box-shadow: none; margin-bottom: 3px; }
+.btn > .icon { transition: transform .15s var(--ease); }
+
+/* ── Petites touches : en-tête, écouter, réglages ── */
+.help-pill, .tool-btn, .choice-o { box-shadow: var(--lip), 0 2px 0 color-mix(in oklab, currentColor 26%, var(--surface)), 0 7px 12px -8px rgb(21 37 44 / .35); transition: transform .1s var(--ease-soft), box-shadow .1s var(--ease-soft), background-color .15s, border-color .15s; -webkit-tap-highlight-color: transparent; }
+.help-pill:active, .tool-btn:active, .choice-o:active { transform: translateY(2px); box-shadow: var(--sh-in); }
+.tool-btn.is-on { transform: translateY(1px); box-shadow: var(--sh-in); }
+.icon-btn, .lesson-quit, .sheet-close, .nav-btn { transition: transform .1s var(--ease-soft), background-color .15s; -webkit-tap-highlight-color: transparent; }
+.icon-btn:active, .lesson-quit:active, .sheet-close:active, .nav-btn:active { transform: scale(.94); background: var(--surface-2); }
+.seg { box-shadow: var(--sh-in); }
+.seg button { transition: background-color .15s, transform .1s; }
+.seg button.is-on { box-shadow: var(--lip), var(--sh-1); }
+.seg button:active:not(:disabled) { transform: scale(.96); }
+.nav-btn.is-active { box-shadow: var(--sh-in); }
+
+/* ── Cartes qu'on touche : posées, soulevées au survol, enfoncées à l'appui ── */
+:is(.act-card, .srow, .lrow, .part, .ep, .doc, .numero, .next-card, .lp-o, .nextup, .tool, .basecard, .base-card, .schemacard, .num, .quiz-o, .fiche-c, .pager a) { box-shadow: var(--lip), var(--sh-1); transition: transform .15s var(--ease), box-shadow .15s, border-color .15s, background-color .15s; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) {
+  :is(.act-card, .srow, .lrow, .part, .ep, .doc, .numero, .next-card, .lp-o, .nextup, .tool, .basecard, .base-card, .schemacard, .num, .fiche-c:not(.is-on), .pager a):hover { transform: translateY(-2px); box-shadow: var(--lip), var(--sh-2); }
+  .quiz-o:hover:not([aria-disabled]) { transform: translateY(-2px); box-shadow: var(--lip), var(--sh-2); }
+  :is(.act-card, .next-card, .srow, .lrow, .part, .nextup):hover > :is(.icon, .act-go):last-child, :is(.srow, .lrow):hover > span:last-of-type > .icon { transform: translateX(4px); }
+}
+:is(.act-card, .srow, .lrow, .part, .ep, .doc, .numero, .next-card, .lp-o, .nextup, .tool, .basecard, .base-card, .schemacard, .num, .fiche-c, .pager a):active:active, .quiz-o:active:not([aria-disabled]) { transform: translateY(1px) scale(.985); box-shadow: var(--sh-in); transition-duration: .1s; }
+:is(.act-card, .next-card, .srow, .lrow, .part, .nextup) .icon { transition: transform .15s var(--ease); }
+.act-ic, .emb-disc, .chapter-n, .part-n, .w-bases-n { box-shadow: var(--lip), 0 2px 4px -1px rgb(21 37 44 / .22); }
+.fiche-c.is-on, .quiz-o.is-picked { box-shadow: var(--sh-in); }
+.fiche-c.is-on .fiche-box .icon, .quiz-o.is-good .quiz-mark .icon { animation: pop-in .2s var(--ease) both; }
+.quiz-o.is-good { box-shadow: var(--lip), var(--sh-2); }
+
+/* ── Champs et jauges : creusés ── */
+.field :is(textarea, input:not([type="range"], [type="checkbox"], [type="radio"]), select), .invite textarea { box-shadow: var(--sh-in); transition: border-color .15s, box-shadow .15s; }
+.meter, .lesson-progress i { box-shadow: var(--sh-in); }
+.meter i { border-radius: inherit; background-image: linear-gradient(rgb(255 255 255 / .28), rgb(255 255 255 / 0)); }
+
+/* ── Rubriques qu'on ouvre ── */
+.chapter > details, .bneed, .fold { transition: box-shadow .2s; }
+.chapter > details[open], .bneed[open], .fold[open] { box-shadow: var(--lip), var(--sh-2); }
+.chapter summary, .bneed > summary, .fold > summary { transition: background-color .15s, transform .1s; -webkit-tap-highlight-color: transparent; }
+.chapter summary:active, .bneed > summary:active, .fold > summary:active { transform: scale(.99); }
+.chapter details[open] > .lessons, .bneed[open] > .srows, .fold[open] > :not(summary), .lc-more[open] > :not(summary) { animation: unfold .2s var(--ease) both; }
+:is(.chapter, .bneed, .fold) :is(.srow, .lrow) { box-shadow: none; }
+@keyframes unfold { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+
+/* ── Lecture d'une leçon : la carte arrive du côté où l'on va, la barre se remplit ── */
+.lcard { box-shadow: var(--lip), var(--sh-2); animation: card-fwd .3s var(--ease) both; }
+.lcard[data-dir="back"] { animation-name: card-back; }
+@keyframes card-fwd { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes card-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+.lesson-progress i { position: relative; overflow: hidden; background: var(--edge); }
+.lesson-progress i.is-done { background: var(--edge); }
+.lesson-progress i.is-on { background: var(--edge); }
+.lesson-progress i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease), opacity .3s; }
+.lesson-progress i.is-done::after { transform: none; opacity: .55; }
+.lesson-progress i.is-on::after { transform: none; }
+.lcard-ic-end { animation: pop-in .3s var(--ease) .1s both; }
+
+/* ── Onglets du bas ── */
+.tab-item { -webkit-tap-highlight-color: transparent; }
+.tab-ic { transition: background-color .15s, transform .1s var(--ease-soft); }
+.tab-item:active .tab-ic { transform: scale(.9); }
+.tab-item.is-on .tab-ic { box-shadow: var(--sh-in); }
+
+/* ── Lecture écran par écran ── */
+.read-line { position: fixed; z-index: 51; top: calc(var(--header-h) + env(safe-area-inset-top)); left: 0; right: 0; height: 4px; pointer-events: none; overflow: hidden; }
+.read-line i { display: block; height: 100%; background: var(--brand); transform: scaleX(0); transform-origin: left; border-radius: 0 3px 3px 0; }
+.advance { position: fixed; z-index: 45; right: max(var(--gutter), calc((100vw / var(--zoom) - 1120px) / 2)); bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px); display: flex; gap: 10px; }
+.advance .btn { animation: rise .2s var(--ease) both; }
+@media (min-width: 900px) { .advance { bottom: 24px; } }
+.advance .btn { min-height: 54px; border-radius: 18px; padding-inline: 20px; }
+.advance .btn-primary { --glow: color-mix(in oklab, var(--accent, var(--brand)) 55%, transparent); }
+.advance .advance-up { padding-inline: 15px; }
+.advance .btn-raised { --k: color-mix(in oklab, var(--brand) 45%, var(--surface)); border-color: color-mix(in oklab, var(--brand) 45%, var(--surface)); color: var(--brand-ink); }
+/* le texte s'efface sous le bouton : rien n'est à moitié caché, et l'on voit que la page continue */
+.advance::before { content: ""; position: fixed; z-index: -1; left: 0; right: 0; bottom: 0; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 92px); pointer-events: none; background: linear-gradient(to top, var(--bg) 72%, transparent); }
+@media (min-width: 900px) { .advance::before { height: 104px; } }
+.advance-up .icon { transform: rotate(90deg); }
+.advance-go:not(.is-next) .icon { transform: rotate(90deg); }
+@media (hover: hover) { .advance .advance-up:hover .icon { transform: rotate(90deg) translateX(-3px) !important; } .advance .advance-go:not(.is-next):hover .icon { transform: rotate(90deg) translateX(3px) !important; } }
+.advance .advance-go.is-next { animation: nudge .3s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes nudge { 0% { transform: none; } 45% { transform: translateY(-5px); } 100% { transform: none; } }
+/* la place du bouton au bout de la page ; il s'efface pendant qu'on écrit (clavier du téléphone) et pendant une leçon */
+body:has(.advance) .footer { padding-bottom: calc(3rem + 70px); }
+@media (max-width: 899.98px) { body:has(main :is(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select):focus) .advance { display: none; } }
+html.is-focus :is(.advance, .read-line) { display: none; }
+
+@media (prefers-contrast: more) { .btn, .act-card, .srow, .lrow, .part { border-color: currentColor; } }
+@media (forced-colors: active) { .btn { border-color: ButtonText; margin-bottom: 0; } .read-line i { background: Highlight; } }
+@media print { .advance, .read-line { display: none !important; } }

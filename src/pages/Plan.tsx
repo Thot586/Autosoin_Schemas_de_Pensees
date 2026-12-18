@@ -44,7 +44,7 @@ export default function PlanPage() {
 
   return (
     <Page title="Mon plan pour la semaine" tone={s ? `b${s.base}` : undefined}>
-      <ToolHead title="Mon plan pour la semaine" current="/outils/plan" lead={C.chapeau} />
+      <ToolHead title="Mon plan pour la semaine" lead={C.chapeau} />
 
       <Section eyebrow="Le dimanche soir" title="Six lignes, un seul geste">
         {other && s && <Callout tone="care" title="Un seul schéma par semaine" icon="info"><p>Mon plan de cette semaine porte sur « {s.name} ». Pour travailler « {other.name} », je le choisis dans la première ligne : le geste actuel sera remplacé.</p></Callout>}

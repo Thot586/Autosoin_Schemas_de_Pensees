@@ -43,7 +43,7 @@ export function Settings() {
         <button type="button" role="switch" aria-checked={p.pro} className={`switch ${p.pro ? "is-on" : ""}`} onClick={() => set({ pro: !p.pro })}><span className="sr-only">Mode accompagnant(e)</span><i /></button>
       </div>
       <div className="settings-row settings-danger">
-        <span className="settings-l">Mes données<span className="muted small"> · cases cochées, notes, cartes, carnet : elles ne quittent jamais cet appareil.</span></span>
+        <span className="settings-l">Mes données<span className="muted small"> · schémas gardés, notes, cartes, carnet : elles ne quittent jamais cet appareil.</span></span>
         {!confirm ? (
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setConfirm(true); setDone(false); }}><Icon name="trash" size={16} /><span>Tout effacer</span></button>
         ) : (

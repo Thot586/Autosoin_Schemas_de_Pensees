@@ -3,11 +3,11 @@ import { persisted } from "./store";
 
 // ───────────── préférences d'affichage (conservées si on efface les données)
 export interface Prefs { theme: "auto" | "light" | "dark"; motion: "auto" | "reduced" | "full"; size: number; pro: boolean }
-export const prefs = persisted<Prefs>("prefs", { theme: "auto", motion: "auto", size: 1, pro: true }, { keep: true });
-// Novembre 2026 : le mode accompagnant(e) devient actif par défaut. Une seule fois, on l’active aussi
-// là où des préférences étaient déjà enregistrées ; chacun peut ensuite le couper dans les réglages.
-const proParDefaut = persisted<boolean>("pro-par-defaut", false, { keep: true });
-if (!proParDefaut.get()) { if (!prefs.get().pro) prefs.set((p) => ({ ...p, pro: true })); proParDefaut.set(true); }
+export const prefs = persisted<Prefs>("prefs", { theme: "auto", motion: "auto", size: 1, pro: false }, { keep: true });
+// Décembre 2026 : le mode accompagnant(e) est coupé par défaut, car la personne voyait des repères écrits pour le
+// professionnel. La version de novembre l’avait activé partout : on le coupe une seule fois, puis le réglage est respecté.
+const proCoupe = persisted<boolean>("pro-coupe-par-defaut", false, { keep: true });
+if (!proCoupe.get()) { if (prefs.get().pro) prefs.set((p) => ({ ...p, pro: false })); proCoupe.set(true); }
 
 // Respiration guidée : son (aucun par défaut) et vibration (non par défaut).
 export interface RespirationPrefs { son: "aucun" | "souffle" | "musique"; vibration: boolean }
@@ -23,6 +23,8 @@ export function applyPrefs(p: Prefs) {
 // ───────────── données personnelles (tout reste sur l'appareil)
 export interface Tick { vrai: boolean; souvent: boolean; cout: boolean }
 export type Ticks = Record<string, Tick>;
+// Cases de l’ancienne fiche « Retrouver mes schémas », retirée en décembre 2026. Plus affichées, mais gardées :
+// une sauvegarde faite avant reste lisible, et rien de ce que la personne a noté n’est effacé.
 export const ticks = persisted<Ticks>("ticks", {});
 export const retained = persisted<string[]>("retained", []);          // schémas gardés (3 au maximum)
 export const focusSchema = persisted<string | null>("focus", null);   // « je commence par celui-ci »
@@ -38,9 +40,9 @@ export interface CopieInfo { at: number | null; hash: string; snoozeUntil: numbe
 export const copieInfo = persisted<CopieInfo>("copie", { at: null, hash: "", snoozeUntil: 0 });
 /** Astuces déjà montrées : chacune ne s'affiche qu'une fois. */
 export const astuces = persisted<Record<string, boolean>>("astuces", {});
-/** Une page où « Reprendre » a un sens : une leçon, un temps de schéma, la fiche, un outil. */
+/** Une page où « Reprendre » a un sens : une leçon, un temps de schéma, un outil. */
 export const isResumable = (p: string) =>
-  /^\/apprendre\/[^/]+$/.test(p) || /^\/schemas\/[^/]+\/(comprendre|moment|semaines)$/.test(p) || p === "/trouver" || p === "/trouver/priorites" || /^\/outils\/[^/]+$/.test(p);
+  /^\/apprendre\/[^/]+$/.test(p) || /^\/schemas\/[^/]+\/(comprendre|moment|semaines)$/.test(p) || /^\/outils\/[^/]+$/.test(p);
 
 export interface Carte { schema: string; quand: string; voix: string; besoin: string; geste: string; phrase: string }
 export const cartes = persisted<Record<string, Carte>>("cartes", {});

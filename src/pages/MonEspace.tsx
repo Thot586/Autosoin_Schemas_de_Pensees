@@ -5,7 +5,7 @@ import { Icon } from "../components/Icon";
 import { Link, navigate } from "../lib/router";
 import { schemaBySlug } from "../data/schemas";
 import { CarteView } from "../components/SchemaBits";
-import { ticks, retained, focusSchema, situations, notes, cartes, plan, carnet, last, tickCount, isResumable } from "../lib/state";
+import { retained, focusSchema, situations, notes, cartes, plan, carnet, last, isResumable } from "../lib/state";
 import { clearPersonalData } from "../lib/store";
 import { collectBackup, backupFileName, markCopied, askPersist } from "../lib/backup";
 import { downloadText } from "../lib/ics";
@@ -23,7 +23,7 @@ function noteMeta(key: string): NoteMeta | null {
   if (LESSON_NOTES[key]) return LESSON_NOTES[key];
   if (key.startsWith("dire-")) return { label: "Dire ce qui ne va pas, avec mes mots", to: "/outils/dire" };
   const fixed: Record<string, NoteMeta> = {
-    "p5-prio": { label: "Mes priorités", to: "/trouver/priorites" },
+    "p5-prio": { label: "Mes schémas", to: "/schemas" },
     "p6-carte": { label: "Ma carte-mémo", to: "/outils/carte-memo" },
     "p6-pause": { label: "La pause en trois temps", to: "/outils/pause" },
     "p6-plan": { label: "Mon plan pour la semaine", to: "/outils/plan" },
@@ -36,7 +36,6 @@ export default function MonEspace() {
   const st = lessonState.use();
   const doneLessons = LESSONS.filter((l) => st[l.id]?.done);
   const nPartsDone = doneLessons.length;
-  const t = ticks.use();
   const kept = retained.use();
   const focus = focusSchema.use();
   const sit = situations.use();
@@ -45,12 +44,11 @@ export default function MonEspace() {
   const pl = plan.use();
   const car = carnet.use();
   const lst = last.use();
-  const ticked = Object.entries(t).filter(([, v]) => tickCount(v) > 0).length;
   const noteList = Object.entries(nts).filter(([, v]) => v && v.trim()).map(([k, v]) => ({ k, v, m: noteMeta(k) })).filter((x): x is { k: string; v: string; m: NoteMeta } => !!x.m);
   const carteList = Object.entries(crt).filter(([, c]) => c.schema);
   const planFilled = !!(pl.geste || pl.quand || pl.obstacle || pl.soutien || pl.recompense);
   const planSchema = pl.slug ? schemaBySlug(pl.slug) : undefined;
-  const empty = !nPartsDone && !kept.length && !ticked && !carteList.length && !planFilled && !car.length && !noteList.length;
+  const empty = !nPartsDone && !kept.length && !carteList.length && !planFilled && !car.length && !noteList.length;
 
   const [msg, setMsg] = useState("");
   const [erase, setErase] = useState(false);
@@ -95,7 +93,7 @@ export default function MonEspace() {
 
       <Section className="alt" eyebrow="Mes schémas" title="Ceux que je garde">
         {kept.length === 0 ? (
-          <p>Je n’ai pas encore gardé de schéma. Je peux en garder jusqu’à trois, dans <Link to="/trouver/priorites">ma fiche et mes priorités</Link>, ou depuis la page d’un schéma.</p>
+          <p>Je n’ai pas encore gardé de schéma. Je peux en garder jusqu’à trois, depuis <Link to="/schemas">Mes schémas</Link>.</p>
         ) : (
           <ul className="schemacards me-kept">
             {kept.map((slug) => { const s = schemaBySlug(slug); if (!s) return null; return (
@@ -109,7 +107,7 @@ export default function MonEspace() {
             ); })}
           </ul>
         )}
-        <p className="small muted mt">{ticked > 0 ? `${ticked} schéma${ticked > 1 ? "s" : ""} avec au moins une case cochée dans la fiche.` : "Aucune case cochée dans la fiche pour l’instant."} Cocher n’est pas un diagnostic : <Link to="/trouver">ma fiche</Link>.</p>
+        <p className="mt noprint"><Button to="/faire-le-point" variant="soft" icon="chat">Faire le point avec un professionnel</Button></p>
         {Object.values(sit).some((v) => v && v.trim()) && (
           <div className="mt me-note"><p className="eyebrow">Les situations où je me reconnais</p>{Object.entries(sit).filter(([, v]) => v && v.trim()).map(([k, v]) => { const s = schemaBySlug(k); return <p key={k}><b>{s ? s.name : "Situation"}</b> · {v}</p>; })}</div>
         )}

@@ -5,7 +5,7 @@ import { SchemaEmblem } from "../components/Emblem";
 import { Link } from "../lib/router";
 import { neighbours, schemaBySlug } from "../data/schemas";
 import { baseById } from "../data/bases";
-import { ticks, tickCount, retained, focusSchema } from "../lib/state";
+import { retained, focusSchema } from "../lib/state";
 import { addToList, LIST_MAX, listOrder, nextEpisode, nextInList, partLabel, partsRead, partStatus, removeFromList } from "../learn/liste";
 import { lessonState } from "../learn/progress";
 import { SCHEMA_PARTS, schemaLesson, type SchemaPartId } from "../learn/schemaLessons";
@@ -30,10 +30,10 @@ function SchemaHub({ slug }: { slug: string }) {
   const s = schemaBySlug(slug)!;
   const b = baseById(s.base);
   const st = lessonState.use();
-  const t = ticks.use();
   const kept = retained.use();
   const focus = focusSchema.use();
-  const n = tickCount(t[slug]);
+  const go = nextEpisode(slug, st);
+  const begun = partsRead(slug, st) > 0 || (go !== null && partStatus(slug, go, st) === "en-cours");
   const inList = kept.includes(slug);
   const full = !inList && kept.length >= LIST_MAX;
   const { prev, next } = neighbours(slug);
@@ -42,17 +42,18 @@ function SchemaHub({ slug }: { slug: string }) {
   return (
     <Page title={s.name} tone={`b${s.base}`}>
       <div className="wrap-narrow page-pad">
-        <Link to="/schemas" className="back"><Icon name="arrowLeft" size={18} /> {inList ? "Ma liste" : "Mes schémas"}</Link>
+        <Link to="/schemas" className="back"><Icon name="arrowLeft" size={18} /> Mes schémas</Link>
         <p className="base-tag"><span className="w-bases-n">{b.id}</span> {b.name}</p>
         <div className="sp-title"><span className="emb-disc emb-lg"><SchemaEmblem slug={slug} size={44} /></span><h1>{s.name}</h1></div>
         <blockquote className="lc-quote lc-quote-xl"><span className="lc-quote-l">Sa petite voix</span><p>{s.phrase}</p></blockquote>
         <Terms><p className="lead">Le besoin derrière : {s.besoin}</p></Terms>
-        {(n > 0 || kept.includes(slug)) && (
-          <p className="small muted">
-            {n > 0 && <>Sur ma fiche : {n} case{n > 1 ? "s" : ""} sur 3. </>}
-            {inList && <>Il est dans ma liste.</>}
-          </p>
-        )}
+        <div className="row sp-go">
+          {go && <Link to={`/schemas/${slug}/${go}`} className="btn btn-primary btn-lg" data-next={begun ? "Continuer" : "Commencer"} data-to={`/schemas/${slug}/${go}`}><span>{begun ? `Continuer : ${partLabel(go)}` : "Commencer"}</span><Icon name="arrowRight" size={22} /></Link>}
+          {inList
+            ? <button type="button" className="btn btn-ghost" aria-pressed="true" onClick={() => removeFromList(slug)}><Icon name="check" size={20} /><span>Dans ma liste</span><span className="sr-only"> : retirer</span></button>
+            : <button type="button" className="btn btn-soft" aria-pressed="false" onClick={() => addToList(slug)} disabled={full}><Icon name="plus" size={20} /><span>{full ? "Ma liste est pleine" : "Garder dans ma liste"}</span></button>}
+        </div>
+        {full && <p className="muted">Votre liste a déjà 3 schémas. <Link to="/schemas">Retirez un schéma de votre liste</Link>.</p>}
 
         <h2 className="h-sec">En trois temps</h2>
         <ol className="parts">
@@ -70,13 +71,7 @@ function SchemaHub({ slug }: { slug: string }) {
           })}
         </ol>
 
-        <div className="row mt">
-          {inList
-            ? <button type="button" className="btn btn-ghost" onClick={() => removeFromList(slug)}><Icon name="close" size={20} /><span>Retirer de ma liste</span></button>
-            : <button type="button" className="btn btn-soft" onClick={() => addToList(slug)} disabled={full}><Icon name="plus" size={20} /><span>{full ? "Ma liste est pleine (trois schémas)" : "Ajouter à ma liste"}</span></button>}
-          <Link to={`/outils/carte-memo?schema=${slug}`} className="btn btn-ghost"><Icon name="copy" size={20} /><span>Ma carte-mémo pour ce schéma</span></Link>
-        </div>
-        {full && <p className="small muted">Pour l’ajouter, je libère d’abord une place dans <Link to="/schemas">ma liste</Link>.</p>}
+        <p className="mt"><Link to={`/outils/carte-memo?schema=${slug}`} className="btn btn-ghost"><Icon name="copy" size={20} /><span>Ma carte-mémo pour ce schéma</span></Link></p>
 
         {inList ? (
           <nav className="pager" aria-label="Ma liste">

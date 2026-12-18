@@ -5,6 +5,7 @@ import { Sheet } from "./Sheet";
 import { Settings } from "./Settings";
 import { MENU, TABS } from "../nav";
 import { prefs } from "../lib/state";
+import { Advance } from "./Advance";
 import { GlossaryProvider } from "./Glossary";
 import { META } from "../data/meta";
 
@@ -104,6 +105,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <Header />
       <main id="contenu" tabIndex={-1}>{children}</main>
       <Footer />
+      <Advance />
       <TabBar />
     </GlossaryProvider>
   );

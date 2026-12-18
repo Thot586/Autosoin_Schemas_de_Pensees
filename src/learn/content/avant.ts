@@ -7,29 +7,21 @@ export const AVANT: Lesson[] = [
   {
     id: "bienvenue", chapter: "avant", minutes: 2, icon: "sparkles",
     title: "Bienvenue",
-    short: "Comment marche ce support, et comment m’arrêter quand je veux.",
+    short: "De quoi parle ce support, et quand m’arrêter.",
     cards: [
       { id: "b1", kind: "text", icon: "sparkles", title: "Comprendre ses schémas",
         body: ["Ce support explique les [[schema|schémas]] : des façons de voir et de réagir, apprises tôt dans la vie.", "Il s’inspire de la thérapie des schémas de Jeffrey Young."] },
-      { id: "b2", kind: "text", icon: "book", title: "Carte après carte",
-        body: ["Je lis une carte, puis j’appuie sur « Suivant ».", "Je peux revenir en arrière, ou écouter le texte avec le bouton « Écouter ».", "Un mot surligné s’explique : je passe la souris dessus, ou je le touche pour lire le détail."] },
       { id: "b3", kind: "text", icon: "clock", title: "À mon rythme",
         body: ["Une leçon dure 2 à 5 minutes. Une par jour suffit.", "Je peux quitter à tout moment : je reprendrai au même endroit."] },
-      { id: "b4", kind: "text", icon: "star", title: "Des questions pour retenir",
-        body: ["À la fin des leçons, il y a quelques questions.", "Ce n’est pas un examen : chercher la réponse aide à retenir, même quand on se trompe.", "Les idées reviennent ensuite dans « Mon rappel du jour »."] },
       { id: "b5", kind: "text", icon: "heart", tone: "care", title: "Si ça ne va pas",
         body: ["Si un exercice me bouleverse, je m’arrête et je fais une pause.", "Le bouton « Aide », en haut de l’écran, donne les numéros utiles."] },
       { id: "bq1", kind: "quiz", title: "Une question", quiz: {
         id: "bienvenue-stop", q: "Pendant un exercice, je me sens bouleversé(e). Je peux…",
         options: ["M’arrêter et faire une pause", "Aller jusqu’au bout, pour ne pas perdre le fil"], answer: 0,
         explain: "Je peux m’arrêter à tout moment, et reprendre plus tard. Si ça ne passe pas, j’en parle à un professionnel ; le bouton « Aide » donne les numéros utiles." } },
-      { id: "bq2", kind: "quiz", title: "Une question", quiz: {
-        id: "bienvenue-questions", q: "Les questions à la fin des leçons servent à…",
-        options: ["Mieux retenir les idées", "Repérer mes schémas", "Me donner une note"], answer: 0,
-        explain: "Elles portent sur les idées du support, pas sur moi, et ce n’est pas un examen. Chercher la réponse aide la mémoire, même quand on se trompe." } },
     ],
     retain: [
-      "Carte après carte, à mon rythme : une leçon par jour suffit.",
+      "Une leçon par jour suffit.",
       "Je peux m’arrêter à tout moment, et reprendre plus tard.",
       "Le bouton « Aide » est toujours en haut de l’écran.",
     ],
@@ -85,7 +77,7 @@ export const AVANT: Lesson[] = [
       { id: "l1", kind: "text", icon: "check", title: "Ce qu’il peut faire",
         list: ["M’aider à comprendre mes réactions", "Mettre des mots sur ce que je vis", "Préparer une séance avec un professionnel", "Essayer un petit geste par semaine"] },
       { id: "l2", kind: "text", icon: "shield", title: "Ce n’est pas un diagnostic",
-        body: ["Cocher une phrase n’est pas un test.", "Un vrai repérage se fait avec un professionnel, par exemple avec un questionnaire, le [[ysq|YSQ]]."] },
+        body: ["Me reconnaître dans une phrase n’est pas un test.", "Un vrai repérage se fait avec un professionnel, par exemple avec un questionnaire, le [[ysq|YSQ]]."] },
       { id: "l3", kind: "text", icon: "heart", title: "Ce n’est pas un soin",
         body: ["Il ne remplace ni un médecin, ni un psychologue, ni un traitement.", "Je ne change pas mon traitement sans en parler à mon médecin."] },
       { id: "l4", kind: "links", icon: "phone", tone: "care", title: "Pas pendant une crise",
@@ -99,9 +91,9 @@ export const AVANT: Lesson[] = [
       { id: "l7", kind: "text", icon: "lock", title: "Mes réponses restent ici",
         body: ["Ce que j’écris reste sur cet appareil. Rien n’est envoyé sur internet.", "Si je prête mon téléphone, quelqu’un pourrait le lire. Je peux tout effacer dans « Réglages »."] },
       { id: "lq1", kind: "quiz", title: "Une question", quiz: {
-        id: "limites-cocher", q: "J’ai coché « Ça sonne vrai » pour un schéma. Cela veut dire…",
-        options: ["Que cette phrase me parle : c’est un point de départ", "Que ce schéma est confirmé chez moi", "Que je dois travailler tous les schémas cochés"], answer: 0,
-        explain: "Cocher n’est pas un test : un vrai repérage se fait avec un professionnel. C’est un repère pour choisir par où commencer, avec un seul schéma d’abord." } },
+        id: "limites-cocher", q: "Je me reconnais dans la phrase d’un schéma. Cela veut dire…",
+        options: ["Que cette phrase me parle : c’est un point de départ", "Que ce schéma est confirmé chez moi", "Que je dois travailler tous les schémas qui me parlent"], answer: 0,
+        explain: "Ce n’est pas un test : un vrai repérage se fait avec un professionnel. C’est un repère pour choisir par où commencer, avec un seul schéma d’abord." } },
       { id: "lq2", kind: "quiz", title: "Une question", quiz: {
         id: "limites-crise", q: "Je vais très mal en ce moment. Le mieux est de…",
         options: ["Demander de l’aide d’abord", "Lire ce support pour me calmer"], answer: 0,

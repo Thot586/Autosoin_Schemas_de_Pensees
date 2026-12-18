@@ -47,7 +47,7 @@ export default function APropos() {
 
       <Section className="alt" title="Ses limites" id="limites">
         <Terms><ul className="a-list">
-          <li><Icon name="shield" size={20} /><span><b>Ce n’est pas un diagnostic.</b> Se reconnaître dans une phrase aide à réfléchir ; cela ne dit pas ce qu’on « a ». Pour un repérage fiable des schémas, un questionnaire (le YSQ) se passe et s’interprète avec un professionnel formé.</span></li>
+          <li><Icon name="shield" size={20} /><span><b>Ce n’est pas un diagnostic.</b> Se reconnaître dans une phrase aide à réfléchir ; cela ne dit pas ce qu’on « a ». Pour un repérage fiable des schémas, un questionnaire (le YSQ) se passe et s’interprète avec un professionnel formé : <Link to="/faire-le-point">faire le point</Link>.</span></li>
           <li><Icon name="heart" size={20} /><span><b>Ce n’est pas un soin.</b> Ni un dispositif médical, ni un suivi, ni un traitement. Je ne change pas mon traitement sans en parler à mon médecin.</span></li>
           <li><Icon name="phone" size={20} /><span><b>Ce n’est pas un service d’urgence.</b> Quand je vais très mal, je demande de l’aide d’abord : <Link to="/aide">numéros d’aide</Link> (3114, 15, 112).</span></li>
           <li><Icon name="eye" size={20} /><span><b>Il peut réveiller des souvenirs.</b> Si c’est trop lourd, je m’arrête et j’en parle à un soignant. Un souvenir très douloureux se travaille avec un professionnel.</span></li>
@@ -59,7 +59,7 @@ export default function APropos() {
 
       <Section eyebrow="Mes données" title="Ce qui reste sur mon appareil">
         <div className="prose">
-          <p>Ce que j’écris et coche (schémas gardés, cartes, plan, carnet, notes) est enregistré <b>uniquement dans mon navigateur</b>, sur cet appareil. Le site n’envoie rien : pas de compte, pas de cookie de suivi, pas de statistiques. Les polices et les images viennent du site lui-même.</p>
+          <p>Ce que j’écris (schémas gardés, cartes, plan, carnet, notes) est enregistré <b>uniquement dans mon navigateur</b>, sur cet appareil. Le site n’envoie rien : pas de compte, pas de cookie de suivi, pas de statistiques. Les polices et les images viennent du site lui-même.</p>
           <p>Conséquence : si je vide les données de mon navigateur ou si je change d’appareil, je perds mes notes. Je peux les <Link to="/mon-espace">sauvegarder dans un fichier</Link> et les restaurer ailleurs, ou tout effacer depuis <Link to="/mon-espace">Mon espace</Link>.</p>
           <p>Les liens vers d’autres sites (Mon soutien psy, annuaire de thérapeutes) s’ouvrent dans un nouvel onglet, seulement si je clique.</p>
         </div>

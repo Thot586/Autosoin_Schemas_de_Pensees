@@ -2,6 +2,19 @@
 
 Version 0.2 (novembre 2026) : le support est réorganisé en **leçons courtes, une idée par écran**, pour des personnes qui ont du mal à se concentrer.
 
+## Changements du 18 décembre 2026, à relire
+
+Demandés après des retours d’utilisateurs qui se perdaient.
+
+- **La fiche « Retrouver mes schémas », « Mes priorités » et le PDF de la fiche sont retirés.** Les passages plus bas qui en parlent sont de l’histoire. Raisons et droits du questionnaire de Young : [`QUESTIONNAIRE.md`](QUESTIONNAIRE.md).
+- **« Faire le point avec un professionnel »** (`src/pages/FaireLePoint.tsx`) : page nouvelle, à relire en entier.
+- **« Choisir un schéma, puis un pas à la fois »** remplace « Trouver mon schéma… » et passe de la 22e à la 8e leçon, à la fin de « Comprendre un schéma ». C’est un changement d’ordre pédagogique, à valider par les auteurs. La carte « Celui qui me parle » est nouvelle.
+- **« Bienvenue »** perd les cartes qui expliquaient les boutons et une question : il reste 84 questions.
+- **Leçon « Ce que ce support ne fait pas »** : la question sur la case cochée parle maintenant de se reconnaître dans une phrase.
+- **Voix** : « vous » sur les pages qui guident (Accueil, Mes schémas, Mes outils, Faire le point) ; « je » dans les leçons, les exercices et les outils.
+- **Mode accompagnant(e)** : coupé par défaut, et coupé une fois chez ceux qui l’avaient. Il s’active dans les réglages.
+- **Test avec 5 personnes** : [`TEST-UTILISATEURS.md`](TEST-UTILISATEURS.md).
+
 ## L’essentiel
 
 **Ce qui change pour la personne.**
@@ -30,11 +43,11 @@ Version 0.2 (novembre 2026) : le support est réorganisé en **leçons courtes, 
   - 56 sources (§ 5). Chacune a une **pastille de fiabilité** : preuve solide, modérée, préliminaire ou indirecte, avis d’experts, source officielle. La couleur suit le type d’étude (échelle de la HAS, 2013). GRADE n’est cité que si les auteurs l’ont utilisé : aucune des revues citées ne l’a fait.
   - Seules trois sources sont classées « preuve solide » : les deux grands essais (Bamelis 2014, Arntz 2022) et la méta-analyse de Kip (2023).
 - **Respiration guidée** (pause en trois temps) : le cercle se remplit à l’inspiration et se vide à l’expiration, avec un décompte. Son au choix, coupé par défaut : « Souffle » ou « Musique douce », qui suivent le rythme ; pas de musique enregistrée (elle ne suivrait pas le rythme, pèserait lourd hors connexion et pourrait réveiller des souvenirs). Vibration possible sur Android.
-- **Mode accompagnant(e)** : il est maintenant activé par défaut, et les « Repères pour l’accompagnant(e) » s’affichent. Il se coupe dans les réglages.
+- **Mode accompagnant(e)** : il est coupé par défaut depuis le 18 décembre 2026. Il s’active dans les réglages.
 
 **À relire en priorité.**
 1. Les textes **nouveaux** du chapitre « Avant de commencer » (§ 2), en particulier la leçon sur la thérapie des schémas et celle sur les limites.
-2. Les **85 questions** et leurs explications : voir [`QUESTIONS.md`](QUESTIONS.md). Les choix de réponse ont été revus le 10 novembre 2026 (§ 3) ; en priorité, les 15 « fausses forces » et les 5 situations d’enfance, qui sont des textes nouveaux.
+2. Les **84 questions** et leurs explications : voir [`QUESTIONS.md`](QUESTIONS.md). Les choix de réponse ont été revus le 10 novembre 2026 (§ 3) ; en priorité, les 15 « fausses forces » et les 5 situations d’enfance, qui sont des textes nouveaux.
 3. Les **légendes** des trois nouvelles animations (§ 4).
 4. Les **corrections factuelles** issues de la vérification du 5 novembre 2026 (§ 5). Ce sont les numéros d’aide, *Mon soutien psy* et l’annuaire.
 5. Les **phrases simples** du glossaire, qui s’affichent au survol des mots (`src/data/glossaire.ts`, champ `short`), et les nouvelles définitions des soins (§ 5).
@@ -267,6 +280,6 @@ Les références sont passées par PubMed, Crossref et Europe PMC, avec DOI, tit
 - **Le CRR ne prend pas en charge de patients** : le site oriente vers le médecin traitant, les CMP, les psychologues (dont Mon soutien psy) et les thérapeutes formés, et donne les numéros d’urgence.
 - **Site public ou rattaché au CRR ?** La réponse change les mentions légales (éditeur, directeur de la publication, hébergeur, contact), à remplir dans `src/data/meta.ts`. Elle change aussi l’indexation, qui est `noindex` par défaut.
 - **Logo du CRR** (pied de page, À propos) : à confirmer avant la diffusion.
-- **Fiches à imprimer** : les trois PDF et les deux documents Word de `Other_data` sont publiés dans « Mes outils », rubrique « Versions à imprimer ». Le diaporama, lui, n’est pas publié. Oui ou non ?
+- **Fiches à imprimer** : deux PDF et deux documents Word de `Other_data` sont publiés dans « Mes outils », rubrique « Versions à imprimer ». Le diaporama, lui, n’est pas publié. Oui ou non ?
 - **Licence** : `UNLICENSED` pour l’instant (`package.json`). Or le dépôt GitHub est déjà **public** : il faut donc choisir une licence, par exemple CC BY-NC-ND pour les textes et MIT pour le code.
 - **Statut « Version de travail »** : à retirer après relecture.

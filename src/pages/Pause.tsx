@@ -28,7 +28,7 @@ export default function Pause() {
   };
   return (
     <Page title="La pause en trois temps">
-      <ToolHead title={C.titre} current="/outils/pause" lead={C.resume} />
+      <ToolHead title={C.titre} lead={C.resume} />
 
       <Section eyebrow="Je m’exerce, à froid" title="Vingt secondes, trois temps">
         <div ref={stepsRef} className="pz" style={{ scrollMarginTop: 90 }}>

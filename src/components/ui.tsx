@@ -185,7 +185,7 @@ export function Term({ id, children }: { id: string; children: ReactNode }) {
 export function NextUp({ to, label, hint, eyebrow = "Étape suivante", tone }: { to: string; label: ReactNode; hint?: ReactNode; eyebrow?: string; tone?: string }) {
   return (
     <Reveal>
-      <Link to={to} className={`nextup ${tone ? "tone-" + tone : ""}`}>
+      <Link to={to} data-next={eyebrow} data-to={to} className={`nextup ${tone ? "tone-" + tone : ""}`}>
         <span>
           <span className="eyebrow">{eyebrow}</span>
           <span className="nextup-t">{label}</span>

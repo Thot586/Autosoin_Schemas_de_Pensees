@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Sheet } from "../components/Sheet";
 import { Icon } from "../components/Icon";
-import { SchemaEmblem } from "../components/Emblem";
-import { Link } from "../lib/router";
+import { fromPrevCard, historyCard, Link, pushCard, stampCard } from "../lib/router";
 import { useDocTitle } from "../lib/hooks";
 import { astuces, last } from "../lib/state";
 import { CardBody, CardExtras, SpeakButton, speechOf } from "./Cards";
@@ -24,6 +23,8 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
 }) {
   const n = cards.length;
   const [i, setI] = useState(() => {
+    const back = historyCard(storeKey); // retour depuis une autre page : la même carte
+    if (back !== null) return Math.max(0, Math.min(n - 1, back));
     if (!record) return 0;
     const pos = lessonState.get()[storeKey]?.pos ?? 0;
     return Math.max(0, Math.min(n - 2, pos));
@@ -40,6 +41,10 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
   const first = useRef(true);
   const card = cards[Math.min(i, n - 1)];
   const isEnd = card.kind === "end";
+  // la carte arrive du côté où l'on va
+  const move = useRef({ i, dir: "fwd" });
+  if (move.current.i !== i) move.current = { i, dir: i < move.current.i ? "back" : "fwd" };
+  const dir = move.current.dir;
   useDocTitle(title);
 
   useEffect(() => { last.set({ path, title, at: Date.now() }); }, [path, title]);
@@ -65,12 +70,28 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
   }, [i]);
   useEffect(() => () => stopSpeaking(), []);
 
+  const isQuiz = card.kind === "quiz" || card.kind === "rappel";
+  const unanswered = isQuiz && picked[card.id] === undefined;
   // Carte d'entrée d'un exercice : on n'avance qu'une fois toutes les cases cochées.
   const gateBlocked = card.kind === "gate" && !card.items.every((_, k) => gates[card.id]?.[k]);
   // Exercice guidé : si l'émotion est déjà à 7 sur 10 ou plus avant de commencer, on ne continue pas (la pause est proposée).
   const tooHigh = card.kind === "widget" && card.widget === "echelle" && !!card.param?.endsWith("-avant") && (ratings[card.param] ?? -1) >= 7;
   const blocked = gateBlocked || tooHigh;
-  const go = useCallback((d: number) => setI((x) => Math.max(0, Math.min(n - 1, x + d))), [n]);
+  // Chaque carte est une étape de l'historique : la touche Retour du téléphone recule d'une carte, comme le bouton « Retour ».
+  const go = useCallback((d: number) => {
+    const to = Math.max(0, Math.min(n - 1, i + d));
+    if (to === i) return;
+    if (d > 0) { pushCard(storeKey, to); setI(to); }
+    else if (fromPrevCard()) history.back(); // l'étape d'avant existe : le navigateur y revient, et l'effet ci-dessous suit
+    else { stampCard(storeKey, to); setI(to); }
+  }, [i, n, storeKey]);
+  useEffect(() => {
+    if (historyCard(storeKey) === null) stampCard(storeKey, i);
+    const onPop = () => { const c = historyCard(storeKey); if (c !== null) setI(Math.max(0, Math.min(n - 1, c))); };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+    // eslint-disable-next-line
+  }, [storeKey, n]);
   const toggleGate = (k: number) => setGates((g) => {
     const cur = (g[card.id] ?? []).slice();
     cur[k] = !cur[k];
@@ -82,12 +103,17 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
       const t = e.target as HTMLElement;
       if (t.closest("input, textarea, select, [contenteditable], dialog")) return;
       if (e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key === "ArrowRight") { e.preventDefault(); if (!blocked) go(1); }
+      // Entrée et Espace avancent aussi, sauf sur un bouton ou un lien (il garde son action), devant une question sans réponse,
+      // et pour Espace tant qu'il reste du texte plus bas (Espace fait alors défiler).
+      const onControl = !!t.closest("a, button, summary, [role='button'], [role='radio']");
+      const more = document.documentElement.scrollHeight - window.innerHeight - window.scrollY > 4;
+      const key = !onControl && !unanswered && (e.key === "Enter" || (e.key === " " && !e.shiftKey && !more));
+      if (e.key === "ArrowRight" || key) { e.preventDefault(); if (!blocked && !isEnd) go(1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, blocked]);
+  }, [go, blocked, unanswered, isEnd]);
 
   const pick = (k: number) => {
     if (card.kind !== "quiz" && card.kind !== "rappel") return;
@@ -95,8 +121,6 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
     setPicked((p) => ({ ...p, [card.id]: k }));
     recordAnswer(card.quiz.id, k === card.quiz.answer);
   };
-  const isQuiz = card.kind === "quiz" || card.kind === "rappel";
-  const unanswered = isQuiz && picked[card.id] === undefined;
   const cardTone = card.tone ?? tone;
 
   return (
@@ -134,18 +158,17 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
 
       <div className="lesson-stage">
         <TermScope card={card}>
-        <article className={`lcard lcard-${card.kind} tone-${cardTone}`} key={card.id + i} aria-labelledby="lcard-h">
+        <article className={`lcard lcard-${card.kind} tone-${cardTone}`} key={card.id + i} data-dir={dir} aria-labelledby="lcard-h">
           <p className="lcard-count">{i + 1} sur {n}</p>
           {"icon" in card && card.icon && <span className="lcard-ic" aria-hidden="true"><Icon name={card.icon} size={28} /></span>}
           {card.kind === "end" && <span className="lcard-ic lcard-ic-end" aria-hidden="true"><Icon name="check" size={30} /></span>}
-          {card.kind === "fiche" && <span className="lcard-ic" aria-hidden="true"><SchemaEmblem slug={card.slug} size={38} /></span>}
           {isQuiz && <p className="lcard-kicker">{card.title}</p>}
           <h2 id="lcard-h" ref={head} tabIndex={-1}>{isQuiz ? <Rich text={card.quiz.q} terms={false} /> : card.title}</h2>
           <div className="lcard-body">
             <CardBody card={card} picked={picked[card.id]} onPick={pick} gate={{ checked: gates[card.id] ?? [], toggle: toggleGate }} />
           </div>
           <div className="lcard-tools">
-            {card.kind !== "end" && card.kind !== "fiche" && <SpeakButton k={`${storeKey}:${card.id}`} parts={speechOf(card)} />}
+            {card.kind !== "end" && <SpeakButton k={`${storeKey}:${card.id}`} parts={speechOf(card)} />}
           </div>
           <CardExtras card={card} />
         </article>

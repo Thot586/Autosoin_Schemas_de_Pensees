@@ -1,0 +1,84 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { navigate, useLocation } from "../lib/router";
+import { pageDown, pageUp, readState } from "../lib/paging";
+import { useReducedMotion } from "../lib/state";
+import { Icon } from "./Icon";
+
+/** Pages sans bouton : l'accueil (une seule action) et l'aide urgente (rien pour distraire). */
+const WITHOUT = new Set(["/", "/aide"]);
+const typing = (t: Element | null) => !!t?.closest("input, textarea, select, [contenteditable], [role='tab'], [role='radio'], .player, video");
+
+/**
+ * Lecture écran par écran des pages longues : « Avancer » descend d'un écran et s'arrête au début d'un bloc.
+ * En bas, il mène à la suite de la page, si elle en a une (lien marqué `data-next`). Les leçons ont déjà leur bouton « Suivant ».
+ * Mêmes gestes au clavier : Entrée, Espace, → ou Page suivante ; ←, Maj + Espace ou Page précédente.
+ */
+export function Advance() {
+  const { path } = useLocation();
+  const calm = useReducedMotion();
+  const [s, setS] = useState({ fits: true, top: true, end: false, next: "" });
+  const bar = useRef<HTMLElement>(null);
+  const on = !WITHOUT.has(path);
+
+  useEffect(() => {
+    if (!on) return;
+    let raf = 0;
+    const read = () => {
+      raf = 0;
+      const r = readState();
+      if (bar.current) bar.current.style.transform = `scaleX(${r.ratio})`;
+      const next = document.querySelector("#contenu [data-next]")?.getAttribute("data-next") ?? "";
+      setS((p) => (p.fits === r.fits && p.top === r.top && p.end === r.end && p.next === next ? p : { fits: r.fits, top: r.top, end: r.end, next }));
+    };
+    const ask = () => { if (!raf) raf = requestAnimationFrame(read); };
+    read();
+    window.addEventListener("scroll", ask, { passive: true });
+    window.addEventListener("resize", ask);
+    const ro = new ResizeObserver(ask);
+    const m = document.getElementById("contenu");
+    if (m) ro.observe(m);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); ro.disconnect(); };
+  }, [path, on]);
+
+  const forward = useCallback(() => {
+    if (pageDown(calm)) return;
+    const a = document.querySelector<HTMLAnchorElement>("#contenu a[data-next]");
+    const to = a?.getAttribute("data-to");
+    if (to) navigate(to);
+  }, [calm]);
+
+  useEffect(() => {
+    if (!on) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      const t = e.target instanceof Element ? e.target : null;
+      if (typing(t) || document.documentElement.classList.contains("is-focus") || document.querySelector("dialog[open]")) return;
+      const onControl = !!t?.closest("a, button, summary, [role='button'], [role='switch']");
+      const press = e.key === "Enter" || e.key === " ";
+      if (e.key === "ArrowRight" || e.key === "PageDown" || (press && !e.shiftKey && !onControl)) { e.preventDefault(); forward(); }
+      else if (e.key === "ArrowLeft" || e.key === "PageUp" || (e.key === " " && e.shiftKey && !onControl)) { e.preventDefault(); pageUp(calm); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [on, calm, forward]);
+
+  if (!on) return null;
+  const last = s.end && !s.next;
+  return (
+    <>
+      <div className="read-line" aria-hidden="true" hidden={s.fits}><i ref={bar as React.RefObject<HTMLElement>} /></div>
+      {!s.fits && (
+        <div className="advance" role="group" aria-label="Lecture écran par écran">
+          {!s.top && (
+            <button type="button" className="btn btn-raised advance-up" onClick={() => pageUp(calm)} aria-label="Reculer d’un écran"><Icon name="arrowLeft" size={22} /></button>
+          )}
+          {!last && (
+            <button type="button" className={`btn advance-go ${s.end ? "btn-primary is-next" : "btn-raised"}`} onClick={forward}>
+              <span>{s.end ? s.next : "Avancer"}</span><Icon name="arrowRight" size={22} />
+            </button>
+          )}
+        </div>
+      )}
+    </>
+  );
+}

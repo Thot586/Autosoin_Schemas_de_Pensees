@@ -14,7 +14,7 @@
 .doors { gap: 1.1rem; }
 /* Liseré du haut en ombre intérieure (pas d’overflow:hidden, qui couperait les infobulles des mots expliqués) */
 .door { background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius); padding: 1.4rem; display: flex; flex-direction: column; gap: .5rem; height: 100%; box-shadow: inset 0 5px 0 var(--accent), var(--shadow-1); transition: transform .35s var(--ease), box-shadow .35s; position: relative; }
-.door:hover { transform: translateY(-4px); box-shadow: inset 0 5px 0 var(--accent), var(--shadow-2); }
+@media (hover: hover) { .door:hover { transform: translateY(-4px); box-shadow: inset 0 5px 0 var(--accent), var(--shadow-2); } }
 .door h3 { margin: .3rem 0 0; }
 .door p { margin: 0; color: var(--ink-2); }
 .door .row { margin-top: auto; padding-top: .8rem; }
@@ -22,7 +22,7 @@
 
 .bases-teaser { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 .base-card { display: flex; flex-direction: column; gap: 4px; padding: 18px; border-radius: 20px; background: var(--accent-soft); color: var(--accent-ink); text-decoration: none; height: 100%; border: 1px solid color-mix(in oklab, var(--accent) 25%, transparent); transition: transform .35s var(--ease), box-shadow .3s; position: relative; overflow: hidden; }
-.base-card:hover { text-decoration: none; transform: translateY(-4px); box-shadow: var(--shadow-1); }
+@media (hover: hover) { .base-card:hover { text-decoration: none; transform: translateY(-4px); box-shadow: var(--shadow-1); } }
 .base-card b { font-family: var(--font-title); font-size: var(--t); line-height: 1.2; color: var(--ink); }
 .base-card small { font-weight: 700; }
 .base-card ul { margin: .5rem 0 0; padding: 0; list-style: none; font-size: var(--t); color: var(--ink-2); }
@@ -36,7 +36,7 @@
 .basecards { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
 .basecards > .reveal { display: flex; }
 .basecard { display: flex; flex-direction: column; gap: .35rem; width: 100%; padding: 1.2rem 1.25rem 1.1rem; background: var(--surface); border: 1px solid var(--edge); border-top: 6px solid var(--accent); border-radius: var(--radius); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-1); transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
-.basecard:hover { text-decoration: none; transform: translateY(-4px); box-shadow: var(--shadow-2); }
+@media (hover: hover) { .basecard:hover { text-decoration: none; transform: translateY(-4px); box-shadow: var(--shadow-2); } }
 .basecard-top { display: flex; align-items: center; gap: .8rem; margin-bottom: .4rem; }
 .basecard-n { flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font: 800 1.2rem var(--font-body); }
 :root[data-theme="dark"] .basecard-n { color: #0E1B20; }
@@ -51,7 +51,7 @@
 .basecard-miss { font-size: var(--t); color: var(--ink-2); }
 .basecard-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: .7rem 0 .5rem; }
 .basecard-go { margin-top: auto; display: inline-flex; gap: 6px; align-items: center; font-weight: 800; color: var(--accent-ink); padding-top: .4rem; }
-.basecard:hover .basecard-go svg { transform: translateX(4px); }
+@media (hover: hover) { .basecard:hover .basecard-go svg { transform: translateX(4px); } }
 .basecard-go svg { transition: transform .3s var(--ease); }
 
 /* ───────── Vue d’ensemble des 15 schémas (partie 2) ───────── */
@@ -64,7 +64,7 @@
 .basedots { list-style: none; display: flex; gap: 8px; padding: 0; margin: 1rem 0 0; }
 .basedots li { margin: 0; }
 .basedots a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--accent); color: var(--accent-ink); font-weight: 800; text-decoration: none; background: var(--surface); transition: transform .25s var(--ease), background .25s; }
-.basedots a:hover { transform: translateY(-2px); background: var(--accent-soft); }
+@media (hover: hover) { .basedots a:hover { transform: translateY(-2px); background: var(--accent-soft); } }
 .basedots a.is-on { background: var(--accent); color: #fff; }
 :root[data-theme="dark"] .basedots a.is-on { color: #0E1B20; }
 @media (prefers-color-scheme: dark) { :root[data-theme="auto"] .basedots a.is-on { color: #0E1B20; } }
@@ -76,7 +76,7 @@
 .schemacards { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .schemacards > li { margin: 0; display: flex; }
 .schemacard { display: flex; flex-direction: column; gap: .5rem; width: 100%; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius); padding: 1.1rem 1.2rem; color: var(--ink); text-decoration: none; box-shadow: var(--shadow-1); transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
-.schemacard:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow-2); border-color: var(--accent); }
+@media (hover: hover) { .schemacard:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow-2); border-color: var(--accent); } }
 .schemacard-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; font-size: var(--t); font-family: var(--font-title); }
 .schemacard-q { font-size: var(--t); color: var(--ink); line-height: 1.4; }
 .schemacard-d { font-size: var(--t); color: var(--ink-2); }
@@ -105,7 +105,7 @@
 @media (min-width: 860px) { .adapt { grid-template-columns: repeat(3, 1fr); } }
 .choice { display: flex; flex-wrap: wrap; gap: 8px; }
 .choice-o { border: 1.5px solid var(--edge-strong); background: var(--surface); border-radius: 999px; padding: 9px 16px; min-height: 44px; font-weight: 700; font-size: var(--t); transition: background .2s, border-color .2s, color .2s; }
-.choice-o:hover { border-color: var(--brand); }
+@media (hover: hover) { .choice-o:hover { border-color: var(--brand); } }
 .choice-o[aria-checked="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
 
 /* ───────── Parties 3 et 4 ───────── */
@@ -126,7 +126,7 @@
 .fil { list-style: none; margin: 0 0 1.6rem; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; }
 .fil li { margin: 0; display: inline-flex; align-items: center; gap: 4px; color: var(--ink-3); }
 .fil a { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px 6px 6px; border-radius: 999px; background: var(--surface); border: 1px solid var(--edge); color: var(--ink); font-weight: 700; font-size: var(--t); text-decoration: none; }
-.fil a:hover { border-color: var(--brand); }
+@media (hover: hover) { .fil a:hover { border-color: var(--brand); } }
 .fil a span { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--brand); color: var(--on-brand); display: grid; place-items: center; font-size: var(--t); }
 .concepts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
 .steps3 { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); counter-reset: s; }
@@ -150,14 +150,14 @@
 .tools { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); }
 .tools > .reveal { display: flex; }
 .tool { display: flex; gap: 1rem; align-items: center; width: 100%; padding: 1.2rem 1.3rem; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius); color: var(--ink); text-decoration: none; box-shadow: var(--shadow-1); transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
-.tool:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow-2); border-color: var(--brand); }
+@media (hover: hover) { .tool:hover { text-decoration: none; transform: translateY(-3px); box-shadow: var(--shadow-2); border-color: var(--brand); } }
 .tool-ic { flex: none; width: 3.4rem; height: 3.4rem; border-radius: 18px; background: var(--brand-soft); color: var(--brand-ink); display: grid; place-items: center; }
 .tool-b { display: grid; gap: .1rem; flex: 1; min-width: 0; }
 .tool-b b { font-family: var(--font-title); font-size: 1.2rem; font-weight: 600; }
 .tool-b small { color: var(--ink-2); font-size: var(--t); line-height: 1.35; }
 .tool-b em { font-style: normal; display: inline-flex; gap: 5px; align-items: center; color: var(--ok); font-weight: 800; font-size: var(--t); margin-top: .2rem; }
 .tool-ar { flex: none; color: var(--brand); transition: transform .3s var(--ease); }
-.tool:hover .tool-ar { transform: translateX(4px); }
+@media (hover: hover) { .tool:hover .tool-ar { transform: translateX(4px); } }
 
 /* ───────── Carte-mémo ───────── */
 .carte { background: var(--surface); border: 2px solid var(--accent, var(--brand)); border-radius: 20px; padding: 1.1rem 1.3rem 1.2rem; box-shadow: var(--shadow-1); max-width: 520px; position: relative; overflow: hidden; }
@@ -247,7 +247,7 @@ select:focus { outline: 3px solid color-mix(in oklab, var(--brand) 35%, transpar
 .retain-big li { display: flex; gap: 1rem; align-items: center; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius); padding: 1rem 1.3rem; margin: 0; }
 .retain-big p { margin: 0; font-family: var(--font-title); font-size: var(--t); line-height: 1.35; }
 .num { display: grid; grid-template-columns: auto 1fr auto; gap: 1rem; align-items: center; width: 100%; padding: 1rem 1.2rem; background: var(--surface); border: 1.5px solid var(--edge-strong); border-radius: var(--radius); color: var(--ink); text-decoration: none; transition: transform .25s var(--ease), border-color .25s, background .25s; }
-.num:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--danger); background: var(--danger-soft); }
+@media (hover: hover) { .num:hover { text-decoration: none; transform: translateY(-2px); border-color: var(--danger); background: var(--danger-soft); } }
 .porte { display: grid; gap: .5rem; justify-items: start; align-content: start; height: 100%; }
 .porte h3 { margin: 0; } .porte p { margin: 0; color: var(--ink-2); }
 .books { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; max-width: 820px; }

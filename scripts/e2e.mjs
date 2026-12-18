@@ -209,6 +209,49 @@ task("ne pas se perdre", async (check) => {
   await ctx.close();
 });
 
+// 2 ter. « Avancer » : les pages longues se lisent écran par écran, sans sauter une ligne, au doigt comme au clavier.
+task("lecture écran par écran", async (check) => {
+  for (const [w, h] of [[390, 760], [1366, 625]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    const lines = () => page.evaluate(() => {
+      const top = document.querySelector(".header").getBoundingClientRect().bottom - 1;
+      const low = (document.querySelector(".advance")?.getBoundingClientRect().top ?? innerHeight) + 1;
+      const seen = (window.__seen ??= new Set()), miss = []; let i = 0;
+      const w = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT), r = document.createRange();
+      while (w.nextNode()) {
+        const n = w.currentNode, e = n.parentElement; i++;
+        if (!n.textContent.trim() || !e.checkVisibility() || e.closest(".sr-only, svg")) continue;
+        r.selectNodeContents(n);
+        for (const b of r.getClientRects()) {
+          if (b.height < 4 || b.width < 3) continue;
+          const id = `${i}:${Math.round(b.top + scrollY)}:${Math.round(b.left)}`;
+          if (b.top >= top && b.bottom <= low) seen.add(id); else if (!seen.has(id)) miss.push(n.textContent.trim().slice(0, 30));
+        }
+      }
+      return miss;
+    });
+    const left = []; let steps = 0;
+    for (const r of ["/schemas", "/outils", "/outils/plan", "/outils/dire", "/therapie", "/soutien", "/faire-le-point", "/a-propos"]) {
+      await page.goto(origin + r, { waitUntil: "networkidle" });
+      let miss = await lines();
+      for (let k = 0; k < 60 && (await page.locator(".advance-go.btn-raised").count()); k++) { await page.evaluate(() => document.querySelector(".advance-go.btn-raised")?.click()); await page.waitForTimeout(80); steps++; miss = await lines(); }
+      if (miss.length) left.push(`${r} : ${miss.slice(0, 2).join(" / ")}`);
+    }
+    check(left.length === 0 && steps > 10, `« Avancer », ${w} px : ${steps} écrans, aucune ligne sautée ${JSON.stringify(left)}`);
+    await page.goto(origin + "/therapie", { waitUntil: "networkidle" });
+    await page.locator("h1").click(); await page.keyboard.press(" "); await page.waitForTimeout(60);
+    const y = await page.evaluate(() => scrollY);
+    await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(60);
+    check(y > 100 && (await page.evaluate(() => scrollY)) < 5, `clavier, ${w} px : Espace avance d’un écran, ← revient`);
+    await page.goto(origin + "/outils/plan", { waitUntil: "networkidle" });
+    const ta = page.locator("main textarea").first(); await ta.focus(); await page.keyboard.type("a b"); await page.keyboard.press("Enter");
+    check((await ta.inputValue()).startsWith("a b") && (await page.locator(".advance").isVisible()) === (w >= 900), `écriture, ${w} px : les touches écrivent, le bouton s’efface sur téléphone`);
+    for (const r of ["/", "/aide", "/apprendre/schema"]) { await page.goto(origin + r, { waitUntil: "networkidle" }); if (await page.locator(".advance").isVisible()) check(false, `${r} : pas de bouton « Avancer » ici`); }
+    await ctx.close();
+  }
+});
+
 // 3. Toutes les cartes : chaque leçon, chaque temps de chaque schéma, la fiche, et chaque étape d'animation.
 task("toutes les cartes, téléphone", async (check) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });

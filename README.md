@@ -142,5 +142,5 @@ Ce support **ne remplace pas un suivi avec un professionnel formé**, et ce n’
 
 ## Crédits
 
-Dr FENOHASINA T.J. Félicien ; Mme BASSO Sophie ; Mme LONG Aude ; PEYRACHE Joanna ; Prof. FRANCK Nicolas.
+Dr FENOHASINA T.J. Félicien ; Mme BASSO Sophie ; Mme LONG Aude ; Mme PEYRACHE Joanna ; Prof. FRANCK Nicolas.
 D’après J. Young, J. Klosko et M. Weishaar.

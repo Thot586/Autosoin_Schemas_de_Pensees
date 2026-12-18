@@ -6,7 +6,7 @@
 
 /* ───────── Boutons ───────── */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 11px 22px; border-radius: 16px; border: 1.5px solid transparent; font-weight: 800; font-size: var(--t); text-decoration: none; line-height: 1.2; transition: transform .2s var(--ease), box-shadow .2s, background .2s; cursor: pointer; text-align: center; }
-.btn:hover { text-decoration: none; transform: translateY(-1px); }
+@media (hover: hover) { .btn:hover { text-decoration: none; transform: translateY(-1px); } }
 .btn:active { transform: translateY(0) scale(.99); }
 .btn:disabled { opacity: .5; cursor: default; transform: none; }
 .btn-primary { background: var(--accent, var(--brand)); color: var(--on-brand, #fff); box-shadow: 0 6px 18px color-mix(in oklab, var(--accent, var(--brand)) 32%, transparent); }
@@ -15,7 +15,7 @@
 @media (prefers-color-scheme: dark) { :root[data-theme="auto"] .btn-primary { color: #0E1B20; } }
 .btn-soft { background: var(--accent-soft, var(--brand-soft)); color: var(--accent-ink, var(--brand-ink)); }
 .btn-ghost { background: transparent; border-color: var(--edge-strong); color: var(--ink); }
-.btn-ghost:hover { background: var(--surface-2); }
+@media (hover: hover) { .btn-ghost:hover { background: var(--surface-2); } }
 .btn-danger { background: var(--danger); color: #fff; }
 :root[data-theme="dark"] .btn-danger { color: #1B0E0D; }
 .btn-sm { min-height: 44px; padding: 7px 14px; font-size: var(--t); border-radius: 12px; }
@@ -94,8 +94,8 @@
 
 /* Étape suivante */
 .nextup { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(1.1rem, 3vw, 1.6rem); border-radius: var(--radius); background: var(--accent-soft, var(--brand-soft)); color: var(--accent-ink, var(--brand-ink)); text-decoration: none; border: 1.5px solid color-mix(in oklab, var(--accent, var(--brand)) 30%, transparent); transition: transform .3s var(--ease), box-shadow .3s; }
-.nextup:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--shadow-1); }
-.nextup:hover svg { transform: translateX(4px); }
+@media (hover: hover) { .nextup:hover { text-decoration: none; transform: translateY(-2px); box-shadow: var(--shadow-1); } }
+@media (hover: hover) { .nextup:hover svg { transform: translateX(4px); } }
 .nextup svg { transition: transform .3s var(--ease); flex-shrink: 0; }
 .nextup > span { display: block; }
 .nextup .eyebrow { display: block; margin-bottom: .2rem; }
@@ -111,7 +111,7 @@
 .tabs { scroll-padding-inline: var(--gutter); display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 4px; margin: 0 calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-snap-type: x proximity; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab { flex: 0 0 auto; scroll-snap-align: start; border: 1.5px solid var(--edge); background: var(--surface); color: var(--ink-2); padding: 10px 16px; border-radius: 999px; font-weight: 800; font-size: var(--t); min-height: 44px; transition: background .2s, color .2s, border-color .2s, transform .2s var(--ease); white-space: nowrap; }
-.tab:hover { border-color: var(--accent, var(--brand)); color: var(--ink); }
+@media (hover: hover) { .tab:hover { border-color: var(--accent, var(--brand)); color: var(--ink); } }
 .tab[aria-selected="true"] { background: var(--accent, var(--brand)); border-color: var(--accent, var(--brand)); color: #fff; }
 :root[data-theme="dark"] .tab[aria-selected="true"] { color: #0E1B20; }
 @media (prefers-color-scheme: dark) { :root[data-theme="auto"] .tab[aria-selected="true"] { color: #0E1B20; } }
@@ -136,7 +136,7 @@
 .niv-experts { --niv: var(--ink-3); --niv-soft: var(--surface-2); }
 .niv-officielle { --niv: var(--brand); --niv-soft: var(--brand-soft); }
 .cite { color: inherit; text-decoration-style: dotted; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.cite:hover { color: var(--brand); text-decoration-style: solid; }
+@media (hover: hover) { .cite:hover { color: var(--brand); text-decoration-style: solid; } }
 /* un caractère, et non une boîte : « ( » reste collé à la pastille en fin de ligne */
 .cite-dot { color: var(--niv); font-size: 1em; margin-right: .2em; text-decoration: none; display: inline; }
 

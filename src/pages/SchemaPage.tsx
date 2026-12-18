@@ -48,7 +48,7 @@ function SchemaHub({ slug }: { slug: string }) {
         <blockquote className="lc-quote lc-quote-xl"><span className="lc-quote-l">Sa petite voix</span><p>{s.phrase}</p></blockquote>
         <Terms><p className="lead">Le besoin derrière : {s.besoin}</p></Terms>
         <div className="row sp-go">
-          {go && <Link to={`/schemas/${slug}/${go}`} className="btn btn-primary btn-lg"><span>{begun ? `Continuer : ${partLabel(go)}` : "Commencer"}</span><Icon name="arrowRight" size={22} /></Link>}
+          {go && <Link to={`/schemas/${slug}/${go}`} className="btn btn-primary btn-lg" data-next={begun ? "Continuer" : "Commencer"} data-to={`/schemas/${slug}/${go}`}><span>{begun ? `Continuer : ${partLabel(go)}` : "Commencer"}</span><Icon name="arrowRight" size={22} /></Link>}
           {inList
             ? <button type="button" className="btn btn-ghost" aria-pressed="true" onClick={() => removeFromList(slug)}><Icon name="check" size={20} /><span>Dans ma liste</span><span className="sr-only"> : retirer</span></button>
             : <button type="button" className="btn btn-soft" aria-pressed="false" onClick={() => addToList(slug)} disabled={full}><Icon name="plus" size={20} /><span>{full ? "Ma liste est pleine" : "Garder dans ma liste"}</span></button>}

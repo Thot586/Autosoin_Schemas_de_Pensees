@@ -18,7 +18,7 @@ export default function Apprendre() {
         <div className="course-sum">
           <div className="meter" role="img" aria-label={`${done} leçons terminées sur ${LESSONS.length}`}><i style={{ width: `${(done / LESSONS.length) * 100}%` }} /></div>
           <p><b>{done}</b> leçon{done > 1 ? "s" : ""} terminée{done > 1 ? "s" : ""} sur {LESSONS.length} · environ {Math.round(TOTAL_MINUTES / 5) * 5} minutes en tout</p>
-          {next && <Link to={`/apprendre/${next.id}`} className="btn btn-primary"><span>{(st[next.id]?.pos ?? 0) > 0 ? "Reprendre" : done === 0 ? "Commencer" : "Continuer"} : {next.title}</span><Icon name="arrowRight" size={20} /></Link>}
+          {next && <Link to={`/apprendre/${next.id}`} className="btn btn-primary" data-next={done === 0 ? "Commencer" : "Continuer"} data-to={`/apprendre/${next.id}`}><span>{(st[next.id]?.pos ?? 0) > 0 ? "Reprendre" : done === 0 ? "Commencer" : "Continuer"} : {next.title}</span><Icon name="arrowRight" size={20} /></Link>}
         </div>
 
         <ol className="chapters">

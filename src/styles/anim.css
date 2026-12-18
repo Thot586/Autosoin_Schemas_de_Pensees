@@ -9,11 +9,11 @@
 @keyframes cap-in { from { opacity: 0; transform: translateY(4px); } }
 .player-controls { display: flex; gap: 8px; align-items: center; justify-content: center; }
 .pc-btn { appearance: none; border: 1.5px solid var(--edge-strong); background: var(--surface); color: var(--ink); border-radius: 999px; min-width: 46px; height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: 700 .95rem var(--font-body); cursor: pointer; transition: background .2s, transform .2s var(--ease), border-color .2s; }
-.pc-btn:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); }
+@media (hover: hover) { .pc-btn:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent); } }
 .pc-btn:active:not(:disabled) { transform: scale(.96); }
 .pc-btn:disabled { opacity: .4; cursor: default; }
 .pc-main { background: var(--accent); border-color: var(--accent); color: var(--on-brand); padding: 0 20px; min-width: 112px; }
-.pc-main:hover:not(:disabled) { background: var(--accent-ink); border-color: var(--accent-ink); }
+@media (hover: hover) { .pc-main:hover:not(:disabled) { background: var(--accent-ink); border-color: var(--accent-ink); } }
 .player-dots { list-style: none; margin: 14px 0 0; padding: 0; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 .player-dots button { appearance: none; width: 12px; height: 12px; padding: 0; border-radius: 999px; border: 0; background: var(--edge-strong); cursor: pointer; position: relative; transition: width .3s var(--ease), background .3s; }
 /* zone de clic 24 × 40 px autour du point ; l'écart de 12 px évite que deux zones se recouvrent */

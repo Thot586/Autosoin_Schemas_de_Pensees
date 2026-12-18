@@ -41,6 +41,10 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
   const first = useRef(true);
   const card = cards[Math.min(i, n - 1)];
   const isEnd = card.kind === "end";
+  // la carte arrive du côté où l'on va
+  const move = useRef({ i, dir: "fwd" });
+  if (move.current.i !== i) move.current = { i, dir: i < move.current.i ? "back" : "fwd" };
+  const dir = move.current.dir;
   useDocTitle(title);
 
   useEffect(() => { last.set({ path, title, at: Date.now() }); }, [path, title]);
@@ -154,7 +158,7 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
 
       <div className="lesson-stage">
         <TermScope card={card}>
-        <article className={`lcard lcard-${card.kind} tone-${cardTone}`} key={card.id + i} aria-labelledby="lcard-h">
+        <article className={`lcard lcard-${card.kind} tone-${cardTone}`} key={card.id + i} data-dir={dir} aria-labelledby="lcard-h">
           <p className="lcard-count">{i + 1} sur {n}</p>
           {"icon" in card && card.icon && <span className="lcard-ic" aria-hidden="true"><Icon name={card.icon} size={28} /></span>}
           {card.kind === "end" && <span className="lcard-ic lcard-ic-end" aria-hidden="true"><Icon name="check" size={30} /></span>}

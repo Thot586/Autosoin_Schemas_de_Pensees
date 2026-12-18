@@ -14,6 +14,8 @@ Méthode générale : skills du compte `conception-site-web`, `ecriture-sans-for
 - Un seul chemin vers un schéma : « Mes schémas », une famille, un schéma, « Commencer ». Aucun score.
 - L'action suivante est visible sans défiler.
 - Chaque carte de leçon est une étape de l'historique : la touche Retour recule d'une carte (`src/lib/router.tsx`).
+- Page longue : le bouton « Avancer » descend d'un écran, sans sauter une ligne (`src/lib/paging.ts`, `src/components/Advance.tsx`).
+  En bas, il mène au lien marqué `data-next`. Ni sur l'accueil, ni sur l'aide urgente, ni dans une leçon.
 - Une liste longue se replie. Un seul bloc ouvert à la fois. Un numéro d'urgence ne se replie jamais.
 - Les repères de l'accompagnant sont coupés par défaut.
 
@@ -25,6 +27,12 @@ Méthode générale : skills du compte `conception-site-web`, `ecriture-sans-for
 - Aucun mode d'emploi de la page.
 - Un texte clinique nouveau s'inscrit dans `docs/CONTENU.md`, à relire.
 - Tout texte lu fait 19 px au moins (`--t`). Étiquettes de navigation et numéros : 16 px (`--t-chrome`).
+
+## Relief et mouvement
+
+- `src/styles/relief.css` : 3 hauteurs d'ombre, un état enfoncé, des boutons en touches. Aucune ombre écrite ailleurs.
+- Un mouvement accompagne un geste ou une progression : 100 à 300 ms, `transform` et `opacity`. Coupé en mouvement réduit.
+- Le survol vit dans `@media (hover: hover)` : au doigt, il resterait collé.
 
 ## Droits
 

@@ -8,6 +8,7 @@ import "./styles/anim.css";
 import "./styles/anim-new.css";
 import "./styles/pages.css";
 import "./styles/learn.css";
+import "./styles/relief.css";
 import "./styles/print.css";
 import { App } from "./App";
 import { applyPrefs, prefs } from "./lib/state";

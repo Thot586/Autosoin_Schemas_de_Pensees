@@ -1,7 +1,9 @@
 .wrap-wide { width: min(100% - 2 * var(--gutter), 1240px); margin-inline: auto; }
 
 /* ───────── En-tête ───────── */
-.header { position: sticky; top: 0; z-index: 50; background: var(--glass); -webkit-backdrop-filter: saturate(1.4) blur(14px); backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--edge); padding-top: env(safe-area-inset-top); }
+/* Opaque : le texte qui passe dessous ne brouille pas les boutons. Il se retire quand on descend (Shell.tsx). */
+.header { position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--edge); padding-top: env(safe-area-inset-top); transition: transform .2s var(--ease), box-shadow .2s; }
+html[data-entete="cachee"] .header { transform: translateY(calc(-100% - 2px)); }
 .header-in { position: relative; height: var(--header-h); display: flex; align-items: center; gap: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: var(--t-chrome); line-height: 1.1; flex-shrink: 1; min-width: 0; min-height: 44px; }
 @media (hover: hover) { .brand:hover { text-decoration: none; } }
@@ -59,8 +61,12 @@ dialog.sheet::backdrop { background: var(--scrim); animation: fade .25s both; }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes slide-left { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* Menu */
-.menu-links { list-style: none; padding: 0; margin: 2.6rem 0 1rem; }
+/* Menu : trois groupes titrés, puis « À propos » seul */
+.menu { padding-top: 2.6rem; }
+.menu-group + .menu-group, .menu-end { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--edge); }
+.menu-h { margin: 0 0 .2rem; padding-inline: 12px; font-size: var(--t-chrome); font-weight: 800; letter-spacing: .01em; color: var(--ink-3); }
+.menu-links { list-style: none; padding: 0; margin: 0; }
+.menu-end { margin-bottom: 1rem; }
 .menu-links li { margin: 0; }
 .menu-links a { display: flex; gap: 14px; align-items: center; min-height: 52px; padding: 10px 12px; border-radius: 14px; text-decoration: none; color: var(--ink); font-weight: 700; }
 @media (hover: hover) { .menu-links a:hover, .menu-links a[aria-current="page"] { background: var(--brand-soft); text-decoration: none; } }

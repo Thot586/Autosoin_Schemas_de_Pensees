@@ -203,7 +203,33 @@
 .chapters { list-style: none; padding: 0; margin: 0; }
 .chapter { margin: 0; }
 .chapter-h { display: flex; gap: 14px; align-items: center; margin: 0; }
-.chapter-n { flex: 0 0 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--ink); color: var(--bg); font-size: var(--t-chrome); }
+.chapter-n { flex: 0 0 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--ink); color: var(--bg); font-size: var(--t-chrome); font-weight: 800; }
+
+/* Carte des 6 étapes : un rond par étape, le trait se remplit avec les leçons faites, « vous êtes ici » dessous */
+.steps-map { container-type: inline-size; margin: 0 0 6px; }
+.steps-map ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); }
+.steps-map .step { position: relative; margin: 0; display: flex; justify-content: center; }
+.steps-map .step:not(:last-child)::before, .steps-map .step:not(:last-child)::after { content: ""; position: absolute; top: 20px; left: calc(50% + 24px); width: calc(100% - 48px); height: 4px; border-radius: 2px; background: var(--edge); }
+.steps-map .step:not(:last-child)::after { background: var(--ok); transform: scaleX(var(--fill, 0)); transform-origin: left; transition: transform .3s var(--ease); }
+.step-b { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.step-n { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); border: 2px solid var(--edge-strong); color: var(--ink-2); font-weight: 800; font-size: var(--t-chrome); }
+.step.is-done .step-n { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.step.is-here .step-n { background: var(--brand); border-color: var(--brand); color: var(--on-brand); outline: 5px solid color-mix(in oklab, var(--brand) 20%, transparent); animation: pop-in .3s var(--ease) .1s both; }
+.step-t { display: none; max-width: 9.5em; font-size: var(--t-chrome); font-weight: 700; line-height: 1.2; text-align: center; text-wrap: balance; }
+.step.is-here .step-t { color: var(--ink); }
+@container (min-width: 640px) { .step-t { display: block; } }
+/* petit téléphone : deux rangées de trois, chaque rond garde 44 px de zone de clic */
+@container (max-width: 300px) {
+  .steps-map ol { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 12px; }
+  .steps-map .step:nth-child(3)::before, .steps-map .step:nth-child(3)::after { display: none; }
+}
+.course-sum .steps-here { margin: 16px 0 14px; font-size: var(--t); color: var(--ink-2); }
+.steps-here b { color: var(--ink); }
+@media (hover: hover) { .step-b:hover .step-n { border-color: var(--brand); transform: translateY(-2px); } .step-b:hover .step-t { color: var(--ink); } }
+.step-n { transition: transform .15s var(--ease), border-color .15s; }
+.step-b:active .step-n { transform: scale(.92); }
+.step-b:focus-visible { outline: none; }
+.step-b:focus-visible .step-n { outline: 3px solid var(--brand); outline-offset: 3px; }
 .chapter-t { display: block; font-size: 1.3rem; margin: 0; }
 .chapter-h small { display: block; font-size: var(--t); font-weight: 600; color: var(--ink-3); margin-top: 2px; }
 .lessons { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }

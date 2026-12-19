@@ -1,0 +1,53 @@
+/* ───────── Matière : grain du papier, lavis d'aquarelle, trait de feutre ─────────
+   Le même vocabulaire que les illustrations au feutre du support, posé avec retenue.
+   Les couleurs passent par les jetons : en sombre, le grain disparaît et les lavis s'atténuent.
+   Contraste renforcé, couleurs forcées et impression retirent tout. Aucune ombre ici (relief.css). */
+
+:root { --grain: url("./matiere/grain.png"); --lavis-o: 1; }
+:root[data-theme="dark"] { --grain: none; --lavis-o: .5; }
+@media (prefers-color-scheme: dark) { :root[data-theme="auto"] { --grain: none; --lavis-o: .5; } }
+
+/* Grain du papier : le fond de la page et l'en-tête, qui doivent rester du même papier */
+body, .header { background-image: var(--grain); background-size: 140px 140px; }
+.course-sum, .chapter > details, .sos-card { background-image: var(--grain); background-size: 140px 140px; }
+
+/* Lavis derrière le titre, là où la couleur a un sens : les cinq besoins à l'accueil, la couleur du besoin sur la page d'un schéma */
+.sp-title, .home-hero { position: relative; isolation: isolate; }
+.sp-title::before, .home-hero::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: -.9rem; left: -1.3rem; width: min(13rem, 56vw); aspect-ratio: 3 / 2;
+  background: color-mix(in oklab, var(--accent) 24%, transparent);
+  -webkit-mask: url("./matiere/lavis.svg") center / contain no-repeat; mask: url("./matiere/lavis.svg") center / contain no-repeat;
+  opacity: var(--lavis-o); animation: lavis-in .3s var(--ease) both;
+}
+/* L'accueil : les cinq couleurs des besoins, fondues comme une aquarelle sous le dessin à l'encre */
+.home-hero::before {
+  top: -1.1rem; left: -1.4rem; width: clamp(9rem, 34vw, 15rem);
+  background: linear-gradient(110deg, color-mix(in oklab, var(--b1) 26%, transparent), color-mix(in oklab, var(--b2) 24%, transparent) 28%, color-mix(in oklab, var(--b3) 24%, transparent) 52%, color-mix(in oklab, var(--b4) 24%, transparent) 76%, color-mix(in oklab, var(--b5) 26%, transparent));
+}
+@keyframes lavis-in { from { opacity: 0; } to { opacity: var(--lavis-o); } }
+
+/* Trait de feutre sous le titre d'une page et sous les titres de section, tracé de gauche à droite à l'arrivée */
+.page-pad > h1::after, .h-sec::after {
+  content: ""; display: block; flex: 0 0 100%; height: .7rem; margin-top: -4px;
+  background: var(--accent);
+  -webkit-mask: url("./matiere/trait.svg") left center / 5rem 100% no-repeat; mask: url("./matiere/trait.svg") left center / 5rem 100% no-repeat;
+  transform-origin: left; animation: trace .3s var(--ease) .1s both;
+}
+.page-pad > h1::after { height: .9rem; margin-top: 2px; -webkit-mask-size: 7.5rem 100%; mask-size: 7.5rem 100%; }
+@keyframes trace { from { transform: scaleX(0); } to { transform: none; } }
+
+/* ───────── Petits mouvements du menu ───────── */
+.menu-links .icon { transition: transform .15s var(--ease); }
+@media (hover: hover) { .menu-links a:hover .icon { transform: translateX(3px); } }
+.menu-links a { transition: background-color .15s, transform .1s var(--ease-soft); -webkit-tap-highlight-color: transparent; }
+.menu-links a:active { transform: scale(.98); background: var(--surface-2); }
+
+@media (prefers-contrast: more), (forced-colors: active) {
+  body, .header, .course-sum, .chapter > details, .sos-card { background-image: none; }
+  .sp-title::before, .home-hero::before, .page-pad > h1::after, .h-sec::after { display: none; }
+}
+@media print {
+  body, .header, .course-sum, .chapter > details, .sos-card { background-image: none; }
+  .sp-title::before, .home-hero::before, .page-pad > h1::after, .h-sec::after { display: none; }
+}

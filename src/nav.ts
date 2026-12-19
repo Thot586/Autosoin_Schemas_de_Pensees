@@ -9,15 +9,33 @@ export const TABS: { to: string; label: string; short?: string; icon: IconName; 
   { to: "/outils", label: "Mes outils", short: "Outils", icon: "sliders", match: (p) => p === "/outils" || p.startsWith("/outils/") || p === "/mon-espace" },
 ];
 
-/** Le menu : ce qui sert moins souvent. */
-export const MENU: { to: string; label: string; icon: IconName }[] = [
-  { to: "/rappel", label: "Mon rappel du jour", icon: "star" },
-  { to: "/mon-espace", label: "Mon espace (mes notes, sauvegarde)", icon: "user" },
-  { to: "/outils/continuer?reprendre", label: "Reprendre depuis un autre appareil", icon: "replay" },
-  { to: "/faire-le-point", label: "Faire le point avec un professionnel", icon: "chat" },
-  { to: "/therapie", label: "La thérapie des schémas", icon: "book" },
-  { to: "/soutien", label: "Où trouver un soutien", icon: "users" },
-  { to: "/glossaire", label: "Les mots du support", icon: "book" },
-  { to: "/references", label: "Les références (sources)", icon: "book" },
-  { to: "/a-propos", label: "À propos, limites et données", icon: "info" },
+/** Le menu : ce qui sert moins souvent, rangé en trois groupes, puis « À propos » seul. */
+export type MenuLink = { to: string; label: string; icon: IconName };
+export const MENU_GROUPS: { title: string; links: MenuLink[] }[] = [
+  {
+    title: "Mes affaires",
+    links: [
+      { to: "/rappel", label: "Mon rappel du jour", icon: "star" },
+      { to: "/mon-espace", label: "Mon espace (mes notes, sauvegarde)", icon: "user" },
+      { to: "/outils/continuer?reprendre", label: "Reprendre depuis un autre appareil", icon: "replay" },
+    ],
+  },
+  {
+    title: "Comprendre",
+    links: [
+      { to: "/therapie", label: "La thérapie des schémas", icon: "book" },
+      { to: "/glossaire", label: "Les mots du support", icon: "text" },
+      { to: "/references", label: "Les références (sources)", icon: "external" },
+    ],
+  },
+  {
+    title: "Être accompagné",
+    links: [
+      { to: "/faire-le-point", label: "Faire le point avec un professionnel", icon: "chat" },
+      { to: "/soutien", label: "Où trouver un soutien", icon: "users" },
+    ],
+  },
 ];
+export const MENU_END: MenuLink = { to: "/a-propos", label: "À propos, limites et données", icon: "info" };
+/** Tous les liens du menu, dans l'ordre. */
+export const MENU: MenuLink[] = [...MENU_GROUPS.flatMap((g) => g.links), MENU_END];

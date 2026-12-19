@@ -141,3 +141,6 @@
 .cite-dot { color: var(--niv); font-size: 1em; margin-right: .2em; text-decoration: none; display: inline; }
 
 .btn > .icon { flex-shrink: 0; }
+
+/* Chiffres des pastilles : posés au centre optique, tous de même largeur */
+:is(.badge-n, .chapter-n, .part-n, .lc-step-n, .quiz-mark, .w-bases-n, .mini-n, .ep-n, .step-n, .breath-count) { line-height: 1; font-variant-numeric: lining-nums tabular-nums; }

@@ -26,8 +26,8 @@ html[data-entete="cachee"] .header { transform: translateY(calc(-100% - 2px)); }
 
 /* ───────── Barre du bas (téléphone et tablette) ───────── */
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; justify-content: space-around; background: var(--surface); border-top: 1px solid var(--edge); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -2px 12px rgb(0 0 0 / .04); }
-.tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 2px; border-radius: 14px; text-decoration: none; color: var(--ink-3); font-size: min(1rem, max(15px, 4.4vw)); font-weight: 700; min-width: 0; max-width: 140px; }
-/* le nom grandit avec « A+ » tant qu'il tient dans l'onglet, et ne descend jamais sous 15 px */
+.tab-item { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 2px; border-radius: 14px; text-decoration: none; color: var(--ink-3); font-size: min(1rem, max(16px, 4.4vw)); font-weight: 700; min-width: 0; max-width: 140px; }
+/* le nom grandit avec « A+ » tant qu'il tient dans l'onglet, et ne descend jamais sous 16 px */
 @media (hover: hover) { .tab-item:hover { text-decoration: none; color: var(--ink); } }
 .tab-ic { display: grid; place-items: center; width: 56px; height: 32px; border-radius: 999px; transition: background .25s var(--ease), color .25s; }
 .tab-item.is-on { color: var(--brand-ink); }

@@ -345,8 +345,7 @@
 
 /* Lecteur d'animation, dans une carte : plus sobre, texte plus grand */
 .lcard .player { box-shadow: none; border-radius: 18px; margin-top: .4rem; max-width: none; }
-.lcard .player-caption { font-size: var(--t-chrome); min-height: 5.4em; }
-.player-caption { font-size: var(--t-chrome); }
+.lcard .player-caption { min-height: 5.4em; }
 
 @media print {
   .lesson-nav, .lesson-top, .lcard-tools { display: none !important; }

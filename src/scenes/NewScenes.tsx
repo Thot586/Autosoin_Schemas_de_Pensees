@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { Player } from "../components/Player";
+import { Cols, Hors, Player, useEtroit } from "../components/Player";
 import { Figure, type Pose } from "../components/Figure";
 import { Chair, LEG, Person, seatHip, type BodyName } from "../components/Person";
 import { deepFr } from "../lib/typo";
@@ -37,12 +37,13 @@ const canopyTop = (x: number) => C_CY - C_RY * Math.sqrt(Math.max(0, 1 - ((x - C
 const RAIN_Y = 90;
 
 function Parapluie({ step }: { step: number }) {
+  const w = useEtroit();
   const adult = step >= 4;
   const { s, ox, oy } = paPerson(adult);
   const rain = step >= 1 && step <= 3;
   const open = step >= 2;
   const lowered = step === 5;
-  return (
+  const dessin = (
     <svg viewBox="0 0 360 300" className="sv pa-scene" data-step={step}>
       {/* lumière du soleil : arrêtée par le parapluie, puis jusqu'à l'adulte */}
       <path d="M300 60 L176 106 L216 146 Z" className="pa-light" style={{ opacity: step === 4 ? 1 : 0 }} />
@@ -94,8 +95,15 @@ function Parapluie({ step }: { step: number }) {
         <Figure pose={step === 1 ? "bow" : "calm"} />
       </g>
 
-      {step === 3 && <g className="sv-pop"><text x="66" y="150" textAnchor="middle" className="sv-label">Une adaptation</text></g>}
+      {!w && step === 3 && <g className="sv-pop"><text x="66" y="150" textAnchor="middle" className="sv-label">Une adaptation</text></g>}
     </svg>
+  );
+  if (!w) return dessin;
+  return (
+    <div className="scn">
+      {dessin}
+      <Hors step={step} n={PARAPLUIE_CAPS.length}>{(s) => s === 3 && <p className="sv-mot sv-accent">Une adaptation</p>}</Hors>
+    </div>
   );
 }
 
@@ -143,14 +151,16 @@ function Speed({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
 }
 
 function Reactions({ step }: { step: number }) {
+  const w = useEtroit();
   const main = step <= 3 ? RE_MAIN[step] : RE_MAIN[0];
   const trio = step >= 4;
   const chosen = step === 5;
   const vs = step === 4 ? 1.3 : chosen ? 0.85 : 1;
   const tx = chosen ? [50, 120, 190] : [64, 180, 296];
   const ts = chosen ? 0.7 : 0.85;
-  return (
-    <svg viewBox="0 0 360 300" className="sv re-scene" data-step={step}>
+  const dessin = (
+    <svg viewBox={w ? "0 128 360 142" : "0 0 360 300"} className="sv re-scene" data-step={step}>
+      {!w && <>
       <text x="180" y="22" textAnchor="middle" className="sv-label">la petite voix</text>
       <g className={`re-voice ${step === 4 ? "is-loud" : ""}`} style={{ transform: `scale(${vs})` }}>
         <rect x="86" y="54" width="188" height="40" rx="20" />
@@ -158,13 +168,14 @@ function Reactions({ step }: { step: number }) {
         <rect x="170.5" y="88" width="19" height="7.5" className="re-voice-mask" />
         <text x="180" y="79" textAnchor="middle" className="re-voice-t">{RE_VOICE}</text>
       </g>
+      </>}
 
       <line x1="12" y1={RE_G} x2="348" y2={RE_G} className="sv-ground" />
 
       <g className="re-main" style={{ opacity: trio ? 0 : 1 }}>
         {step === 2 && <Speed x={main.cx - 26} y={RE_G - 58} />}
         <Figure {...reAt(main.cx, main.s)} pose={main.pose} walking={step === 2} className={main.pose === "puff" ? "re-puff" : ""} />
-        {main.label && <ReLabel key={step} x={main.cx} word={main.word} label={main.label} />}
+        {!w && main.label && <ReLabel key={step} x={main.cx} word={main.word} label={main.label} />}
       </g>
 
       <g className="re-trio" style={{ opacity: trio ? 1 : 0 }}>
@@ -174,18 +185,34 @@ function Reactions({ step }: { step: number }) {
               {f.walk && <g className="re-move" style={{ transform: `translateX(${tx[i]}px)` }}><Speed x={-24 * ts} y={RE_G - 52 * ts} s={ts} /></g>}
               <Figure {...reAt(tx[i], ts)} pose={f.pose} walking={!!f.walk && trio} className={f.pose === "puff" ? "re-puff" : ""} />
             </g>
-            <g className="re-move" style={{ transform: `translateX(${tx[i]}px)` }}>
+            {!w && <g className="re-move" style={{ transform: `translateX(${tx[i]}px)` }}>
               <ReLabel x={0} word={f.word} label={f.label} />
-            </g>
+            </g>}
           </g>
         ))}
       </g>
 
       <g className="re-adult" style={{ opacity: chosen ? 1 : 0, transform: chosen ? "none" : "translateX(16px)" }}>
         <Figure {...reAt(292, 1.25)} pose="calm" color="var(--brand)" />
-        <text x="292" y="281" textAnchor="middle" className="re-adult-t">l’adulte sain</text>
+        {!w && <text x="292" y="281" textAnchor="middle" className="re-adult-t">l’adulte sain</text>}
       </g>
     </svg>
+  );
+  if (!w) return dessin;
+  const mots = (l: { word: string; label: string }[]) => l.map((f) => <p key={f.word} className="sv-duo"><b>{f.word}</b> <i>{f.label}</i></p>);
+  return (
+    <div className="scn">
+      <div className="sv-voix">
+        <p className="sv-mot sv-accent">la petite voix</p>
+        <p className="sv-bulle sv-voix-b" style={{ transform: `scale(${step === 4 ? 1.08 : chosen ? 0.92 : 1})` }}>{RE_VOICE}</p>
+      </div>
+      {dessin}
+      <Hors step={step} n={REACTIONS_CAPS.length}>{(s) => (<>
+        {s >= 1 && s <= 3 && mots([RE_MAIN[s]])}
+        {s >= 4 && mots(RE_TRIO)}
+        {s === 5 && <p className="sv-mot sv-marque">l’adulte sain</p>}
+      </>)}</Hors>
+    </div>
   );
 }
 
@@ -221,13 +248,15 @@ const TH_POS: [number, number][] = [[40, 100], ...MILES.map((m): [number, number
 const TH_FS = 0.95;
 
 function Therapie({ step }: { step: number }) {
+  const w = useEtroit();
+  const cy = w ? 130 : TH_CY;   // sans leurs mots, les pastilles descendent près du chemin
   const [tx, px] = TH_POS[step];
   const end = step === 5;
   const ps = end ? 1.25 : TH_FS;
   const prog = Math.min(1, Math.max(0, (px - TH_X0) / (TH_X1 - TH_X0)));
   const fig = (cx: number, s: number) => ({ x: cx - 20 * s, y: thY(cx) - 74 * s, scale: s });
-  return (
-    <svg viewBox="0 0 360 290" className={`sv th-scene th-walk-${step % 2}`} data-step={step}>
+  const dessin = (
+    <svg viewBox={w ? "0 100 360 166" : "0 0 360 290"} className={`sv th-scene th-walk-${step % 2}`} data-step={step}>
       <path d={TH_PATH} className="th-road" />
       <path d={TH_PATH} className="th-road-done" pathLength={1} style={{ strokeDashoffset: 1 - prog }} />
       {MILES.map((m, i) => {
@@ -235,26 +264,43 @@ function Therapie({ step }: { step: number }) {
         const lit = step >= i + 1;
         return (
           <g key={i} className={`th-mile ${lit ? "is-lit" : ""} ${cur ? "is-cur" : ""} ${end ? "is-all" : ""}`}>
-            <line x1={m.x} y1={TH_CY + TH_R + 2 + m.label.length * 15 + 6} x2={m.x} y2={thY(m.x) - 8} className="th-stem" />
+            <line x1={m.x} y1={cy + TH_R + 2 + (w ? 0 : m.label.length * 15 + 6)} x2={m.x} y2={thY(m.x) - 8} className="th-stem" />
             <circle cx={m.x} cy={thY(m.x)} r="5" className="th-dot" />
-            <g className="th-badge" style={{ transformOrigin: `${m.x}px ${TH_CY}px` }}>
-              <circle cx={m.x} cy={TH_CY} r={TH_R} className="th-ring" />
-              <g transform={`translate(${m.x} ${TH_CY})`} className="th-icon">{m.icon}</g>
+            <g className="th-badge" style={{ transformOrigin: `${m.x}px ${cy}px` }}>
+              <circle cx={m.x} cy={cy} r={TH_R} className="th-ring" />
+              <g transform={`translate(${m.x} ${cy})`} className="th-icon">{m.icon}</g>
             </g>
-            <text x={m.x} y={TH_CY + TH_R + 20} textAnchor="middle" className="th-label">
+            {!w && <text x={m.x} y={TH_CY + TH_R + 20} textAnchor="middle" className="th-label">
               {m.label.map((l, k) => <tspan key={k} x={m.x} dy={k === 0 ? 0 : 15}>{l}</tspan>)}
-            </text>
+            </text>}
           </g>
         );
       })}
       <Figure {...fig(tx, TH_FS)} pose="calm" color="var(--brand)" className="th-fig" />
       <Figure {...fig(px, ps)} pose="calm" className="th-fig" />
-      {step === 0 && <g className="sv-pop">
+      {!w && step === 0 && <g className="sv-pop">
         <text x={tx} y="282" textAnchor="middle" className="th-who">thérapeute</text>
         <text x={px} y="282" textAnchor="middle" className="th-who">moi</text>
       </g>}
-      {end && <g className="sv-pop"><text x="354" y="282" textAnchor="end" className="sv-label">l’adulte sain</text></g>}
+      {!w && end && <g className="sv-pop"><text x="354" y="282" textAnchor="end" className="sv-label">l’adulte sain</text></g>}
     </svg>
+  );
+  if (!w) return dessin;
+  return (
+    <div className="scn">
+      {dessin}
+      <Hors step={step} n={THERAPIE_CAPS.length}>{(s) => (<>
+        {s === 0 && <div className="sv-rang sv-debut"><p className="sv-mot">thérapeute</p><p className="sv-mot">moi</p></div>}
+        {s === 5 && <p className="sv-mot sv-accent sv-fin">l’adulte sain</p>}
+        <ul className="sv-etapes">
+          {MILES.map((m, i) => (
+            <li key={i} className={`${s >= i + 1 ? "is-on" : ""} ${s === i + 1 || s === 5 ? "is-cur" : ""}`}>
+              <svg viewBox="-19 -15 38 30" aria-hidden="true">{m.icon}</svg><span>{m.label.join(" ")}</span>
+            </li>
+          ))}
+        </ul>
+      </>)}</Hors>
+    </div>
   );
 }
 
@@ -287,12 +333,13 @@ const imAdult = (step: number): { hx: number; body: BodyName } =>
 const IM_TXT = deepFr({ ther: "thérapeute", eyes: "les yeux fermés", end: "avec un thérapeute formé" });
 
 function Imagerie({ step }: { step: number }) {
+  const w = useEtroit();
   const film = step <= 3;
   const warm = step >= 3;
   const ad = imAdult(step);
   const adY = IM_FG - (ad.body === "kneel" ? LEG : 2 * LEG) * IM_AS;
-  return (
-    <svg viewBox="0 0 360 310" className={`sv im-scene ${step === 2 ? "im-walking" : ""}`} data-step={step}>
+  const dessin = (
+    <svg viewBox={w ? "0 8 360 284" : "0 0 360 310"} className={`sv im-scene ${step === 2 ? "im-walking" : ""}`} data-step={step}>
       {/* le souvenir, comme un film : agrandi de 30 % (depuis le haut, au centre) pour rester lisible sur téléphone */}
       <g className="im-film" style={{ opacity: film ? 1 : 0, transform: `scale(${IM_ZOOM})`, transformOrigin: "180px 12px" }}>
         <rect x="56" y="12" width="248" height="142" rx="18" className={`im-screen ${warm ? "is-warm" : ""}`} />
@@ -329,6 +376,7 @@ function Imagerie({ step }: { step: number }) {
         <path d={bubblePath(190, 150, 64, 34, 232, 244, 204)} className="im-say" />
         <circle cx="208" cy="167" r="2.8" className="im-say-dot" /><circle cx="222" cy="167" r="2.8" className="im-say-dot" /><circle cx="236" cy="167" r="2.8" className="im-say-dot" />
       </g>}
+      {!w && <>
       {step === 5 && <g className="sv-pop">
         <rect x="88" y="128" width="184" height="32" rx="16" className="im-pill" />
         <text x="180" y="149" textAnchor="middle" className="im-pill-t">{IM_TXT.end}</text>
@@ -336,7 +384,21 @@ function Imagerie({ step }: { step: number }) {
 
       <text x={IM_THER.hx + 6} y="303" textAnchor="middle" className="sv-label im-who" style={{ opacity: step <= 1 ? 1 : 0 }}>{IM_TXT.ther}</text>
       <text x={IM_ME.hx - 6} y="303" textAnchor="middle" className="sv-label im-who" style={{ opacity: step <= 3 ? 1 : 0 }}>{IM_TXT.eyes}</text>
+      </>}
     </svg>
+  );
+  if (!w) return dessin;
+  return (
+    <div className="scn">
+      {dessin}
+      <Hors step={step} n={IMAGERIE_CAPS.length}>{(s) => (<>
+        {s <= 3 && <Cols>
+          <p className="sv-mot sv-accent" style={{ visibility: s <= 1 ? undefined : "hidden" }}>{IM_TXT.ther}</p>
+          <p className="sv-mot sv-accent">{IM_TXT.eyes}</p>
+        </Cols>}
+        {s === 5 && <p className="sv-pastille">{IM_TXT.end}</p>}
+      </>)}</Hors>
+    </div>
   );
 }
 
@@ -375,17 +437,20 @@ const CH_BUBBLES: { x: number; y: number; w: number; h: number; bx: number; tx: 
 ];
 
 function Chaises({ step }: { step: number }) {
+  const w = useEtroit();
   const b = step >= 1 && step <= 4 ? CH_BUBBLES[step - 1] : null;
-  return (
-    <svg viewBox="0 0 360 300" className="sv ch-scene" data-step={step}>
+  const dessin = (
+    <svg viewBox={w ? "0 118 360 142" : "0 0 360 300"} className="sv ch-scene" data-step={step}>
       <line x1="12" y1={CH_G} x2="348" y2={CH_G} className="sv-ground" />
       <Chair x={CH_X1} g={CH_G} s={CH_S} dir={1} className="ch-chair-voice" />
       <Chair x={CH_X2} g={CH_G} s={CH_S} dir={-1} />
       {/* le trajet : d'une chaise à l'autre (étape 2), puis de la chaise au centre, debout (étape 3) */}
       {step === 2 && <g key="m2" className="ch-move sv-pop"><path d={`M${CH_X1 + 30} 202 Q180 156 ${CH_X2 - 50} 202`} /><path d={`M${CH_X2 - 60} 193 l10 9 -13 3`} className="ch-move-head" /></g>}
       {step === 3 && <g key="m3" className="ch-move sv-pop"><path d={`M${CH_X2 - 30} 196 Q252 164 206 190`} /><path d={`M213 180 l-7 10 13 2`} className="ch-move-head" /></g>}
+      {!w && <>
       <text x={CH_X1 + 16} y="280" textAnchor="middle" className="ch-lab ch-lab1">{CH_TXT.chair1}</text>
       <text x={CH_X2 - 16} y="280" textAnchor="middle" className="ch-lab">{CH_TXT.chair2}</text>
+      </>}
 
       {/* une seule personne : elle change de place (fondu), puis se lève */}
       <Person {...seatHip(CH_X1, CH_G, CH_S, 1)} body="sit" className="ch-who" style={{ opacity: step === 1 ? 1 : 0 }} />
@@ -393,17 +458,31 @@ function Chaises({ step }: { step: number }) {
       <Person hx={180} hy={CH_G - 2 * LEG * CH_AS} s={CH_AS} body={step === 3 ? "firm" : step === 4 ? "kind" : "stand"} flip={step === 3}
         color="var(--brand)" className="ch-who" style={{ opacity: step >= 3 ? 1 : 0 }} />
 
-      {b && <g key={step} className={`ch-say ${b.cls} sv-pop`}>
+      {!w && b && <g key={step} className={`ch-say ${b.cls} sv-pop`}>
         <path d={bubblePath(b.x, b.y, b.w, b.h, b.bx, b.tx, b.ty)} className="ch-say-b" />
         <text x={b.x + b.w / 2} y={b.y + (b.lines.length > 1 ? 26 : 28)} textAnchor="middle" className="ch-say-t">
           {b.lines.map((l, k) => <tspan key={k} x={b.x + b.w / 2} dy={k === 0 ? 0 : 21}>{l}</tspan>)}
         </text>
       </g>}
-      {step === 5 && <g className="sv-pop">
+      {!w && step === 5 && <g className="sv-pop">
         <rect x="70" y="74" width="220" height="32" rx="16" className="ch-pill" />
         <text x="180" y="95" textAnchor="middle" className="ch-pill-t">{CH_TXT.end}</text>
       </g>}
     </svg>
+  );
+  if (!w) return dessin;
+  return (
+    <div className="scn">
+      <Hors step={step} n={CHAISES_CAPS.length} className="sv-haut">{(s) => (<>
+        {s >= 1 && s <= 4 && <p className={`sv-bulle ${CH_BUBBLES[s - 1].cls}`}>{CH_BUBBLES[s - 1].lines.map((l) => <span key={l}>{l} </span>)}</p>}
+        {s === 5 && <p className="sv-pastille">{CH_TXT.end}</p>}
+      </>)}</Hors>
+      {dessin}
+      <Cols>
+        <p className="sv-mot sv-voix-t">{CH_TXT.chair1}</p>
+        <p className="sv-mot">{CH_TXT.chair2}</p>
+      </Cols>
+    </div>
   );
 }
 

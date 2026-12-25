@@ -32,4 +32,19 @@
 
   /* impression ciblée : tout sauf l'élément visé, ses ancêtres et ses descendants */
   html[data-print] body :not([data-print-target]):not(:has([data-print-target])):not([data-print-target] *) { display: none !important; }
+
+  /* sur papier, les tailles d'avant restent (l'écran les a relevées pour le téléphone) */
+  .lead { font-size: clamp(1.1rem, 1rem + .5vw, 1.3rem); }
+  .gl-list dt { font-size: 1.15rem; }
+  .lcard .player-caption, .player-caption { font-size: var(--t-chrome); }
+  .player-transcript { font-size: .94rem; }
+  .breath-opts-t { font-size: .95rem; }
+  .lw { font-size: .92rem; }
+  .lw small { font-size: .7rem; }
+  .scene-quote .quote { font-size: 1rem; }
+  .jblock h4 { font-size: .8rem; }
+  .jchips li { font-size: .86rem; }
+  .jbar, .jlegend { font-size: .875rem; }
+  .sv-cap { font-size: 10px; }
+  .sv-tiny { font-size: 10.5px; }
 }

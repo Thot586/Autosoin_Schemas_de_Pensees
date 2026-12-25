@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Player } from "../components/Player";
+import { Cols, Player, useEtroit } from "../components/Player";
 import { deepFr } from "../lib/typo";
 
 /* ═════════ Continuer sur un autre appareil : une copie qui passe de l'un à l'autre ═════════
@@ -30,10 +30,11 @@ function Screen({ x, y, w, lit }: { x: number; y: number; w: number; lit: boolea
 }
 
 function Continuer({ step }: { step: number }) {
+  const w = useEtroit();
   const f = FILE_AT[step];
   const there = step === 2;
-  return (
-    <svg viewBox="0 0 360 230" className="sv dv-scene" data-step={step}>
+  const dessin = (
+    <svg viewBox={w ? "0 0 360 208" : "0 0 360 230"} className="sv dv-scene" data-step={step}>
       {/* le trajet de la copie */}
       <path d="M86 84 Q170 -6 262 84" className="dv-path" style={{ opacity: step >= 1 ? 1 : 0 }} />
       {/* le téléphone */}
@@ -53,9 +54,18 @@ function Continuer({ step }: { step: number }) {
         <path d="M22 0 V10 H32" className="dv-file-f" />
         <path d="M7 20 H25 M7 27 H25 M7 34 H18" className="dv-file-l" />
       </g>
+      {!w && <>
       <text x={PH.x + PH.w / 2} y="218" textAnchor="middle" className="sv-cap">CET APPAREIL</text>
       <text x={LP.x + LP.w / 2} y="218" textAnchor="middle" className="sv-cap">L’AUTRE APPAREIL</text>
+      </>}
     </svg>
+  );
+  if (!w) return dessin;
+  return (
+    <div className="scn">
+      {dessin}
+      <Cols><p className="sv-capt">CET APPAREIL</p><p className="sv-capt">L’AUTRE APPAREIL</p></Cols>
+    </div>
   );
 }
 

@@ -44,7 +44,7 @@ hr { border: 0; border-top: 1px solid var(--edge); margin: 2rem 0; }
 .stack > * + * { margin-top: var(--gap, 1rem); }
 .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .eyebrow { font-size: var(--t); font-weight: 700; color: var(--accent-ink, var(--brand-ink)); margin: 0 0 .5rem; }
-.lead { font-size: clamp(1.1rem, 1rem + .5vw, 1.3rem); color: var(--ink-2); line-height: 1.55; max-width: var(--measure); }
+.lead { font-size: clamp(var(--t), 1rem + .5vw, 1.3rem); color: var(--ink-2); line-height: 1.55; max-width: var(--measure); }
 .quote { font-weight: 700; }
 
 /* Apparition au défilement */

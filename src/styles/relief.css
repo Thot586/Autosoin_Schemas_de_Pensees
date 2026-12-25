@@ -67,7 +67,8 @@
 /* ── Lecture d'une leçon : la carte arrive du côté où l'on va, la barre se remplit ── */
 .lcard { box-shadow: var(--lip), var(--sh-2); animation: card-fwd .3s var(--ease) both; }
 .lcard[data-dir="back"] { animation-name: card-back; }
-@keyframes card-fwd { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+/* la carte part de la marge, jamais au-delà : sinon la page défile de côté pendant l'entrée */
+@keyframes card-fwd { from { opacity: 0; transform: translateX(min(28px, var(--gutter))); } to { opacity: 1; transform: none; } }
 @keyframes card-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
 .lesson-progress i { position: relative; overflow: hidden; background: var(--edge); }
 .lesson-progress i.is-done { background: var(--edge); }

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Player } from "../components/Player";
+import { Cols, Hors, Player, unites, useEtroit } from "../components/Player";
 import { HOLD_HIP, LEG, Person, type BodyName } from "../components/Person";
 import { CONTENT } from "../data/content";
 import { deepFr } from "../lib/typo";
@@ -38,11 +38,13 @@ const ARCS = [arc(-55, -20), arc(20, 55), arc(125, 160), arc(200, 235)];
 const CY_DOT = [322.5, 322.5, 397.5, 502.5, 577.5, 682.5, 682.5];
 
 function Cycle({ step }: { step: number }) {
+  const w = useEtroit();
+  const fs = w ? unites(360, w, 17) : 0;
   const active = step >= 1 && step <= 4 ? step - 1 : -1;
   const lap = step >= 5 ? 2 : 1;
   const interrupt = step === 6;
   const ex = step >= 1 && step <= 4 ? C3.exempleEtapes[step - 1] : "";
-  return (
+  const dessin = (
     <svg viewBox="0 0 360 336" className="sv sv-cycle" data-step={step}>
       {ARCS.map((g, i) => {
         const on = (step > i && step <= 5) || step >= 5;
@@ -60,24 +62,46 @@ function Cycle({ step }: { step: number }) {
         return (
           <g key={i} className={`cy-node ${active === i ? "is-active" : ""} ${act ? "is-act" : ""} ${interrupt && i === 3 ? "is-dim" : ""}`} style={{ transform: `translate(${n.x - NW / 2}px, ${n.y - NH / 2}px)` }}>
             <rect width={NW} height={NH} rx="16" className={lit ? "lit" : ""} />
-            <circle cx="3" cy="3" r="10.5" className="cy-badge" /><text x="3" y="7.2" textAnchor="middle" className="cy-badge-t">{i + 1}</text>
-            <text className="cy-t" x={NW / 2} y={lines[1] ? 26 : 33} textAnchor="middle" key={act ? "a" : "t"}>
-              <tspan x={NW / 2}>{lines[0]}</tspan>{lines[1] && <tspan x={NW / 2} dy="15">{lines[1]}</tspan>}
-            </text>
+            {w ? <text x={NW / 2} y={NH / 2 + fs * 0.35} textAnchor="middle" className="cy-t" style={{ fontSize: fs }}>{i + 1}</text> : <>
+              <circle cx="3" cy="3" r="10.5" className="cy-badge" /><text x="3" y="7.2" textAnchor="middle" className="cy-badge-t">{i + 1}</text>
+              <text className="cy-t" x={NW / 2} y={lines[1] ? 26 : 33} textAnchor="middle" key={act ? "a" : "t"}>
+                <tspan x={NW / 2}>{lines[0]}</tspan>{lines[1] && <tspan x={NW / 2} dy="15">{lines[1]}</tspan>}
+              </text>
+            </>}
           </g>
         );
       })}
       <g className="cy-center">
-        {step === 0 && <text x="180" y="166" textAnchor="middle" className="sv-italic"><tspan x="180">Quatre étapes,</tspan><tspan x="180" dy="18">un cercle.</tspan></text>}
-        {ex && <foreignObject x="118" y="124" width="124" height="88"><div className="cy-ex" key={step}>{ex}</div></foreignObject>}
+        {!w && step === 0 && <text x="180" y="166" textAnchor="middle" className="sv-italic"><tspan x="180">Quatre étapes,</tspan><tspan x="180" dy="18">un cercle.</tspan></text>}
+        {!w && ex && <foreignObject x="118" y="124" width="124" height="88"><div className="cy-ex" key={step}>{ex}</div></foreignObject>}
         {step === 5 && (
-          <g className="sv-pop"><text x="180" y="150" textAnchor="middle" className="sv-cap">TOUR {lap}</text>
+          <g className="sv-pop">{!w && <text x="180" y="150" textAnchor="middle" className="sv-cap">TOUR {lap}</text>}
             <rect x="132" y="160" width="96" height="10" rx="5" className="sv-track" /><rect x="132" y="160" width="96" height="10" rx="5" className="sv-fill cy-force" style={{ transform: "scaleX(.9)", transformOrigin: "132px 165px" }} />
-            <text x="180" y="192" textAnchor="middle" className="sv-tiny">le schéma se renforce</text></g>
+            {!w && <text x="180" y="192" textAnchor="middle" className="sv-tiny">le schéma se renforce</text>}</g>
         )}
-        {interrupt && <g className="sv-pop"><text x="180" y="160" textAnchor="middle" className="sv-label"><tspan x="180">On peut</tspan><tspan x="180" dy="17">interrompre</tspan><tspan x="180" dy="17">le cercle</tspan></text></g>}
+        {!w && interrupt && <g className="sv-pop"><text x="180" y="160" textAnchor="middle" className="sv-label"><tspan x="180">On peut</tspan><tspan x="180" dy="17">interrompre</tspan><tspan x="180" dy="17">le cercle</tspan></text></g>}
       </g>
     </svg>
+  );
+  if (!w) return dessin;
+  // téléphone : la phrase de l'étape et les quatre mots du cercle sont écrits sous le dessin
+  return (
+    <div className="scn">
+      {dessin}
+      <Hors step={step} n={CYCLE_CAPS.length}>{(s) => (<>
+        {s === 0 && <p className="sv-mot sv-it">Quatre étapes, un cercle.</p>}
+        {s >= 1 && s <= 4 && <p className="sv-mot sv-it">{C3.exempleEtapes[s - 1]}</p>}
+        {s === 5 && <><p className="sv-capt">TOUR 2</p><p className="sv-mot">le schéma se renforce</p></>}
+        {s === 6 && <p className="sv-mot sv-accent">On peut interrompre le cercle</p>}
+        <ol className="sv-leg">
+          {NODES.map((n, i) => {
+            const act = s === 6 && i < 3;
+            const on = s === i + 1 || s === 5 || act;
+            return <li key={i} className={`${on ? "is-on" : ""} ${act ? "is-act" : ""}`}><b>{i + 1}</b><span>{(act ? n.a : n.t).join(" ")}</span></li>;
+          })}
+        </ol>
+      </>)}</Hors>
+    </div>
   );
 }
 
@@ -122,7 +146,10 @@ const AD_CX = 84, AD_AX = 255;           // étapes 0 à 4 : l'enfant à gauche,
 const AD_HOLD_CX = 110, AD_HOLD_AX = 143; // étape 5 : main dans la main, en route vers la porte ouverte
 const AD_DOOR = { x: 288, w: 44, top: 162 };
 
+const AD_CARTE = { titre: "MA CARTE-MÉMO · MA PHRASE D’ADULTE SAIN", phrase: ["« Je peux y aller, et repartir", "quand je veux. »"] };
+
 function Adulte({ step }: { step: number }) {
+  const w = useEtroit();
   const adult = step >= 3;
   const turned = step === 2;
   const together = step === 5;
@@ -132,8 +159,8 @@ function Adulte({ step }: { step: number }) {
   const adultHy = AD_G - (together ? HOLD_HIP.adult : 2 * LEG) * AD_AS;
   const childDx = together ? AD_HOLD_CX - AD_CX : turned ? -10 : 0;
   const adultDx = together ? AD_HOLD_AX - AD_AX : adult ? 0 : 30;
-  return (
-    <svg viewBox="0 0 360 300" className="sv sv-adulte" data-step={step}>
+  const dessin = (
+    <svg viewBox={w ? "0 128 360 148" : "0 0 360 300"} className="sv sv-adulte" data-step={step}>
       <g className="ad-door" style={{ opacity: together ? 1 : 0 }}>
         <path d={`M${AD_DOOR.x} ${AD_DOOR.top + 10} L${AD_DOOR.x - 84} ${AD_G} H${AD_DOOR.x} Z`} className="ad-door-glow" />
         <rect x={AD_DOOR.x} y={AD_DOOR.top} width={AD_DOOR.w} height={AD_G - AD_DOOR.top} rx="3" className="ad-door-in" />
@@ -147,6 +174,7 @@ function Adulte({ step }: { step: number }) {
       <g className="ad-adult" style={{ opacity: adult ? 1 : 0.07, transform: `translateX(${adultDx}px)` }}>
         <Person hx={AD_AX} hy={adultHy} s={AD_AS} body={adultBody} color="var(--brand)" flip={!together} eyes="open" />
       </g>
+      {w ? step === 1 && <g transform="translate(0 92)"><g className="sv-pop"><rect x="226" y="44" width="104" height="64" rx="10" className="ad-env" /><path d="M226 50 L278 84 L330 50" className="ad-env-l" /></g></g> : <>
       {together ? <>
         <text x={AD_HOLD_CX} y="292" textAnchor="middle" className="sv-cap">L’ENFANT</text>
         <text x={AD_HOLD_AX + 4} y="292" className="sv-cap">L’ADULTE D’AUJOURD’HUI</text>
@@ -171,7 +199,26 @@ function Adulte({ step }: { step: number }) {
       </>}
       {step === 4 && <g className="sv-pop"><rect x="26" y="30" width="308" height="66" rx="18" className="ad-ask" /><text x="180" y="59" textAnchor="middle" className="sv-italic"><tspan x="180">Quel âge ai-je l’impression</tspan><tspan x="180" dy="19">d’avoir, là, maintenant ?</tspan></text></g>}
       {step === 5 && <g className="sv-pop"><rect x="22" y="22" width="316" height="82" rx="12" className="ad-card" /><text x="180" y="44" textAnchor="middle" className="sv-cap">MA CARTE-MÉMO · MA PHRASE D’ADULTE SAIN</text><text x="180" y="72" textAnchor="middle" className="ad-card-t"><tspan x="180">« Je peux y aller, et repartir</tspan><tspan x="180" dy="20">quand je veux. »</tspan></text></g>}
+      </>}
     </svg>
+  );
+  if (!w) return dessin;
+  return (
+    <div className="scn">
+      <Hors step={step} n={ADULTE_CAPS.length} className="sv-haut">{(s) => (<>
+        {s === 0 && <p className="sv-pastille">Faire partie d’un groupe</p>}
+        {s === 1 && <><p className="sv-mot">Invitation à un anniversaire</p><p className="sv-bulle">Je ne suis pas comme eux.</p></>}
+        {s === 2 && <><div className="sv-rang"><p className="sv-pastille">j’évite</p><p className="sv-pastille">je capitule</p><p className="sv-pastille">je surcompense</p></div><p className="sv-mot sv-accent">Le besoin reste sans réponse.</p></>}
+        {s === 3 && <><p className="sv-capt">BIENVEILLANCE</p><p className="sv-bulle">{deepFr("Je comprends que tu aies peur.")}</p><p className="sv-capt">FERMETÉ</p><p className="sv-bulle sv-pleine">Et je fais quand même le pas.</p></>}
+        {s === 4 && <p className="sv-bulle">{deepFr("Quel âge ai-je l’impression d’avoir, là, maintenant ?")}</p>}
+        {s === 5 && <div className="sv-carte"><p className="sv-capt">{AD_CARTE.titre}</p><p className="sv-mot sv-it">{deepFr(AD_CARTE.phrase.join(" "))}</p></div>}
+      </>)}</Hors>
+      {dessin}
+      <Cols inegal>
+        <p className="sv-capt">L’ENFANT</p>
+        <p className="sv-capt" style={{ visibility: adult ? "visible" : "hidden" }}>L’ADULTE D’AUJOURD’HUI</p>
+      </Cols>
+    </div>
   );
 }
 

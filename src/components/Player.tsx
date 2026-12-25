@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Children, createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./Icon";
 import { useInView } from "../lib/hooks";
 import { useReducedMotion } from "../lib/state";
@@ -6,6 +6,47 @@ import { useReducedMotion } from "../lib/state";
 export function readingMs(caption: ReactNode, min = 5000): number {
   const len = typeof caption === "string" ? caption.length : 90;
   return Math.max(min, 2600 + len * 68);
+}
+
+/* Scène étroite (téléphone) : le texte d'un dessin SVG rétrécit avec lui. Sous cette largeur, les scènes sortent
+   leurs mots du dessin, en HTML. La valeur est la largeur du dessin en px, 0 quand il est assez large. */
+const ETROIT = 560;
+const Etroit = createContext(0);
+export const useEtroit = () => useContext(Etroit);
+/** Taille, en unités du dessin, qui s'affiche à `px` quand un dessin large de `vb` unités en mesure `w` à l'écran. */
+export const unites = (vb: number, w: number, px = 16) => Math.ceil((px * vb * 10) / w) / 10;
+
+function useLargeurEtroite() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [w, setW] = useState(0);
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const mesure = () => {
+      const s = getComputedStyle(el);
+      const l = Math.round(el.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight));
+      setW(l > 0 && l < ETROIT ? l : 0);
+    };
+    mesure();
+    const ro = new ResizeObserver(mesure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return [ref, w] as const;
+}
+
+/** Mots sortis du dessin, un bloc par étape, tous superposés : la hauteur ne change pas d'une étape à l'autre. */
+export function Hors({ step, n, className = "", children }: { step: number; n: number; className?: string; children: (s: number) => ReactNode }) {
+  return (
+    <div className={`sv-hors ${className}`}>
+      {Array.from({ length: n }, (_, s) => <div key={s} className={s === step ? "is-on sv-pop" : ""}>{children(s)}</div>)}
+    </div>
+  );
+}
+
+/** Deux mots sous le dessin, à gauche et à droite ; ils passent l'un sous l'autre quand la place manque. */
+export function Cols({ inegal = false, children }: { inegal?: boolean; children: ReactNode }) {
+  return <div className={`sv-cols ${inegal ? "sv-inegal" : ""}`}>{Children.map(children, (c) => c && <div>{c}</div>)}</div>;
 }
 
 /** Lecteur d'animation « par étapes » : lecture automatique douce, pause, précédent/suivant, texte complet. */
@@ -18,6 +59,7 @@ export function Player({ label, captions, render, transcript, delays, className 
   const [playing, setPlaying] = useState(false);
   const [ref, seen] = useInView<HTMLDivElement>({ once: true, threshold: 0.5 });
   const started = useRef(false);
+  const [stage, etroit] = useLargeurEtroite();
   const n = captions.length;
 
   useEffect(() => {
@@ -43,7 +85,9 @@ export function Player({ label, captions, render, transcript, delays, className 
 
   return (
     <figure className={`player ${className}`} ref={ref} aria-label={label}>
-      <div className="stage" style={aspect ? { aspectRatio: aspect } : undefined} aria-hidden="true">{render(step, playing)}</div>
+      <div className="stage" ref={stage} style={aspect && !etroit ? { aspectRatio: aspect } : undefined} aria-hidden="true">
+        <Etroit.Provider value={etroit}>{render(step, playing)}</Etroit.Provider>
+      </div>
       <figcaption>
         <p className="player-caption" aria-live={playing ? "off" : "polite"} key={step}>{captions[step]}</p>
         <div className="player-controls">

@@ -115,7 +115,7 @@ export default function APropos() {
 
       <Section>
         <Callout tone="info" title="Version du site" icon="info">
-          <p className="small">{built ? `Mise à jour du ${built}. ` : ""}{META.statut}.</p>
+          <p className="small">{built ? `Mise à jour du ${built}. ` : ""}{META.statut && `${META.statut}.`}</p>
         </Callout>
       </Section>
     </Page>

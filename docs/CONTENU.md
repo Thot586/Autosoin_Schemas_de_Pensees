@@ -55,7 +55,7 @@ Demandés après des retours d’utilisateurs qui se perdaient.
 
 **Règle d’écriture** : l’application ne parle pas de notre travail (vérification des sources, relecture, diaporama d’origine, pages ajoutées). Ces informations restent dans cette documentation et dans `docs/verification/`. Seule exception, volontaire et temporaire : le bandeau « Version de travail » du pied de page (§ 7). Elle ne décrit pas non plus nos intentions de rédaction (« une phrase simple, puis le détail », « une idée par écran », « avec des mots simples », « leçons courtes ») et ne dit jamais au lecteur qu’une chose est simple ou facile : chacun la vivra à sa façon. On dit ce que la page contient, ou un fait (« de 2 à 5 minutes », « le pas le moins difficile », « souvent la première porte d’entrée »).
 
-**Décisions qui vous appartiennent** : voir § 7. Il s’agit des mentions légales, du logo du CRR, de la licence, de la diffusion des fiches PDF et Word, et du retrait du bandeau « Version de travail ».
+**Décisions qui vous appartiennent** : voir § 7. Il s’agit des mentions légales, du logo du CRR, de la licence et de la diffusion des fiches PDF et Word.
 
 Légende : **Nouveau** = écrit pour le web · **Adapté** = repris du diaporama puis découpé ou reformulé · **Repris** = identique au diaporama.
 
@@ -272,10 +272,10 @@ Les références sont passées par PubMed, Crossref et Europe PMC, avec DOI, tit
 7. **Lieu calme** : il peut rendre triste ou faire peur à certaines personnes. Seuls des arguments indirects l’appuient (peur de la compassion, anxiété déclenchée par la relaxation). Une alternative est proposée.
 8. **Écrire ce que je ressens** (diaporama, levier « Ressentir ») : l’effet de l’écriture expressive est petit, et la détresse augmente juste après avoir écrit (Frattaroli 2006, doi:10.1037/0033-2909.132.6.823 ; Smyth 1998, doi:10.1037/0022-006X.66.1.174). Une phrase de cadre a été ajoutée.
 9. **Chiffres de la méta-analyse Kip 2023** : le rectificatif de 2025 a été lu (voir § 5). Aucun chiffre n’est affiché, seulement la conclusion, que le rectificatif ne change pas.
-10. Le statut « Version de travail · en attente de relecture » s’affiche toujours. Pour le retirer, il faut vider le champ `statut` dans `src/data/meta.ts`.
+10. ~~Le statut « Version de travail · en attente de relecture ».~~ **Retiré** le 25 décembre 2026 : l’auteur est clinicien et ses textes n’ont pas besoin de cette mention.
 11. **3919** : une page du site arretonslesviolences.gouv.fr annonce encore des horaires restreints (9 h-22 h en semaine), une autre « 24 heures sur 24 et 7 jours sur 7 ». Le support suit la seconde, à jour. À signaler au site, peut-être.
 
-12. **Phrases ajoutées ou changées le 25 décembre 2026**, après une relecture avec sources, à relire par un clinicien :
+12. **Phrases ajoutées ou changées le 25 décembre 2026**, après une relecture avec sources :
     - Chaises : « Si elle parle de me faire du mal ou de mourir, j’arrête et j’appelle le 3114 ou le 15. »
     - Méfiance et assujettissement : en danger immédiat, 17 ou 112. Pas d’exercice avec une personne qui fait peur.
     - Vulnérabilité : pour une douleur ou un signe nouveau, voir un médecin, y retourner si le signe change, appeler le 15 si c’est brutal ou intense.
@@ -288,4 +288,3 @@ Les références sont passées par PubMed, Crossref et Europe PMC, avec DOI, tit
 - **Logo du CRR** (pied de page, À propos) : à confirmer avant la diffusion.
 - **Fiches à imprimer** : deux PDF et deux documents Word de `Other_data` sont publiés dans « Mes outils », rubrique « Versions à imprimer ». Le diaporama, lui, n’est pas publié. Oui ou non ?
 - **Licence** : `UNLICENSED` pour l’instant (`package.json`). Or le dépôt GitHub est déjà **public** : il faut donc choisir une licence, par exemple CC BY-NC-ND pour les textes et MIT pour le code.
-- **Statut « Version de travail »** : à retirer après relecture.

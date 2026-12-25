@@ -3,8 +3,8 @@ export const META = {
   nom: "Comprendre ses schémas",
   credit: "T.J. F. FENOHASINA · S. BASSO · A. LONG · J. PEYRACHE · N. FRANCK",
   creditLong: "Dr FENOHASINA T.J. Félicien ; Mme BASSO Sophie ; Mme LONG Aude ; Mme PEYRACHE Joanna ; Prof. FRANCK Nicolas",
-  // « Version de travail » : à retirer une fois le contenu relu et validé.
-  statut: "Version de travail · en attente de relecture",
+  // Mention de statut, affichée seulement si elle est remplie. Vidée le 25 décembre 2026, sur décision de l'auteur.
+  statut: "",
   // À renseigner avant une diffusion publique : ces lignes n'apparaissent que si elles sont remplies.
   editeur: "",     // ex. « Centre Ressource de Réhabilitation, Le Vinatier, Bron »
   directeur: "",   // directeur de la publication

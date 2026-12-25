@@ -4,7 +4,7 @@ Application web de psychoéducation et d’autosoin autour des **15 schémas de 
 
 **En ligne** : https://thot586.github.io/Autosoin_Schemas_de_Pensees/ (non indexé par les moteurs de recherche).
 
-> **Statut : version de travail.** Le contenu est en attente de relecture. Le bandeau « Version de travail · en attente de relecture » s’affiche partout. Ce qu’il faut relire et les faits vérifiés sont listés dans [`docs/CONTENU.md`](docs/CONTENU.md), et toutes les questions des quiz dans [`docs/QUESTIONS.md`](docs/QUESTIONS.md).
+> Les faits vérifiés et les points de contenu ouverts sont listés dans [`docs/CONTENU.md`](docs/CONTENU.md), et toutes les questions des quiz dans [`docs/QUESTIONS.md`](docs/QUESTIONS.md).
 
 ## Ce que fait l’application
 
@@ -135,8 +135,7 @@ Voir [`docs/CONTENU.md`](docs/CONTENU.md), § 7 :
 - les mentions légales (`src/data/meta.ts`) ;
 - l’autorisation d’usage du logo du CRR ;
 - la licence (le dépôt est public) ;
-- la relecture du contenu ;
-- le retrait du bandeau « Version de travail ».
+- la relecture du contenu.
 
 Ce support **ne remplace pas un suivi avec un professionnel formé**, et ce n’est pas un dispositif médical.
 

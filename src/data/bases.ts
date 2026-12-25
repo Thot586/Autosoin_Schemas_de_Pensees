@@ -76,7 +76,7 @@ const BASES_RAW: BaseData[] = [
     autosoin: "retenir l’idée sans la creuser seul(e) ; une piste à explorer avec un professionnel si elle fait écho.",
     anim: {
       id: "vague", titre: "L’envie est une vague",
-      explication: "Une envie monte comme une vague. Céder coupe la vague en route : on ne saura jamais si elle serait passée. Si l’on attend (« Je respire. J’attends. »), elle atteint un pic puis redescend d’elle-même, en une dizaine de minutes environ.",
+      explication: "Une envie monte comme une vague. Céder coupe la vague en route : on ne saura jamais si elle serait passée. Si l’on attend (« Je respire. J’attends. »), elle atteint un pic, puis finit le plus souvent par redescendre d’elle-même.",
       essai: "la prochaine fois qu’une envie forte arrive, regarder l’heure, respirer, attendre dix minutes, puis noter comment l’envie a évolué.",
     },
   },

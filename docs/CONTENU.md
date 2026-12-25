@@ -266,7 +266,7 @@ Les références sont passées par PubMed, Crossref et Europe PMC, avec DOI, tit
 1. Une méta-analyse en **préprint** (Arendt et coll., Research Square, août 2026, non relue par des pairs) ne trouve pas de différence nette avec les groupes témoins, avec une certitude très faible. Elle n’est pas citée dans l’application. Elle justifie le ton prudent de la carte « Ce qu’on ne sait pas encore ». À surveiller.
 2. L’ouverture 24 h/24 du 15 et du 112 repose sur une phrase officielle générale, pas sur chaque numéro. L’application ne l’écrit pas.
 3. ~~Le titre exact du livre de Young de 1990 n’a pas été trouvé en catalogue.~~ **Réglé** : *Cognitive therapy for personality disorders: A schema-focused approach* (Professional Resource Exchange, 1990), notice de la Library of Congress. Il est cité avec Taylor et al. (2017), qui écrivent « Young (1990) first described schema therapy ».
-4. La durée d’une envie (« une dizaine de minutes environ », animation « vague ») est un ordre de grandeur pédagogique, pas une mesure.
+4. ~~La durée d’une envie (« une dizaine de minutes environ »)~~ **Réglé** le 25 décembre 2026 : la durée est retirée, faute de source. Le texte dit « le plus souvent ».
 5. **Exercices faits seul(e)** : aucune étude n’a porté sur la réécriture d’un souvenir d’enfance ou d’un traumatisme faite seul(e), ni sur le dialogue des chaises sans thérapeute. Les deux exercices sont des adaptations prudentes, limitées à des scènes récentes et légères, et les leçons le disent. À valider par l’équipe clinique.
 6. **Psychose** et **trouble de la personnalité** : **entrées ajoutées** au glossaire (« Trouble psychotique », « Trouble de la personnalité »). La phrase simple est écrite par nous ; le détail cite mot pour mot la CIM-11 de l’OMS (version française 2026-01), dont la licence (CC BY-ND) interdit d’adapter le texte. Pour « trouble psychotique », la CIM-11 définit le groupe « schizophrénie et autres troubles psychotiques primaires » : il n’existe pas de définition générale de la psychose, ni à l’OMS, ni chez Psycom, à la HAS ou à Santé publique France. Pour la psychose : les grands essais sur l’imagerie l’excluent ; de petites études ont été menées, toujours avec des thérapeutes spécialisés. D’où la mise en garde des exercices (voix entendues, impression d’irréalité).
 7. **Lieu calme** : il peut rendre triste ou faire peur à certaines personnes. Seuls des arguments indirects l’appuient (peur de la compassion, anxiété déclenchée par la relaxation). Une alternative est proposée.
@@ -274,6 +274,12 @@ Les références sont passées par PubMed, Crossref et Europe PMC, avec DOI, tit
 9. **Chiffres de la méta-analyse Kip 2023** : le rectificatif de 2025 a été lu (voir § 5). Aucun chiffre n’est affiché, seulement la conclusion, que le rectificatif ne change pas.
 10. Le statut « Version de travail · en attente de relecture » s’affiche toujours. Pour le retirer, il faut vider le champ `statut` dans `src/data/meta.ts`.
 11. **3919** : une page du site arretonslesviolences.gouv.fr annonce encore des horaires restreints (9 h-22 h en semaine), une autre « 24 heures sur 24 et 7 jours sur 7 ». Le support suit la seconde, à jour. À signaler au site, peut-être.
+
+12. **Phrases ajoutées ou changées le 25 décembre 2026**, après une relecture avec sources, à relire par un clinicien :
+    - Chaises : « Si elle parle de me faire du mal ou de mourir, j’arrête et j’appelle le 3114 ou le 15. »
+    - Méfiance et assujettissement : en danger immédiat, 17 ou 112. Pas d’exercice avec une personne qui fait peur.
+    - Vulnérabilité : pour une douleur ou un signe nouveau, voir un médecin, y retourner si le signe change, appeler le 15 si c’est brutal ou intense.
+    - Origines : « Si j’ai subi des violences, la personne qui les a commises en est responsable. Jamais moi. »
 
 ## 7. Décisions qui vous appartiennent
 

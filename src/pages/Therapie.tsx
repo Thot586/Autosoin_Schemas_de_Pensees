@@ -22,7 +22,7 @@ export default function Therapie() {
 
         <Terms><section className="full-card" aria-labelledby="annuaire-h">
           <h2 className="full-h" id="annuaire-h"><Icon name="users" size={22} /> Trouver un thérapeute formé</h2>
-          <p>L’annuaire de l’Institut Français de Thérapie des Schémas (IFTS) recense des thérapeutes formés à cette approche, en France, en Belgique, en Suisse et au Maroc ; certains sont aussi certifiés par la société internationale (ISST). Les informations sont données par les thérapeutes eux-mêmes. L’Institut est une association de formation : il ne soigne pas de patients <Cite ids={["ifts-annuaire", "isst-annuaire"]} />.</p>
+          <p>L’annuaire de l’Institut Français de Thérapie des Schémas (IFTS) recense des thérapeutes formés à cette approche, en France et dans d’autres pays francophones ; certains sont aussi certifiés par la société internationale (ISST). Les informations sont données par les thérapeutes eux-mêmes. L’Institut est une association de formation : il ne soigne pas de patients <Cite ids={["ifts-annuaire", "isst-annuaire"]} />.</p>
           <div className="row">
             <a href={LIENS.annuaire.url} target="_blank" rel="noopener noreferrer" className="btn btn-soft"><Icon name="external" size={20} /><span>{LIENS.annuaire.label}<span className="sr-only"> (nouvel onglet)</span></span></a>
             <a href={LIENS.annuaireIsst.url} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><Icon name="external" size={20} /><span>{LIENS.annuaireIsst.label}<span className="sr-only"> (nouvel onglet)</span></span></a>

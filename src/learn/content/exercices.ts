@@ -58,7 +58,7 @@ const imagerie: Card[] = [
     hint: "Je peux recopier sa phrase sur ma carte-mémo." },
   { id: "geste", kind: "text", icon: "flag", title: "Je répète mon geste en imagination",
     body: ["J’imagine la prochaine fois que cette situation arrivera.", "Je me vois faire mon geste, calmement, du début à la fin."],
-    why: "Imaginer les étapes d’une action, et pas seulement le résultat, aide à passer à l’acte : des études l’ont montré, notamment pour les plans « si… alors… » [@taylor1998; @gollwitzer2006; @toli2016].",
+    why: "Imaginer les étapes d’une action, et pas seulement le résultat, aide à avancer [@taylor1998]. Prévoir son geste avec « si… alors… » aide aussi [@gollwitzer2006; @toli2016].",
     ground: true },
   { id: "retour", kind: "steps", title: "Je reviens au présent",
     steps: [
@@ -88,7 +88,7 @@ const chaises: Card[] = [
     list: ["Deux chaises face à face.", "Ou deux places sur un canapé.", "Ou, sans bouger : une feuille pliée en deux colonnes."],
     why: "Pour donner à chaque part de moi sa propre place." },
   { id: "voix", kind: "text", icon: "chat", tone: "b1", title: "Sur la première place, je laisse parler la petite voix",
-    body: ["Je m’assois. Je dis à voix haute, ou j’écris, ce que me dit la petite voix.", "Une ou deux phrases, pas plus. Je ne reste pas longtemps ici."],
+    body: ["Je m’assois. Je dis à voix haute, ou j’écris, ce que me dit la petite voix.", "Une ou deux phrases, pas plus. Je ne reste pas longtemps ici.", "Si elle parle de me faire du mal ou de mourir, j’arrête et j’appelle le 3114 ou le 15."],
     quote: "« Tu vas encore tout rater. »", quoteLabel: "Par exemple",
     why: "Sur sa propre place, la petite voix devient une partie de moi parmi d’autres, et plus toute la vérité. Je la garde courte : ce n’est pas elle qu’on veut entraîner.",
     ground: true },

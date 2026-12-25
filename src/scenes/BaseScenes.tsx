@@ -199,7 +199,7 @@ const VAGUE_CAPS = deepFr([
   "Une envie monte comme une vague, de plus en plus fort.",
   "Céder coupe la vague en route : soulagement immédiat, mais on ne saura jamais si elle serait passée.",
   "Si j’attends : « Je respire. J’attends. » La vague continue de monter…",
-  "…elle atteint un pic, puis redescend d’elle-même, en une dizaine de minutes environ.",
+  "…elle atteint un pic, puis redescend le plus souvent d’elle-même.",
   "L’envie est une vague : elle monte, culmine, redescend. On n’a pas à lui obéir pendant qu’elle passe.",
 ]);
 export const WX0 = 44, WX1 = 360, WY0 = 214, WY1 = 52, TMAX = 14;

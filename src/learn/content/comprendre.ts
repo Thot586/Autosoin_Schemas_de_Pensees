@@ -56,7 +56,7 @@ export const COMPRENDRE: Lesson[] = [
       { id: "o4", kind: "text", icon: "replay", title: "Hier, une adaptation",
         body: ["À l’époque, le schéma aidait à tenir.", "Aujourd’hui, il peut ne plus être adapté, et peser sur mes relations avec les autres."] },
       { id: "o5", kind: "text", icon: "shield", tone: "care", title: "Pas de coupable",
-        body: ["Ni l’enfant ni l’adulte ne sont coupables du schéma.", "On cherche le besoin qui n’a pas été comblé, pas un responsable."] },
+        body: ["Ni l’enfant ni l’adulte ne sont coupables du schéma.", "On cherche le besoin qui n’a pas été comblé.", "Si j’ai subi des violences, la personne qui les a commises en est responsable. Jamais moi."] },
       { id: "o6", kind: "text", icon: "info", title: "Des pistes, pas des causes",
         body: ["Un même vécu donne des schémas différents selon le tempérament. On peut avoir un schéma sans souvenir précis.", "Si ces souvenirs sont pénibles, j’en parle à un thérapeute avant d’aller plus loin."] },
       { id: "oq1", kind: "quiz", title: "Une question", quiz: {
@@ -136,7 +136,7 @@ export const COMPRENDRE: Lesson[] = [
       { id: "e1", kind: "steps", title: "Trois étapes, à mon rythme", steps: P5.comment.etapes.map((e) => ({ title: e.titre, text: e.texte })), pro: P5.comment.pro },
       { id: "e2", kind: "text", icon: "eye", title: "Celui qui me parle",
         body: ["Dans « Mes schémas », j’ouvre la famille où je me reconnais le plus.", "Je lis les phrases. Je garde celle dans laquelle je me reconnais souvent, et qui me gêne au quotidien."],
-        more: { label: "Et si je veux en être sûr(e) ?", body: ["Un professionnel peut proposer le questionnaire de Young, l’[[ysq|YSQ]], et en parler avec moi. La version française courte a été étudiée chez des patients [@mauchand2011]."] } },
+        more: { label: "Et avec un professionnel ?", body: ["Un professionnel peut proposer le questionnaire de Young, l’[[ysq|YSQ]], et en parler avec moi. La version française courte a été étudiée chez des patients [@mauchand2011]."] } },
       { id: "e3", kind: "text", icon: "flag", title: "Un seul schéma pour commencer",
         body: ["Je garde un à trois schémas, jamais plus.", "Je commence par un seul : à égalité, celui qui me coûte le plus."] },
       { id: "e4", kind: "tiles", title: "Mes outils, ensuite",

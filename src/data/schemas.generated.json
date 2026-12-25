@@ -165,7 +165,7 @@
     },
     {
      "title": "Retarder le geste",
-     "text": "Attendre vingt minutes avant d’appeler ou d’écrire, en m’occupant: ranger, marcher, cuisiner. L’angoisse monte, puis redescend."
+     "text": "Attendre vingt minutes avant d’appeler ou d’écrire, en m’occupant: ranger, marcher, cuisiner. L’angoisse monte, puis redescend le plus souvent."
     },
     {
      "title": "Un seul message, calme",
@@ -297,7 +297,7 @@
     }
    ],
    "others": "Repérer les personnes sûres : elles respectent mes « non », tiennent parole et restent discrètes. La confiance se gagne par des actes.",
-   "trap": "Faire confiance à tout le monde d’un coup, ou à personne : la confiance se dose. Si je suis en danger ou sous emprise aujourd’hui, j’en parle à mon thérapeute.",
+   "trap": "Faire confiance à tout le monde d’un coup, ou à personne : la confiance se dose. Si je suis en danger ou sous emprise aujourd’hui, je demande de l’aide. En danger immédiat : 17 ou 112.",
    "sign": "Je distingue mieux les personnes sûres de celles qui ne le sont pas, et je me confie sans m’en vouloir ensuite."
   },
   "pro": {
@@ -314,7 +314,7 @@
   "autosoin": {
    "comprendre": "lire « D’où ça peut venir » sans chercher à tout expliquer. Si des souvenirs pénibles remontent, m’arrêter et en parler à un professionnel avant de continuer.",
    "moment": "",
-   "semaines": "ne rien confier de lourd seul(e) au départ. Si je suis en danger ou sous emprise aujourd’hui, ce n’est pas un exercice : voir « Quand demander de l’aide » (3114, 15, 3919)."
+   "semaines": "ne rien confier de lourd seul(e) au départ. Si je suis en danger ou sous emprise aujourd’hui, ce n’est pas un exercice : voir « Quand demander de l’aide ». En danger immédiat : 17 ou 112. Avec des pensées de me faire du mal : 3114."
   }
  },
  {
@@ -589,7 +589,7 @@
     },
     {
      "title": "Écrire ma prédiction",
-     "text": "Avant : « Je pense que ça va rater à 80 %. » Après : noter ce qui s’est vraiment passé, et comparer. Le schéma exagère presque toujours."
+     "text": "Avant : « Je pense que ça va rater à 80 %. » Après : noter ce qui s’est vraiment passé, et comparer. Le schéma exagère souvent."
     },
     {
      "title": "Compter les réussites",
@@ -801,11 +801,11 @@
     },
     {
      "title": "Préparer un plan B",
-     "text": "Écrire ce que je ferais si le pire arrivait : qui appeler, quoi faire. Savoir quoi faire calme plus qu’un « tout ira bien »."
+     "text": "Écrire ce que je ferais : à partir de quand agir, qui appeler, quoi faire. Savoir quoi faire calme plus qu’un « tout ira bien »."
     },
     {
      "title": "Une seule vérification",
-     "text": "Un appel ou un message, puis stop. Les vérifications répétées apaisent trois minutes et entretiennent la peur."
+     "text": "Un appel ou un message, puis je suis mon plan B. Les vérifications répétées apaisent un court moment et entretiennent la peur."
     }
    ],
    "phrase": "« Le risque existe, il n’est pas imminent. J’ai un plan. »",
@@ -826,7 +826,7 @@
      "text": "Vivre une situation redoutée avec mon plan B en poche : un trajet, un week-end, une journée sans vérifier ni chercher en ligne."
     }
    ],
-   "others": "Dire aux proches : « Une réponse rassurante m’aide ; si je redemande, tu peux me rappeler mon plan. » Pour une douleur ou un signe nouveau : consulter une fois, puis suivre l’avis du médecin.",
+   "others": "Dire aux proches : « Une réponse rassurante m’aide ; si je redemande, tu peux me rappeler mon plan. » Pour une douleur ou un signe nouveau : voir un médecin et suivre son avis. Y retourner si le signe change ou s’aggrave. Si c’est brutal ou intense : appeler le 15.",
    "trap": "Se rassurer sans cesse (appels, recherches, examens à répétition) : cela soulage vite, mais l’alerte revient plus fort.",
    "sign": "Mes inquiétudes durent moins longtemps, je traverse des situations sans vérifier, et je me déplace plus librement."
   },
@@ -911,7 +911,7 @@
     },
     {
      "title": "Tolérer le désaccord",
-     "text": "On peut penser autrement et rester lié(e). Dire « je ne suis pas d’accord » une fois, calmement, et observer : le lien tient presque toujours."
+     "text": "On peut penser autrement et rester lié(e). Dire « je ne suis pas d’accord » une fois, calmement, et observer : le lien tient souvent."
     }
    ],
    "phrase": "« Je suis moi, et je reste lié(e) à lui. »",
@@ -1055,8 +1055,8 @@
   },
   "autosoin": {
    "comprendre": "lire « D’où ça peut venir » sans chercher à tout expliquer. Si des souvenirs pénibles remontent, m’arrêter et en parler à un professionnel avant de continuer.",
-   "moment": "m’exercer à voix haute devant un miroir à dire une préférence, puis la dire à un proche pour un enjeu minuscule.",
-   "semaines": ""
+   "moment": "m’exercer à voix haute devant un miroir à dire une préférence, puis la dire à un proche pour un enjeu minuscule. Pas avec une personne dont j’ai peur.",
+   "semaines": "si j’ai peur de la réaction de quelqu’un, je ne fais pas ces pas seul(e) : voir « Quand demander de l’aide ». En danger immédiat : 17 ou 112."
   }
  },
  {
@@ -1141,7 +1141,7 @@
     },
     {
      "level": "Pas 3 · le plus exigeant",
-     "text": "Dire non à une demande qui n’est pas urgente, puis noter ce qui arrive vraiment et ma culpabilité de 0 à 10 : elle baisse."
+     "text": "Dire non à une demande qui n’est pas urgente, puis noter ce qui arrive vraiment et ma culpabilité de 0 à 10 : elle baisse souvent avec le temps."
     }
    ],
    "others": "Recevoir sans rendre tout de suite : un cadeau, un service, un compliment. Un simple « merci, ça me fait du bien » suffit.",
@@ -1156,13 +1156,13 @@
     "Distinguer empathie et sacrifice : on peut rester très présent(e) tout en posant une limite. Demander au groupe : « Que se passe-t-il si je réponds demain ? »"
    ],
    "semaines": [
-    "Le créneau de 30 minutes dans l’agenda se prépare en séance. La culpabilité est attendue au début : elle diminue quand on observe que rien de grave n’arrive. Fatigue et irritation sont des signaux."
+    "Le créneau de 30 minutes dans l’agenda se prépare en séance. La culpabilité est attendue au début : elle diminue souvent quand on observe que rien de grave n’arrive. Fatigue et irritation sont des signaux."
    ]
   },
   "autosoin": {
    "comprendre": "lire « D’où ça peut venir » sans chercher à tout expliquer. Si des souvenirs pénibles remontent, m’arrêter et en parler à un professionnel avant de continuer.",
    "moment": "préparer deux phrases à l’avance (« Je te rappelle demain », « Je peux t’écouter vingt minutes »). Si quelqu’un parle de se faire du mal, ce n’est pas le moment de poser une limite : 3114 ou 15.",
-   "semaines": "bloquer le créneau dans l’agenda dès maintenant ; la culpabilité du début est attendue et diminue."
+   "semaines": "bloquer le créneau dans l’agenda dès maintenant ; la culpabilité du début est attendue et diminue souvent."
   }
  },
  {
@@ -1543,7 +1543,7 @@
     },
     {
      "title": "Retarder l’envie",
-     "text": "Attendre dix minutes avant de céder : l’envie monte, atteint un pic, puis redescend. La regarder passer plutôt que lui obéir."
+     "text": "Attendre dix minutes avant de céder : l’envie monte, atteint un pic, puis redescend le plus souvent. La regarder passer plutôt que lui obéir."
     },
     {
      "title": "Éloigner la tentation",

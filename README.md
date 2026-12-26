@@ -51,7 +51,7 @@ Application web de psychoéducation et d’autosoin autour des **15 schémas de 
 - **Écrans** : l’application est pensée d’abord pour le téléphone, puis pour la tablette et l’ordinateur. Sur un **écran géant** (téléviseur, vidéoprojecteur, 4K), elle s’agrandit d’un bloc par paliers, pour rester lisible de loin, par exemple en groupe.
 - **Accessibilité** visée : WCAG 2.2 AA.
   - Mesures : Lighthouse accessibilité à 100 sur l’accueil et sur une leçon.
-  - Moyens : clavier (les flèches font avancer les cartes), lien d’évitement, thème clair, sombre ou automatique, taille du texte réglable, animations réductibles, police Atkinson Hyperlegible.
+  - Moyens : clavier (les flèches font avancer les cartes), lien d’évitement, thème clair, sombre ou automatique, taille du texte réglable, animations réductibles, polices Atkinson Hyperlegible Next (texte) et Jost (titres).
   - Aucun audit externe pour l’instant.
 - **Installable** (PWA) et utilisable **hors connexion** après la première visite.
 
@@ -61,7 +61,6 @@ Prérequis : Node 20 ou plus.
 
 ```bash
 npm ci
-npm run fonts       # télécharge Atkinson Hyperlegible Next (facultatif : sinon polices système)
 npm run dev         # http://localhost:5173 ; actualiser la page après une modification
 npm run build       # produit dist/
 npm run preview     # sert dist/ pour vérifier
@@ -103,6 +102,7 @@ Le workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) constru
 | Le glossaire | `src/data/glossaire.ts` |
 | Crédits, statut, mentions légales | `src/data/meta.ts` |
 | Couleurs, typographie, paliers des écrans géants, longueur des lignes (`--measure`) | `src/styles/tokens.css` |
+| Boutons, cartes et champs en relief | socle commun copié dans `vendor/socle` (ne pas modifier à la main) ; réglages de ce site dans `src/styles/luxe-site.css` |
 | Le lecteur de leçons et ses styles | `src/learn/LessonPlayer.tsx`, `src/learn/Cards.tsx`, `src/styles/learn.css` |
 | Les animations | `src/scenes/` et `src/styles/anim.css`, `anim-new.css` (les personnages assis ou à genoux de `NewScenes.tsx` utilisent un composant local `Person`, à côté du `Figure` commun) |
 | Les versions à imprimer | `public/documents/` |
@@ -127,7 +127,7 @@ Citer une source : `[@kip2023]` donne « (Kip et al., 2023) », `[@morina2017; @
 - **Routeur maison** (History API) et **stockage local observable** (`src/lib/store.ts`) : pas de dépendance en plus.
 - **CSS écrit à la main** (variables CSS) et animations en SVG et CSS, sans bibliothèque.
 - Les **écrans géants** sont gérés par la propriété CSS `zoom` posée par paliers sur `html`. Les hauteurs en `dvh` sont divisées par `--zoom`, car le zoom les agrandit aussi.
-- Les polices sont **téléchargées au moment de la construction** (`npm run fonts`) puis servies par le site : le navigateur de la personne ne contacte jamais Google.
+- Les polices viennent de la copie du socle (`vendor/socle/polices`, licences jointes) et sont servies par le site : le navigateur de la personne ne contacte jamais Google.
 
 ## À régler avant une diffusion publique
 

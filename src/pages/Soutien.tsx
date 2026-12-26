@@ -28,16 +28,16 @@ export default function Soutien() {
           {S.portes.map((p) => {
             const l = LINKS[p.titre];
             return (
-              <li key={p.titre} className="door">
+              <li key={p.titre} className="lx-carte door">
                 <h2>{p.titre}</h2>
                 <p>{p.texte}</p>
-                {l && <a href={l.url} target="_blank" rel="noopener noreferrer" className="btn btn-soft btn-sm"><Icon name="external" size={18} /><span>{l.label}<span className="sr-only"> (nouvel onglet)</span></span></a>}
+                {l && <a href={l.url} target="_blank" rel="noopener noreferrer" className="lx-touche lx-touche--petite btn btn-soft btn-sm"><Icon name="external" size={18} /><span>{l.label}<span className="sr-only"> (nouvel onglet)</span></span></a>}
               </li>
             );
           })}
         </ul>
 
-        <p><Link to="/therapie" className="btn btn-ghost"><Icon name="book" size={20} /><span>La thérapie des schémas, en détail</span></Link></p>
+        <p><Link to="/therapie" className="lx-touche btn btn-ghost"><Icon name="book" size={20} /><span>La thérapie des schémas, en détail</span></Link></p>
 
         <h2 className="h-sec" id="lectures">Pour aller plus loin</h2>
         <ul className="books">

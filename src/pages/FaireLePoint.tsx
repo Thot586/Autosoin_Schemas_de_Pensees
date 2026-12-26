@@ -39,11 +39,11 @@ export default function FaireLePoint() {
         <section aria-labelledby="pt-qui">
           <h2 id="pt-qui" className="h-sec">À qui demander</h2>
           <ul className="doors">
-            <li className="door"><h3>Vous avez déjà un suivi</h3><p>Parlez-en à votre psychiatre, à votre psychologue ou à votre équipe de soins.</p></li>
-            <li className="door"><h3>Vous n’avez pas de suivi</h3><p>Votre médecin traitant peut vous orienter. Un centre médico-psychologique peut aussi vous recevoir. Les consultations y sont gratuites.</p>
-              <a href={LIENS.cmp.url} target="_blank" rel="noopener noreferrer" className="btn btn-soft"><Icon name="external" size={18} /><span>{LIENS.cmp.label}<span className="sr-only"> (nouvel onglet)</span></span></a></li>
-            <li className="door"><h3>Vous cherchez un thérapeute des schémas</h3><p>Des instituts tiennent la liste des thérapeutes formés.</p>
-              <a href={LIENS.annuaire.url} target="_blank" rel="noopener noreferrer" className="btn btn-soft"><Icon name="external" size={18} /><span>{LIENS.annuaire.label}<span className="sr-only"> (nouvel onglet)</span></span></a></li>
+            <li className="lx-carte door"><h3>Vous avez déjà un suivi</h3><p>Parlez-en à votre psychiatre, à votre psychologue ou à votre équipe de soins.</p></li>
+            <li className="lx-carte door"><h3>Vous n’avez pas de suivi</h3><p>Votre médecin traitant peut vous orienter. Un centre médico-psychologique peut aussi vous recevoir. Les consultations y sont gratuites.</p>
+              <a href={LIENS.cmp.url} target="_blank" rel="noopener noreferrer" className="lx-touche btn btn-soft"><Icon name="external" size={18} /><span>{LIENS.cmp.label}<span className="sr-only"> (nouvel onglet)</span></span></a></li>
+            <li className="lx-carte door"><h3>Vous cherchez un thérapeute des schémas</h3><p>Des instituts tiennent la liste des thérapeutes formés.</p>
+              <a href={LIENS.annuaire.url} target="_blank" rel="noopener noreferrer" className="lx-touche btn btn-soft"><Icon name="external" size={18} /><span>{LIENS.annuaire.label}<span className="sr-only"> (nouvel onglet)</span></span></a></li>
           </ul>
           <p><Link to="/soutien" className="point-more">Les autres soutiens possibles</Link></p>
         </section>
@@ -53,7 +53,7 @@ export default function FaireLePoint() {
           <blockquote className="lc-quote"><p>« J’ai lu un support sur les schémas. {names.length ? `Je me reconnais dans ${names.join(", ")}.` : "Je me reconnais dans certaines phrases."} J’aimerais faire le point avec vous. Connaissez-vous le questionnaire de Young ? »</p></blockquote>
           <p>Vos notes peuvent aider le professionnel. Vous pouvez les imprimer.</p>
           <div className="row">
-            <Link to="/mon-espace" className="btn btn-soft"><Icon name="user" size={20} /><span>Mes notes, dans Mon espace</span></Link>
+            <Link to="/mon-espace" className="lx-touche btn btn-soft"><Icon name="user" size={20} /><span>Mes notes, dans Mon espace</span></Link>
           </div>
         </section>
 

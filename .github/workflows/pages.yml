@@ -28,9 +28,6 @@ jobs:
       - name: Installer les dépendances
         run: npm ci --no-audit --no-fund
       # Les valeurs contenant « : » doivent être entre guillemets en YAML.
-      - name: "Télécharger les polices (facultatif, le site a des polices de secours)"
-        run: |
-          npm run fonts || echo "Polices non téléchargées, polices de secours utilisées."
       - name: "Vérifier les types (n'empêche pas la publication)"
         run: npm run typecheck
         continue-on-error: true

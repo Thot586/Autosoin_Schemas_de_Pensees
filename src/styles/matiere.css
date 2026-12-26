@@ -1,15 +1,15 @@
 /* ───────── Matière : grain du papier, lavis d'aquarelle, trait de feutre ─────────
    Le même vocabulaire que les illustrations au feutre du support, posé avec retenue.
    Les couleurs passent par les jetons : en sombre, le grain disparaît et les lavis s'atténuent.
-   Contraste renforcé, couleurs forcées et impression retirent tout. Aucune ombre ici (relief.css). */
+   Contraste renforcé, couleurs forcées et impression retirent tout. Aucune ombre ici (socle). */
 
 :root { --grain: url("./matiere/grain.png"); --lavis-o: 1; }
 :root[data-theme="dark"] { --grain: none; --lavis-o: .5; }
 @media (prefers-color-scheme: dark) { :root[data-theme="auto"] { --grain: none; --lavis-o: .5; } }
 
 /* Grain du papier : le fond de la page et l'en-tête, qui doivent rester du même papier */
-body, .header { background-image: var(--grain); background-size: 140px 140px; }
-.course-sum, .chapter > details, .sos-card { background-image: var(--grain); background-size: 140px 140px; }
+/* « body.luxe » : le papier du socle est posé en raccourci, le grain doit passer devant. Les cartes en relief ont leur propre matière. */
+body, body.luxe { background-image: var(--grain); background-size: 140px 140px; }
 
 /* Lavis derrière le titre, là où la couleur a un sens : les cinq besoins à l'accueil, la couleur du besoin sur la page d'un schéma */
 .sp-title, .home-hero { position: relative; isolation: isolate; }
@@ -44,10 +44,10 @@ body, .header { background-image: var(--grain); background-size: 140px 140px; }
 .menu-links a:active { transform: scale(.98); background: var(--surface-2); }
 
 @media (prefers-contrast: more), (forced-colors: active) {
-  body, .header, .course-sum, .chapter > details, .sos-card { background-image: none; }
+  body, body.luxe { background-image: none; }
   .sp-title::before, .home-hero::before, .page-pad > h1::after, .h-sec::after { display: none; }
 }
 @media print {
-  body, .header, .course-sum, .chapter > details, .sos-card { background-image: none; }
+  body, body.luxe { background-image: none; }
   .sp-title::before, .home-hero::before, .page-pad > h1::after, .h-sec::after { display: none; }
 }

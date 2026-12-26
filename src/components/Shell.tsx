@@ -67,7 +67,8 @@ function Header() {
   const { path } = useLocation();
   useEnteteRetractable(path);
   return (
-    <header className="header">
+    <>
+    <header className="lx-bande lx-bande--haut header">
       <div className="header-in wrap-wide">
         <Link to="/" className="brand" aria-label="Comprendre ses schémas, accueil">
           <BrandMark size={30} />
@@ -76,25 +77,27 @@ function Header() {
         <nav className="nav" aria-label="Navigation principale">
           {TABS.map((t) => {
             const on = t.match(path);
-            return <Link key={t.to} to={t.to} className={`nav-btn ${on ? "is-active" : ""}`} aria-current={on ? "page" : undefined}>{t.label}</Link>;
+            return <Link key={t.to} to={t.to} className={`lx-touche lx-touche--sombre nav-btn ${on ? "is-active" : ""}`} aria-current={on ? "page" : undefined}>{t.label}</Link>;
           })}
         </nav>
         <div className="header-end">
-          <Link to="/aide" className={`help-pill ${path === "/aide" ? "is-here" : ""}`} aria-label="Aide : numéros d’urgence et soutien">
+          <Link to="/aide" className={`lx-touche lx-touche--petite help-pill ${path === "/aide" ? "is-here" : ""}`} aria-label="Aide : numéros d’urgence et soutien">
             <Icon name="heart" size={18} /><span>Aide</span>
           </Link>
-          <button type="button" className="icon-btn" onClick={() => setMenu(true)} aria-label="Menu et réglages" aria-haspopup="dialog"><Icon name="menu" size={24} /></button>
+          <button type="button" className="lx-touche lx-touche--sombre icon-btn" onClick={() => setMenu(true)} aria-label="Menu et réglages" aria-haspopup="dialog"><Icon name="menu" size={24} /></button>
         </div>
       </div>
-      <MenuSheet open={menu} onClose={() => setMenu(false)} />
     </header>
+    {/* hors de l’en-tête : le volet ne prend pas les couleurs de la bande sombre */}
+    <MenuSheet open={menu} onClose={() => setMenu(false)} />
+    </>
   );
 }
 
 function TabBar() {
   const { path } = useLocation();
   return (
-    <nav className="tabbar" aria-label="Navigation principale">
+    <nav className="lx-socle tabbar" aria-label="Navigation principale">
       {TABS.map((t) => {
         const on = t.match(path);
         return (
@@ -110,7 +113,7 @@ function TabBar() {
 
 function Footer() {
   return (
-    <footer className="footer">
+    <footer className="lx-bande lx-bande--bas footer">
       <div className="wrap-wide footer-grid">
         <div className="footer-credits">
           <img className="footer-logo" src={`${__BASE__}img/crr-logo.png`} alt="Centre Ressource de Réhabilitation psychosociale (CRR)" width="114" height="65" loading="lazy" />
@@ -120,7 +123,7 @@ function Footer() {
         <div className="footer-note">
           <p className="small"><Icon name="lock" size={14} /> Mes réponses restent sur cet appareil. Pas de compte, pas de cookie de suivi, pas de statistiques.</p>
           <p className="small muted">Ce support ne remplace pas un suivi avec un professionnel formé. En urgence : 3114, 15 ou 112.</p>
-          {META.statut && <p className="small"><span className="status-tag">{META.statut}</span></p>}
+          {META.statut && <p className="small"><span className="lx-plaque status-tag">{META.statut}</span></p>}
         </div>
         <ul className="footer-links">
           <li><Link to="/aide">Besoin d’aide ?</Link></li>

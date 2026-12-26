@@ -125,13 +125,13 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
 
   return (
     <div className={`lesson tone-${tone}`}>
-      <header className="lesson-top">
+      <header className="lx-bande lx-bande--haut lesson-top">
         <div className="lesson-left">
-          <Link to={exitTo} className="lesson-quit" aria-label={`${exitLabel} : je reprendrai ici plus tard`}>
+          <Link to={exitTo} className="lx-touche lx-touche--sombre lesson-quit" aria-label={`${exitLabel} : je reprendrai ici plus tard`}>
             <Icon name="close" size={22} /><span>{exitLabel}</span>
           </Link>
           {aside && (
-            <button type="button" className="lesson-quit lesson-aside" onClick={() => { setAsideOpen(true); hintSeen(); }} aria-haspopup="dialog" aria-label={aside.label}>
+            <button type="button" className="lx-touche lx-touche--sombre lesson-quit lesson-aside" onClick={() => { setAsideOpen(true); hintSeen(); }} aria-haspopup="dialog" aria-label={aside.label}>
               <Icon name="layers" size={22} /><span>{aside.label}</span>
             </button>
           )}
@@ -140,7 +140,7 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
           {kicker && <span className="lesson-kicker">{kicker}</span>}
           <h1 className="lesson-title">{title}</h1>
         </div>
-        <Link to="/aide" className="help-pill help-pill-sm" aria-label="Aide : numéros d’urgence et soutien">
+        <Link to="/aide" className="lx-touche lx-touche--petite help-pill help-pill-sm" aria-label="Aide : numéros d’urgence et soutien">
           <Icon name="heart" size={18} /><span>Aide</span>
         </Link>
       </header>
@@ -152,13 +152,13 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
         <p className="lesson-hint" role="note">
           <span className="lesson-hint-ic" aria-hidden="true"><Icon name="layers" size={18} /></span>
           <span>Le bouton <b>Ma liste</b>, en haut à gauche, montre mes trois temps et mes autres schémas, à tout moment.</span>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={hintSeen}>Compris</button>
+          <button type="button" className="lx-touche lx-touche--petite btn btn-ghost btn-sm" onClick={hintSeen}>Compris</button>
         </p>
       )}
 
       <div className="lesson-stage">
         <TermScope card={card}>
-        <article className={`lcard lcard-${card.kind} tone-${cardTone}`} key={card.id + i} data-dir={dir} aria-labelledby="lcard-h">
+        <article className={`lx-carte lx-carte--grande lcard lcard-${card.kind} tone-${cardTone}`} key={card.id + i} data-dir={dir} aria-labelledby="lcard-h">
           <p className="lcard-count">{i + 1} sur {n}</p>
           {"icon" in card && card.icon && <span className="lcard-ic" aria-hidden="true"><Icon name={card.icon} size={28} /></span>}
           {card.kind === "end" && <span className="lcard-ic lcard-ic-end" aria-hidden="true"><Icon name="check" size={30} /></span>}
@@ -176,11 +176,11 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
       </div>
 
       {!isEnd && (
-        <nav className="lesson-nav" aria-label="Navigation dans la leçon">
-          <button type="button" className="btn btn-ghost lesson-prev" onClick={() => go(-1)} disabled={i === 0}>
+        <nav className="lx-socle lesson-nav" aria-label="Navigation dans la leçon">
+          <button type="button" className="lx-touche btn btn-ghost lesson-prev" onClick={() => go(-1)} disabled={i === 0}>
             <Icon name="arrowLeft" size={22} /><span>Retour</span>
           </button>
-          <button type="button" className={`btn ${unanswered ? "btn-soft" : "btn-primary"} lesson-next`} onClick={() => go(1)} disabled={blocked}>
+          <button type="button" className={`lx-touche btn ${unanswered ? "btn-soft" : "lx-touche--pleine btn-primary"} lesson-next`} onClick={() => go(1)} disabled={blocked}>
             <span>{tooHigh ? "Aujourd’hui, je fais plutôt la pause" : gateBlocked ? "Je coche les cases pour commencer" : unanswered ? "Passer" : i === n - 2 ? "Terminer" : "Suivant"}</span>{!blocked && <Icon name="arrowRight" size={22} />}
           </button>
         </nav>

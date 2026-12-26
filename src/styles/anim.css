@@ -1,7 +1,7 @@
 /* ───────── Constellation de l'accueil ───────── */
 
 /* ───────── Lecteur d'animation par étapes ───────── */
-.player { margin: 0; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius-l); box-shadow: var(--shadow-1); overflow: hidden; max-width: 760px; }
+.player { margin: 0; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius-l); box-shadow: var(--lx-ombre-choix); overflow: hidden; max-width: 760px; }
 .stage { position: relative; background: linear-gradient(180deg, var(--accent-soft), color-mix(in oklab, var(--accent-soft) 40%, var(--surface))); padding: clamp(10px, 3vw, 22px); container-type: inline-size; display: grid; align-items: center; }
 .stage > svg, .stage > div { width: 100%; height: 100%; max-height: 100%; }
 .player figcaption { padding: 14px clamp(14px, 3vw, 22px) 16px; }
@@ -247,7 +247,7 @@
   background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / .42), rgb(255 255 255 / 0) 44%);
   box-shadow: inset -10px -16px 28px rgb(0 0 0 / .14), inset 6px 8px 18px rgb(255 255 255 / .18); }
 .breath-count { z-index: 2; }
-.breath-count { position: absolute; inset: 0; margin: auto; width: 2.4em; height: 2.4em; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--ink); font: 800 1.5rem/1 var(--font-title); box-shadow: var(--shadow-1); }
+.breath-count { position: absolute; inset: 0; margin: auto; width: 2.4em; height: 2.4em; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--ink); font: 800 1.5rem/1 var(--font-title); box-shadow: var(--lx-ombre-choix); }
 .breath-l { font-family: var(--font-title); font-size: 1.35rem; min-height: 1.6em; margin: 0; }
 .breath-c { display: flex; gap: 8px; margin: 0; }
 .breath-c i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--edge-strong); transition: background .4s; }

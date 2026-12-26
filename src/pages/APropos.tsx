@@ -34,7 +34,7 @@ export default function APropos() {
         <div className="wrap">
           <h1>À propos de ce site</h1>
           <p className="lead">Ce que c’est, ses limites, et ce que deviennent mes données.</p>
-          {META.statut && <p><span className="status-tag">{META.statut}</span></p>}
+          {META.statut && <p><span className="lx-plaque status-tag">{META.statut}</span></p>}
         </div>
       </header>
 
@@ -54,7 +54,7 @@ export default function APropos() {
           <li><Icon name="info" size={20} /><span><b>Il n’a pas été évalué.</b> Ce support n’a pas fait l’objet d’une étude scientifique. Le rangement des quinze schémas en cinq familles est un repère pour apprendre, pas une classification démontrée.</span></li>
           <li><Icon name="lock" size={20} /><span><b>Sur un appareil partagé,</b> quelqu’un d’autre pourrait lire mes notes. Je peux tout effacer depuis <Link to="/mon-espace">Mon espace</Link>.</span></li>
         </ul></Terms>
-        <p className="mt"><Link to="/apprendre/limites" className="btn btn-soft"><Icon name="play" size={18} /><span>La leçon « Ce que ce support ne fait pas »</span></Link></p>
+        <p className="mt"><Link to="/apprendre/limites" className="lx-touche btn btn-soft"><Icon name="play" size={18} /><span>La leçon « Ce que ce support ne fait pas »</span></Link></p>
       </Section>
 
       <Section eyebrow="Mes données" title="Ce qui reste sur mon appareil">

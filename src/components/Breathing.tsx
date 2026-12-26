@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { Icon } from "./Icon";
+import { useEffect, useRef, useState, useId } from "react";
 import { Button, Choice } from "./ui";
 import { respiration, useReducedMotion, type RespirationPrefs } from "../lib/state";
 import { canVibrate, createBreathAudio, type BreathAudio } from "../lib/breathSound";
@@ -16,7 +17,8 @@ const SONS: { id: RespirationPrefs["son"]; label: string }[] = [
  * Le cercle se remplit à l'inspiration et se vide à l'expiration ; un décompte suit les secondes.
  * Son et vibration en option, coupés par défaut ; le son suit le même rythme.
  */
-export function Breathing({ onDone, rounds = 3 }: { onDone?: () => void; rounds?: number }) {
+export function Breathing({ onDone, rounds = 3, discret }: { onDone?: () => void; rounds?: number; /** Dans une leçon, la touche pleine reste « Suivant ». */ discret?: boolean }) {
+  const vibId = useId();
   const reduced = useReducedMotion();
   const opts = respiration.use();
   const [phase, setPhase] = useState<Phase>("idle");
@@ -73,10 +75,10 @@ export function Breathing({ onDone, rounds = 3 }: { onDone?: () => void; rounds?
               <p className="breath-opts-t">Son pendant l’exercice</p>
               <Choice label="Son pendant l’exercice" options={SONS} value={opts.son} onChange={(son) => respiration.set((p) => ({ ...p, son }))} />
               {canVibrate() && (
-                <label className="check"><input type="checkbox" checked={opts.vibration} onChange={(e) => respiration.set((p) => ({ ...p, vibration: e.target.checked }))} /> Vibrer à chaque changement</label>
+                <span className="case"><input id={vibId} type="checkbox" checked={opts.vibration} onChange={(e) => respiration.set((p) => ({ ...p, vibration: e.target.checked }))} /><label className="lx-choix check" htmlFor={vibId}><span className="case-box" aria-hidden="true"><Icon name="check" size={18} /></span>Vibrer à chaque changement</label></span>
               )}
             </div>
-            <Button variant={phase === "done" ? "soft" : "primary"} icon={phase === "done" ? "replay" : "wind"} onClick={start}>{phase === "done" ? "Recommencer" : `Commencer : ${rounds === 3 ? "trois" : rounds} respirations`}</Button>
+            <Button variant={phase === "done" || discret ? "soft" : "primary"} icon={phase === "done" ? "replay" : "wind"} onClick={start}>{phase === "done" ? "Recommencer" : `Commencer : ${rounds === 3 ? "trois" : rounds} respirations`}</Button>
           </>}
       <p className="small muted">Pieds au sol. Si respirer lentement me met mal à l’aise, je respire normalement, ou je regarde autour de moi.</p>
     </div>

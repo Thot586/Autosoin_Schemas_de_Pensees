@@ -50,7 +50,7 @@ export function Button({ to, onClick, children, variant = "primary", icon, iconR
   to?: string; onClick?: () => void; children: ReactNode; variant?: "primary" | "soft" | "ghost" | "danger"; icon?: IconName; iconRight?: IconName;
   type?: "button" | "submit"; disabled?: boolean; className?: string; "aria-label"?: string; "aria-pressed"?: boolean; "aria-expanded"?: boolean; title?: string;
 }) {
-  const cn = `btn btn-${variant} ${className}`;
+  const cn = `lx-touche ${variant === "primary" ? "lx-touche--pleine " : ""}btn btn-${variant} ${className}`;
   const inner = <>{icon && <Icon name={icon} size={20} />}<span>{children}</span>{iconRight && <Icon name={iconRight} size={20} />}</>;
   if (to) return <Link to={to} className={cn} {...rest}>{inner}</Link>;
   return <button type={type} className={cn} onClick={onClick} disabled={disabled} {...rest}>{inner}</button>;
@@ -59,13 +59,13 @@ export function Button({ to, onClick, children, variant = "primary", icon, iconR
 /* ───────── Cartes ───────── */
 export function Card({ children, tone, className = "", as, style }: { children: ReactNode; tone?: string; className?: string; as?: ElementType; style?: CSSProperties }) {
   const Tag = (as || "div") as ElementType;
-  return <Tag className={`card ${tone ? "tone-" + tone : ""} ${className}`} style={style}>{children}</Tag>;
+  return <Tag className={`lx-carte card ${tone ? "tone-" + tone : ""} ${className}`} style={style}>{children}</Tag>;
 }
 
 export function Callout({ tone = "info", title, icon, children, className = "" }: { tone?: "info" | "care" | "alert" | "ok"; title?: ReactNode; icon?: IconName; children: ReactNode; className?: string }) {
   const ic: IconName = icon || (tone === "alert" ? "phone" : tone === "care" ? "heart" : tone === "ok" ? "check" : "info");
   return (
-    <aside className={`callout callout-${tone} ${className}`} role={tone === "alert" ? "note" : undefined}>
+    <aside className={`lx-creux ${tone === "alert" ? "lx-creux--garde " : ""}callout callout-${tone} ${className}`} role={tone === "alert" ? "note" : undefined}>
       <Icon name={ic} size={22} className="callout-ic" />
       <div>{title && <p className="callout-t">{title}</p>}<div className="callout-b">{children}</div></div>
     </aside>
@@ -73,7 +73,7 @@ export function Callout({ tone = "info", title, icon, children, className = "" }
 }
 
 export function Pill({ children, tone, className = "" }: { children: ReactNode; tone?: string; className?: string }) {
-  return <span className={`pill ${tone ? "tone-" + tone : ""} ${className}`}>{children}</span>;
+  return <span className={`lx-plaque pill ${tone ? "tone-" + tone : ""} ${className}`}>{children}</span>;
 }
 
 export function Quote({ children, cite, tone, className = "" }: { children: ReactNode; cite?: string; tone?: string; className?: string }) {
@@ -105,12 +105,12 @@ export function Invite({ id, title = "À faire maintenant", prompt, hint, placeh
   const tid = useId();
   const t = useRef<number | undefined>(undefined);
   return (
-    <aside className="invite" aria-labelledby={tid + "-t"}>
+    <aside className="lx-carte invite" aria-labelledby={tid + "-t"}>
       <p className="invite-t" id={tid + "-t"}><Icon name="pencil" size={18} /> {title}</p>
       <p className="invite-q">{prompt}</p>
       {hint && <p className="small muted">{hint}</p>}
       <label className="sr-only" htmlFor={tid}>Ma réponse</label>
-      <textarea id={tid} rows={3} value={value} placeholder={placeholder}
+      <textarea className="lx-champ" id={tid} rows={3} value={value} placeholder={placeholder}
         onChange={(e) => {
           const v = e.target.value;
           notes.set((n) => ({ ...n, [id]: v }));
@@ -185,7 +185,7 @@ export function Term({ id, children }: { id: string; children: ReactNode }) {
 export function NextUp({ to, label, hint, eyebrow = "Étape suivante", tone }: { to: string; label: ReactNode; hint?: ReactNode; eyebrow?: string; tone?: string }) {
   return (
     <Reveal>
-      <Link to={to} data-next={eyebrow} data-to={to} className={`nextup ${tone ? "tone-" + tone : ""}`}>
+      <Link to={to} data-next={eyebrow} data-to={to} className={`lx-carte lx-carte--touche nextup ${tone ? "tone-" + tone : ""}`}>
         <span>
           <span className="eyebrow">{eyebrow}</span>
           <span className="nextup-t">{label}</span>
@@ -203,11 +203,11 @@ export function Tabs<T extends string>({ idBase, tabs, value, onChange, label, c
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
   const move = (i: number) => { const t = tabs[(i + tabs.length) % tabs.length]; onChange(t.id); refs.current[t.id]?.focus(); };
   return (
-    <div role="tablist" aria-label={label} className={`tabs ${className}`}>
+    <div role="tablist" aria-label={label} className={`lx-plateau tabs ${className}`}>
       {tabs.map((t, i) => (
         <button key={t.id} role="tab" type="button" id={`${id}-${t.id}`} aria-selected={t.id === value} aria-controls={`${id}-panel`} tabIndex={t.id === value ? 0 : -1}
           ref={(el) => { refs.current[t.id] = el; }}
-          className={`tab ${t.tone ? "tone-" + t.tone : ""}`} onClick={() => onChange(t.id)}
+          className={`lx-onglet tab ${t.tone ? "tone-" + t.tone : ""}`} onClick={() => onChange(t.id)}
           onKeyDown={(e) => { if (e.key === "ArrowRight") { e.preventDefault(); move(i + 1); } else if (e.key === "ArrowLeft") { e.preventDefault(); move(i - 1); } else if (e.key === "Home") { e.preventDefault(); move(0); } else if (e.key === "End") { e.preventDefault(); move(tabs.length - 1); } }}>
           {t.label}
         </button>
@@ -226,9 +226,9 @@ export function Choice<T extends string>({ label, options, value, onChange, clas
     <div role="radiogroup" aria-label={label} className={`choice ${className}`}>
       {options.map((o, i) => (
         <button key={o.id} type="button" role="radio" aria-checked={o.id === value} tabIndex={o.id === value || (value === "" && i === idx) ? 0 : -1}
-          ref={(el) => { refs.current[o.id] = el; }} className="choice-o" onClick={() => onChange(o.id)}
+          ref={(el) => { refs.current[o.id] = el; }} className="lx-choix choice-o" onClick={() => onChange(o.id)}
           onKeyDown={(e) => { if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); move(i + 1); } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); move(i - 1); } }}>
-          {o.label}
+          <span className="lx-clou" aria-hidden="true" />{o.label}
         </button>
       ))}
     </div>

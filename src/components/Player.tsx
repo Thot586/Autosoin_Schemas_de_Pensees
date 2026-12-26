@@ -91,12 +91,12 @@ export function Player({ label, captions, render, transcript, delays, className 
       <figcaption>
         <p className="player-caption" aria-live={playing ? "off" : "polite"} key={step}>{captions[step]}</p>
         <div className="player-controls">
-          <button type="button" className="pc-btn" onClick={() => go(step - 1)} disabled={step === 0} aria-label="Étape précédente"><Icon name="arrowLeft" size={20} /></button>
-          <button type="button" className="pc-btn pc-main" onClick={toggle} aria-label={playing ? "Mettre en pause" : atEnd ? "Revoir depuis le début" : "Lire l’animation"}>
+          <button type="button" className="lx-touche lx-touche--petite pc-btn" onClick={() => go(step - 1)} disabled={step === 0} aria-label="Étape précédente"><Icon name="arrowLeft" size={20} /></button>
+          <button type="button" className="lx-touche lx-touche--petite pc-btn pc-main" onClick={toggle} aria-label={playing ? "Mettre en pause" : atEnd ? "Revoir depuis le début" : "Lire l’animation"}>
             <Icon name={playing ? "pause" : atEnd ? "replay" : "play"} size={22} />
             <span>{playing ? "Pause" : atEnd ? "Revoir" : "Lire"}</span>
           </button>
-          <button type="button" className="pc-btn" onClick={() => go(step + 1)} disabled={atEnd} aria-label="Étape suivante"><Icon name="arrowRight" size={20} /></button>
+          <button type="button" className="lx-touche lx-touche--petite pc-btn" onClick={() => go(step + 1)} disabled={atEnd} aria-label="Étape suivante"><Icon name="arrowRight" size={20} /></button>
         </div>
         <ol className="player-dots" aria-label="Étapes">
           {captions.map((_, i) => (

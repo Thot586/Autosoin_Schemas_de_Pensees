@@ -11,7 +11,7 @@ import { collectBackup, backupFileName, markCopied, askPersist } from "../lib/ba
 import { downloadText } from "../lib/ics";
 import { Resume } from "../components/Resume";
 import { CopyStatus } from "../components/SaveBlock";
-import { LESSONS } from "../learn/lessons";
+import { ESSENTIELLES, isEssential, LESSONS } from "../learn/lessons";
 import { lessonState } from "../learn/progress";
 
 type NoteMeta = { label: string; to?: string };
@@ -36,6 +36,8 @@ export default function MonEspace() {
   const st = lessonState.use();
   const doneLessons = LESSONS.filter((l) => st[l.id]?.done);
   const nPartsDone = doneLessons.length;
+  const nEssentiel = doneLessons.filter((l) => isEssential(l.id)).length;
+  const nEnPlus = nPartsDone - nEssentiel;
   const kept = retained.use();
   const focus = focusSchema.use();
   const sit = situations.use();
@@ -73,8 +75,9 @@ export default function MonEspace() {
       )}
 
       <Section title="Mon parcours">
-        <div className="lx-piste meter" role="img" aria-label={`${nPartsDone} leçons terminées sur ${LESSONS.length}`}><i className="lx-plein" style={{ width: `${(nPartsDone / LESSONS.length) * 100}%` }} /></div>
-        <p>{nPartsDone === 0 ? "Je n’ai pas encore terminé de leçon." : `J’ai terminé ${nPartsDone} leçon${nPartsDone > 1 ? "s" : ""} sur ${LESSONS.length}.`}</p>
+        <div className="lx-piste meter" role="img" aria-label={`L’essentiel : ${nEssentiel} leçon${nEssentiel > 1 ? "s" : ""} terminée${nEssentiel > 1 ? "s" : ""} sur ${ESSENTIELLES.length}`}><i className="lx-plein" style={{ width: `${(nEssentiel / ESSENTIELLES.length) * 100}%` }} /></div>
+        <p>{nPartsDone === 0 ? "Je n’ai pas encore terminé de leçon." : `L’essentiel : ${nEssentiel} leçon${nEssentiel > 1 ? "s" : ""} sur ${ESSENTIELLES.length}.`}</p>
+        {nEnPlus > 0 && <p>Pour aller plus loin : {nEnPlus} leçon{nEnPlus > 1 ? "s" : ""}.</p>}
         <div className="row noprint">
           {lst && isResumable(lst.path) && <Button to={lst.path} variant={empty ? "soft" : "primary"} icon="play">Reprendre : {lst.title}</Button>}
           <Button to="/apprendre" variant="soft" icon="route">Mon parcours</Button>

@@ -3,7 +3,7 @@ import { Icon } from "../components/Icon";
 import { HandInHand } from "../components/Person";
 import { Essentiel, PremierEcran } from "../components/Essentiel";
 import { Link } from "../lib/router";
-import { dueToday, LESSONS, lessonIndex, nextToDo } from "../learn/lessons";
+import { AUTRES, dueToday, ESSENTIELLES, isEssential, LESSONS, nextToDo } from "../learn/lessons";
 import { lessonState, quizState } from "../learn/progress";
 import { focusSchema, retained } from "../lib/state";
 import { continueTarget, listOrder, partLabel, partsRead } from "../learn/liste";
@@ -26,6 +26,13 @@ export default function Home() {
   const cont = continueTarget(kept, focus, st);
   const contS = cont ? schemaBySlug(cont.slug) : undefined;
   const pos = next ? st[next.id]?.pos ?? 0 : 0;
+  // Les comptes : sur l'essentiel tant qu'il n'est pas lu, sur la suite après.
+  const lues = ESSENTIELLES.filter((l) => st[l.id]?.done).length;
+  const essentielLu = lues === ESSENTIELLES.length;
+  const enPlus = AUTRES.filter((l) => st[l.id]?.done).length;
+  const compte = essentielLu ? `Pour aller plus loin : ${enPlus} sur ${AUTRES.length}` : `${lues} leçon${lues > 1 ? "s" : ""} sur ${ESSENTIELLES.length}`;
+  // l'essentiel lu et rien en cours : la prochaine étape est un schéma
+  const versSchemas = !cont && !!next && essentielLu && pos === 0;
 
   // Première visite : rien n'est commencé ni gardé. L'essentiel d'abord, le parcours ensuite.
   if (!cont && order.length === 0 && done === 0 && pos === 0) {
@@ -60,14 +67,21 @@ export default function Home() {
                 <div className="lx-piste meter" role="img" aria-label={`${partsRead(cont.slug, st)} temps lus sur 3`}><i className="lx-plein" style={{ width: `${(partsRead(cont.slug, st) / 3) * 100}%` }} /></div>
                 <Link to={`/schemas/${cont.slug}/${cont.part}`} className="lx-touche lx-touche--pleine btn btn-primary btn-lg"><span>Continuer</span><Icon name="arrowRight" size={22} /></Link>
               </section>
-            ) : next ? (
+            ) : next && !versSchemas ? (
               <section className="lx-carte lx-carte--grande next-lesson" aria-labelledby="nl-h">
                 <p className="next-kicker">{done === 0 && pos === 0 ? "Pour commencer" : pos > 0 ? "Ma leçon en cours" : "Ma prochaine leçon"}</p>
                 <h2 id="nl-h">{next.title}</h2>
                 <p>{next.short}</p>
-                <p className="next-meta"><Icon name="clock" size={18} />{next.minutes} minutes. Leçon {lessonIndex(next.id) + 1} sur {LESSONS.length}.</p>
-                <div className="lx-piste meter" role="img" aria-label={`${done} leçons terminées sur ${LESSONS.length}`}><i className="lx-plein" style={{ width: `${(done / LESSONS.length) * 100}%` }} /></div>
+                <p className="next-meta"><Icon name="clock" size={18} />{next.minutes} minutes. {isEssential(next.id) ? `Leçon ${ESSENTIELLES.indexOf(next) + 1} sur ${ESSENTIELLES.length}.` : "Pour aller plus loin."}</p>
+                {isEssential(next.id) && <div className="lx-piste meter" role="img" aria-label={`${lues} leçon${lues > 1 ? "s" : ""} terminée${lues > 1 ? "s" : ""} sur ${ESSENTIELLES.length}`}><i className="lx-plein" style={{ width: `${(lues / ESSENTIELLES.length) * 100}%` }} /></div>}
                 <Link to={`/apprendre/${next.id}`} className="lx-touche lx-touche--pleine btn btn-primary btn-lg"><span>{pos > 0 ? "Reprendre" : done === 0 ? "Commencer" : "Continuer"}</span><Icon name="arrowRight" size={22} /></Link>
+              </section>
+            ) : versSchemas ? (
+              <section className="lx-carte lx-carte--grande next-lesson" aria-labelledby="nl-h">
+                <p className="next-kicker">L’essentiel est lu</p>
+                <h2 id="nl-h">{order.length ? "Mes schémas" : "Choisir un schéma"}</h2>
+                <p>{order.length ? order.map((x) => schemaBySlug(x)!.name).join(", ") : "15 schémas, rangés par besoin."}</p>
+                <Link to="/schemas" className="lx-touche lx-touche--pleine btn btn-primary btn-lg"><span>{order.length ? "Voir mes schémas" : "Choisir mon schéma"}</span><Icon name="arrowRight" size={22} /></Link>
               </section>
             ) : (
               <section className="lx-carte lx-carte--grande next-lesson" aria-labelledby="nl-h">
@@ -80,11 +94,11 @@ export default function Home() {
           </div>
 
           <div className="home-side">
-            {cont ? (
+            {cont || versSchemas ? (
               next && (
                 <Link to="/apprendre" className="lx-carte lx-carte--touche act-card">
                   <span className="act-ic"><Icon name="route" size={26} /></span>
-                  <span className="act-t"><b>Mon parcours</b><span>{done} leçon{done > 1 ? "s" : ""} sur {LESSONS.length}</span></span>
+                  <span className="act-t"><b>Mon parcours</b><span>{compte}</span></span>
                   <Icon name="arrowRight" size={24} className="act-go" />
                 </Link>
               )

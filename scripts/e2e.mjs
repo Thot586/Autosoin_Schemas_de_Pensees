@@ -35,12 +35,31 @@ const layout = async (page, opts = {}) => {
 };
 const withTextSize = (ctx, size) => ctx.addInitScript((size) => { try { localStorage.setItem("autosoin:v1:prefs", JSON.stringify({ theme: "auto", motion: "auto", size, pro: true })); localStorage.setItem("autosoin:v1:pro-coupe-par-defaut", "true"); } catch {} }, size);
 
+/** L'essentiel, dans l'ordre attendu (écrit ici à part : le test ne relit pas la liste du site). */
+const ESSENTIEL = ["schema", "origines", "cercle", "adulte-sain", "pause", "methode"];
+/** Texte comparable : la typographie française pose des espaces insécables. */
+const plain = (s) => (s ?? "").replace(/\s+/g, " ").trim();
+const lues = (ids) => Object.fromEntries(ids.map((id) => [id, { pos: 0, done: 1, at: 1 }]));
+/** Ouvre le site avec des leçons déjà enregistrées (écrites une seule fois, avant la visite). */
+const setLessons = async (page, st) => { await page.goto(origin + "/a-propos", { waitUntil: "networkidle" }); await page.evaluate((st) => { localStorage.clear(); localStorage.setItem("autosoin:v1:lecons", JSON.stringify(st)); }, st); };
+/** Avance jusqu'à la carte de fin ; renvoie le nombre de questions répondues. */
+const finir = async (page) => {
+  let q = 0;
+  for (let k = 0; k < 40; k++) {
+    await page.waitForSelector(".lcard");
+    if (await page.locator(".lcard-end").count()) break;
+    if (await page.locator(".lcard-quiz").count()) { await page.locator(".quiz-o").first().click(); q++; }
+    await page.click(".lesson-next");
+  }
+  return q;
+};
+
 // Les parcours de cartes : chaque leçon, chaque temps de chaque schéma, les deux exercices guidés.
 const routes = await (async () => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.goto(origin + "/apprendre", { waitUntil: "networkidle" });
-  const lessons = await page.$$eval("a.lrow", (as) => as.map((a) => a.getAttribute("href")));
+  const lessons = await page.$$eval("a.step-b, a.lrow", (as) => as.map((a) => a.getAttribute("href")));
   await page.goto(origin + "/schemas", { waitUntil: "networkidle" });
   const schemas = [...new Set(await page.$$eval(".sgroup a.srow", (as) => as.map((a) => a.getAttribute("href"))))];
   await ctx.close();
@@ -125,23 +144,25 @@ task("panneaux ouverts", async (check) => {
 task("une leçon en entier", async (check) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
-  await page.goto(origin + "/apprendre/bienvenue", { waitUntil: "networkidle" });
+  await page.goto(origin + "/apprendre/schema", { waitUntil: "networkidle" });
   check(await page.locator(".header").isHidden(), "leçon : mode concentration (en-tête masqué)");
+  check(plain(await page.locator(".lesson-kicker").innerText()).toLowerCase() === "leçon 1 sur 6", "leçon : « Leçon 1 sur 6 »");
+  let asked = 0;
   for (let k = 0; k < 30; k++) {
     if (await page.locator(".lcard-end").count()) break;
-    if (await page.locator(".lcard-quiz").count()) await page.locator(".quiz-o").first().click();
+    if (await page.locator(".lcard-quiz").count()) { await page.locator(".quiz-o").first().click(); asked++; }
     const nav = await page.locator(".lesson-nav").boundingBox();
     if (k === 0) check(!!nav && nav.y + nav.height <= 844 + 1, "leçon : barre Retour / Suivant visible en bas de l'écran");
     await page.click(".lesson-next");
   }
   check(await page.locator(".lcard-end").count() === 1, "leçon : carte de fin atteinte");
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:lecons") || "{}"));
-  check(!!st.bienvenue?.done, "leçon : marquée terminée");
+  check(!!st.schema?.done, "leçon : marquée terminée");
   const q = await page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:rappels") || "{}"));
-  check(Object.keys(q).length === 1, "leçon : la réponse est gardée pour les rappels");
+  check(asked >= 1 && Object.keys(q).length === asked, `leçon : les ${asked} réponses sont gardées pour les rappels`);
   await page.goto(origin + "/", { waitUntil: "networkidle" });
-  check(await page.locator(".next-lesson h2").innerText() === "La thérapie des schémas", "accueil : propose la leçon suivante");
-  await page.goto(origin + "/apprendre/therapie", { waitUntil: "networkidle" });
+  check(plain(await page.locator(".next-lesson h2").innerText()) === "D’où viennent les schémas ?" && plain(await page.locator(".next-meta").innerText()).includes("Leçon 2 sur 6"), "accueil : propose la leçon suivante de l’essentiel (2 sur 6)");
+  await page.goto(origin + "/apprendre/origines", { waitUntil: "networkidle" });
   check(await page.locator(".lcard-rappel").count() === 1, "leçon suivante : commence par un petit rappel");
   await ctx.close();
 });
@@ -156,22 +177,28 @@ task("ne pas se perdre", async (check) => {
   const first = await page.locator("main a, main button").count();
   check(first <= 5, `accueil, première visite : ${first} choix (5 au plus)`);
 
-  await page.click(".next-lesson .btn-primary"); await page.waitForSelector(".lesson-next");
+  // première visite : l'accueil mène au parcours, le parcours à la première leçon
+  const lien = page.locator('.es-suite a[href="/apprendre"]');
+  check(/6 leçons, 22 minutes/.test(plain(await lien.innerText())), "accueil, première visite : le lien du parcours dit 6 leçons et 22 minutes");
+  await lien.click(); await page.waitForSelector(".steps-map");
+  await page.click(".course-sum .btn-primary"); await page.waitForSelector(".lesson-next");
   for (let k = 0; k < 2; k++) await page.click(".lesson-next");
   check((await count()).startsWith("3 "), "leçon : 3e carte");
   await page.goBack();
-  check((await count()).startsWith("2 ") && page.url().endsWith("/apprendre/bienvenue"), "touche Retour : la carte d’avant, pas la sortie de la leçon");
+  check((await count()).startsWith("2 ") && page.url().endsWith("/apprendre/schema"), "touche Retour : la carte d’avant, pas la sortie de la leçon");
   await page.goForward();
   check((await count()).startsWith("3 "), "touche Suivant du navigateur : la carte d’après");
   await page.click(".lesson-prev"); await page.waitForFunction(() => document.querySelector(".lcard-count").textContent.startsWith("2 "));
   await page.goBack(); check((await count()).startsWith("1 "), "bouton « Retour » puis touche Retour : première carte");
+  await page.goBack(); await page.waitForSelector(".steps-map");
+  check(new URL(page.url()).pathname === "/apprendre", "touche Retour sur la première carte : la page d’où l’on vient");
   await page.goBack(); await page.waitForSelector(".home");
-  check(new URL(page.url()).pathname === "/", "touche Retour sur la première carte : l’accueil");
+  check(new URL(page.url()).pathname === "/", "touche Retour ensuite : l’accueil");
 
-  await go("/apprendre/schema");
+  await go("/apprendre/origines");
   await page.keyboard.press("Enter"); check((await count()).startsWith("2 "), "clavier : Entrée avance d’une carte");
   await page.locator(".lcard-tools button").first().focus(); await page.keyboard.press("Tab");
-  await go("/apprendre/schema"); await page.locator(".lesson-quit").first().focus(); await page.keyboard.press("Enter");
+  await go("/apprendre/origines"); await page.locator(".lesson-quit").first().focus(); await page.keyboard.press("Enter");
   await page.waitForURL(/\/apprendre$/); check(true, "clavier : Entrée sur « Quitter » quitte");
 
   for (const old of ["/trouver", "/trouver/priorites", "/trouver/fiche"]) { await go(old); await page.waitForURL(/\/schemas$/); }
@@ -206,6 +233,104 @@ task("ne pas se perdre", async (check) => {
     }, r)));
   }
   check(small.length === 0, `textes : aucun sous 16 px ${JSON.stringify(small.slice(0, 5))}`);
+  await ctx.close();
+});
+
+// 2 quater. Le parcours : l'essentiel en 6 leçons, puis « Pour aller plus loin ».
+task("le parcours : l’essentiel puis la suite", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  const go = (r) => page.goto(origin + r, { waitUntil: "networkidle" });
+  const text = async (sel) => plain(await page.locator(sel).first().innerText());
+  const hrefs = (sel) => page.$$eval(sel, (as) => as.map((a) => a.getAttribute("href")));
+  const kicker = async () => (await text(".lesson-kicker")).toLowerCase();
+
+  await go("/apprendre");
+  const six = await hrefs(".steps-map a.step-b"), autres = await hrefs(".chapters a.lrow");
+  check(JSON.stringify(six) === JSON.stringify(ESSENTIEL.map((i) => `/apprendre/${i}`)), `parcours : les 6 leçons essentielles, dans l’ordre ${JSON.stringify(six)}`);
+  check(autres.length === 18 && new Set([...six, ...autres]).size === 24, `parcours : 18 leçons en plus, 24 en tout, aucune en double (${autres.length})`);
+  check((await text(".lead")).includes("environ 22 minutes") && (await text(".steps-here")).includes("étape 1 sur 6"), "parcours : durée de l’essentiel et « étape 1 sur 6 »");
+  check(await page.locator(".chapters details[open]").count() === 0, "parcours : aucun chapitre ouvert tant que l’essentiel n’est pas lu");
+  check(await page.locator(".chapter").count() === 6 && JSON.stringify(await page.locator(".chapter-n").allInnerTexts()) === '["1","2","3","4","5","6"]', "parcours : chapitres numérotés de 1 à 6");
+  const b = await page.locator(".course-sum .btn-primary").boundingBox();
+  check(!!b && b.y + b.height < 844 - 66, "parcours : le bouton principal est visible sans défiler");
+  await go("/apprendre/therapie");
+  check(await kicker() === "pour aller plus loin", "leçon hors essentiel : « Pour aller plus loin »");
+
+  // les 6 leçons à la suite, par le bouton de fin
+  await setLessons(page, {});
+  await go("/apprendre/schema");
+  for (let i = 0; i < ESSENTIEL.length; i++) {
+    await page.waitForURL(new RegExp(`/apprendre/${ESSENTIEL[i]}$`));
+    await page.waitForFunction((n) => (document.querySelector(".lesson-kicker")?.textContent ?? "").includes(`${n} sur 6`), i + 1);
+    await finir(page);
+    const next = page.locator(".lc-end a.btn-primary");
+    if (i < 5) {
+      check((await next.getAttribute("href")) === `/apprendre/${ESSENTIEL[i + 1]}`, `essentiel, leçon ${i + 1} sur 6 : propose la ${i + 2}e`);
+      await next.click();
+    } else {
+      const end = await text(".lcard-end");
+      check(end.includes("L’essentiel est lu.") && plain(await next.innerText()) === "Choisir mon schéma" && (await next.getAttribute("href")) === "/schemas", "essentiel, 6e leçon : « L’essentiel est lu. », « Choisir mon schéma »");
+      check(await page.locator('.lc-end a[href="/apprendre"]:has-text("Pour aller plus loin")').count() === 1, "essentiel, 6e leçon : lien « Pour aller plus loin »");
+    }
+  }
+  await go("/apprendre");
+  check(await page.locator(".step.is-done").count() === 6 && (await page.locator(".course-sum .btn-primary").getAttribute("href")) === "/schemas", "essentiel lu : 6 étapes terminées, le bouton mène aux schémas");
+  check(await page.locator(".chapters details[open]").count() === 1, "essentiel lu : le chapitre de la suite s’ouvre");
+  await go("/");
+  check((await text(".next-lesson h2")) === "Choisir un schéma" && (await page.locator(".next-lesson .btn-primary").getAttribute("href")) === "/schemas", "accueil, essentiel lu : propose les schémas");
+  check(await page.locator("main a, main button").count() <= 5, "accueil, essentiel lu : 5 choix au plus");
+
+  // une personne déjà avancée : rien n'est perdu, les comptes restent justes
+  const avant = lues(["bienvenue", "therapie", "limites", "schema", "origines", "besoins", "quinze"]);
+  await setLessons(page, avant);
+  await go("/");
+  check((await text(".next-meta")).includes("Leçon 3 sur 6") && (await page.locator(".next-lesson .meter").getAttribute("aria-label")) === "2 leçons terminées sur 6", "personne avancée, accueil : 2 leçons sur 6, propose la 3e");
+  await go("/apprendre");
+  check(await page.locator(".step.is-done").count() === 2 && (await text(".steps-here")).includes("étape 3 sur 6") && await page.locator(".lrow.is-done").count() === 5, "personne avancée, parcours : 2 étapes et 5 autres leçons terminées");
+  await go("/mon-espace");
+  check(plain(await page.locator("main").innerText()).includes("L’essentiel : 2 leçons sur 6."), "personne avancée, Mon espace : 2 leçons sur 6");
+  check(JSON.stringify(await page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:lecons")))) === JSON.stringify(avant), "personne avancée : les données enregistrées sont intactes");
+  await setLessons(page, { ...avant, "base-securite-attachement": { pos: 2, at: 5 }, leviers: { pos: 1, at: 2 } });
+  await go("/");
+  check((await text(".next-meta")).includes("Pour aller plus loin") && (await page.locator(".next-lesson .btn-primary").getAttribute("href")) === "/apprendre/base-securite-attachement", "leçon en cours hors essentiel : l’accueil la reprend d’abord");
+  await setLessons(page, lues(ESSENTIEL.filter((i) => i !== "adulte-sain")));
+  await go("/apprendre/adulte-sain"); await finir(page);
+  check((await text(".lcard-end")).includes("L’essentiel est lu."), "dernière leçon essentielle manquante : « L’essentiel est lu. »");
+  await setLessons(page, lues(["schema"]));
+  await go("/apprendre/methode"); await finir(page);
+  check(!(await text(".lcard-end")).includes("L’essentiel est lu.") && (await page.locator(".lc-end a.btn-primary").getAttribute("href")) === "/apprendre/origines", "6e leçon avec des manques : propose la première non lue");
+  await ctx.close();
+});
+
+// 2 quinquies. Chaque page de schéma : le premier geste, mot pour mot, avant le besoin, et « Commencer » sans défiler.
+task("un geste sur les 15 pages", async (check) => {
+  const data = JSON.parse(readFileSync(new URL("../src/data/schemas.generated.json", import.meta.url), "utf8"));
+  const list = Array.isArray(data) ? data : data.schemas;
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  const SEUL = { abandon: "mon ami part mardi", "mefiance-abus": "la personne dont je me méfie" }; // gestes précisés pour se lire seuls
+  const bad = [], gardes = [];
+  for (const s of list) {
+    await page.goto(origin + `/schemas/${s.slug}`, { waitUntil: "networkidle" });
+    await page.waitForSelector(".sp-go .btn-primary");
+    const r = await page.evaluate(() => {
+      const g = document.querySelector(".geste"), besoin = document.querySelector(".sp .lead"), go = document.querySelector(".sp-go .btn-primary");
+      const clone = g.querySelector(".geste-t").closest("p").cloneNode(true);
+      clone.querySelectorAll(".term-tip").forEach((x) => x.remove()); // l'infobulle des mots expliqués n'est pas le texte
+      return {
+        h: g.querySelector("h2").textContent, t: clone.querySelector(".geste-t").textContent, x: clone.textContent,
+        garde: g.querySelector(".geste-garde")?.textContent ?? "",
+        ordre: !!(g.compareDocumentPosition(besoin) & Node.DOCUMENT_POSITION_FOLLOWING),
+        bas: go.getBoundingClientRect().bottom, onglets: document.querySelector(".tabbar").getBoundingClientRect().top,
+      };
+    });
+    const step = s.moment.steps[0];
+    if (r.h !== "Un geste à essayer quand elle parle" || plain(r.t) !== plain(step.title) || !(SEUL[s.slug] ? r.x.includes(SEUL[s.slug]) : plain(r.x) === plain(step.title + step.text)) || !r.ordre || r.bas > r.onglets) bad.push({ slug: s.slug, ...r });
+    if (r.garde) { gardes.push(s.slug); if (!plain(s.autosoin.moment).toLowerCase().includes(plain(r.garde).toLowerCase())) bad.push({ slug: s.slug, garde: r.garde }); }
+  }
+  check(list.length === 15 && bad.length === 0, `schémas : ${list.length} pages avec leur premier geste, avant le besoin, « Commencer » sans défiler ${bad.length ? JSON.stringify(bad.slice(0, 2)) : ""}`);
+  check(JSON.stringify(gardes) === '["assujettissement","sacrifice-de-soi"]', `schémas : la mise en garde suit le geste ${JSON.stringify(gardes)}`);
   await ctx.close();
 });
 

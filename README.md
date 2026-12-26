@@ -8,7 +8,7 @@ Application web de psychoéducation et d’autosoin autour des **15 schémas de 
 
 ## Ce que fait l’application
 
-- **Parcours** : **24 leçons de 2 à 5 minutes**, en six étapes :
+- **Parcours** : **24 leçons de 2 à 5 minutes**. L’essentiel d’abord, en 6 leçons (environ 22 minutes) : un schéma, ses origines, le cercle, l’adulte sain, la pause, la méthode. Puis « Pour aller plus loin », 18 leçons en six chapitres :
   - avant de commencer (dont la thérapie des schémas et les limites du support) ;
   - comprendre un schéma ;
   - les 5 besoins, un par un ;

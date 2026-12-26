@@ -14,6 +14,15 @@ import type { Card } from "../learn/types";
 import NotFound from "./NotFound";
 import { Terms } from "../learn/Rich";
 
+/** Une mise en garde écrite pour le premier geste (« En autosoin ») : elle le suit sur la page du schéma, mot pour mot. */
+const GARDE = /(Pas avec une personne dont j’ai peur\.|Si quelqu’un parle de se faire du mal.*)$/;
+
+/** Deux gestes parlent d'une personne citée dans la scène de « Dans le moment ». Ici le geste est seul : on dit de qui il s'agit. */
+const SEUL: Record<string, string> = {
+  abandon: "Deux colonnes : « Ce que je sais » (mon ami part mardi, il rentre jeudi) et « Ce que j’imagine » (il ne reviendra pas). Relire la première.",
+  "mefiance-abus": "Qu’a fait la personne dont je me méfie, concrètement ? Ai-je des faits (promesse non tenue, secret trahi) ou seulement un air de déjà-vu ?",
+};
+
 /** Page d'un schéma : sa phrase, son besoin, et ses trois temps. */
 export default function SchemaPage({ slug, tab }: { slug: string; tab?: string }) {
   const s = schemaBySlug(slug);
@@ -39,14 +48,20 @@ function SchemaHub({ slug }: { slug: string }) {
   const { prev, next } = neighbours(slug);
   const nextMine = inList ? nextInList(slug, kept, focus, st) : null;
   const nextMineS = nextMine ? schemaBySlug(nextMine) : undefined;
+  const geste = s.moment.steps[0];
+  const garde = GARDE.exec(s.autosoin.moment)?.[1];
   return (
     <Page title={s.name} tone={`b${s.base}`}>
-      <div className="wrap-narrow page-pad">
+      <div className="wrap-narrow page-pad sp">
         <Link to="/schemas" className="back"><Icon name="arrowLeft" size={18} /> Mes schémas</Link>
         <p className="base-tag"><span className="w-bases-n">{b.id}</span> {b.name}</p>
         <div className="sp-title"><span className="emb-disc emb-lg"><SchemaEmblem slug={slug} size={44} /></span><h1>{s.name}</h1></div>
-        <blockquote className="lc-quote lc-quote-xl"><span className="lc-quote-l">Sa petite voix</span><p>{s.phrase}</p></blockquote>
-        <Terms><p className="lead">Le besoin derrière : {s.besoin}</p></Terms>
+        <blockquote className="lc-quote lc-quote-xl sp-voix"><span className="lc-quote-l">Sa petite voix</span><p>{s.phrase}</p></blockquote>
+        <section className="lx-carte geste" aria-labelledby="geste-h">
+          <h2 id="geste-h">Un geste à essayer quand elle parle</h2>
+          <Terms><p><b className="geste-t">{geste.title}</b>{SEUL[slug] ?? geste.text}</p></Terms>
+          {garde && <p className="geste-garde"><Icon name="info" size={18} />{garde}</p>}
+        </section>
         <div className="row sp-go">
           {go && <Link to={`/schemas/${slug}/${go}`} className="lx-touche lx-touche--pleine btn btn-primary btn-lg" data-next={begun ? "Continuer" : "Commencer"} data-to={`/schemas/${slug}/${go}`}><span>{begun ? `Continuer : ${partLabel(go)}` : "Commencer"}</span><Icon name="arrowRight" size={22} /></Link>}
           {inList
@@ -55,6 +70,7 @@ function SchemaHub({ slug }: { slug: string }) {
         </div>
         {full && <p className="muted">Votre liste a déjà 3 schémas. <Link to="/schemas">Retirez un schéma de votre liste</Link>.</p>}
 
+        <Terms><p className="lead">Le besoin derrière : {s.besoin}</p></Terms>
         <h2 className="h-sec">En trois temps</h2>
         <ol className="parts">
           {SCHEMA_PARTS.map((p, i) => {

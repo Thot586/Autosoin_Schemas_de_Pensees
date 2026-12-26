@@ -2,6 +2,30 @@
 
 Version 0.2 (novembre 2026) : le support est réorganisé en **leçons courtes, une idée par écran**, pour des personnes qui ont du mal à se concentrer.
 
+## Changements du 26 décembre 2026, à relire
+
+L’essentiel d’abord. L’ordre pédagogique change : à valider par les auteurs.
+
+- **Parcours** : 6 leçons essentielles, dans cet ordre : « Un schéma, c’est quoi ? », « D’où viennent les schémas ? », « Le cercle qui entretient un schéma », « L’adulte sain », « La pause en trois temps », « Choisir un schéma, puis un pas à la fois » (environ 22 minutes). Les 18 autres forment « Pour aller plus loin ».
+- **À vérifier par les auteurs** : « Bienvenue », « Ce que ce support ne fait pas » et « Demander de l’aide » sont hors de l’essentiel.
+- **Mon parcours** (`src/pages/Apprendre.tsx`), textes nouveaux :
+  - « 6 leçons courtes, environ 22 minutes en tout. »
+  - « Vous êtes ici : étape N sur 6. » ; « L’essentiel est lu. Les 6 étapes sont terminées. »
+  - « Terminée », « Vous êtes ici », « À lire, 4 min » ; « N leçons terminées sur 6 ».
+  - « Choisir mon schéma » ; « Pour aller plus loin » ; « 18 leçons de plus, à lire quand vous voulez. »
+- **Accueil** :
+  - Première visite : « Suivre plutôt le parcours : 6 leçons, 22 minutes ».
+  - Ensuite : « Leçon N sur 6. » ou « Pour aller plus loin. » ; « Pour aller plus loin : N sur 18 ».
+  - Essentiel lu : « L’essentiel est lu », « Choisir un schéma », « Choisir mon schéma » (ou « Mes schémas », « Voir mes schémas »).
+- **Leçons** : « Leçon N sur 6 » ou « Pour aller plus loin » en tête ; « L’essentiel est lu. » et « Choisir mon schéma » à la fin.
+- **Mon espace** : « L’essentiel : N leçons sur 6. » et « Pour aller plus loin : N leçons. »
+- **Phrases adaptées**, pour qu’aucune leçon essentielle ne suppose une autre leçon :
+  - Cercle, « À retenir » : « Capituler, éviter, surcompenser soulagent… » devient « Les réactions automatiques soulagent… ».
+  - Adulte sain, aide de « Ma phrase » et dernière légende de l’animation : « carte-mémo » devient « carte-mémo, ma fiche personnelle ».
+  - Choisir un schéma, première étape : « la famille » devient « la famille de schémas ».
+- **Page d’un schéma** : carte « Un geste à essayer quand elle parle », avec le premier geste de « Dans le moment », mot pour mot. Pour deux schémas, la mise en garde d’« En autosoin » le suit (assujettissement, sacrifice de soi).
+- **Deux gestes précisés pour se lire seuls** : « Abandon » dit « mon ami part mardi » ; « Méfiance » dit « la personne dont je me méfie ». La leçon « Dans le moment » garde le texte d’origine.
+
 ## Changements du 18 décembre 2026, à relire
 
 Demandés après des retours d’utilisateurs qui se perdaient.

@@ -1,7 +1,7 @@
 import { Icon } from "./Icon";
 import { Link, href } from "../lib/router";
 import { deepFr } from "../lib/typo";
-import { LESSONS } from "../learn/lessons";
+import { ESSENTIELLES, MINUTES_ESSENTIEL } from "../learn/lessons";
 
 /* L'accueil d'une première visite : l'idée centrale en une image, puis en 4 temps, avant toute leçon.
    Lina est une personne inventée ; elle revient dans toutes les images du site. */
@@ -56,7 +56,7 @@ export function Essentiel() {
       <section className="es-suite" aria-labelledby="suite-h">
         <h2 id="suite-h">Et vous ?</h2>
         <Link to="/schemas" className="lx-touche lx-touche--pleine btn btn-primary btn-lg"><span>Trouver la phrase qui me parle</span><Icon name="arrowRight" size={22} /></Link>
-        <p><Link to="/apprendre">Suivre plutôt le parcours, {LESSONS.length} leçons courtes</Link></p>
+        <p><Link to="/apprendre">Suivre plutôt le parcours : {ESSENTIELLES.length} leçons, {MINUTES_ESSENTIEL} minutes</Link></p>
         <p className="es-note">Ce site aide à comprendre. Il ne remplace pas un soignant. Lina est une personne inventée.</p>
       </section>
     </>

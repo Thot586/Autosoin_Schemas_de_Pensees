@@ -50,7 +50,7 @@
   }
   :is(#lx, .luxe) :is(.act-card, .srow, .lrow, .part, .ep, .doc, .numero, .next-card, .lp-o, .nextup, .schemacard, .pager a).lx-carte:active { transform: translateY(var(--lx-course-petite)); box-shadow: var(--lx-enfonce); }
   /* le liseré dit le besoin ou la couleur de la rubrique */
-  :is(#lx, .luxe) :is(.act-card, .srow, .ml-item, .bneed, .full-card, .gl-item).lx-carte { border-left: 6px solid var(--accent); }
+  :is(#lx, .luxe) :is(.act-card, .srow, .ml-item, .bneed, .full-card, .gl-item, .geste).lx-carte { border-left: 6px solid var(--accent); }
   :is(#lx, .luxe) .gl-item.lx-carte { border-left-color: var(--brand); }
   :is(#lx, .luxe) .ref.lx-carte { border-left: 6px solid var(--niv); }
   :is(#lx, .luxe) .lp-o.lx-carte { border-left: 5px solid var(--accent); }

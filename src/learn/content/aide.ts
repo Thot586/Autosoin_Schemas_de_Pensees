@@ -21,7 +21,7 @@ export const AIDE: Lesson[] = [
         after: [P4.adulte.muscle, "En thérapie, on dit que l’adulte sain est un [[mode|mode]] : un état dans lequel je peux me trouver, et que je peux renforcer."] },
       { id: "a4", kind: "reflect", title: "Ma phrase d’adulte sain", noteId: "phrase-adulte",
         prompt: "Une phrase que l’adulte d’aujourd’hui pourrait me dire, avec bienveillance et fermeté.",
-        hint: "Exemple : « Je peux y aller, et repartir quand je veux. » Je pourrai la recopier sur ma carte-mémo." },
+        hint: "Exemple : « Je peux y aller, et repartir quand je veux. » Je pourrai la recopier sur ma carte-mémo, ma fiche personnelle." },
       { id: "aq1", kind: "quiz", title: "Une question", quiz: {
         id: "adulte-quoi", q: "L’adulte sain, c’est…",
         options: ["La part de moi qui voit le besoin et y répond", "Une voix qui me pousse, avec sévérité", "Une voix qui voit tout en positif"], answer: 0,

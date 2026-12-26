@@ -119,7 +119,7 @@ const ADULTE_CAPS: ReactNode[] = deepFr([
   "Pour me protéger, je réagis sans réfléchir : je ne réponds pas. Et le besoin reste sans réponse.",
   "C’est là qu’intervient l’adulte sain, la part de moi qui a mon âge d’aujourd’hui. Avec douceur : « Je comprends que tu aies peur. » Et avec fermeté : « Et je fais quand même le pas. »",
   "Pour le retrouver, je me demande : « Quel âge ai-je l’impression d’avoir, là, maintenant ? » Si c’est l’âge de l’enfant, l’adulte prend le relais.",
-  "Ce que l’adulte sain dit à l’enfant, je l’écris sur ma carte-mémo : « Je peux y aller, et repartir quand je veux. »",
+  "Ce que l’adulte sain dit à l’enfant, je l’écris sur ma carte-mémo, ma fiche personnelle : « Je peux y aller, et repartir quand je veux. »",
 ]);
 void C4;
 

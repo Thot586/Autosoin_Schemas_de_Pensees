@@ -18,7 +18,13 @@ Méthode générale : skills du compte `conception-site-web`, `ecriture-sans-for
   En bas, il mène au lien marqué `data-next`. Ni sur l'accueil, ni sur l'aide urgente, ni dans une leçon.
 - L'en-tête se retire quand on descend et revient dès qu'on remonte (`Shell.tsx`, `<html data-entete>`).
   La ligne de lecture reste visible ; « Avancer » calcule l'écran suivant sans l'en-tête.
-- « Mon parcours » montre la carte des 6 étapes et dit « Vous êtes ici ».
+- Le parcours : l'essentiel d'abord (6 leçons, liste `ESSENTIEL_IDS` dans `src/learn/lessons.ts`), puis « Pour aller plus loin »
+  (les autres, par chapitres). Nombres de leçons et durées se calculent, ils ne s'écrivent pas en dur dans le site.
+- « Mon parcours » montre la carte des 6 étapes (les 6 leçons essentielles, chacune un lien) et dit « Vous êtes ici ».
+  Aucun chapitre ne s'ouvre d'office tant que l'essentiel n'est pas lu.
+- Page d'un schéma : la petite voix, puis « Un geste à essayer quand elle parle » (`moment.steps[0]`), « Commencer », puis le besoin.
+  Le geste est repris mot pour mot, sauf « Abandon » et « Méfiance » (`SEUL` dans `SchemaPage.tsx`), qui citaient la scène.
+  Une mise en garde liée à ce geste dans « En autosoin » le suit sur la page (`GARDE` dans `SchemaPage.tsx`).
 - Le menu range ses liens en trois groupes (`MENU_GROUPS` dans `src/nav.ts`), puis « À propos » seul.
 - Une liste longue se replie. Un seul bloc ouvert à la fois. Un numéro d'urgence ne se replie jamais.
 - Les repères de l'accompagnant sont coupés par défaut.
@@ -34,7 +40,9 @@ Méthode générale : skills du compte `conception-site-web`, `ecriture-sans-for
 
 ## Relief et mouvement
 
-- `src/styles/relief.css` : 3 hauteurs d'ombre, un état enfoncé, des boutons en touches. Aucune ombre écrite ailleurs.
+- Formes, ombres et appui viennent du socle commun (`vendor/socle`, classes `lx-*`, chargé par `src/styles/socle.css`) ;
+  leurs réglages pour ce site sont dans `src/styles/luxe-site.css`. Aucune ombre écrite à la main : les jetons `--lx-ombre-*`.
+- `src/styles/relief.css` : les petits mouvements (flèches, rubriques qui s'ouvrent, cartes de leçon).
 - Un mouvement accompagne un geste ou une progression : 100 à 300 ms, `transform` et `opacity`. Coupé en mouvement réduit.
 - Le survol vit dans `@media (hover: hover)` : au doigt, il resterait collé.
 - `src/styles/matiere.css` : grain du papier, lavis d'aquarelle là où la couleur a un sens (les cinq besoins à l'accueil,

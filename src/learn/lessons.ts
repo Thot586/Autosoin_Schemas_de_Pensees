@@ -12,7 +12,7 @@ import { SCHEMA_PARTS, schemaQuizzes } from "./schemaLessons";
 import { SCHEMAS } from "../data/schemas";
 
 export const CHAPTERS: Chapter[] = deepFr<Chapter[]>([
-  { id: "avant", title: "Avant de commencer", short: "Ce support, la thérapie des schémas, ses limites.", icon: "flag" },
+  { id: "avant", title: "Repères et limites", short: "Ce support, la thérapie des schémas, ses limites.", icon: "flag" },
   { id: "comprendre", title: "Comprendre un schéma", short: "Ce que c’est, d’où ça vient, lequel choisir.", icon: "eye" },
   { id: "besoins", title: "Les 5 besoins, un par un", short: "Chaque besoin, ses schémas, son animation.", icon: "layers" },
   { id: "cercle", title: "Comment un schéma agit", short: "Le cercle, les trois réactions, les signes.", icon: "replay" },
@@ -42,16 +42,33 @@ export const LESSONS: Lesson[] = deepFr<Lesson[]>([...AVANT, ...COMPRENDRE, ...B
   .map((l) => ({ ...l, cards: l.cards.map((c) => (c.kind === "quiz" ? { ...c, quiz: mixQuiz(c.quiz) } : c)) }));
 
 export const lessonById = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id);
-export const lessonsOf = (c: ChapterId): Lesson[] => LESSONS.filter((l) => l.chapter === c);
-export const lessonIndex = (id: string): number => LESSONS.findIndex((l) => l.id === id);
-export const nextLessonAfter = (id: string): Lesson | undefined => LESSONS[lessonIndex(id) + 1];
 export const chapterOf = (l: Lesson): Chapter => CHAPTERS.find((c) => c.id === l.chapter)!;
-export const TOTAL_MINUTES = LESSONS.reduce((s, l) => s + l.minutes, 0);
 
-/** Prochaine leçon à faire : celle en cours, sinon la première non terminée. */
+// ───────────── Le parcours : l'essentiel d'abord, puis « Pour aller plus loin »
+
+/** L'essentiel, dans son ordre. La seule liste à changer : le reste s'en déduit. */
+const ESSENTIEL_IDS = ["schema", "origines", "cercle", "adulte-sain", "pause", "methode"];
+
+export const ESSENTIELLES: Lesson[] = ESSENTIEL_IDS.map((id) => lessonById(id)!);
+/** « Pour aller plus loin » : toutes les autres, dans l'ordre des chapitres. */
+export const AUTRES: Lesson[] = LESSONS.filter((l) => !ESSENTIEL_IDS.includes(l.id));
+const PARCOURS: Lesson[] = [...ESSENTIELLES, ...AUTRES];
+
+export const MINUTES_ESSENTIEL = ESSENTIELLES.reduce((s, l) => s + l.minutes, 0);
+export const isEssential = (id: string): boolean => ESSENTIEL_IDS.includes(id);
+/** Les leçons d'un chapitre, hors essentiel. */
+export const lessonsOf = (c: ChapterId): Lesson[] => AUTRES.filter((l) => l.chapter === c);
+/** La leçon suivante de la même partie : l'essentiel ne déborde pas sur la suite. */
+export function nextLessonAfter(id: string): Lesson | undefined {
+  const part = isEssential(id) ? ESSENTIELLES : AUTRES;
+  const i = part.findIndex((l) => l.id === id);
+  return i < 0 ? undefined : part[i + 1];
+}
+
+/** Prochaine leçon à faire : celle en cours, sinon la première non terminée de l'essentiel, puis des autres. */
 export function nextToDo(st: Record<string, LessonState>): Lesson | undefined {
-  const inProgress = LESSONS.filter((l) => !st[l.id]?.done && (st[l.id]?.pos ?? 0) > 0).sort((a, b) => (st[b.id]?.at ?? 0) - (st[a.id]?.at ?? 0))[0];
-  return inProgress ?? LESSONS.find((l) => !st[l.id]?.done);
+  const inProgress = PARCOURS.filter((l) => !st[l.id]?.done && (st[l.id]?.pos ?? 0) > 0).sort((a, b) => (st[b.id]?.at ?? 0) - (st[a.id]?.at ?? 0))[0];
+  return inProgress ?? PARCOURS.find((l) => !st[l.id]?.done);
 }
 
 // ───────────── Banque de questions (pour les rappels)
@@ -88,8 +105,8 @@ export function dueToday(n = 3, st = lessonState.get(), qs = quizState.get()): B
 /** Petit rappel au début d'une leçon : une question d'une leçon déjà terminée (la précédente de préférence). */
 export function openerFor(lessonId: string, st = lessonState.get(), qs = quizState.get()): Bank | undefined {
   const today = dayNumber();
-  const idx = lessonIndex(lessonId);
-  const before = LESSONS.slice(0, Math.max(0, idx)).filter((l) => st[l.id]?.done && l.id !== lessonId);
+  const idx = PARCOURS.findIndex((l) => l.id === lessonId);
+  const before = PARCOURS.slice(0, Math.max(0, idx)).filter((l) => st[l.id]?.done && l.id !== lessonId);
   if (!before.length) return undefined;
   const pool = before.flatMap(lessonBank);
   const due = pool.filter((b) => isDue(qs[b.quiz.id], today) && qs[b.quiz.id]);

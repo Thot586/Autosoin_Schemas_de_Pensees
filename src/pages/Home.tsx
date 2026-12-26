@@ -1,6 +1,7 @@
 import { Page } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { HandInHand } from "../components/Person";
+import { Essentiel, PremierEcran } from "../components/Essentiel";
 import { Link } from "../lib/router";
 import { dueToday, LESSONS, lessonIndex, nextToDo } from "../learn/lessons";
 import { lessonState, quizState } from "../learn/progress";
@@ -25,6 +26,18 @@ export default function Home() {
   const cont = continueTarget(kept, focus, st);
   const contS = cont ? schemaBySlug(cont.slug) : undefined;
   const pos = next ? st[next.id]?.pos ?? 0 : 0;
+
+  // Première visite : rien n'est commencé ni gardé. L'essentiel d'abord, le parcours ensuite.
+  if (!cont && order.length === 0 && done === 0 && pos === 0) {
+    return (
+      <Page title="">
+        <div className="wrap page-pad home home-neuf">
+          <PremierEcran />
+          <Essentiel />
+        </div>
+      </Page>
+    );
+  }
 
   return (
     <Page title="">

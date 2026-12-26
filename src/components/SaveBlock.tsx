@@ -32,7 +32,7 @@ export function SaveButton({ label = "Garder une copie", variant = "primary" }: 
   const [msg, setMsg] = useState("");
   return (
     <div className="savebtn">
-      <button type="button" className={`btn btn-${variant}`} onClick={async () => setMsg(await makeCopy())}><Icon name="download" size={20} /><span>{label}</span></button>
+      <button type="button" className={`lx-touche ${variant === "primary" ? "lx-touche--pleine " : ""}btn btn-${variant}`} onClick={async () => setMsg(await makeCopy())}><Icon name="download" size={20} /><span>{label}</span></button>
       <p className="small saveblock-msg" role="status">{msg}</p>
     </div>
   );
@@ -46,17 +46,17 @@ export function SaveBlock({ className = "" }: { className?: string }) {
   const [done, setDone] = useState(false);
   if (!done && !needsCopy()) return null;
   return (
-    <div className={`saveblock ${className}`}>
+    <div className={`lx-creux saveblock ${className}`}>
       <p className="saveblock-t"><Icon name="save" size={20} /> <b>Garder une copie de mon travail</b></p>
       {!done && <p className="small">Mes réponses restent sur cet appareil. Une copie évite de les perdre si je change d’appareil ou si le navigateur s’efface. Elle contient mes notes : je la garde pour moi.</p>}
       {!done && (
         <div className="row">
-          <button type="button" className="btn btn-soft btn-sm" onClick={async () => { const m = await makeCopy(); if (m) { setMsg(m); setDone(true); } }}><Icon name="download" size={18} /><span>Garder une copie</span></button>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => snoozeCopy()}><span>Plus tard</span></button>
+          <button type="button" className="lx-touche lx-touche--petite btn btn-soft btn-sm" onClick={async () => { const m = await makeCopy(); if (m) { setMsg(m); setDone(true); } }}><Icon name="download" size={18} /><span>Garder une copie</span></button>
+          <button type="button" className="lx-touche lx-touche--petite btn btn-ghost btn-sm" onClick={() => snoozeCopy()}><span>Plus tard</span></button>
         </div>
       )}
       <p className="small saveblock-msg" role="status">{msg}</p>
-      <Link to="/outils/continuer" className="btn btn-ghost btn-sm"><Icon name="replay" size={18} /><span>Changer d’appareil : comment faire</span></Link>
+      <Link to="/outils/continuer" className="lx-touche lx-touche--petite btn btn-ghost btn-sm"><Icon name="replay" size={18} /><span>Changer d’appareil : comment faire</span></Link>
     </div>
   );
 }

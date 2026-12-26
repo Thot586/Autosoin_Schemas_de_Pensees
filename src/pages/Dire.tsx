@@ -23,8 +23,8 @@ export default function Dire() {
       <Section eyebrow="Quatre temps" title="La méthode, en bref" lead={<>Inspirée de la méthode <Term id="desc">DESC</Term> : décrire, exprimer, spécifier, conclure.</>}>
         <ol className="desc">
           {C.temps.map((t, i) => (
-            <Reveal as="li" key={t.titre} delay={i * 90} className="desc-i">
-              <span className="badge-n">{i + 1}</span>
+            <Reveal as="li" key={t.titre} delay={i * 90} className="lx-carte desc-i">
+              <span className="lx-medaillon badge-n">{i + 1}</span>
               <div><h3>{t.titre}</h3><p>{t.texte}</p></div>
             </Reveal>
           ))}
@@ -40,14 +40,14 @@ export default function Dire() {
               const k = key(i);
               const mine = n[k] || "";
               return (
-                <li key={k} className={`dire-step ${spoken[k] ? "is-spoken" : ""}`}>
-                  <div className="dire-h"><span className="badge-n">{i + 1}</span><b>{LABELS[i]}</b></div>
+                <li key={k} className={`lx-carte dire-step ${spoken[k] ? "is-spoken" : ""}`}>
+                  <div className="dire-h"><span className="lx-medaillon badge-n">{i + 1}</span><b>{LABELS[i]}</b></div>
                   <p className="quote dire-q">« {ph.replace(/^«\s?|\s?»$/g, "")} »</p>
                   <div className="field">
                     <label htmlFor={`m-${k}`} className="small">Avec mes mots <span className="muted">(facultatif)</span></label>
-                    <textarea id={`m-${k}`} rows={2} value={mine} placeholder="Ma version…" onChange={(e) => notes.set((x) => ({ ...x, [k]: e.target.value }))} />
+                    <textarea className="lx-champ" id={`m-${k}`} rows={2} value={mine} placeholder="Ma version…" onChange={(e) => notes.set((x) => ({ ...x, [k]: e.target.value }))} />
                   </div>
-                  <label className="check"><input type="checkbox" checked={!!spoken[k]} onChange={(e) => setSpoken((x) => ({ ...x, [k]: e.target.checked }))} /> Je l’ai lue à voix haute</label>
+                  <span className="case"><input id={`lu-${k}`} type="checkbox" checked={!!spoken[k]} onChange={(e) => setSpoken((x) => ({ ...x, [k]: e.target.checked }))} /><label className="lx-choix check" htmlFor={`lu-${k}`}><span className="case-box" aria-hidden="true"><Icon name="check" size={18} /></span>Je l’ai lue à voix haute</label></span>
                 </li>
               );
             })}

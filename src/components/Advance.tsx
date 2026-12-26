@@ -16,7 +16,7 @@ const typing = (t: Element | null) => !!t?.closest("input, textarea, select, [co
 export function Advance() {
   const { path } = useLocation();
   const calm = useReducedMotion();
-  const [s, setS] = useState({ fits: true, top: true, end: false, next: "" });
+  const [s, setS] = useState({ fits: true, top: true, end: false, next: "", pleine: false });
   const bar = useRef<HTMLElement>(null);
   const on = !WITHOUT.has(path);
 
@@ -28,7 +28,8 @@ export function Advance() {
       const r = readState();
       if (bar.current) bar.current.style.transform = `scaleX(${r.ratio})`;
       const next = document.querySelector("#contenu [data-next]")?.getAttribute("data-next") ?? "";
-      setS((p) => (p.fits === r.fits && p.top === r.top && p.end === r.end && p.next === next ? p : { fits: r.fits, top: r.top, end: r.end, next }));
+      const pleine = !!document.querySelector("#contenu .lx-touche--pleine"); // la page a déjà sa touche pleine
+      setS((p) => (p.fits === r.fits && p.top === r.top && p.end === r.end && p.next === next && p.pleine === pleine ? p : { fits: r.fits, top: r.top, end: r.end, next, pleine }));
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(read); };
     read();
@@ -70,10 +71,10 @@ export function Advance() {
       {!s.fits && (
         <div className="advance" role="group" aria-label="Lecture écran par écran">
           {!s.top && (
-            <button type="button" className="btn btn-raised advance-up" onClick={() => pageUp(calm)} aria-label="Reculer d’un écran"><Icon name="arrowLeft" size={22} /></button>
+            <button type="button" className="lx-touche btn btn-raised advance-up" onClick={() => pageUp(calm)} aria-label="Reculer d’un écran"><Icon name="arrowLeft" size={22} /></button>
           )}
           {!last && (
-            <button type="button" className={`btn advance-go ${s.end ? "btn-primary is-next" : "btn-raised"}`} onClick={forward}>
+            <button type="button" className={`lx-touche btn advance-go ${s.end ? `btn-primary is-next${s.pleine ? "" : " lx-touche--pleine"}` : "btn-raised"}`} onClick={forward}>
               <span>{s.end ? s.next : "Avancer"}</span><Icon name="arrowRight" size={22} />
             </button>
           )}

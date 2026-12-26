@@ -35,7 +35,7 @@ function Badge({ n }: { n: Niveau }) {
 
 function RefItem({ r }: { r: Ref }) {
   return (
-    <li id={r.id} tabIndex={-1} className={`ref niv-${r.niveau}`}>
+    <li id={r.id} tabIndex={-1} className={`lx-carte ref niv-${r.niveau}`}>
       <Badge n={r.niveau} />
       <p className="ref-apa"><Apa r={r} /></p>
       <p className="ref-apport"><b>Ce qu’on en retient :</b> {r.apport}</p>

@@ -32,15 +32,15 @@ function Empty() {
   return (
     <Page title="Mon rappel du jour">
       <div className="wrap-narrow page-pad">
-        <div className="empty">
+        <div className="lx-carte empty">
           <span className="empty-ic" aria-hidden="true"><Icon name="star" size={30} /></span>
           <h1>Mon rappel du jour</h1>
           {doneN === 0
             ? <p>Les rappels commencent après ma première leçon : ils reprennent ses questions, à des moments espacés.</p>
             : <p>Rien à revoir aujourd’hui : tout ce que j’ai vu est à jour. Les prochains rappels arriveront les jours suivants.</p>}
           <div className="row">
-            {next && <Link to={`/apprendre/${next.id}`} className="btn btn-primary"><span>{doneN === 0 ? "Commencer la première leçon" : `Leçon suivante : ${next.title}`}</span><Icon name="arrowRight" size={20} /></Link>}
-            <Link to="/" className="btn btn-ghost"><Icon name="home" size={20} /><span>Accueil</span></Link>
+            {next && <Link to={`/apprendre/${next.id}`} className="lx-touche lx-touche--pleine btn btn-primary"><span>{doneN === 0 ? "Commencer la première leçon" : `Leçon suivante : ${next.title}`}</span><Icon name="arrowRight" size={20} /></Link>}
+            <Link to="/" className="lx-touche btn btn-ghost"><Icon name="home" size={20} /><span>Accueil</span></Link>
           </div>
         </div>
       </div>

@@ -19,7 +19,7 @@ export function Sheet({ open, onClose, label, children, side = "bottom", classNa
       onClose={onClose}
       onClick={(e) => { if (e.target === ref.current) onClose(); }}>
       <div className="sheet-body">
-        <button type="button" className="sheet-close" onClick={onClose} aria-label="Fermer"><Icon name="close" size={22} /></button>
+        <button type="button" className="lx-touche lx-touche--petite sheet-close" onClick={onClose} aria-label="Fermer"><Icon name="close" size={22} /></button>
         {open ? children : null}
       </div>
     </dialog>

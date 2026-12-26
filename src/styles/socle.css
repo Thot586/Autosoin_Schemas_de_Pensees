@@ -1,0 +1,9 @@
+/* Le socle commun, dans l'ordre : polices, jetons, base, luxe, luxe-nuit. Puis les feuilles du site (main.tsx).
+   La copie de vendor/socle ne se modifie pas à la main : voir README.md.
+   base.css coupe tous les mouvements quand l'appareil les réduit, même si la personne a choisi « Complètes » dans
+   les réglages. Il n'est donc chargé que sans cette préférence ; le site garde sa propre règle (base.css du site). */
+@import "../../vendor/socle/polices/polices.css";
+@import "../../vendor/socle/jetons.css";
+@import "../../vendor/socle/base.css" (prefers-reduced-motion: no-preference);
+@import "../../vendor/socle/luxe.css";
+@import "../../vendor/socle/luxe-nuit.css";

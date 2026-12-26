@@ -16,7 +16,7 @@ export default function LeconPage({ id }: { id: string }) {
         <p className="base-tag">{chapterOf(l).title}</p>
         <h1>{l.title}</h1>
         <p className="lead">{l.short}</p>
-        <p><Link to={`/apprendre/${l.id}`} className="btn btn-primary"><Icon name="play" size={18} /><span>Faire la leçon, carte par carte</span></Link></p>
+        <p><Link to={`/apprendre/${l.id}`} className="lx-touche lx-touche--pleine btn btn-primary"><Icon name="play" size={18} /><span>Faire la leçon, carte par carte</span></Link></p>
         <LessonFull lesson={l} />
       </div>
     </Page>

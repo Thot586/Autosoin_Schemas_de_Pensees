@@ -26,7 +26,7 @@ export default function Glossaire() {
         <p className="lead">Les mots de ce support, et ce qu’ils veulent dire. Dans les pages, un mot surligné s’explique au survol ; un clic (ou un toucher) ouvre le détail.</p>
         <div className="gl-search field">
           <label htmlFor="gl-q"><Icon name="search" size={18} /> Chercher un mot</label>
-          <input id="gl-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Schéma, adulte sain, CMP…" autoComplete="off" />
+          <input className="lx-champ" id="gl-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Schéma, adulte sain, CMP…" autoComplete="off" />
           <p className="hint" role="status" aria-live="polite">{list.length} mot{list.length > 1 ? "s" : ""}{q ? ` pour « ${q} »` : ""}</p>
         </div>
         {list.length === 0 && <p className="mt">Aucun mot ne correspond. Je peux essayer un autre mot.</p>}
@@ -38,7 +38,7 @@ export default function Glossaire() {
               <h2 className="h-sec" id={`gl-${g.id}`}>{g.title}</h2>
               <dl className="gl-list">
                 {items.map((e) => (
-                  <div key={e.id} id={e.id} className="gl-item" tabIndex={-1}>
+                  <div key={e.id} id={e.id} className="lx-carte gl-item" tabIndex={-1}>
                     <dt>{e.term}</dt>
                     <dd>
                       <p className="gl-short">{e.short}</p>

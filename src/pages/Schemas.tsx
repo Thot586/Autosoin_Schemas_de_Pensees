@@ -32,7 +32,7 @@ export default function Schemas() {
           <section className="ml" aria-labelledby="ml-h">
             <h2 id="ml-h" className="h-sec">Ma liste <span className="h-count">{order.length} sur {LIST_MAX}</span></h2>
             {cont ? (
-              <Link to={`/schemas/${cont.slug}/${cont.part}`} className={`next-card tone-b${schemaBySlug(cont.slug)!.base}`}>
+              <Link to={`/schemas/${cont.slug}/${cont.part}`} className={`lx-carte lx-carte--touche next-card tone-b${schemaBySlug(cont.slug)!.base}`}>
                 <span><small>Continuer</small><b>{schemaBySlug(cont.slug)!.name} · {partLabel(cont.part)}</b><span>Environ {SCHEMA_PARTS.find((p) => p.id === cont.part)!.minutes} minutes.</span></span>
                 <Icon name="arrowRight" size={26} />
               </Link>
@@ -43,7 +43,7 @@ export default function Schemas() {
             {week && (
               <div className={`ml-week tone-b${week.base}`}>
                 <p className="ml-week-t"><Icon name="calendar" size={20} /> <span><small>Cette semaine</small><b>{week.name}</b>{pl.geste && <span>Mon geste : {pl.geste}</span>}</span></p>
-                <Link to="/outils/plan" className="btn btn-soft"><Icon name="calendar" size={18} /><span>Mon plan</span></Link>
+                <Link to="/outils/plan" className="lx-touche btn btn-soft"><Icon name="calendar" size={18} /><span>Mon plan</span></Link>
               </div>
             )}
 
@@ -58,7 +58,7 @@ export default function Schemas() {
           <h2 id="ch-h" className="h-sec">{order.length ? "Les 15 schémas" : "Dans quoi vous reconnaissez-vous le plus ?"}</h2>
           <div className="bneeds">
             {BASES.map((b) => (
-              <details key={b.id} name="besoin" className={`sgroup bneed tone-b${b.id}`}>
+              <details key={b.id} name="besoin" className={`lx-carte sgroup bneed tone-b${b.id}`}>
                 <summary>
                   <span className="w-bases-n">{b.id}</span>
                   <span className="bneed-t"><b>{b.name}</b><span>{b.manque}</span></span>
@@ -72,7 +72,7 @@ export default function Schemas() {
           </div>
         </section>
 
-        <Link to="/faire-le-point" className="act-card bneed-pro">
+        <Link to="/faire-le-point" className="lx-carte lx-carte--touche act-card bneed-pro">
           <span className="act-ic"><Icon name="users" size={26} /></span>
           <span className="act-t"><b>Faire le point avec un professionnel</b><span>Vous voulez savoir quels schémas sont les vôtres.</span></span>
           <Icon name="arrowRight" size={24} className="act-go" />
@@ -88,10 +88,10 @@ function ListItem({ slug, isFocus }: { slug: string; isFocus: boolean }) {
   const s = schemaBySlug(slug)!;
   const read = isSchemaRead(slug, st);
   return (
-    <li className={`ml-item tone-b${s.base} ${read ? "is-read" : ""}`}>
+    <li className={`lx-carte ml-item tone-b${s.base} ${read ? "is-read" : ""}`}>
       <Link to={`/schemas/${slug}`} className="ml-head">
         <span className="emb-disc"><SchemaEmblem slug={slug} size={30} /></span>
-        <span className="ml-name"><b>{s.name}</b>{isFocus && !read && <span className="tag">En premier</span>}{read && <span className="tag tag-ok">Lu</span>}</span>
+        <span className="ml-name"><b>{s.name}</b>{isFocus && !read && <span className="lx-plaque tag">En premier</span>}{read && <span className="lx-plaque tag tag-ok">Lu</span>}</span>
         <Icon name="chevronRight" size={20} />
       </Link>
       <ol className="eps" aria-label={`Les trois temps de « ${s.name} »`}>
@@ -99,7 +99,7 @@ function ListItem({ slug, isFocus }: { slug: string; isFocus: boolean }) {
           const ps = partStatus(slug, p.id, st);
           return (
             <li key={p.id}>
-              <Link to={`/schemas/${slug}/${p.id}`} className={`ep is-${ps}`}>
+              <Link to={`/schemas/${slug}/${p.id}`} className={`lx-carte lx-carte--touche ep is-${ps}`}>
                 <span className="ep-n" aria-hidden="true">{ps === "lu" ? <Icon name="check" size={16} /> : i + 1}</span>
                 <span className="ep-t">{p.label}<span className="sr-only">{ps === "lu" ? " (lu)" : ps === "en-cours" ? " (commencé)" : " (à voir)"}</span></span>
               </Link>
@@ -107,7 +107,7 @@ function ListItem({ slug, isFocus }: { slug: string; isFocus: boolean }) {
           );
         })}
       </ol>
-      {read && <button type="button" className="btn btn-ghost ml-free" onClick={() => removeFromList(slug)}><span>Retirer de ma liste</span></button>}
+      {read && <button type="button" className="lx-touche btn btn-ghost ml-free" onClick={() => removeFromList(slug)}><span>Retirer de ma liste</span></button>}
     </li>
   );
 }
@@ -115,10 +115,10 @@ function ListItem({ slug, isFocus }: { slug: string; isFocus: boolean }) {
 function SchemaRow({ slug, name, phrase, base, done, inList }: { slug: string; name: string; phrase: string; base: number; done: number; inList?: boolean }) {
   return (
     <li>
-      <Link to={`/schemas/${slug}`} className={`srow tone-b${base}`}>
+      <Link to={`/schemas/${slug}`} className={`lx-carte lx-carte--touche srow tone-b${base}`}>
         <span className="emb-disc"><SchemaEmblem slug={slug} size={30} /></span>
         <span className="srow-t">
-          <b>{name}{inList && <span className="tag">Dans ma liste</span>}</b>
+          <b>{name}{inList && <span className="lx-plaque tag">Dans ma liste</span>}</b>
           <span>{phrase}</span>
         </span>
         <span className="srow-s">

@@ -37,7 +37,7 @@ function Group({ id, title, tools }: { id: string; title: string; tools: Tool[] 
       <ul className="tools">
         {tools.map((t) => (
           <li key={t.to}>
-            <Link to={t.to} className="act-card">
+            <Link to={t.to} className="lx-carte lx-carte--touche act-card">
               <span className="act-ic"><Icon name={t.icon} size={26} /></span>
               <span className="act-t"><b>{t.title}</b><span>{t.when}</span></span>
               <Icon name="arrowRight" size={24} className="act-go" />
@@ -58,13 +58,13 @@ export default function Outils() {
         <Group id="o-week" title="Cette semaine" tools={WEEK} />
         <Group id="o-pro" title="Avec un professionnel" tools={PRO} />
 
-        <details className="fold">
+        <details className="lx-carte fold">
           <summary><span>Deux exercices tirés de la thérapie</span><Icon name="chevronRight" size={22} /></summary>
-          <Terms><p className="tools-warn"><Icon name="info" size={20} /><span>Ces versions simplifiées ne remplacent pas un suivi. Elles peuvent réveiller des émotions fortes. <Link to="/soutien">Où trouver un soutien</Link></span></p></Terms>
+          <Terms><p className="lx-creux tools-warn"><Icon name="info" size={20} /><span>Ces versions simplifiées ne remplacent pas un suivi. Elles peuvent réveiller des émotions fortes. <Link to="/soutien">Où trouver un soutien</Link></span></p></Terms>
           <ul className="tools">
             {EXERCICES.map((t) => (
               <li key={t.to}>
-                <Link to={t.to} className="act-card">
+                <Link to={t.to} className="lx-carte lx-carte--touche act-card">
                   <span className="act-ic"><Icon name={t.icon} size={26} /></span>
                   <span className="act-t"><b>{t.title}</b><span>{t.when}</span></span>
                   <Icon name="arrowRight" size={24} className="act-go" />
@@ -74,12 +74,12 @@ export default function Outils() {
           </ul>
         </details>
 
-        <details className="fold" id="documents">
+        <details className="lx-carte fold" id="documents">
           <summary><span>Les versions à imprimer</span><Icon name="chevronRight" size={22} /></summary>
           <ul className="docs">
             {DOCS.map((d) => (
               <li key={d.file}>
-                <a href={`${__BASE__}documents/${d.file}`} download className="doc">
+                <a href={`${__BASE__}documents/${d.file}`} download className="lx-carte lx-carte--touche doc">
                   <Icon name="download" size={22} />
                   <span><b>{d.title}</b><small>{d.kind}</small></span>
                 </a>

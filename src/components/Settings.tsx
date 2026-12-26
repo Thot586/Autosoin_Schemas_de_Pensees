@@ -5,9 +5,9 @@ import { Icon } from "./Icon";
 
 function Seg<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: { v: T; t: string }[]; onChange: (v: T) => void }) {
   return (
-    <div className="seg" role="group" aria-label={label}>
+    <div className="lx-plateau seg" role="group" aria-label={label}>
       {options.map((o) => (
-        <button key={o.v} type="button" aria-pressed={value === o.v} className={value === o.v ? "is-on" : ""} onClick={() => onChange(o.v)}>{o.t}</button>
+        <button key={o.v} type="button" aria-pressed={value === o.v} className={`lx-touche lx-touche--petite ${value === o.v ? "is-on" : ""}`} onClick={() => onChange(o.v)}>{o.t}</button>
       ))}
     </div>
   );
@@ -28,10 +28,10 @@ export function Settings() {
       </div>
       <div className="settings-row">
         <span className="settings-l">Taille du texte <span className="muted">({size} %)</span></span>
-        <div className="seg" role="group" aria-label="Taille du texte">
-          <button type="button" onClick={() => set({ size: Math.max(0.9, +(p.size - 0.1).toFixed(2)) })} disabled={p.size <= 0.9} aria-label="Réduire le texte">A−</button>
-          <button type="button" onClick={() => set({ size: 1 })} aria-label="Taille normale">100 %</button>
-          <button type="button" onClick={() => set({ size: Math.min(1.4, +(p.size + 0.1).toFixed(2)) })} disabled={p.size >= 1.4} aria-label="Agrandir le texte">A+</button>
+        <div className="lx-plateau seg" role="group" aria-label="Taille du texte">
+          <button type="button" className="lx-touche lx-touche--petite" onClick={() => set({ size: Math.max(0.9, +(p.size - 0.1).toFixed(2)) })} disabled={p.size <= 0.9} aria-label="Réduire le texte">A−</button>
+          <button type="button" className="lx-touche lx-touche--petite" onClick={() => set({ size: 1 })} aria-label="Taille normale">100 %</button>
+          <button type="button" className="lx-touche lx-touche--petite" onClick={() => set({ size: Math.min(1.4, +(p.size + 0.1).toFixed(2)) })} disabled={p.size >= 1.4} aria-label="Agrandir le texte">A+</button>
         </div>
       </div>
       <div className="settings-row">
@@ -45,11 +45,11 @@ export function Settings() {
       <div className="settings-row settings-danger">
         <span className="settings-l">Mes données<span className="muted small"> · schémas gardés, notes, cartes, carnet : elles ne quittent jamais cet appareil.</span></span>
         {!confirm ? (
-          <button type="button" className="btn btn-ghost btn-sm" onClick={() => { setConfirm(true); setDone(false); }}><Icon name="trash" size={16} /><span>Tout effacer</span></button>
+          <button type="button" className="lx-touche lx-touche--petite btn btn-ghost btn-sm" onClick={() => { setConfirm(true); setDone(false); }}><Icon name="trash" size={16} /><span>Tout effacer</span></button>
         ) : (
           <span className="row">
-            <button type="button" className="btn btn-danger btn-sm" onClick={() => { clearPersonalData(); setConfirm(false); setDone(true); }}><span>Oui, effacer</span></button>
-            <button type="button" className="btn btn-ghost btn-sm" onClick={() => setConfirm(false)}><span>Annuler</span></button>
+            <button type="button" className="lx-touche lx-touche--petite btn btn-danger btn-sm" onClick={() => { clearPersonalData(); setConfirm(false); setDone(true); }}><span>Oui, effacer</span></button>
+            <button type="button" className="lx-touche lx-touche--petite btn btn-ghost btn-sm" onClick={() => setConfirm(false)}><span>Annuler</span></button>
           </span>
         )}
       </div>

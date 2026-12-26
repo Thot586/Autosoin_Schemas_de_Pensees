@@ -67,7 +67,7 @@ export function Numeros({ compact = false, only }: { compact?: boolean; only?: "
         const sms = "sms" in n && n.sms;
         return (
           <li key={n.num}>
-            <a href={`${sms ? "sms" : "tel"}:${n.tel}`} className="numero">
+            <a href={`${sms ? "sms" : "tel"}:${n.tel}`} className="lx-carte lx-carte--touche numero">
               <span className="numero-n">{n.num}</span>
               <span className="numero-t">{n.texte}</span>
               <span className="numero-call"><Icon name={sms ? "chat" : "phone"} size={18} /><span>{sms ? "SMS" : "Appeler"}</span><span className="sr-only"> le {n.num}</span></span>
@@ -212,10 +212,10 @@ function VerreJeu() {
         <p className="w-verre-msg" role="status" aria-live="polite">{msg}</p>
         <div className="w-verre-btns">
           {over ? (
-            <button type="button" className="btn btn-soft" onClick={reset}><Icon name="replay" size={20} /><span>Revenir au début</span></button>
+            <button type="button" className="lx-touche btn btn-soft" onClick={reset}><Icon name="replay" size={20} /><span>Revenir au début</span></button>
           ) : <>
-            <button type="button" className="btn btn-ghost" onClick={tais}><span>Je me tais</span></button>
-            <button type="button" className="btn btn-primary" onClick={dis} disabled={lv <= 0.1}><Icon name="chat" size={20} /><span>Je dis une petite chose</span></button>
+            <button type="button" className="lx-touche btn btn-ghost" onClick={tais}><span>Je me tais</span></button>
+            <button type="button" className="lx-touche btn btn-soft" onClick={dis} disabled={lv <= 0.1}><Icon name="chat" size={20} /><span>Je dis une petite chose</span></button>
           </>}
         </div>
       </div>
@@ -262,6 +262,6 @@ export function Widget({ k, param }: { k: WidgetKey; param?: string }) {
     case "numeros": return <Numeros />;
     case "bases": return <Bases />;
     case "quinze": return <Quinze />;
-    case "respiration": return <Breathing />;
+    case "respiration": return <Breathing discret />;
   }
 }

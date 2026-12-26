@@ -73,10 +73,10 @@ export default function MonEspace() {
       )}
 
       <Section title="Mon parcours">
-        <div className="meter" role="img" aria-label={`${nPartsDone} leçons terminées sur ${LESSONS.length}`}><i style={{ width: `${(nPartsDone / LESSONS.length) * 100}%` }} /></div>
+        <div className="lx-piste meter" role="img" aria-label={`${nPartsDone} leçons terminées sur ${LESSONS.length}`}><i className="lx-plein" style={{ width: `${(nPartsDone / LESSONS.length) * 100}%` }} /></div>
         <p>{nPartsDone === 0 ? "Je n’ai pas encore terminé de leçon." : `J’ai terminé ${nPartsDone} leçon${nPartsDone > 1 ? "s" : ""} sur ${LESSONS.length}.`}</p>
         <div className="row noprint">
-          {lst && isResumable(lst.path) && <Button to={lst.path} icon="play">Reprendre : {lst.title}</Button>}
+          {lst && isResumable(lst.path) && <Button to={lst.path} variant={empty ? "soft" : "primary"} icon="play">Reprendre : {lst.title}</Button>}
           <Button to="/apprendre" variant="soft" icon="route">Mon parcours</Button>
         </div>
         {doneLessons.length > 0 && (
@@ -98,7 +98,7 @@ export default function MonEspace() {
           <ul className="schemacards me-kept">
             {kept.map((slug) => { const s = schemaBySlug(slug); if (!s) return null; return (
               <li key={slug}>
-                <Link to={`/schemas/${slug}`} className={`schemacard tone-b${s.base}`}>
+                <Link to={`/schemas/${slug}`} className={`lx-carte lx-carte--touche schemacard tone-b${s.base}`}>
                   <span className="schemacard-top"><b>{s.name}</b>{focus === slug && <Pill>Je commence par celui-ci</Pill>}</span>
                   <span className="quote schemacard-q">{s.phrase}</span>
                   <span className="schemacard-go">Ouvrir <Icon name="arrowRight" size={18} /></span>
@@ -174,7 +174,7 @@ export default function MonEspace() {
           <Card>
             <h3><Icon name="download" size={22} /> Sauvegarder dans un fichier</h3>
             <p className="small muted">Pour garder mes notes en changeant de téléphone ou de navigateur, ou si je vide les données de mon navigateur. Le fichier se crée sur mon appareil, rien n’est envoyé nulle part.</p>
-            <Button icon="download" onClick={exportAll}>Télécharger ma sauvegarde</Button>
+            <Button variant="soft" icon="download" onClick={exportAll}>Télécharger ma sauvegarde</Button>
             <CopyStatus className="mt" />
           </Card>
           <Card>

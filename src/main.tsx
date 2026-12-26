@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import "./styles/socle.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/layout.css";
@@ -11,6 +12,7 @@ import "./styles/learn.css";
 import "./styles/matiere.css";
 import "./styles/essentiel.css";
 import "./styles/relief.css";
+import "./styles/luxe-site.css";
 import "./styles/print.css";
 import { App } from "./App";
 import { applyPrefs, prefs } from "./lib/state";

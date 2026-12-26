@@ -29,8 +29,8 @@ export function PremierEcran() {
       <img className="pe-img" src={href("/img/lina-1.webp")} width={1800} height={1500} fetchPriority="high"
         alt="Lina, adulte, attend une réponse sur son téléphone, l’air inquiet. Derrière elle, un souvenir : enfant, elle attendait seule près d’une fenêtre, dans la même position." />
       <div className="pe-a">
-        <button type="button" className="btn btn-primary btn-lg" onClick={voir}><span>Voir l’essentiel, en 1 minute</span><Icon name="arrowDown" size={22} /></button>
-        <Link to="/aide" className="btn btn-soft"><Icon name="heart" size={20} /><span>Ça ne va pas maintenant</span></Link>
+        <button type="button" className="lx-touche lx-touche--pleine btn btn-primary btn-lg" onClick={voir}><span>Voir l’essentiel, en 1 minute</span><Icon name="arrowDown" size={22} /></button>
+        <Link to="/aide" className="lx-touche btn btn-care"><Icon name="heart" size={20} /><span>Ça ne va pas maintenant</span></Link>
       </div>
     </header>
   );
@@ -43,7 +43,7 @@ export function Essentiel() {
         <h2 id="essentiel-h" tabIndex={-1}>L’essentiel en 4 temps</h2>
         <ol className="es-l">
           {TEMPS.map((t, i) => (
-            <li key={t.titre} className={i === 3 ? "es-c es-aide" : "es-c"}>
+            <li key={t.titre} className={i === 3 ? "lx-carte es-c es-aide" : "lx-carte es-c"}>
               <span className="badge-n" aria-hidden="true">{i + 1}</span>
               <h3>{t.titre}</h3>
               {t.texte.map((x) => <p key={x}>{x}</p>)}
@@ -55,7 +55,7 @@ export function Essentiel() {
 
       <section className="es-suite" aria-labelledby="suite-h">
         <h2 id="suite-h">Et vous ?</h2>
-        <Link to="/schemas" className="btn btn-primary btn-lg"><span>Trouver la phrase qui me parle</span><Icon name="arrowRight" size={22} /></Link>
+        <Link to="/schemas" className="lx-touche lx-touche--pleine btn btn-primary btn-lg"><span>Trouver la phrase qui me parle</span><Icon name="arrowRight" size={22} /></Link>
         <p><Link to="/apprendre">Suivre plutôt le parcours, {LESSONS.length} leçons courtes</Link></p>
         <p className="es-note">Ce site aide à comprendre. Il ne remplace pas un soignant. Lina est une personne inventée.</p>
       </section>

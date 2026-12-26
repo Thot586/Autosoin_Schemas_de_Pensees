@@ -165,7 +165,7 @@ task("ne pas se perdre", async (check) => {
   check((await count()).startsWith("3 "), "touche Suivant du navigateur : la carte d’après");
   await page.click(".lesson-prev"); await page.waitForFunction(() => document.querySelector(".lcard-count").textContent.startsWith("2 "));
   await page.goBack(); check((await count()).startsWith("1 "), "bouton « Retour » puis touche Retour : première carte");
-  await page.goBack(); await page.waitForSelector(".home-hero");
+  await page.goBack(); await page.waitForSelector(".home");
   check(new URL(page.url()).pathname === "/", "touche Retour sur la première carte : l’accueil");
 
   await go("/apprendre/schema");

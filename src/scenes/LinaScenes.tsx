@@ -146,3 +146,55 @@ function Reactions({ step }: { step: number }) {
 export function ReactionsAnimation() {
   return <Player className="player-peint" label="Trois façons de réagir" captions={REACTIONS} render={(s) => <Reactions step={s} />} transcript={texte(REACTIONS)} />;
 }
+
+/* ═════════ La confiance se construit marche après marche (besoin 2) ═════════ */
+export const MARCHES_CAPS: ReactNode[] = deepFr([
+  "« Quand je serai prêt(e)… » En attendant, rien ne bouge : la confiance ne monte pas seule.",
+  "C’est l’inverse : on essaie un petit pas, et la confiance suit. « Et si j’essayais un petit pas ? »",
+  "Un premier pas : choisir mon repas. La confiance monte un peu.",
+  "Chaque petit pas réussi ajoute un peu de confiance.",
+  "Un pas plus difficile, une petite erreur : la confiance baisse un peu.",
+  "Mais elle ne retombe pas à zéro : on réessaie, et elle remonte.",
+  "Marche après marche, la confiance se construit.",
+  "La confiance ne vient pas avant l’essai : elle vient après. Commencer par un tout petit pas suffit.",
+]);
+// par étape : la marche où elle se tient, sa figure, le niveau de confiance, le mot écrit à côté d'elle
+const PAS = deepFr([
+  { m: 0, fig: "choisir", niveau: 0.06, mot: "« Quand je serai prêt(e)… »" },
+  { m: 0, fig: "monter", niveau: 0.06, mot: "« Et si j’essayais un petit pas ? »" },
+  { m: 1, fig: "choisir", niveau: 0.27, mot: "Choisir mon repas" },
+  { m: 2, fig: "monter", niveau: 0.44, mot: "Rendre un travail « assez bien »" },
+  { m: 3, fig: "capituler", niveau: 0.35, mot: "Prendre un rendez-vous" },
+  { m: 3, fig: "monter", niveau: 0.58, mot: "« J’essaie encore. »" },
+  { m: 4, fig: "choisir", niveau: 0.93, mot: "Faire un trajet sans vérifier" },
+  { m: 4, fig: "choisir", niveau: 0.93, mot: "" },
+]);
+const MA_X = 48, MA_L = 78, MA_H = 20, MA_SOL = 212, MA_LINA = 128;   // début, largeur et hauteur d'une marche, sol, taille de Lina
+
+export function Marches({ step }: { step: number }) {
+  const { m, fig, niveau, mot } = PAS[step];
+  const x = m === 0 ? 24 : MA_X + (m - 0.5) * MA_L, y = MA_SOL - m * MA_H;
+  return (
+    <div className="scn marches">
+      <div className="ma-jauge">
+        <p><span>Ma confiance</span></p>
+        <i><b style={{ transform: `scaleX(${niveau})` }} /></i>
+      </div>
+      <div className="ma-scene">
+        <svg viewBox="0 0 360 220" className="sv">
+          <path d={`M0 ${MA_SOL} H${MA_X}`} className="ma-sol" />
+          {[1, 2, 3, 4].map((k) => (
+            <g key={k} className={m >= k ? "is-on" : ""}>
+              <rect x={MA_X + (k - 1) * MA_L} y={MA_SOL - k * MA_H} width={MA_L} height={k * MA_H} className="ma-m" />
+              <path d={`M${MA_X + (k - 1) * MA_L} ${MA_SOL - k * MA_H} h${MA_L}`} className="ma-sol" />
+            </g>
+          ))}
+          <g className="ma-lina" style={{ transform: `translate(${x}px, ${y}px)` }}>
+            <image key={fig} href={href(`/img/figure-${fig}.webp`)} x={-MA_LINA * 0.2} y={-MA_LINA * 0.95} width={MA_LINA * 0.4} height={MA_LINA} className="ma-fig" />
+          </g>
+        </svg>
+        {mot && <p className={`ma-mot ${m >= 3 ? "a-gauche" : m === 2 ? "a-droite" : ""}`} key={step}>{mot}</p>}
+      </div>
+    </div>
+  );
+}

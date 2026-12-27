@@ -108,11 +108,6 @@
 .scn .sv-bulle.ch-say-firm { background: var(--brand); border-color: var(--brand); color: var(--on-brand); font-style: normal; font-weight: 800; }
 .scn .sv-bulle.ch-say-kind { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-ink); }
 .sv-bulle > span { display: block; }
-/* jauge de confiance, reprise des marches */
-.sv-jauge { display: grid; gap: 4px; }
-.sv-jauge i { display: block; height: 14px; border-radius: 7px; background: var(--surface); border: 1px solid var(--edge-strong); overflow: hidden; }
-.sv-jauge b { display: block; height: 100%; background: var(--accent); transform-origin: left; transition: transform 1.2s var(--ease); }
-.sv-jauge .sv-bouts { display: flex; justify-content: space-between; font-size: var(--t-chrome); color: var(--ink-2); font-weight: 600; }
 
 /* ───────── 1. Lunettes ───────── */
 .lens { display: grid; gap: 12px; justify-items: center; }
@@ -137,12 +132,6 @@
 .lens .scene-quote, .jour .scene-quote { opacity: 0; transform: translateY(6px); }
 .lens[data-step="4"] .scene-quote, .jour[data-step="4"] .scene-quote { opacity: 1; transform: none; }
 
-/* ───────── 2. Marches ───────── */
-.stair-b { fill: var(--surface); stroke: var(--edge-strong); stroke-width: 1.5; transition: fill .8s var(--ease), stroke .8s; }
-.stair-top { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
-.stair-t { font: 800 11px var(--font-body); fill: var(--ink); transition: fill .8s; }
-.stair.is-on .stair-b { fill: var(--accent); stroke: var(--accent); }
-.stair.is-on .stair-t { fill: var(--on-brand); }
 
 /* ───────── 3. Verre ───────── */
 .glass-line { fill: color-mix(in oklab, var(--surface) 55%, transparent); stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; paint-order: stroke; }
@@ -277,6 +266,23 @@
 @media (max-width: 340px) { .facons[data-step="5"] li:not(.is-act) { display: none; } }
 .fa-rang img { width: auto; height: min(25svh, 330px); }
 .fa-rang b, .fa-rang i { font-size: var(--t-chrome); line-height: 1.2; }
+
+/* Les marches : Lina avance d'une marche à l'autre. Le papier reste clair dans les 2 thèmes. */
+.stage > .marches { gap: 6px; padding: 10px 12px 8px; color: #17303a; }
+.ma-jauge { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; }
+.ma-jauge p { margin: 0; font-size: var(--t-chrome); font-weight: 800; }
+.ma-jauge i { display: block; height: 14px; border-radius: 7px; background: #fffdf8; border: 1.5px solid #6d6a5c; overflow: hidden; }
+.ma-jauge b { display: block; height: 100%; background: #0f5259; transform-origin: left; transition: transform .3s var(--ease); }
+.ma-scene { position: relative; }
+.ma-scene > svg { display: block; width: min(100%, 60svh); margin-inline: auto; }
+.ma-m { fill: #e6dbc2; transition: fill .3s var(--ease); }
+.is-on > .ma-m { fill: #9fc0bd; }
+.ma-sol { fill: none; stroke: #17303a; stroke-width: 2.5; stroke-linecap: round; }
+.ma-lina { transition: transform .3s var(--ease); }
+.ma-fig { animation: cap-in .3s var(--ease) both; }
+.ma-mot { position: absolute; top: 8%; left: 46%; right: 2%; margin: 0; font-size: var(--t); font-weight: 700; line-height: 1.25; animation: cap-in .3s var(--ease) both; }
+.ma-mot.a-gauche { left: 2%; right: 48%; }
+.ma-mot.a-droite { left: 53%; right: 0; }
 
 /* Le numéro de la carte se range à côté du titre : la place va à l'image. */
 .lcard:has(.player-peint) { padding-top: clamp(14px, 2vw, 22px); }

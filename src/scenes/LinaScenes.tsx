@@ -171,7 +171,7 @@ const PAS = deepFr([
   { m: 4, fig: "choisir", niveau: 0.93, mot: "Faire un trajet sans vérifier" },
   { m: 4, fig: "choisir", niveau: 0.93, mot: "" },
 ]);
-const MA_X = 48, MA_L = 78, MA_H = 20, MA_SOL = 212, MA_LINA = 128;   // début, largeur et hauteur d'une marche, sol, taille de Lina
+const MA_X = 48, MA_L = 78, MA_H = 20, MA_SOL = 212, MA_LINA = 124;   // début, largeur et hauteur d'une marche, sol, taille de Lina
 
 export function Marches({ step }: { step: number }) {
   const { m, fig, niveau, mot } = PAS[step];
@@ -192,7 +192,7 @@ export function Marches({ step }: { step: number }) {
             </g>
           ))}
           <g className="ma-lina" style={{ transform: `translate(${x}px, ${y}px)` }}>
-            <image key={fig} href={href(`/img/figure-${fig}.webp`)} x={-MA_LINA * 0.2} y={-MA_LINA * 0.95} width={MA_LINA * 0.4} height={MA_LINA} className="ma-fig" />
+            <image key={fig} href={href(`/img/figure-${fig}.webp`)} x={-MA_LINA * 0.2} y={-MA_LINA * 0.977} width={MA_LINA * 0.4} height={MA_LINA} className="ma-fig" />
           </g>
         </svg>
         {mot && <p className={`ma-mot ${m >= 3 ? "a-gauche" : m === 2 ? "a-droite" : m === 0 ? "au-debut" : ""}`} key={step}>{mot}</p>}

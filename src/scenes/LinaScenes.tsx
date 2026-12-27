@@ -1,21 +1,21 @@
 import type { ReactNode } from "react";
-import { Hors, Player } from "../components/Player";
+import { Player } from "../components/Player";
 import { href } from "../lib/router";
 import { deepFr } from "../lib/typo";
 
 /* Les scènes peintes : une image de Lina par étape, l'une remplace l'autre en fondu.
    Images à la gouache, 1080 × 810, dans public/img ; Lina est une personne inventée. */
 
-/** Les images d'une scène, superposées : celle de l'étape se montre. `mots` : ce qui se dit, sous l'image. */
-function Fondu({ step, images, mots }: { step: number; images: string[]; mots?: (s: number) => ReactNode }) {
+/** Les images d'une scène, superposées : celle de l'étape se montre. `noms` : le nom de l'étape, posé sur l'image. */
+function Fondu({ step, images, noms }: { step: number; images: string[]; noms?: string[] }) {
   return (
     <div className="scn peint">
       <div className="peint-i">
         {images.map((im, s) => images.indexOf(im) === s && (
           <img key={im} src={href(`/img/${im}.webp`)} width={1080} height={810} alt="" decoding="async" loading="lazy" className={images[step] === im ? "is-on" : ""} />
         ))}
+        {noms?.[step] && <p className="peint-nom" key={step}>{noms[step]}</p>}
       </div>
-      {mots && <Hors step={step} n={images.length} className="peint-m">{mots}</Hors>}
     </div>
   );
 }
@@ -197,4 +197,51 @@ export function Marches({ step }: { step: number }) {
       </div>
     </div>
   );
+}
+
+/* ═════════ Le chemin d'une thérapie des schémas ═════════ */
+const THERAPIE: ReactNode[] = deepFr([
+  "Une thérapie des schémas, c’est d’abord une rencontre régulière avec un thérapeute formé.",
+  "Ensemble, on commence par comprendre : quels sont mes schémas, et d’où ils viennent.",
+  "Puis on s’autorise à ressentir : on revient aux émotions anciennes, à l’abri, avec le thérapeute.",
+  "On s’entraîne à agir autrement : un petit pas, à la place de la réaction automatique.",
+  "La relation compte aussi : le thérapeute offre un lien fiable, dans le cadre des séances. Ensuite, on en construit d’autres, avec des proches sûrs.",
+  "Pas à pas, l’adulte sain grandit : cette part de moi qui sait prendre soin de mes besoins.",
+]);
+const THERAPIE_IMG = ["seance-1", "lina-1", "seance-2", "lina-4", "seance-1", "adulte-6"];
+const THERAPIE_NOMS = deepFr(["", "1. Comprendre", "2. Ressentir", "3. Agir autrement", "4. Être en lien", "L’adulte sain"]);
+
+export function TherapieAnimation() {
+  return <Player className="player-peint" label="Le chemin d’une thérapie des schémas" captions={THERAPIE} render={(s) => <Fondu step={s} images={THERAPIE_IMG} noms={THERAPIE_NOMS} />} transcript={texte(THERAPIE)} />;
+}
+
+/* ═════════ La réécriture en imagination ═════════ */
+const IMAGERIE: ReactNode[] = deepFr([
+  "En séance, je ferme les yeux et je laisse revenir une scène ancienne, comme un film.",
+  "Je regarde ce qui se passe, et ce que ressent l’enfant que j’étais. Le thérapeute est là, il me parle.",
+  "Puis quelqu’un entre dans la scène : le thérapeute, ou l’adulte que je suis devenu(e).",
+  "Il se met à côté de l’enfant. Il le protège, l’écoute, et lui donne enfin ce qui lui manquait.",
+  "Ensuite, on revient doucement au présent, et on parle de ce qui a changé.",
+  "C’est un travail qui se fait avec un thérapeute formé : un souvenir très douloureux, on ne le revit pas seul(e).",
+]);
+const IMAGERIE_IMG = ["seance-2", "imagerie-2", "imagerie-3", "adulte-4", "seance-1", "seance-1"];
+
+export function ImagerieAnimation() {
+  return <Player className="player-peint" label="La réécriture en imagination, en séance" captions={IMAGERIE} render={(s) => <Fondu step={s} images={IMAGERIE_IMG} />} transcript={texte(IMAGERIE)} />;
+}
+
+/* ═════════ Le dialogue des chaises ═════════ */
+const CHAISES: ReactNode[] = deepFr([
+  "Deux chaises se font face. Chacune va donner la parole à une part de moi.",
+  "Assis(e) sur la première, je laisse parler la petite voix : « Tu vas encore tout rater. »",
+  "Je passe sur l’autre chaise. De là, je dis ce que ça me fait : « Ça me fait mal. J’ai peur. »",
+  "Puis je me lève. C’est l’adulte sain qui parle, et il dit stop : « Tu me parles trop durement. »",
+  "Il se tourne vers l’enfant, avec douceur : « Tu as le droit d’essayer. Je suis là. »",
+  "On finit toujours avec l’adulte sain. Le thérapeute guide, et dit quand changer de place.",
+]);
+const CHAISES_IMG = ["chaises-1", "chaises-2", "chaises-3", "chaises-4", "chaises-5", "chaises-5"];
+const CHAISES_NOMS = deepFr(["", "La petite voix", "Ce que je ressens", "L’adulte sain", "L’adulte sain", "L’adulte sain"]);
+
+export function ChaisesAnimation() {
+  return <Player className="player-peint" label="Le dialogue des chaises, en séance" captions={CHAISES} render={(s) => <Fondu step={s} images={CHAISES_IMG} noms={CHAISES_NOMS} />} transcript={texte(CHAISES)} />;
 }

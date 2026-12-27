@@ -6,7 +6,6 @@ import "./styles/base.css";
 import "./styles/layout.css";
 import "./styles/components.css";
 import "./styles/anim.css";
-import "./styles/anim-new.css";
 import "./styles/pages.css";
 import "./styles/learn.css";
 import "./styles/matiere.css";

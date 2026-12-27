@@ -104,7 +104,7 @@ Le workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) constru
 | Couleurs, typographie, paliers des écrans géants, longueur des lignes (`--measure`) | `src/styles/tokens.css` |
 | Boutons, cartes et champs en relief | socle commun copié dans `vendor/socle` (ne pas modifier à la main) ; réglages de ce site dans `src/styles/luxe-site.css` |
 | Le lecteur de leçons et ses styles | `src/learn/LessonPlayer.tsx`, `src/learn/Cards.tsx`, `src/styles/learn.css` |
-| Les animations | `src/scenes/` et `src/styles/anim.css`, `anim-new.css` (les personnages assis ou à genoux de `NewScenes.tsx` utilisent un composant local `Person`, à côté du `Figure` commun) |
+| Les animations | `src/scenes/` et `src/styles/anim.css` ; les images peintes de Lina sont dans `public/img/`, montrées par `LinaScenes.tsx` |
 | Les versions à imprimer | `public/documents/` |
 
 Une carte de leçon a un type parmi les suivants :

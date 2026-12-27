@@ -1,8 +1,7 @@
 import { Page } from "../components/ui";
 import { Icon } from "../components/Icon";
-import { HandInHand } from "../components/Person";
 import { Essentiel, PremierEcran } from "../components/Essentiel";
-import { Link } from "../lib/router";
+import { Link, href } from "../lib/router";
 import { AUTRES, dueToday, ESSENTIELLES, isEssential, LESSONS, nextToDo } from "../learn/lessons";
 import { lessonState, quizState } from "../learn/progress";
 import { focusSchema, retained } from "../lib/state";
@@ -50,7 +49,7 @@ export default function Home() {
     <Page title="">
       <div className="wrap page-pad home">
         <header className="home-hero">
-          <HandInHand className="home-art" />
+          <img className="home-art" src={href("/img/lina-buste.webp")} width={312} height={312} alt="" decoding="async" />
           <div>
             <h1>Comprendre ses schémas</h1>
             <p className="lead">Un schéma est une façon de réagir, apprise tôt dans la vie.</p>

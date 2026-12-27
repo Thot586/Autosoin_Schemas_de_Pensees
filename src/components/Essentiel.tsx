@@ -6,11 +6,15 @@ import { ESSENTIELLES, MINUTES_ESSENTIEL } from "../learn/lessons";
 /* L'accueil d'une première visite : l'idée centrale en une image, puis en 4 temps, avant toute leçon.
    Lina est une personne inventée ; elle revient dans toutes les images du site. */
 
-const TEMPS = deepFr<{ titre: string; texte: string[] }[]>([
-  { titre: "Une petite chose arrive", texte: ["Lina écrit à une amie.", "Pas de réponse."] },
-  { titre: "Une vieille peur se réveille", texte: ["« Elle va me laisser. »", "Enfant, Lina attendait souvent, seule."] },
-  { titre: "Lina réagit comme avant", texte: ["Elle envoie dix messages. Ou elle ne parle plus.", "Son amie s’éloigne, et la peur grandit."] },
-  { titre: "Lina peut faire autrement", texte: ["Elle s’arrête. Elle se dit : « J’ai peur. »", "Puis elle choisit un petit geste."] },
+const TEMPS = deepFr<{ titre: string; texte: string[]; img: string; alt: string }[]>([
+  { titre: "Une petite chose arrive", texte: ["Lina écrit à une amie.", "Pas de réponse."],
+    img: "lina-0", alt: "Lina, assise, regarde son téléphone d’un air inquiet." },
+  { titre: "Une vieille peur revient", texte: ["« Elle va me laisser. »", "Enfant, Lina attendait seule."],
+    img: "lina-2", alt: "Lina pose une main sur sa poitrine. Derrière elle, un souvenir : enfant, elle attend seule et serre son lapin en tissu." },
+  { titre: "Lina fait comme avant", texte: ["Dix messages partent.", "Son amie s’éloigne. La peur grandit."],
+    img: "lina-3", alt: "Lina, penchée sur son téléphone, envoie une longue file de messages. Plus loin, son amie s’en va." },
+  { titre: "Lina fait autrement", texte: ["Elle s’arrête : « J’ai\u00a0peur. »", "Puis elle choisit un petit geste."],
+    img: "lina-4", alt: "Le téléphone est posé sur une table. Lina, une main sur la poitrine, regarde avec douceur l’enfant de son souvenir." },
 ]);
 
 export function PremierEcran() {
@@ -44,9 +48,10 @@ export function Essentiel() {
         <ol className="es-l">
           {TEMPS.map((t, i) => (
             <li key={t.titre} className={i === 3 ? "lx-carte es-c es-aide" : "lx-carte es-c"}>
+              <img src={href(`/img/${t.img}.webp`)} width={1080} height={810} loading="lazy" decoding="async" alt={t.alt} />
               <span className="badge-n" aria-hidden="true">{i + 1}</span>
               <h3>{t.titre}</h3>
-              {t.texte.map((x) => <p key={x}>{x}</p>)}
+              <div>{t.texte.map((x) => <p key={x}>{x}</p>)}</div>
             </li>
           ))}
         </ol>

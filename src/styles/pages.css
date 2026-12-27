@@ -58,8 +58,6 @@
 /* ───────── Page « base » ───────── */
 .basehero { padding: clamp(1.6rem, 5vw, 3.6rem) 0 clamp(1.2rem, 3vw, 2rem); background: radial-gradient(900px 340px at 90% -20%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%), var(--accent-soft); border-bottom: 1px solid var(--edge); }
 .basehero h1 { max-width: 20ch; }
-.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; font-size: var(--t-chrome); margin-bottom: .5rem; color: var(--ink-2); }
-.crumbs a { color: var(--ink-2); display: inline-flex; align-items: center; min-height: 44px; }
 .basedots { list-style: none; display: flex; gap: 8px; padding: 0; margin: 1rem 0 0; }
 .basedots li { margin: 0; }
 .basedots a { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--accent); color: var(--accent-ink); font-weight: 800; text-decoration: none; background: var(--surface); transition: transform .25s var(--ease), background .25s; }
@@ -289,7 +287,6 @@ select:focus { outline: 3px solid color-mix(in oklab, var(--brand) 35%, transpar
 .gl-short { font-size: var(--t); }
 .gl-more summary { cursor: pointer; font-size: var(--t); font-weight: 700; color: var(--brand); min-height: 44px; display: flex; align-items: center; width: fit-content; }
 .gl-more[open] summary { margin-bottom: .2rem; }
-.back-btn { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; cursor: pointer; }
 
 /* À propos */
 .prose { max-width: 720px; } .prose p { margin: 0 0 .9rem; }

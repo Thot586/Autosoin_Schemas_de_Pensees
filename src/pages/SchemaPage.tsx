@@ -53,7 +53,6 @@ function SchemaHub({ slug }: { slug: string }) {
   return (
     <Page title={s.name} tone={`b${s.base}`}>
       <div className="wrap-narrow page-pad sp">
-        <Link to="/schemas" className="back"><Icon name="arrowLeft" size={18} /> Mes schémas</Link>
         <p className="base-tag"><span className="w-bases-n">{b.id}</span> {b.name}</p>
         <div className="sp-title"><span className="emb-disc emb-lg"><SchemaEmblem slug={slug} size={44} /></span><h1>{s.name}</h1></div>
         <blockquote className="lc-quote lc-quote-xl sp-voix"><span className="lc-quote-l">Sa petite voix</span><p>{s.phrase}</p></blockquote>
@@ -138,6 +137,7 @@ function SchemaPart({ slug, part }: { slug: string; part: SchemaPartId }) {
   }, [lesson, meta, nextPart, slug, s.name, inList, nextMineS]);
   const aside = {
     label: "Ma liste",
+    dit: "Ici, je vois mes trois temps et mes autres schémas.",
     content: (close: () => void) => <ListPanel slug={slug} part={part} st={st} kept={kept} focus={focus} close={close} />,
   };
   return (
@@ -152,7 +152,7 @@ function ListPanel({ slug, part, st, kept, focus, close }: { slug: string; part:
   const others = listOrder(kept, focus).filter((x) => x !== slug);
   return (
     <div className="lp">
-      <h2 className="lp-h">{s.name}</h2>
+      <h3 className="lp-h">{s.name}</h3>
       <ol className="eps eps-col" aria-label={`Les trois temps de « ${s.name} »`}>
         {SCHEMA_PARTS.map((p, i) => {
           const ps = partStatus(slug, p.id, st);

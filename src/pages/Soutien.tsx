@@ -18,7 +18,6 @@ export default function Soutien() {
   return (
     <Page title="Où trouver un soutien">
       <div className="wrap-narrow page-pad">
-        <Link to="/aide" className="back"><Icon name="arrowLeft" size={18} /> Besoin d’aide ?</Link>
         <h1>Où trouver un soutien</h1>
         <Terms>
         <p className="lead">{S.chapeau}</p>

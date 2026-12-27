@@ -24,8 +24,6 @@ export function href(to: string): string {
 
 let current: Loc = read();
 const depth = () => (history.state && typeof history.state.idx === "number" ? history.state.idx : 0);
-/** Vrai s’il y a une page du site avant celle-ci : un bouton « Revenir » peut alors faire un retour arrière. */
-export const canGoBack = () => depth() > 0;
 const subs = new Set<() => void>();
 let lastNav: "push" | "pop" | "init" = "init";
 let navCount = 0;
@@ -44,7 +42,8 @@ export function navigate(to: string, opts: { replace?: boolean } = {}) {
   if (url.origin !== window.location.origin) { window.location.href = url.href; return; }
   const idx = depth();
   try { history.replaceState({ ...history.state, y: window.scrollY, idx }, ""); } catch { /* ignore */ }
-  if (opts.replace) history.replaceState({ y: 0, idx }, "", url);
+  // Pas 2 fois la même adresse dans l'historique : « Retour » resterait sur place.
+  if (opts.replace || url.href === window.location.href) history.replaceState({ y: 0, idx }, "", url);
   else history.pushState({ y: 0, idx: idx + 1 }, "", url);
   lastNav = "push";
   current = read();

@@ -155,7 +155,7 @@ task("une leçon en entier", async (check) => {
     if (await page.locator(".lcard-end").count()) break;
     if (await page.locator(".lcard-quiz").count()) { await page.locator(".quiz-o").first().click(); asked++; }
     const nav = await page.locator(".lesson-nav").boundingBox();
-    if (k === 0) check(!!nav && nav.y + nav.height <= 844 + 1, "leçon : barre Retour / Suivant visible en bas de l'écran");
+    if (k === 0) check(!!nav && nav.y + nav.height <= 844 + 1, "leçon : barre Précédent / Suivant visible en bas de l'écran");
     await page.click(".lesson-next");
   }
   check(await page.locator(".lcard-end").count() === 1, "leçon : carte de fin atteinte");
@@ -192,7 +192,7 @@ task("ne pas se perdre", async (check) => {
   await page.goForward();
   check((await count()).startsWith("3 "), "touche Suivant du navigateur : la carte d’après");
   await page.click(".lesson-prev"); await page.waitForFunction(() => document.querySelector(".lcard-count").textContent.startsWith("2 "));
-  await page.goBack(); check((await count()).startsWith("1 "), "bouton « Retour » puis touche Retour : première carte");
+  await page.goBack(); check((await count()).startsWith("1 "), "bouton « Précédent » puis touche Retour : première carte");
   await page.goBack(); await page.waitForSelector(".steps-map");
   check(new URL(page.url()).pathname === "/apprendre", "touche Retour sur la première carte : la page d’où l’on vient");
   await page.goBack(); await page.waitForSelector(".home");
@@ -201,8 +201,16 @@ task("ne pas se perdre", async (check) => {
   await go("/apprendre/origines");
   await page.keyboard.press("Enter"); check((await count()).startsWith("2 "), "clavier : Entrée avance d’une carte");
   await page.locator(".lcard-tools button").first().focus(); await page.keyboard.press("Tab");
-  await go("/apprendre/origines"); await page.locator(".lesson-quit").first().focus(); await page.keyboard.press("Enter");
-  await page.waitForURL(/\/apprendre$/); check(true, "clavier : Entrée sur « Quitter » quitte");
+  // un lien reçu : sans page d'avant, « Retour » mène à la page parente, puis à l'accueil, sans revenir à la leçon
+  const recu = await ctx.newPage();
+  await recu.goto(origin + "/apprendre/origines", { waitUntil: "networkidle" });
+  await recu.locator(".lesson-top .barre-retour").focus(); await recu.keyboard.press("Enter");
+  await recu.waitForSelector(".steps-map");
+  await recu.click(".header .barre-retour"); await recu.waitForSelector(".home");
+  check(new URL(recu.url()).pathname === "/" && await recu.locator(".header .barre-retour").count() === 0, "lien reçu : « Retour » vers le parcours, puis l’accueil, sans retour sur l’accueil");
+  await recu.close();
+  await go("/apprendre/origines"); await page.locator(".lesson-top .barre-accueil").focus(); await page.keyboard.press("Enter");
+  await page.waitForURL(origin + "/"); check(true, "clavier : Entrée sur la maison quitte la leçon");
 
   for (const old of ["/trouver", "/trouver/priorites", "/trouver/fiche"]) { await go(old); await page.waitForURL(/\/schemas$/); }
   check(true, "anciennes adresses de la fiche : elles mènent à « Mes schémas »");
@@ -527,14 +535,14 @@ task("mots expliqués et glossaire", async (check) => {
   const id = new URL(page.url()).hash.slice(1);
   await page.waitForFunction((x) => { const el = document.getElementById(x); if (!el) return false; const r = el.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }, id, { timeout: 4000 }).catch(() => {});
   check(await page.evaluate((x) => { const r = document.getElementById(x)?.getBoundingClientRect(); return !!r && r.top >= 0 && r.top < innerHeight; }, id), `glossaire : arrive sur le mot (#${id})`);
-  await page.click(".back-btn");
+  await page.click(".header .barre-retour");
   await page.waitForURL(/\/apprendre\/therapie$/);
   await page.waitForSelector(".lcard h2");
-  check(await page.locator(".lcard h2").innerText() === card, "glossaire : « Revenir à ma page » ramène à la même carte");
+  check(await page.locator(".lcard h2").innerText() === card, "glossaire : « Retour » ramène à la même carte");
   for (let k = 0; k < 6 && !(await page.locator(".lcard h2").innerText()).includes("Et ce support"); k++) await page.click(".lesson-next");
   check(!(await page.locator(".lcard .term").allInnerTexts()).some((t) => /^bases?$/i.test(t)), "mots expliqués : « les idées de base » n’est pas pris pour une des 5 bases");
   await page.goto(origin + "/glossaire", { waitUntil: "networkidle" });
-  check(await page.locator("a.back").innerText().then((t) => t.includes("Accueil")), "glossaire ouvert directement : le lien de retour mène à l’accueil");
+  check(await page.locator(".header .barre-retour").getAttribute("href") === "/", "glossaire ouvert directement : « Retour » mène à l’accueil");
   await page.fill("#gl-q", "CMP");
   check(await page.locator(".gl-item").count() >= 1 && await page.locator("#cmp").isVisible(), "glossaire : la recherche trouve « CMP »");
   await page.goto(origin + "/soutien", { waitUntil: "networkidle" });
@@ -608,10 +616,10 @@ task("références et citations", async (check) => {
   const id = new URL(page.url()).hash.slice(1);
   await page.waitForFunction((x) => { const el = document.getElementById(x); if (!el) return false; const r = el.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }, id, { timeout: 4000 }).catch(() => {});
   check(!!href && href.endsWith(`#${id}`) && await page.evaluate((x) => { const r = document.getElementById(x)?.getBoundingClientRect(); return !!r && r.top >= 0 && r.top < innerHeight; }, id), `citation : un clic mène à la fiche (#${id}), visible à l’écran`);
-  await page.click(".back-btn");
+  await page.click(".header .barre-retour");
   await page.waitForURL(/\/apprendre\/imagerie$/);
   await page.waitForSelector(".lcard h2");
-  check(await page.locator(".lcard h2").innerText() === card, "références : « Revenir à ma page » ramène à la même carte");
+  check(await page.locator(".lcard h2").innerText() === card, "références : « Retour » ramène à la même carte");
   await ctx.close();
 });
 

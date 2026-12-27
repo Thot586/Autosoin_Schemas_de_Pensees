@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Sheet } from "../components/Sheet";
+import { Gestes } from "../components/Gestes";
 import { Icon } from "../components/Icon";
 import { fromPrevCard, historyCard, Link, pushCard, stampCard } from "../lib/router";
-import { useDocTitle } from "../lib/hooks";
+import { useDocTitle, useMedia } from "../lib/hooks";
 import { astuces, last } from "../lib/state";
 import { CardBody, CardExtras, SpeakButton, speechOf } from "./Cards";
 import { Rich, TermScope } from "./Rich";
@@ -11,13 +12,13 @@ import { stopSpeaking } from "./speech";
 import type { Card, Tone } from "./types";
 
 /**
- * Lecteur « une idée par écran » : une carte à la fois, Retour / Suivant en bas (zone du pouce),
- * Quitter en haut (la position est gardée), flèches du clavier, lecture à voix haute.
+ * Lecteur « une idée par écran » : une carte à la fois, les boutons en bas (zone du pouce).
+ * « Précédent » et « Suivant » en bas. En haut, accueil et retour (la position est gardée). Flèches du clavier, voix haute.
  */
-export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", exitTo, exitLabel = "Quitter", path, record = true, aside }: {
-  storeKey: string; title: string; kicker?: string; cards: Card[]; tone?: Tone; exitTo: string; exitLabel?: string; path: string;
+export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", exitTo, path, record = true, aside }: {
+  storeKey: string; title: string; kicker?: string; cards: Card[]; tone?: Tone; exitTo: string; path: string;
   /** Un bouton en haut qui ouvre un panneau (ex. « Ma liste » pendant un temps d'un schéma). Le contenu reçoit de quoi refermer le panneau. */
-  aside?: { label: string; content: (close: () => void) => ReactNode };
+  aside?: { label: string; dit: string; content: (close: () => void) => ReactNode };
   /** Faux pour les séances de rappel (pas de position à garder). */
   record?: boolean;
 }) {
@@ -46,6 +47,14 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
   if (move.current.i !== i) move.current = { i, dir: i < move.current.i ? "back" : "fwd" };
   const dir = move.current.dir;
   useDocTitle(title);
+  // au téléphone, la barre garde les touches : le titre passe en tête de la page
+  const etroit = useMedia("(max-width: 519.98px)");
+  const meta = (
+    <div className="lesson-meta">
+      {kicker && <span className="lesson-kicker">{kicker}</span>}
+      <h1 className="lesson-title">{title}</h1>
+    </div>
+  );
 
   useEffect(() => { last.set({ path, title, at: Date.now() }); }, [path, title]);
 
@@ -77,7 +86,7 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
   // Exercice guidé : si l'émotion est déjà à 7 sur 10 ou plus avant de commencer, on ne continue pas (la pause est proposée).
   const tooHigh = card.kind === "widget" && card.widget === "echelle" && !!card.param?.endsWith("-avant") && (ratings[card.param] ?? -1) >= 7;
   const blocked = gateBlocked || tooHigh;
-  // Chaque carte est une étape de l'historique : la touche Retour du téléphone recule d'une carte, comme le bouton « Retour ».
+  // Chaque carte est une étape de l'historique : la touche Retour du téléphone recule d'une carte, comme « Précédent ».
   const go = useCallback((d: number) => {
     const to = Math.max(0, Math.min(n - 1, i + d));
     if (to === i) return;
@@ -127,24 +136,20 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
     <div className={`lesson tone-${tone}`}>
       <header className="lx-bande lx-bande--haut lesson-top">
         <div className="lesson-left">
-          <Link to={exitTo} className="lx-touche lx-touche--sombre lesson-quit" aria-label={`${exitLabel} : je reprendrai ici plus tard`}>
-            <Icon name="close" size={22} /><span>{exitLabel}</span>
-          </Link>
+          <Gestes path={path} parent={exitTo} />
           {aside && (
-            <button type="button" className="lx-touche lx-touche--sombre lesson-quit lesson-aside" onClick={() => { setAsideOpen(true); hintSeen(); }} aria-haspopup="dialog" aria-label={aside.label}>
+            <button type="button" className="lx-touche lx-touche--sombre lesson-aside" onClick={() => { setAsideOpen(true); hintSeen(); }} aria-haspopup="dialog" aria-label={aside.label}>
               <Icon name="layers" size={22} /><span>{aside.label}</span>
             </button>
           )}
         </div>
-        <div className="lesson-meta">
-          {kicker && <span className="lesson-kicker">{kicker}</span>}
-          <h1 className="lesson-title">{title}</h1>
-        </div>
+        {!etroit && meta}
         <Link to="/aide" className="lx-touche lx-touche--petite help-pill help-pill-sm" aria-label="Aide : numéros d’urgence et soutien">
           <Icon name="heart" size={18} /><span>Aide</span>
         </Link>
       </header>
-      {aside && <Sheet open={asideOpen} onClose={() => setAsideOpen(false)} label={aside.label} side="bottom">{aside.content(() => setAsideOpen(false))}</Sheet>}
+      {etroit && meta}
+      {aside && <Sheet open={asideOpen} onClose={() => setAsideOpen(false)} label={aside.label} title={<h2>{aside.label}</h2>} dit={aside.dit} side="bottom">{aside.content(() => setAsideOpen(false))}</Sheet>}
       <div className="lesson-progress" role="progressbar" aria-label="Progression dans la leçon" aria-valuemin={1} aria-valuemax={n} aria-valuenow={i + 1} aria-valuetext={`Carte ${i + 1} sur ${n}`}>
         {cards.map((c, k) => <i key={c.id + k} className={k < i ? "is-done" : k === i ? "is-on" : ""} />)}
       </div>
@@ -178,7 +183,7 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
       {!isEnd && (
         <nav className="lx-socle lesson-nav" aria-label="Navigation dans la leçon">
           <button type="button" className="lx-touche btn btn-ghost lesson-prev" onClick={() => go(-1)} disabled={i === 0}>
-            <Icon name="arrowLeft" size={22} /><span>Retour</span>
+            <Icon name="arrowLeft" size={22} /><span>Précédent</span>
           </button>
           <button type="button" className={`lx-touche btn ${unanswered ? "btn-soft" : "lx-touche--pleine btn-primary"} lesson-next`} onClick={() => go(1)} disabled={blocked}>
             <span>{tooHigh ? "Aujourd’hui, je fais plutôt la pause" : gateBlocked ? "Je coche les cases pour commencer" : unanswered ? "Passer" : i === n - 2 ? "Terminer" : "Suivant"}</span>{!blocked && <Icon name="arrowRight" size={22} />}

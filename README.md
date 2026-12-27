@@ -15,10 +15,11 @@ Application web de psychoéducation et d’autosoin autour des **15 schémas de 
   - comment un schéma agit ;
   - ce qui aide (dont l’imagerie et le dialogue des chaises : ce que c’est, pourquoi ça peut aider) ;
   - passer à l’action.
+- **Se repérer** : en haut de chaque page, l’accueil et le retour (l’accueil n’a pas de retour). Chaque fenêtre a « Fermer » ; le menu et « Ma liste » ont aussi un « i ».
 - **Lecteur « une idée par écran »** :
   - une carte à la fois ;
-  - « Retour » et « Suivant » en bas, sous le pouce ;
-  - « Quitter » garde la position ;
+  - « Précédent » et « Suivant » en bas, sous le pouce ;
+  - en haut, l’accueil et le retour ; la position est gardée ;
   - « Aide » reste toujours visible ;
   - « Écouter » lit le texte à voix haute, avec la synthèse vocale du navigateur ;
   - pendant une leçon, le reste de l’interface disparaît (mode concentration).
@@ -27,8 +28,8 @@ Application web de psychoéducation et d’autosoin autour des **15 schémas de 
   - « À retenir » la termine ;
   - **« Mon rappel du jour »** pose trois questions, en revenant plus souvent sur ce qui est à revoir (boîtes de Leitner) ;
   - « Ce que j’ai retenu » dans Mon espace.
-- **Mots expliqués** : les termes techniques et les notions difficiles sont surlignés. Au survol (ou au clavier), une phrase simple ; au clic ou au toucher, le détail s’ouvre dans un volet, sans quitter la page. La page « Les mots du support » (55 mots) a un bouton « Revenir à ma page ». Un mot n’est surligné qu’une fois par carte ; la page « Besoin d’aide ? » n’en a aucun.
-- **Références** : chaque source est citée dans le texte au format APA 7 (adaptation française), par exemple « (Kip et al., 2023) ». Un clic mène à sa fiche dans la page « Références » (56 sources), puis « Revenir à ma page » ramène à la même carte. Une pastille de couleur dit la fiabilité : preuve solide, modérée, préliminaire ou indirecte, avis d’experts, source officielle (échelle de la HAS ; GRADE seulement quand les auteurs l’ont utilisé). Les corrections publiées (errata) sont signalées.
+- **Mots expliqués** : les termes techniques et les notions difficiles sont surlignés. Au survol (ou au clavier), une phrase simple ; au clic ou au toucher, le détail s’ouvre dans un volet, sans quitter la page. Depuis la page « Les mots du support » (55 mots), « Retour » ramène à la carte. Un mot n’est surligné qu’une fois par carte ; la page « Besoin d’aide ? » n’en a aucun.
+- **Références** : chaque source est citée dans le texte au format APA 7 (adaptation française), par exemple « (Kip et al., 2023) ». Un clic mène à sa fiche dans la page « Références » (56 sources), puis « Retour » ramène à la même carte. Une pastille de couleur dit la fiabilité : preuve solide, modérée, préliminaire ou indirecte, avis d’experts, source officielle (échelle de la HAS ; GRADE seulement quand les auteurs l’ont utilisé). Les corrections publiées (errata) sont signalées.
 - **Mode accompagnant(e)** : coupé par défaut, il affiche les repères pour le professionnel ; il s’active dans les réglages.
 - **Questions** : 84 au total. Elles portent sur les idées, jamais sur la personne. Il n’y a ni note ni rouge, et une explication suit chaque réponse.
 - **Mes schémas** :

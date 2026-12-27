@@ -24,11 +24,10 @@ export function GlossaryProvider({ children }: { children: ReactNode }) {
   return (
     <GCtx.Provider value={value}>
       {children}
-      <Sheet open={!!e} onClose={close} label={e ? `Définition : ${e.term}` : "Définition"} side="bottom" className="glossary-sheet">
+      <Sheet open={!!e} onClose={close} label={e ? `Définition : ${e.term}` : "Définition"} side="bottom" className="glossary-sheet"
+        title={e && <><p className="glossary-k">Le mot</p><h2>{e.term}</h2></>}>
         {e && (
           <div className="glossary" onClick={(ev) => { if ((ev.target as Element).closest("a.cite")) close(); }}>
-            <p className="glossary-k">Le mot</p>
-            <h2>{e.term}</h2>
             <p className="glossary-short">{e.short}</p>
             <p className="glossary-def"><CiteText text={e.def} /></p>
             {e.more && <p className="glossary-more"><CiteText text={e.more} /></p>}

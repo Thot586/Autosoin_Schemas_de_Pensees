@@ -17,7 +17,6 @@ export default function FaireLePoint() {
   return (
     <Page title="Faire le point avec un professionnel">
       <div className="wrap-narrow page-pad point">
-        <Link to="/schemas" className="back"><Icon name="arrowLeft" size={18} /> Mes schémas</Link>
         <h1>Faire le point avec un professionnel</h1>
         <p className="lead">Un professionnel formé peut chercher vos schémas avec vous.</p>
 

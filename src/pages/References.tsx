@@ -1,8 +1,7 @@
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Page } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { CiteText } from "../components/Cite";
-import { Link, canGoBack } from "../lib/router";
 import { apaAuthors, apaSort, citeYear, NIVEAUX, REFERENCES, THEMES, type Niveau, type Ref } from "../data/references";
 
 const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
@@ -53,13 +52,9 @@ function RefItem({ r }: { r: Ref }) {
 
 /** « Références » : toutes les sources, avec leur fiabilité. On y arrive en cliquant sur une citation ; un bouton ramène à la page d'avant. */
 export default function References() {
-  const [back] = useState(canGoBack);
   return (
     <Page title="Références">
       <div className="wrap-narrow page-pad">
-        {back
-          ? <button type="button" className="back back-btn" onClick={() => history.back()}><Icon name="arrowLeft" size={18} /> Revenir à ma page</button>
-          : <Link to="/" className="back"><Icon name="arrowLeft" size={18} /> Accueil</Link>}
         <h1>Références</h1>
         <p className="lead">Les sources de ce support. La couleur dit à quel point chacune est solide.</p>
 

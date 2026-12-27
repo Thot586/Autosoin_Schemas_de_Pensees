@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Page } from "../components/ui";
 import { Icon } from "../components/Icon";
-import { Link, canGoBack } from "../lib/router";
+import { Link } from "../lib/router";
 import { GLOSSAIRE, GROUPS } from "../data/glossaire";
 import { CiteText } from "../components/Cite";
 
@@ -10,7 +10,6 @@ const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCa
 /** « Les mots du support » : chaque mot, son sens, et le détail au clic. Un bouton ramène à la page d'avant. */
 export default function Glossaire() {
   const [q, setQ] = useState("");
-  const [back] = useState(canGoBack);
   const n = norm(q.trim());
   const list = useMemo(() => {
     const sorted = [...GLOSSAIRE].sort((a, b) => a.term.localeCompare(b.term, "fr"));
@@ -19,9 +18,6 @@ export default function Glossaire() {
   return (
     <Page title="Les mots du support">
       <div className="wrap-narrow page-pad">
-        {back
-          ? <button type="button" className="back back-btn" onClick={() => history.back()}><Icon name="arrowLeft" size={18} /> Revenir à ma page</button>
-          : <Link to="/" className="back"><Icon name="arrowLeft" size={18} /> Accueil</Link>}
         <h1>Les mots du support</h1>
         <p className="lead">Les mots de ce support, et ce qu’ils veulent dire. Dans les pages, un mot surligné s’explique au survol ; un clic (ou un toucher) ouvre le détail.</p>
         <div className="gl-search field">

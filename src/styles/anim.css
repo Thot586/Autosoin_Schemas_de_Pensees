@@ -102,8 +102,6 @@
 .sv-etapes li.is-cur { font-weight: 800; }
 .sv-etapes li.is-cur svg { fill: none; stroke-width: 3.2; }
 /* la petite voix, au-dessus du dessin : elle enfle et se réduit comme dans le dessin large */
-.sv-voix { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.scn .sv-voix-b { background: var(--b1-soft); border: 2px solid var(--b1); color: var(--b1-ink); font-weight: 700; transition: transform 1.3s var(--ease); transform-origin: 50% 100%; }
 /* dialogue des chaises : mêmes couleurs que les bulles du dessin */
 .scn .sv-bulle.ch-say-voice { background: var(--b1-soft); border-color: var(--b1); color: var(--b1-ink); }
 .scn .sv-bulle.ch-say-feel { border-color: var(--edge-strong); }
@@ -265,18 +263,20 @@
 .ce-n.is-act .ce-num { fill: var(--ok); }
 .ce-c { transition: opacity .3s var(--ease); }
 
-/* Les façons de réagir : 4 figures à leur place, celle de l'étape s'éclaire. */
-.player-peint .stage:has(.facons) { background: linear-gradient(180deg, var(--accent-soft), var(--surface)); }
-.stage > .facons { display: grid; gap: 6px; padding: 10px 8px 8px; }
-.fa-voix { justify-self: center; margin: 0; padding: 4px 16px; border-radius: 99px; background: var(--surface); border: 2px solid var(--accent); font-size: var(--t); font-style: italic; font-weight: 700; color: var(--ink); transition: transform .3s var(--ease); }
+/* Les façons de réagir : une figure en grand, puis les 3 côte à côte. Le papier reste clair dans les 2 thèmes. */
+.stage > .facons { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 4px; padding: 10px 8px 8px; }
+.facons, .facons b { color: #17303a; }
+.fa-voix { justify-self: center; margin: 0; padding: 3px 16px; border-radius: 99px; background: #fffdf8; border: 2px solid #0f5259; font-size: var(--t); font-style: italic; font-weight: 700; transition: transform .3s var(--ease); }
 .facons[data-step="4"] .fa-voix { transform: scale(1.1); }
 .facons[data-step="5"] .fa-voix { transform: scale(.88); }
-.fa-rang { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; text-align: center; }
-.fa-rang li { display: grid; justify-items: center; margin: 0; opacity: .38; transition: opacity .3s var(--ease); }
-.fa-rang li.is-on, .facons[data-step="0"] li:not(.is-act) { opacity: 1; }
-.fa-rang img { width: 100%; height: auto; max-height: 34svh; object-fit: contain; }
-.fa-rang b, .fa-rang i { font-size: var(--t-chrome); line-height: 1.2; color: var(--ink); }
-.fa-rang .is-act b { color: var(--ok); }
+.fa-rang { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; text-align: center; }
+.fa-rang li { display: grid; justify-items: center; align-content: end; margin: 0; animation: pop .3s var(--ease) both; }
+.fa-rang li[hidden] { display: none; }
+.fa-rang li:not(.is-on) img { opacity: .4; }
+@media (max-width: 620px) { .facons[data-step="5"] li:not(.is-act) :is(b, i) { visibility: hidden; width: 0; white-space: nowrap; overflow: hidden; } }
+@media (max-width: 340px) { .facons[data-step="5"] li:not(.is-act) { display: none; } }
+.fa-rang img { width: auto; height: min(25svh, 330px); }
+.fa-rang b, .fa-rang i { font-size: var(--t-chrome); line-height: 1.2; }
 
 /* Le numéro de la carte se range à côté du titre : la place va à l'image. */
 .lcard:has(.player-peint) { padding-top: clamp(14px, 2vw, 22px); }
@@ -290,6 +290,7 @@
   .player-peint figcaption { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
   .player-peint .peint-i { max-height: calc(100svh - 270px); min-height: 260px; width: 100%; }
   .cercle > svg { width: min(100%, 430px, calc(100svh - 290px)); min-width: 260px; }
+  .fa-rang img { height: clamp(180px, 100svh - 400px, 420px); }
 }
 /* Téléphone : la carte se resserre pour garder l'image, la phrase et les commandes ensemble. */
 @media screen and (max-width: 620px) {

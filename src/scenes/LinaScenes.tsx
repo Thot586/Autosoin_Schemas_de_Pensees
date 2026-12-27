@@ -121,19 +121,20 @@ const FACONS = deepFr([
   { im: "figure-capituler", mot: "capituler", geste: "se figer" },
   { im: "figure-eviter", mot: "éviter", geste: "fuir" },
   { im: "figure-surcompenser", mot: "surcompenser", geste: "combattre" },
-  { im: "figure-choisir", mot: "choisir", geste: "l’adulte sain" },
+  { im: "figure-choisir", mot: "choisir", geste: "s’arrêter" },
 ]);
 
-/** Les 4 figures côte à côte, toujours à la même place : celle de l'étape s'éclaire. */
+/** Une figure en grand par façon de réagir, puis les 3 côte à côte, puis l'adulte sain à côté d'elles. */
 function Reactions({ step }: { step: number }) {
-  const on = (i: number) => (i === 3 ? step === 5 : step === i + 1 || step === 4);
+  const on = (i: number) => (i === 3 ? step === 5 : step === i + 1 || step === 4 || step === 0);
+  const vu = (i: number) => (i === 3 ? step === 5 : step === i + 1 || step >= 4 || step === 0);
   return (
     <div className="scn facons" data-step={step}>
       <p className="fa-voix">{deepFr("« On ne m’aimerait pas. »")}</p>
       <ol className="fa-rang">
         {FACONS.map((f, i) => (
-          <li key={f.im} className={`${on(i) ? "is-on" : ""} ${i === 3 ? "is-act" : ""}`}>
-            <img src={href(`/img/${f.im}.webp`)} width={540} height={900} alt="" decoding="async" loading="lazy" />
+          <li key={f.im} hidden={!vu(i)} className={`${on(i) ? "is-on" : ""} ${i === 3 ? "is-act" : ""}`}>
+            <img src={href(`/img/${f.im}.webp`)} width={400} height={1000} alt="" decoding="async" loading="lazy" />
             <b>{f.mot}</b><i>{f.geste}</i>
           </li>
         ))}

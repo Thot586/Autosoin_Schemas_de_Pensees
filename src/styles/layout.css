@@ -14,6 +14,10 @@
 /* La place de l'en-tête se compte en rem : elle suit la taille du texte réglée sur le site. */
 .header-in { container-type: inline-size; }
 @container (max-width: 31.99rem) { .brand { display: none; } }
+@container (max-width: 19rem) {
+  .header :is(.barre-accueil, .barre-retour) > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :is(#lx, .luxe) .header :is(.barre-accueil, .barre-retour).lx-touche { padding: 0; }
+}
 @media (min-width: 900px) {
   @container (max-width: 67.99rem) { .brand { display: none; } }
   @container (max-width: 51.99rem) {
@@ -44,7 +48,10 @@
 .tab-item.is-on { color: var(--brand-ink); }
 .tab-item.is-on .tab-ic { background: var(--brand-soft); }
 .tab-l { line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-@media (max-width: 899.98px) { body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); } }
+@media (max-width: 899.98px) {
+  html:not(.is-focus) { scroll-padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); }
+}
 @media (min-width: 900px) {
   .nav { display: flex; }
   .tabbar { display: none; }
@@ -102,8 +109,8 @@ dialog.sheet::backdrop { background: var(--scrim); animation: fade .25s both; }
 
 /* ───────── Pied de page ───────── */
 .footer { margin-top: 4rem; padding: 2.5rem 0 3rem; background: var(--bg-2); border-top: 1px solid var(--edge); }
-.footer-grid { display: grid; gap: 1.6rem; }
-@media (min-width: 860px) { .footer-grid { grid-template-columns: 1.1fr 1.4fr .9fr; gap: 2.5rem; } }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.6rem; overflow-wrap: anywhere; }
+@media (min-width: 860px) { .footer-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, .9fr); gap: 2.5rem; } }
 .footer-logo { display: block; background: #fff; border-radius: 14px; padding: 6px 10px; margin-bottom: .8rem; height: auto; width: 128px; }
 .footer p { margin: 0 0 .6rem; }
 .footer-links { list-style: none; padding: 0; margin: 0; }

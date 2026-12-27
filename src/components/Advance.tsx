@@ -4,8 +4,8 @@ import { pageDown, pageUp, readState } from "../lib/paging";
 import { useReducedMotion } from "../lib/state";
 import { Icon } from "./Icon";
 
-/** Pages sans bouton : l'accueil (une seule action) et l'aide urgente (rien pour distraire). */
-const WITHOUT = new Set(["/", "/aide"]);
+/** L'accueil, l'aide urgente et les listes de consultation gardent le défilement natif. */
+const WITHOUT = new Set(["/", "/aide", "/glossaire", "/references"]);
 const typing = (t: Element | null) => !!t?.closest("input, textarea, select, [contenteditable], [role='tab'], [role='radio'], .player, video");
 
 /**

@@ -101,12 +101,16 @@ export function Routes({ routes, notFound }: { routes: RouteDef[]; notFound: Rea
   }
   const first = useRef(true);
   useLayoutEffect(() => {
-    if (first.current) { first.current = false; if (loc.hash) scrollToHash(loc.hash); return; }
+    if (first.current) {
+      first.current = false;
+      if (loc.hash) return scrollToHash(loc.hash);
+      return;
+    }
     if (lastNav === "pop") {
       const y = (history.state && typeof history.state.y === "number") ? history.state.y : 0;
       window.scrollTo(0, y);
     } else if (loc.hash) {
-      scrollToHash(loc.hash);
+      return scrollToHash(loc.hash);
     } else {
       window.scrollTo(0, 0);
       const main = document.getElementById("contenu");
@@ -114,27 +118,30 @@ export function Routes({ routes, notFound }: { routes: RouteDef[]; notFound: Rea
     }
   }, [loc.path, loc.hash]);
   void matched;
-  return <ScrollCtx.Provider value={navCount}><div key={loc.path} className="page-enter">{el}</div></ScrollCtx.Provider>;
+  return <ScrollCtx.Provider value={navCount}><div key={loc.path} className="page-enter" data-avec-ancre={loc.hash ? "" : undefined}>{el}</div></ScrollCtx.Provider>;
 }
 
 function scrollToHash(hash: string) {
-  const id = decodeURIComponent(hash.replace(/^#/, ""));
+  let id: string;
+  try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
   // Les pages se chargent à la demande : on attend que l’élément existe (3 secondes au plus).
   let tries = 0;
+  let timer: ReturnType<typeof setTimeout>;
   const go = () => {
     const el = document.getElementById(id);
     if (el) {
-      // arrivée directe sur l’ancre (pas de longue animation de défilement à travers la page)
-      const place = () => el.scrollIntoView({ block: "start", behavior: "instant" });
-      place(); (el as HTMLElement).focus?.({ preventScroll: true });
-      // la page entre avec une petite animation (translation) : on se recale quand elle est finie
-      const anims = el.closest(".page-enter")?.getAnimations?.() ?? [];
-      if (anims.length) Promise.all(anims.map((x) => x.finished)).then(place, () => {});
+      for (let parent = el.parentElement; parent; parent = parent.parentElement) {
+        if (parent instanceof HTMLDetailsElement) parent.open = true;
+      }
+      el.scrollIntoView({ block: "start", behavior: "instant" });
+      if (!el.matches("a[href], button, summary, [tabindex]")) el.tabIndex = -1;
+      el.focus({ preventScroll: true });
       return;
     }
-    if (tries++ < 60) setTimeout(go, 50);
+    if (tries++ < 60) timer = setTimeout(go, 50);
   };
-  requestAnimationFrame(go);
+  const frame = requestAnimationFrame(go);
+  return () => { cancelAnimationFrame(frame); clearTimeout(timer); };
 }
 
 interface LinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> { to: string; replace?: boolean; children?: ReactNode }

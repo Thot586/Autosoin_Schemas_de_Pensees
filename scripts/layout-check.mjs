@@ -3,6 +3,8 @@
 //
 // Ce qui est signalé :
 //   chevauchement  deux éléments sans lien (texte, pastille, icône, image) se recouvrent ;
+//                  [data-image] entoure une image faite de plusieurs calques (fondu, numéro ou mot posé dessus) :
+//                  comme dans un svg, ses calques peuvent couvrir l'image ; 2 textes ne se couvrent jamais.
 //   collé          deux éléments côte à côte, sur la même ligne, à moins de minGap px (rendu « qui se touche ») ;
 //   déborde        un texte sort de la boîte colorée (carte, pastille, bouton) qui le contient ;
 //   coupé          un texte est rogné par une boîte « overflow: hidden » ;
@@ -92,6 +94,7 @@ export async function layoutProblems(opts) {
     for (let j = i + 1; j < items.length && items[j].box.top < A.box.bottom; j++) {
       const B = items[j];
       if (related(A.el, B.el)) continue;
+      if ((A.kind === "image" || B.kind === "image") && A.el.closest("[data-image]")?.contains(B.el)) continue; // calques d'une même image
       if ((A.fixed || B.fixed) && A.fixed !== B.fixed && !(A.fixed && B.fixed)) continue; // fixe contre défilant : vu plus bas
       if (A.kind === "boîte" && B.kind === "boîte") continue; // deux fonds qui se touchent : pas un problème de lecture
       const iw = Math.min(A.box.right, B.box.right) - Math.max(A.box.left, B.box.left);

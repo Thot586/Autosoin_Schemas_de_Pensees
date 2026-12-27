@@ -22,9 +22,11 @@ const server = await serve(fileURLToPath(new URL("../dist", import.meta.url)), P
 const origin = `http://127.0.0.1:${PORT}`;
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 let failures = 0;
+/** Rejouer seulement quelques pages après une correction : E2E_ROUTES=/,/apprendre/cercle npm run test:e2e */
+const SEULES = process.env.E2E_ROUTES?.split(",").filter(Boolean);
 const tasks = [];
 /** Une vérification indépendante : `fn(check)` ; ses lignes s'affichent groupées, dans l'ordre de déclaration. */
-const task = (name, fn) => tasks.push({ name, fn });
+const task = (name, fn) => { if (!SEULES || /^(pages|toutes les cartes|scènes)/.test(name)) tasks.push({ name, fn }); };
 
 // Mise en page (scripts/layout-check.mjs) : ce qui bloque. « cible<44 » (zone de clic sous les 44 px recommandés,
 // mais au-dessus des 24 px exigés) est seulement compté.
@@ -55,7 +57,7 @@ const finir = async (page) => {
 };
 
 // Les parcours de cartes : chaque leçon, chaque temps de chaque schéma, les deux exercices guidés.
-const routes = await (async () => {
+const routes = SEULES ? SEULES.filter((r) => /^\/(apprendre|schemas|outils)\/./.test(r)) : await (async () => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.goto(origin + "/apprendre", { waitUntil: "networkidle" });
@@ -84,7 +86,7 @@ for (const [name, w, h, size, scheme] of [["petit téléphone", 320, 640], ["té
   page.on("console", (m) => { if (["error", "warning"].includes(m.type())) errs.push(m.text()); });
   page.on("pageerror", (e) => errs.push(e.message));
   page.on("response", (r) => { if (r.status() >= 400) errs.push(`HTTP ${r.status()} ${r.url()}`); });
-  const seen = new Set(); const queue = ["/"]; let bad = 0;
+  const seen = new Set(); const queue = SEULES ? [...SEULES] : ["/"]; let bad = 0;
   while (queue.length) {
     const r = queue.shift();
     if (seen.has(r)) continue; seen.add(r); errs = [];
@@ -105,7 +107,7 @@ for (const [name, w, h, size, scheme] of [["petit téléphone", 320, 640], ["té
       }).map((t) => t.textContent).slice(0, 3),
       links: [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")).filter((x) => x && x.startsWith("/") && !x.startsWith("//")),
     }));
-    for (const l of info.links) { const p = l.split("#")[0].split("?")[0]; if (p && !seen.has(p) && !/\.(ics|json|csv|png|svg|webmanifest|pdf|docx)$/.test(p)) queue.push(p); }
+    if (!SEULES) for (const l of info.links) { const p = l.split("#")[0].split("?")[0]; if (p && !seen.has(p) && !/\.(ics|json|csv|png|svg|webmanifest|pdf|docx)$/.test(p)) queue.push(p); }
     const lay = await layout(page); small += lay.small;
     if (w >= 1366) for (const p of [...(await page.evaluate(readingProblems, {})).filter((p) => p.type === "ligne longue"), ...(await page.evaluate(contrastProblems))]) lay.bad.push(`${p.type} : ${p.a} / ${p.b}`);
     if (!info.h1 || info.overflow > 1 || info.notFound || info.rawCite || info.nested || info.clipped.length || errs.length || lay.bad.length) { bad++; check(false, `${name} ${r} : ${JSON.stringify({ h1: info.h1, overflow: info.overflow, notFound: info.notFound, citationBrute: info.rawCite, nested: info.nested, clipped: info.clipped, errs: errs.slice(0, 3), mise_en_page: lay.bad.slice(0, 4) })}`); }
@@ -422,8 +424,41 @@ task("toutes les cartes, téléphone", async (check) => {
     }
     if (!reached || !navOk || errs.length) { bad++; check(false, `${r} : ${JSON.stringify({ fin: reached, barre: navOk, errs: errs.slice(0, 3) })}`); }
   }
-  check(bad === 0 && routes.length >= 24 + 45 + 2, `toutes les cartes : ${routes.length} parcours, ${cards} cartes, ${steps} étapes d’animation, ${terms} mots expliqués, ${bad} problème(s)`);
+  check(bad === 0 && (!!SEULES || routes.length >= 24 + 45 + 2), `toutes les cartes : ${routes.length} parcours, ${cards} cartes, ${steps} étapes d’animation, ${terms} mots expliqués, ${bad} problème(s)`);
   await ctx.close();
+});
+
+// 3 ter. Les mots posés dans une image peinte ([data-image]) : ni sur Lina, ni sur une marche, ni sur un rond du cercle.
+task("scènes peintes", async (check) => {
+  let vus = 0; const touche = [];
+  for (const [name, w, h, size] of [["petit téléphone", 320, 640], ["téléphone bas", 375, 553], ["téléphone", 390, 844], ["téléphone, texte agrandi", 390, 844, 1.4], ["ordinateur", 1366, 768]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
+    if (size) await withTextSize(ctx, size);
+    const page = await ctx.newPage();
+    for (const [r, scene] of [["/apprendre/cercle", ".cercle"], ["/apprendre/base-autonomie-competence", ".marches"]]) {
+      await page.goto(origin + r, { waitUntil: "networkidle" });
+      for (let k = 0; k < 20 && !(await page.locator(scene).count()); k++) await page.click(".lesson-next");
+      const fwd = page.locator('.pc-btn[aria-label="Étape suivante"]');
+      for (let j = 0; j < 9; j++) {
+        const t = await page.evaluate((scene) => {
+          const s = document.querySelector(scene), mot = s.querySelector(".ce-mot span, .ma-mot"); if (!mot) return [];
+          const range = document.createRange(); range.selectNodeContents(mot);
+          const sur = [];
+          for (const m of range.getClientRects()) {
+          // un rond : la distance de son centre au mot ; Lina : la moitié du milieu de son image, le reste est vide
+          for (const c of s.querySelectorAll(".ce-n .ce-bord")) { const b = c.getBoundingClientRect(), x = (b.left + b.right) / 2, y = (b.top + b.bottom) / 2; if (Math.hypot(Math.max(m.left - x, 0, x - m.right), Math.max(m.top - y, 0, y - m.bottom)) < b.width / 2) sur.push("un rond"); }
+          for (const c of s.querySelectorAll(".ma-m, .ma-fig")) { const b = c.getBoundingClientRect(), v = c.matches(".ma-fig") ? b.width / 4 : 0; if (m.right > b.left + v && m.left < b.right - v && m.bottom > b.top && m.top < b.bottom) sur.push(v ? "Lina" : "une marche"); }
+          }
+          return [[mot.textContent, sur]];
+        }, scene);
+        vus += t.length; for (const [mot, sur] of t) if (sur.length) touche.push(`${name} : « ${mot} » sur ${sur[0]}`);
+        if (!(await fwd.isEnabled())) break;
+        await fwd.click(); await page.waitForTimeout(30);
+      }
+    }
+    await ctx.close();
+  }
+  check(vus >= 5 * 12 && !touche.length, `scènes peintes : ${vus} mots posés dans une image, aucun sur le dessin ${JSON.stringify(touche.slice(0, 6))}`);
 });
 
 // 3 (suite). Les mêmes cartes sur ordinateur, sur petit téléphone et avec le texte agrandi : mise en page seulement.

@@ -10,7 +10,7 @@ import { deepFr } from "../lib/typo";
 function Fondu({ step, images, noms }: { step: number; images: string[]; noms?: string[] }) {
   return (
     <div className="scn peint">
-      <div className="peint-i">
+      <div className="peint-i" data-image>
         {images.map((im, s) => images.indexOf(im) === s && (
           <img key={im} src={href(`/img/${im}.webp`)} width={1080} height={810} alt="" decoding="async" loading="lazy" className={images[step] === im ? "is-on" : ""} />
         ))}
@@ -46,14 +46,16 @@ const CERCLE: ReactNode[] = deepFr([
   "Puis le cercle recommence. À chaque tour, le schéma se renforce un peu plus.",
   "Mais on peut l’interrompre à chaque étape : repérer la situation, nommer l’émotion, choisir une autre réaction.",
 ]);
+// num : le côté où se pose le numéro ; celui de droite est dehors, pour laisser le centre au mot. Les lignes du mot sont
+// choisies : la plus longue doit tenir entre les 2 ronds sur un petit téléphone.
 const ETAPES = deepFr([
-  { x: 180, y: 58, mot: "Une situation" },
-  { x: 302, y: 180, mot: "Le schéma s’allume" },
-  { x: 180, y: 302, mot: "La réaction" },
-  { x: 58, y: 180, mot: "Le schéma se confirme" },
+  { x: 180, y: 58, num: -34, mot: "Une\nsituation" },
+  { x: 302, y: 180, num: 34, mot: "Le schéma\ns’allume" },
+  { x: 180, y: 302, num: -34, mot: "La\nréaction" },
+  { x: 58, y: 180, num: -34, mot: "Le schéma\nse\nconfirme" },
 ]);
-const AU_CENTRE = deepFr(["4 étapes", ...ETAPES.map((n) => n.mot), "Encore un tour", ""]);
-const R = 122, RI = 47;
+const AU_CENTRE = deepFr(["4 étapes", ...ETAPES.map((n) => n.mot), "Encore\nun tour", ""]);
+const R = 122, RI = 44;
 const point = (a: number) => [180 + R * Math.cos((a * Math.PI) / 180), 180 + R * Math.sin((a * Math.PI) / 180)];
 function fleche(a0: number, a1: number) {
   const [x0, y0] = point(a0), [x1, y1] = point(a1), r = (a1 * Math.PI) / 180;
@@ -67,7 +69,7 @@ function Cercle({ step }: { step: number }) {
   const sortie = step === 6;
   const on = (i: number) => step === i + 1 || step === 5 || (sortie && i < 3);
   return (
-    <div className="scn cercle" data-step={step}>
+    <div className="scn cercle" data-image data-step={step}>
       <svg viewBox="0 0 360 360" className="sv" aria-hidden="true">
         <defs>{ETAPES.map((n, i) => <clipPath key={i} id={`rond-${i}`}><circle cx={n.x} cy={n.y} r={RI} /></clipPath>)}<clipPath id="rond-c"><circle cx="180" cy="180" r="52" /></clipPath></defs>
         {FLECHES.map((f, i) => (
@@ -77,7 +79,7 @@ function Cercle({ step }: { step: number }) {
           <g key={i} className={`ce-n ${on(i) ? "is-on" : ""} ${sortie && i < 3 ? "is-act" : ""}`}>
             <image href={href(`/img/rond-${i + 1}.webp`)} x={n.x - RI} y={n.y - RI} width={2 * RI} height={2 * RI} clipPath={`url(#rond-${i})`} />
             <circle cx={n.x} cy={n.y} r={RI} className="ce-bord" />
-            <circle cx={n.x - 34} cy={n.y - 34} r="16" className="ce-num" /><text x={n.x - 34} y={n.y - 27.4} textAnchor="middle" className="ce-num-t">{i + 1}</text>
+            <circle cx={n.x + n.num} cy={n.y - 34} r="16" className="ce-num" /><text x={n.x + n.num} y={n.y - 27.4} textAnchor="middle" className="ce-num-t">{i + 1}</text>
           </g>
         ))}
         <g className="ce-c" style={{ opacity: sortie ? 1 : 0 }}>
@@ -163,7 +165,7 @@ const PAS = deepFr([
   { m: 0, fig: "choisir", niveau: 0.06, mot: "« Quand je serai prêt(e)… »" },
   { m: 0, fig: "monter", niveau: 0.06, mot: "« Et si j’essayais un petit pas ? »" },
   { m: 1, fig: "choisir", niveau: 0.27, mot: "Choisir mon repas" },
-  { m: 2, fig: "monter", niveau: 0.44, mot: "Rendre un travail « assez bien »" },
+  { m: 2, fig: "monter", niveau: 0.44, mot: "Un travail « assez bien »" },
   { m: 3, fig: "capituler", niveau: 0.35, mot: "Prendre un rendez-vous" },
   { m: 3, fig: "monter", niveau: 0.58, mot: "« J’essaie encore. »" },
   { m: 4, fig: "choisir", niveau: 0.93, mot: "Faire un trajet sans vérifier" },
@@ -180,7 +182,7 @@ export function Marches({ step }: { step: number }) {
         <p><span>Ma confiance</span></p>
         <i><b style={{ transform: `scaleX(${niveau})` }} /></i>
       </div>
-      <div className="ma-scene">
+      <div className="ma-scene" data-image>
         <svg viewBox="0 0 360 220" className="sv">
           <path d={`M0 ${MA_SOL} H${MA_X}`} className="ma-sol" />
           {[1, 2, 3, 4].map((k) => (
@@ -193,26 +195,26 @@ export function Marches({ step }: { step: number }) {
             <image key={fig} href={href(`/img/figure-${fig}.webp`)} x={-MA_LINA * 0.2} y={-MA_LINA * 0.95} width={MA_LINA * 0.4} height={MA_LINA} className="ma-fig" />
           </g>
         </svg>
-        {mot && <p className={`ma-mot ${m >= 3 ? "a-gauche" : m === 2 ? "a-droite" : ""}`} key={step}>{mot}</p>}
+        {mot && <p className={`ma-mot ${m >= 3 ? "a-gauche" : m === 2 ? "a-droite" : m === 0 ? "au-debut" : ""}`} key={step}>{mot}</p>}
       </div>
     </div>
   );
 }
 
 /* ═════════ Le chemin d'une thérapie des schémas ═════════ */
+// le mot de chaque étape est en gras dans la phrase : posé sur l’image, il cachait une tête
 const THERAPIE: ReactNode[] = deepFr([
   "Une thérapie des schémas, c’est d’abord une rencontre régulière avec un thérapeute formé.",
-  "Ensemble, on commence par comprendre : quels sont mes schémas, et d’où ils viennent.",
-  "Puis on s’autorise à ressentir : on revient aux émotions anciennes, à l’abri, avec le thérapeute.",
-  "On s’entraîne à agir autrement : un petit pas, à la place de la réaction automatique.",
-  "La relation compte aussi : le thérapeute offre un lien fiable, dans le cadre des séances. Ensuite, on en construit d’autres, avec des proches sûrs.",
-  "Pas à pas, l’adulte sain grandit : cette part de moi qui sait prendre soin de mes besoins.",
+  <>Ensemble, on commence par <b>comprendre</b> : quels sont mes schémas, et d’où ils viennent.</>,
+  <>Puis on s’autorise à <b>ressentir</b> : on revient aux émotions anciennes, à l’abri, avec le thérapeute.</>,
+  <>On s’entraîne à <b>agir autrement</b> : un petit pas, à la place de la réaction automatique.</>,
+  <><b>La relation</b> compte aussi : le thérapeute offre un lien fiable, dans le cadre des séances. Ensuite, on en construit d’autres, avec des proches sûrs.</>,
+  <>Pas à pas, <b>l’adulte sain</b> grandit : cette part de moi qui sait prendre soin de mes besoins.</>,
 ]);
 const THERAPIE_IMG = ["seance-1", "lina-1", "seance-2", "lina-4", "seance-1", "adulte-6"];
-const THERAPIE_NOMS = deepFr(["", "1. Comprendre", "2. Ressentir", "3. Agir autrement", "4. Être en lien", "L’adulte sain"]);
 
 export function TherapieAnimation() {
-  return <Player className="player-peint" label="Le chemin d’une thérapie des schémas" captions={THERAPIE} render={(s) => <Fondu step={s} images={THERAPIE_IMG} noms={THERAPIE_NOMS} />} transcript={texte(THERAPIE)} />;
+  return <Player className="player-peint" label="Le chemin d’une thérapie des schémas" captions={THERAPIE} render={(s) => <Fondu step={s} images={THERAPIE_IMG} />} transcript={texte(THERAPIE)} />;
 }
 
 /* ═════════ La réécriture en imagination ═════════ */

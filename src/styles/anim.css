@@ -168,12 +168,13 @@
   .player-transcript { order: 2; margin: 0 14px; }
 }
 
-/* ═════════ Scènes peintes (Lina) : une image par étape, en fondu ═════════ */
-.player-peint .stage { padding: 0; background: #f6f0e5; }
+/* ═════════ Scènes peintes (Lina) : une image par étape, en fondu ═════════
+   L'image se montre entière (contain) : la rogner coupait des pieds. Ses bords latéraux se fondent dans le papier. */
+.player-peint .stage { padding: 0; background: #f6f1e5; }
 .player-peint .stage:has(.cercle) { background: linear-gradient(180deg, var(--accent-soft), var(--surface)); }
 .stage > .peint { gap: 0; }
 .peint-i { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
-.peint-i img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s var(--ease); }
+.peint-i img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .3s var(--ease); -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .peint-i img.is-on { opacity: 1; }
 /* Le nom de l'étape, posé sur le papier en haut de l'image. */
 .peint-nom { position: absolute; top: 6px; left: 6px; margin: 0; padding: 1px 8px; border-radius: 99px; background: #fffdf8; border: 2px solid #0f5259; color: #17303a; font-size: var(--t-chrome); font-weight: 800; animation: cap-in .3s var(--ease) both; }
@@ -182,7 +183,7 @@
 .stage > .cercle { position: relative; display: grid; place-items: center; gap: 0; padding: 10px; }
 .cercle > svg { width: min(100%, 330px); }
 .cercle > .ce-mot { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
-.ce-mot span { max-width: 7.2em; font-size: var(--t); font-weight: 800; line-height: 1.2; color: var(--ink); animation: pop .3s var(--ease) both; }
+.ce-mot span { white-space: pre-line; font-size: var(--t); font-weight: 800; line-height: 1.2; color: var(--ink); animation: pop .3s var(--ease) both; }
 .ce-f path { fill: none; stroke: var(--edge-strong); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
 .ce-f.is-on path { stroke: var(--accent); stroke-width: 6; }
 .ce-n image { opacity: .5; transition: opacity .3s var(--ease); }
@@ -201,7 +202,7 @@
 .fa-voix { justify-self: center; margin: 0; padding: 3px 16px; border-radius: 99px; background: #fffdf8; border: 2px solid #0f5259; font-size: var(--t); font-style: italic; font-weight: 700; transition: transform .3s var(--ease); }
 .facons[data-step="4"] .fa-voix { transform: scale(1.1); }
 .facons[data-step="5"] .fa-voix { transform: scale(.88); }
-.fa-rang { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; text-align: center; }
+.fa-rang { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(0px, 10vw - 34px, 8px); margin: 0; padding: 0; list-style: none; text-align: start; }
 .fa-rang li { display: grid; justify-items: center; align-content: end; margin: 0; animation: pop .3s var(--ease) both; }
 .fa-rang li[hidden] { display: none; }
 .fa-rang li:not(.is-on) img { opacity: .4; }
@@ -211,21 +212,27 @@
 .fa-rang b, .fa-rang i { font-size: var(--t-chrome); line-height: 1.2; }
 
 /* Les marches : Lina avance d'une marche à l'autre. Le papier reste clair dans les 2 thèmes. */
-.stage > .marches { gap: 6px; padding: 10px 12px 8px; color: #17303a; }
+.stage > .marches { gap: 6px; padding: 10px 12px 8px; color: #17303a; text-align: start; }
 .ma-jauge { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; }
 .ma-jauge p { margin: 0; font-size: var(--t-chrome); font-weight: 800; }
 .ma-jauge i { display: block; height: 14px; border-radius: 7px; background: #fffdf8; border: 1.5px solid #6d6a5c; overflow: hidden; }
 .ma-jauge b { display: block; height: 100%; background: #0f5259; transform-origin: left; transition: transform .3s var(--ease); }
-.ma-scene { position: relative; }
-.ma-scene > svg { display: block; width: min(100%, 60svh); margin-inline: auto; }
+.ma-scene { position: relative; container-type: inline-size; width: min(100%, 60svh); margin-inline: auto; }
+.ma-scene > svg { display: block; width: 100%; }
 .ma-m { fill: #e6dbc2; transition: fill .3s var(--ease); }
 .is-on > .ma-m { fill: #9fc0bd; }
 .ma-sol { fill: none; stroke: #17303a; stroke-width: 2.5; stroke-linecap: round; }
 .ma-lina { transition: transform .3s var(--ease); }
 .ma-fig { animation: cap-in .3s var(--ease) both; }
 .ma-mot { position: absolute; top: 8%; left: 46%; right: 2%; margin: 0; font-size: var(--t); font-weight: 700; line-height: 1.25; animation: cap-in .3s var(--ease) both; }
-.ma-mot.a-gauche { left: 2%; right: 48%; }
+.ma-mot.a-gauche { left: 2%; right: 48%; text-align: end; }
 .ma-mot.a-droite { left: 53%; right: 0; }
+/* Scène étroite (petit téléphone, texte agrandi) : le mot va là où il ne touche ni Lina ni les marches. */
+@container (max-width: 14em) {
+  .ma-mot.au-debut { top: 0; left: 2%; right: 2%; }
+  .ma-mot.a-droite { top: -4px; line-height: 1.2; }
+  .ma-mot.a-gauche { left: 0; right: 39%; }
+}
 
 /* Le numéro de la carte se range à côté du titre : la place va à l'image. */
 .lcard:has(.player-peint) { padding-top: clamp(14px, 2vw, 22px); }
@@ -259,9 +266,9 @@
   .player-peint .player-controls { padding: 4px 0 8px; }
   .stage > .cercle { padding: 2px; }
   .player-peint .player-caption { padding: 4px 12px 10px; line-height: 1.42; }
-  .cercle > svg { width: min(100%, 330px, max(11.5rem, 100svh - 26rem)); }
-  .fa-rang img { height: clamp(6rem, 100svh - 31rem, 25svh); }
-  .ma-scene > svg { width: min(100%, max(13rem, (100svh - 29.5rem) * 1.85)); }
-  .player-peint .peint-i { max-height: clamp(7.5rem, 100svh - 27rem, 36svh); }
+  .cercle > svg { width: min(100%, 330px, max(12rem, 100svh - 26rem)); }
+  .fa-rang img { height: clamp(6rem, 100svh - 31.7rem, 25svh); }
+  .ma-scene { width: min(100%, max(13rem, (100svh - 29.5rem) * 1.85)); }
+  .player-peint .peint-i { max-height: clamp(7.5rem, 100svh - 27.4rem, 36svh); }
 }
 @media print { .peint-i img { opacity: 1; position: static; } }

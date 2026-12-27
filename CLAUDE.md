@@ -49,6 +49,14 @@ Méthode générale : skills du compte `conception-site-web`, `ecriture-sans-for
   la couleur du besoin sur la page d'un schéma), trait de feutre sous les titres. Retirés en sombre (grain),
   en contraste renforcé et à l'impression.
 
+## Images de Lina
+
+- Lina est une personne inventée, 30 ans et 6 ans, pull ocre. Ses scènes : `src/scenes/LinaScenes.tsx`, images dans `public/img/`.
+- Les images se refont dans `fenohasina-village`, dossier `illustrations/`, section « Lina » de son README. Elles ne se retouchent pas ici.
+- Une image se montre entière : rognée, elle perd des pieds. Aucun mot ne couvre une tête.
+- `data-image` entoure une image faite de calques. `npm run test:e2e` y vérifie que les mots ne touchent pas le dessin.
+- Le thérapeute est un homme plus âgé, assis en face, sans geste tendre. Rien autour de lui n'évoque un couple.
+
 ## Droits
 
 - Le questionnaire de Young est protégé : aucune de ses phrases dans ce dépôt ni sur le site. Voir `docs/QUESTIONNAIRE.md`.
@@ -57,5 +65,7 @@ Méthode générale : skills du compte `conception-site-web`, `ecriture-sans-for
 ## Avant un commit
 
     npm run typecheck && npm run check:text && npm run build && npm run test:e2e
+
+Rejouer seulement les pages en échec : `E2E_ROUTES=/,/apprendre/cercle npm run test:e2e`.
 
 Travail sur une branche. Fusion dans `main` seulement avec l'accord du propriétaire.

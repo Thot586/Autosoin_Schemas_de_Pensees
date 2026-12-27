@@ -48,8 +48,10 @@ export function Essentiel() {
         <ol className="es-l">
           {TEMPS.map((t, i) => (
             <li key={t.titre} className={i === 3 ? "lx-carte es-c es-aide" : "lx-carte es-c"}>
-              <img src={href(`/img/${t.img}.webp`)} width={1080} height={810} loading="lazy" decoding="async" alt={t.alt} />
-              <span className="badge-n" aria-hidden="true">{i + 1}</span>
+              <div className="es-i" data-image>
+                <img src={href(`/img/${t.img}.webp`)} width={1080} height={810} loading="lazy" decoding="async" alt={t.alt} />
+                <span className="badge-n" aria-hidden="true">{i + 1}</span>
+              </div>
               <h3>{t.titre}</h3>
               <div>{t.texte.map((x) => <p key={x}>{x}</p>)}</div>
             </li>

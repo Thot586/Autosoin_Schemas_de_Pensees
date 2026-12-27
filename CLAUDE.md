@@ -16,8 +16,9 @@ Méthode générale : skills du compte `conception-site-web`, `ecriture-sans-for
 - Chaque carte de leçon est une étape de l'historique : la touche Retour recule d'une carte (`src/lib/router.tsx`).
 - Page longue : le bouton « Avancer » descend d'un écran, sans sauter une ligne (`src/lib/paging.ts`, `src/components/Advance.tsx`).
   En bas, il mène au lien marqué `data-next`. Ni sur l'accueil, ni sur l'aide urgente, ni dans une leçon.
-- L'en-tête se retire quand on descend et revient dès qu'on remonte (`Shell.tsx`, `<html data-entete>`).
-  La ligne de lecture reste visible ; « Avancer » calcule l'écran suivant sans l'en-tête.
+- L'en-tête reste en haut quand on descend (règle du propriétaire du 27 décembre 2026, pour tous nos sites). Dans une fenêtre
+  basse, il défile avec la page. Sa hauteur : `--entete-haut` ; « Avancer » et les ancres s'arrêtent dessous.
+- Accueil : « L'essentiel en 4 temps » tient entre les 2 barres d'un téléphone de 360 sur 640.
 - Le parcours : l'essentiel d'abord (6 leçons, liste `ESSENTIEL_IDS` dans `src/learn/lessons.ts`), puis « Pour aller plus loin »
   (les autres, par chapitres). Nombres de leçons et durées se calculent, ils ne s'écrivent pas en dur dans le site.
 - « Mon parcours » montre la carte des 6 étapes (les 6 leçons essentielles, chacune un lien) et dit « Vous êtes ici ».

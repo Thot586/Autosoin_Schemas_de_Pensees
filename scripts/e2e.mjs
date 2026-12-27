@@ -22,11 +22,12 @@ const server = await serve(fileURLToPath(new URL("../dist", import.meta.url)), P
 const origin = `http://127.0.0.1:${PORT}`;
 const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
 let failures = 0;
-/** Rejouer seulement quelques pages après une correction : E2E_ROUTES=/,/apprendre/cercle npm run test:e2e */
+// Rejouer seulement ce qui a changé : E2E_ROUTES=/,/apprendre/cercle (ces pages, à toutes les tailles) ;
+// E2E_TACHES="lecture|carnet" (les vérifications dont le nom convient).
 const SEULES = process.env.E2E_ROUTES?.split(",").filter(Boolean);
 const tasks = [];
 /** Une vérification indépendante : `fn(check)` ; ses lignes s'affichent groupées, dans l'ordre de déclaration. */
-const task = (name, fn) => { if (!SEULES || /^(pages|toutes les cartes|scènes)/.test(name)) tasks.push({ name, fn }); };
+const task = (name, fn) => { if (new RegExp(process.env.E2E_TACHES || (SEULES ? "^(pages|toutes les cartes|scènes)" : "")).test(name)) tasks.push({ name, fn }); };
 
 // Mise en page (scripts/layout-check.mjs) : ce qui bloque. « cible<44 » (zone de clic sous les 44 px recommandés,
 // mais au-dessus des 24 px exigés) est seulement compté.

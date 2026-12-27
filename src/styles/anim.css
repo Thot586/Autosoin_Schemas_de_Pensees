@@ -177,7 +177,7 @@
 .peint-i img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .3s var(--ease); -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
 .peint-i img.is-on { opacity: 1; }
 /* Le nom de l'étape, posé sur le papier en haut de l'image. */
-.peint-nom { position: absolute; top: 6px; left: 6px; margin: 0; padding: 1px 8px; border-radius: 99px; background: #fffdf8; border: 2px solid #0f5259; color: #17303a; font-size: var(--t-chrome); font-weight: 800; animation: cap-in .3s var(--ease) both; }
+.peint-nom { text-align: start; position: absolute; top: 6px; left: 6px; margin: 0; padding: 1px 8px; border-radius: 99px; background: #fffdf8; border: 2px solid #0f5259; color: #17303a; font-size: var(--t-chrome); font-weight: 800; animation: cap-in .3s var(--ease) both; }
 
 /* Le cercle : 4 images rondes, le nom de l'étape au centre. */
 .stage > .cercle { position: relative; display: grid; place-items: center; gap: 0; padding: 10px; }

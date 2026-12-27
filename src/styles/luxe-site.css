@@ -14,7 +14,6 @@
 
   /* ── En-tête, barre du bas, pied ── */
   :is(#lx, .luxe) .header.lx-bande { border: 0; }
-  html[data-entete="cachee"] :is(#lx, .luxe) .header.lx-bande { box-shadow: none; }
   :is(#lx, .luxe) .header a.brand { color: inherit; text-decoration: none; }
   /* sur la bande sombre, les cinq barres du signe prennent les teintes claires des besoins */
   :is(#lx, .luxe) .header .brandmark { --b1: #F0A090; --b2: #DDAE57; --b3: #7FC9A3; --b4: #7DB8E3; --b5: #B6A3E3; }

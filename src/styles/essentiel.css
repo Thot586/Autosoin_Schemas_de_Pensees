@@ -7,17 +7,16 @@
 .pe-a .btn { justify-content: center; }
 
 .es { margin-top: 36px; }
-/* L'en-tête se retire quand on descend : le titre monte tout en haut, les 4 temps ont tout l'écran. */
-.es h2, .es-suite h2 { margin: 0 0 12px; scroll-margin-top: calc(-1 * var(--header-h)); }
+.es h2, .es-suite h2 { margin: 0 0 12px; }
 .es h2:focus { outline: none; }
-.es-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-/* Téléphone : l'image à gauche, le texte à droite, pour voir les 4 temps ensemble. */
-.es-c { position: relative; display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 12px; padding: 8px 10px 10px 8px; }
+.es-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+/* Téléphone : l'image à gauche, le texte à droite, pour voir les 4 temps ensemble entre les 2 barres. */
+.es-c { position: relative; display: grid; grid-template-columns: minmax(0, 31%) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 10px; padding: 6px 8px 7px 7px; }
 .es-i { grid-area: 1 / 1 / -1 / 2; align-self: start; position: relative; }
 .es-i > img { display: block; width: 100%; height: auto; border-radius: var(--radius-s, 10px); background: #f6f1e5; }
 .es-i .badge-n { position: absolute; left: -4px; top: -4px; width: 28px; height: 28px; }
 .es-c h3 { grid-area: 2 / 2; margin: 0; font-size: 1em; line-height: 1.2; }
-.es-c > div:not(.es-i) { grid-area: 3 / 2; line-height: 1.32; margin-top: 3px; }
+.es-c > div:not(.es-i) { grid-area: 3 / 2; line-height: 1.28; margin-top: 2px; }
 .es-c p { display: inline; margin: 0; line-height: inherit; }
 .es-c p::after { content: " "; }
 :is(#lx, .luxe) .es-aide.lx-carte { background: var(--ok-soft); --accent: var(--ok); }
@@ -26,6 +25,7 @@
 .es-suite p { margin: 16px 0 0; }
 .es-note { color: var(--ink-3); max-width: var(--measure); }
 
+@media (max-width: 639.98px) { .es h2 { margin-bottom: 8px; scroll-margin-top: -10px; } }
 @media (min-width: 900px) {
   .home-neuf .pe { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: 1fr auto auto 1fr; gap: 0 clamp(28px, 4vw, 64px); }
   .pe-t { grid-area: 2 / 1; }

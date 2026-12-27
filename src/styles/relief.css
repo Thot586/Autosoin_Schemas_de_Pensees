@@ -40,9 +40,7 @@
 .tab-item.is-on .tab-ic { box-shadow: var(--lx-enfonce); }
 
 /* ── Lecture écran par écran ── */
-.read-line { position: fixed; z-index: 51; top: calc(var(--header-h) + env(safe-area-inset-top)); left: 0; right: 0; height: 4px; pointer-events: none; overflow: hidden; transition: transform .2s var(--ease); }
-/* l'en-tête retiré, la ligne de lecture monte en haut de l'écran et reste visible */
-html[data-entete="cachee"] .read-line { transform: translateY(calc(-1 * var(--header-h) - 1px)); }
+.read-line { position: fixed; z-index: 51; top: var(--entete-haut); left: 0; right: 0; height: 4px; pointer-events: none; overflow: hidden; }
 .read-line i { display: block; height: 100%; background: var(--lx-laiton-vif); transform: scaleX(0); transform-origin: left; border-radius: 0 3px 3px 0; }
 .advance { position: fixed; z-index: 45; right: max(var(--gutter), calc((100vw / var(--zoom) - 1120px) / 2)); bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px); display: flex; gap: 10px; }
 .advance .btn { animation: rise .2s var(--ease) both; }

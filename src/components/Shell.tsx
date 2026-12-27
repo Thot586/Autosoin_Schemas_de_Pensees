@@ -13,35 +13,6 @@ function MenuItem({ m, path }: { m: MenuLink; path: string }) {
   return <li><Link to={m.to} aria-current={path === m.to ? "page" : undefined}><Icon name={m.icon} size={22} /><span>{m.label}</span></Link></li>;
 }
 
-/**
- * L'en-tête se retire quand la personne descend et revient dès qu'elle remonte : tout l'écran sert à lire.
- * Il reste en haut de page, quand le focus est dedans, quand un volet est ouvert, et à chaque changement de page.
- * État posé sur <html data-entete="visible|cachee"> : la ligne de lecture et le calcul d'« Avancer » s'y fient.
- */
-function useEnteteRetractable(path: string) {
-  useEffect(() => {
-    const root = document.documentElement;
-    const header = document.querySelector<HTMLElement>(".header");
-    let last = window.scrollY, raf = 0;
-    const set = (v: "visible" | "cachee") => { if (root.dataset.entete !== v) root.dataset.entete = v; };
-    set("visible");
-    root.dataset.defile = window.scrollY > 8 ? "oui" : "non";
-    const read = () => {
-      raf = 0;
-      const y = window.scrollY, d = y - last;
-      root.dataset.defile = y > 8 ? "oui" : "non";
-      const keep = y < 120 || !!header?.contains(document.activeElement) || root.classList.contains("is-locked") || !!document.querySelector("dialog[open]");
-      if (keep) { set("visible"); last = y; return; }
-      if (d > 6) { set("cachee"); last = y; } else if (d < -6) { set("visible"); last = y; }
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(read); };
-    const onFocus = () => set("visible");
-    window.addEventListener("scroll", onScroll, { passive: true });
-    header?.addEventListener("focusin", onFocus);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); header?.removeEventListener("focusin", onFocus); };
-  }, [path]);
-}
-
 function MenuSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { path } = useLocation();
   useEffect(() => { if (open) onClose(); /* fermer à la navigation */ // eslint-disable-next-line
@@ -65,7 +36,6 @@ function MenuSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
 function Header() {
   const [menu, setMenu] = useState(false);
   const { path } = useLocation();
-  useEnteteRetractable(path);
   return (
     <>
     <header className="lx-bande lx-bande--haut header">

@@ -33,7 +33,7 @@ export function SpeakButton({ k, parts }: { k: string; parts: string[] }) {
   useVoicesReady();
   if (!canSpeak()) return null;
   return (
-    <button type="button" className={`tool-btn ${on ? "is-on" : ""}`} aria-pressed={on} onClick={() => (on ? stopSpeaking() : speak(k, parts))}>
+    <button type="button" className={`lx-touche lx-touche--petite tool-btn ${on ? "is-on" : ""}`} aria-pressed={on} onClick={() => (on ? stopSpeaking() : speak(k, parts))}>
       <Icon name={on ? "pause" : "sound"} size={20} /><span>{on ? "Arrêter la lecture" : "Écouter"}</span>
     </button>
   );
@@ -52,7 +52,7 @@ function Bullets({ xs }: { xs?: string[] }) {
 export function LinkBtn({ l, variant = "soft" }: { l: LinkItem; variant?: "primary" | "soft" | "ghost" }) {
   const ext = /^https?:/.test(l.to);
   const inner = <>{l.icon && <Icon name={l.icon} size={20} />}<span>{l.label}{ext && <span className="sr-only"> (s’ouvre dans un nouvel onglet)</span>}</span></>;
-  return <Link to={l.to} className={`btn btn-${variant}`}>{inner}</Link>;
+  return <Link to={l.to} className={`lx-touche ${variant === "primary" ? "lx-touche--pleine " : ""}btn btn-${variant}`}>{inner}</Link>;
 }
 
 /* ───────── Quiz ───────── */
@@ -68,7 +68,7 @@ export function QuizView({ quiz, picked, onPick, label, labelledBy }: { quiz: Qu
         {quiz.options.map((o, i) => {
           const state = !done ? "" : i === quiz.answer ? "is-good" : i === picked ? "is-picked" : "is-off";
           return (
-            <button key={i} type="button" className={`quiz-o ${state}`} aria-pressed={picked === i} aria-disabled={done || undefined}
+            <button key={i} type="button" className={`lx-choix quiz-o ${state}`} aria-pressed={picked === i} aria-disabled={done || undefined}
               onClick={() => { if (!done) onPick(i); }}>
               <span className="quiz-mark" aria-hidden="true">{done && i === quiz.answer ? <Icon name="check" size={18} /> : String.fromCharCode(65 + i)}</span>
               <span>{o}</span>
@@ -79,7 +79,7 @@ export function QuizView({ quiz, picked, onPick, label, labelledBy }: { quiz: Qu
       </div>
       <div className="quiz-fb" aria-live="polite">
         {done && (
-          <div className={`quiz-fb-in ${ok ? "is-ok" : "is-retry"}`}>
+          <div className={`lx-creux quiz-fb-in ${ok ? "is-ok" : "is-retry"}`}>
             <p className="quiz-fb-t"><Icon name={ok ? "check" : "info"} size={20} /> {ok ? "Oui, c’est ça." : "Pas tout à fait."}</p>
             <p><Rich text={quiz.explain} /></p>
             {!ok && <p className="quiz-fb-s">Cette idée reviendra dans un prochain rappel.</p>}
@@ -101,7 +101,7 @@ function Reflect({ id, prompt, hint }: { id: string; prompt: string; hint?: stri
       {/* un <p> plutôt qu’un <label> : la question peut contenir des mots expliqués (des boutons) */}
       <p className="reflect-q" id={`${fid}-q`}><Rich text={prompt} /></p>
       {hint && <p className="reflect-h">{hint}</p>}
-      <textarea id={fid} aria-labelledby={`${fid}-q`} rows={4} value={all[id] || ""} placeholder="Mes mots, rien que pour moi…"
+      <textarea className="lx-champ" id={fid} aria-labelledby={`${fid}-q`} rows={4} value={all[id] || ""} placeholder="Mes mots, rien que pour moi…"
         onChange={(e) => {
           const v = e.target.value;
           notes.set((n) => ({ ...n, [id]: v }));
@@ -117,7 +117,7 @@ function PlanButton({ slug, geste }: { slug: string; geste: string }) {
   const inPlan = p.slug === slug && p.geste === geste;
   return (
     <div className="lc-plan">
-      <button type="button" className={`btn ${inPlan ? "btn-ghost" : "btn-soft"}`} aria-pressed={inPlan}
+      <button type="button" className={`lx-touche btn ${inPlan ? "btn-ghost" : "btn-soft"}`} aria-pressed={inPlan}
         onClick={() => plan.set((x) => ({ ...x, slug, geste }))} disabled={inPlan}>
         <Icon name={inPlan ? "check" : "calendar"} size={20} /><span>{inPlan ? "C’est mon geste de la semaine" : "Choisir ce pas pour ma semaine"}</span>
       </button>
@@ -178,7 +178,7 @@ export function CardBody({ card, picked, onPick, gate }: {
             {card.items.map((it, i) => {
               const on = !!gate?.checked[i];
               return (
-                <button key={i} type="button" className={`fiche-c ${on ? "is-on" : ""}`} aria-pressed={on} onClick={() => gate?.toggle(i)}>
+                <button key={i} type="button" className={`lx-choix fiche-c ${on ? "is-on" : ""}`} aria-pressed={on} onClick={() => gate?.toggle(i)}>
                   <span className="fiche-box" aria-hidden="true">{on && <Icon name="check" size={18} />}</span>
                   <span><Rich text={it} terms={false} /></span>
                 </button>
@@ -197,7 +197,7 @@ export function CardBody({ card, picked, onPick, gate }: {
           <Paras xs={card.body} />
           <Bullets xs={card.list} />
           <Paras xs={card.after} />
-          <div className="lc-links">{card.links.map((l, i) => <LinkBtn key={l.to} l={l} variant={i === 0 ? "primary" : "soft"} />)}</div>
+          <div className="lc-links">{card.links.map((l) => <LinkBtn key={l.to} l={l} variant="soft" />)}</div>
         </>
       );
     case "quiz":
@@ -224,7 +224,7 @@ export function CardBody({ card, picked, onPick, gate }: {
 export function CardExtras({ card }: { card: Card }) {
   return (
     <>
-      {card.why && <p className="lc-why"><b>Pourquoi cette étape ?</b> <Rich text={card.why} /></p>}
+      {card.why && <p className="lx-creux lc-why"><b>Pourquoi cette étape ?</b> <Rich text={card.why} /></p>}
       {card.ground && (
         <p className="lc-ground"><Icon name="heart" size={18} /><span>Si c’est trop fort : j’ouvre les yeux, je pose les pieds au sol, je nomme cinq choses que je vois. <Link to="/outils/pause">Je m’arrête et je me pose</Link></span></p>
       )}

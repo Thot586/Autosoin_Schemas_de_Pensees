@@ -1,0 +1,147 @@
+/* ───────── Les réglages de ce site pour les pièces du socle (classes lx-*) ─────────
+   La forme, les ombres et l'appui viennent de vendor/socle. Ici : la place de chaque pièce dans ce site, et les
+   couleurs qui disent un état ou un besoin (jetons du socle, via tokens.css).
+   « :is(#lx, .luxe) » donne la même force que le socle ; ce fichier est chargé après lui.
+   À l'écran seulement : l'impression garde les règles des autres feuilles. */
+
+@media screen {
+  /* ── Touches ── */
+  :is(#lx, .luxe) .btn > .icon { flex-shrink: 0; }
+  :is(#lx, .luxe) .next-lesson .lx-touche { width: 100%; }
+  :is(#lx, .luxe) .lc-links .lx-touche { justify-content: flex-start; text-align: left; }
+  :is(#lx, .luxe) .lx-touche.btn-care { background: var(--lx-brique-pale); color: var(--care-ink); }
+  :is(#lx, .luxe) .lx-touche.btn-danger { background: var(--danger); color: var(--on-brand); }
+
+  /* ── En-tête, barre du bas, pied ── */
+  :is(#lx, .luxe) .header.lx-bande { border: 0; }
+  :is(#lx, .luxe) .header a.brand { color: inherit; text-decoration: none; }
+  /* sur la bande sombre, les cinq barres du signe prennent les teintes claires des besoins */
+  :is(#lx, .luxe) .header .brandmark { --b1: #F0A090; --b2: #DDAE57; --b3: #7FC9A3; --b4: #7DB8E3; --b5: #B6A3E3; }
+  :is(#lx, .luxe) .header .lx-touche { min-height: 44px; margin: 0 0 5px; }
+  :is(#lx, .luxe) .nav .lx-touche { padding: 0 12px; font-size: var(--t-chrome); }
+  /* la page où je suis : une touche d'ivoire sur la bande, en clair comme en sombre */
+  :is(#lx, .luxe) .nav .lx-touche.is-active { background: var(--lx-encre-bande); color: #0d4f53; }
+  :is(#lx, .luxe) .lx-touche.help-pill { padding: 0 14px; background: var(--lx-brique-pale); color: var(--care-ink); font-size: var(--t-chrome); }
+  :is(#lx, .luxe) .lx-touche.icon-btn { width: 46px; padding: 0; }
+  :is(#lx, .luxe) .tabbar.lx-socle { border: 0; }
+  :is(#lx, .luxe) .footer.lx-bande { border: 0; }
+  :is(#lx, .luxe) .footer .muted { color: inherit; opacity: .85; }
+  :is(#lx, .luxe) .footer .status-tag { font-size: var(--t-chrome); }
+
+  /* ── Lecteur de leçon ── */
+  :is(#lx, .luxe) .lesson-top.lx-bande { padding-bottom: 2px; }
+  :is(#lx, .luxe) .lesson-top .lx-touche { min-height: 44px; margin: 0 0 5px; }
+  :is(#lx, .luxe) .lesson-left { display: flex; gap: 6px; }
+  :is(#lx, .luxe) .lesson-top :is(.lesson-title, .lesson-kicker) { color: inherit; }
+  :is(#lx, .luxe) .lesson-top .lesson-kicker { opacity: .85; }
+  :is(#lx, .luxe) .lesson-top .lesson-quit { padding: 0 .75rem 0 .5rem; }
+  :is(#lx, .luxe) .lesson-progress { padding-top: 10px; padding-bottom: 2px; }
+  :is(#lx, .luxe) .lesson-nav.lx-socle { border: 0; padding-top: 9px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+  :is(#lx, .luxe) .lesson-nav .lx-touche { min-height: 54px; margin: 0 0 7px; padding: .4rem .8rem; }
+  :is(#lx, .luxe) .lesson-nav .lesson-prev { padding: .5rem .9rem; }
+  :is(#lx, .luxe) .lcard.lx-carte { border-top: 6px solid var(--accent); }
+  @media (max-width: 420px) { :is(#lx, .luxe) .lesson-top .lesson-quit { padding: 0 .5rem; min-width: 44px; } }
+
+  /* ── Cartes et rangées qu'on touche : une tranche plus fine qu'une grande carte ── */
+  :is(#lx, .luxe) :is(.act-card, .srow, .lrow, .part, .ep, .doc, .numero, .next-card, .lp-o, .nextup, .schemacard, .pager a).lx-carte { box-shadow: var(--lx-ombre-choix); }
+  @media (hover: hover) {
+    :is(#lx, .luxe) :is(.act-card, .srow, .lrow, .part, .ep, .doc, .numero, .next-card, .lp-o, .nextup, .schemacard, .pager a).lx-carte:hover { transform: translateY(var(--lx-leve-petit)); box-shadow: var(--lx-ombre-choix-survol); }
+  }
+  :is(#lx, .luxe) :is(.act-card, .srow, .lrow, .part, .ep, .doc, .numero, .next-card, .lp-o, .nextup, .schemacard, .pager a).lx-carte:active { transform: translateY(var(--lx-course-petite)); box-shadow: var(--lx-enfonce); }
+  /* le liseré dit le besoin ou la couleur de la rubrique */
+  :is(#lx, .luxe) :is(.act-card, .srow, .ml-item, .bneed, .full-card, .gl-item, .geste).lx-carte { border-left: 6px solid var(--accent); }
+  :is(#lx, .luxe) .gl-item.lx-carte { border-left-color: var(--brand); }
+  :is(#lx, .luxe) .ref.lx-carte { border-left: 6px solid var(--niv); }
+  :is(#lx, .luxe) .lp-o.lx-carte { border-left: 5px solid var(--accent); }
+  :is(#lx, .luxe) .next-lesson.lx-carte { border-top: 6px solid var(--accent, var(--brand)); }
+  :is(#lx, .luxe) .door.lx-carte { border-top: 5px solid var(--accent, var(--brand)); }
+  :is(#lx, .luxe) .carte.lx-carte { border: 2px solid var(--accent, var(--brand)); }
+  :is(#lx, .luxe) .lrow.lx-carte.is-next { box-shadow: 0 0 0 3px var(--brand), var(--lx-ombre-choix); }
+  :is(#lx, .luxe) .numero.lx-carte { box-shadow: 0 0 0 2px color-mix(in oklab, var(--care) 45%, var(--edge)), var(--lx-ombre-choix); }
+  :is(#lx, .luxe) .ep.lx-carte.is-en-cours { background: var(--accent-soft); box-shadow: 0 0 0 2px var(--accent); }
+  :is(#lx, .luxe) .ep.lx-carte.is-cur { box-shadow: 0 0 0 3px var(--accent); }
+  :is(#lx, .luxe) .nextup.lx-carte { background: var(--accent-soft, var(--brand-soft)); }
+  :is(#lx, .luxe) .next-card.lx-carte { background: var(--accent-soft); }
+  :is(#lx, .luxe) .sos-card.lx-carte { background: var(--care-soft); }
+  :is(#lx, .luxe) .ml-item.lx-carte.is-read { background: color-mix(in oklab, var(--accent-soft) 40%, var(--surface)); }
+  :is(#lx, .luxe) .dire-step.lx-carte.is-spoken { background: color-mix(in oklab, var(--ok-soft) 50%, var(--surface)); box-shadow: 0 0 0 2px var(--ok), var(--lx-ombre-choix); }
+
+  /* ── Encadrés creux ── */
+  :is(#lx, .luxe) .callout-care.lx-creux { background: var(--b3-soft); }
+  :is(#lx, .luxe) .callout-ok.lx-creux { background: var(--ok-soft); }
+  :is(#lx, .luxe) .quiz-fb-in.lx-creux.is-ok { background: var(--ok-soft); }
+  :is(#lx, .luxe) .tools-warn.lx-creux { background: var(--care-soft); color: var(--ink); }
+
+  /* ── Plaques ── */
+  :is(#lx, .luxe) .pill.lx-plaque { font-size: var(--t); }
+  :is(#lx, .luxe) .tag.lx-plaque { font-size: var(--t-chrome); }
+  :is(#lx, .luxe) .tag-ok.lx-plaque { background: var(--ok-soft); color: var(--ok); }
+
+  /* ── Réponses d'un quiz et cases d'une fiche ── */
+  :is(#lx, .luxe) .quiz-o.lx-choix { width: 100%; gap: 12px; min-height: 60px; padding: 12px 16px; font-size: 1em; font-weight: 700; text-align: left; }
+  :is(#lx, .luxe) .quiz-o.lx-choix.is-picked { border: 2px dashed var(--accent); box-shadow: var(--lx-enfonce); }
+  :is(#lx, .luxe) .quiz-o.lx-choix.is-good { border: 2px solid var(--ok); background: var(--ok-soft); }
+  :is(#lx, .luxe) .quiz-o.lx-choix.is-off { opacity: .75; }
+  :is(#lx, .luxe) .quiz-o.lx-choix[aria-disabled] { cursor: default; transform: none; }
+  :is(#lx, .luxe) .fiche-c.lx-choix { width: 100%; gap: 14px; min-height: 66px; padding: 12px 16px; text-align: left; }
+  :is(#lx, .luxe) .fiche-c.lx-choix.is-on { background: var(--lx-fond-email); color: var(--feuille); box-shadow: var(--lx-ombre-choix-choisi); }
+  :is(#lx, .luxe) .fiche-c.lx-choix.is-on small { color: inherit; }
+  :is(#lx, .luxe) :is(.fiche-box, .case-box) { flex: none; width: 30px; height: 30px; border: 0; border-radius: 8px; display: grid; place-items: center; background: var(--lx-fond-clou); box-shadow: var(--lx-ombre-clou); }
+  :is(#lx, .luxe) .fiche-c.is-on .fiche-box, :is(#lx, .luxe) input:checked + .lx-choix .case-box { background: var(--lx-fond-clou-choisi); box-shadow: var(--lx-ombre-clou-choisi); color: #14201f; }
+  :is(#lx, .luxe) .case-box .icon { visibility: hidden; }
+  :is(#lx, .luxe) input:checked + .lx-choix .case-box .icon { visibility: visible; }
+
+  /* ── Cases à cocher ── */
+  :is(#lx, .luxe) .case { position: relative; display: block; }
+  :is(#lx, .luxe) .check.lx-choix { display: inline-flex; gap: 10px; font-size: var(--t); text-align: left; }
+
+  /* ── Choix unique ── */
+  :is(#lx, .luxe) .choice .lx-choix { min-height: 44px; }
+  :is(#lx, .luxe) .choice-col .lx-choix { width: 100%; min-height: 52px; text-align: left; }
+  :is(#lx, .luxe) .choice .lx-choix[aria-checked="true"] { transform: translateY(var(--lx-course-petite)); color: var(--feuille); background: var(--lx-fond-email); box-shadow: var(--lx-ombre-choix-choisi); }
+  :is(#lx, .luxe) .choice .lx-choix[aria-checked="true"] .lx-clou { background: var(--lx-fond-clou-choisi); box-shadow: var(--lx-ombre-clou-choisi); }
+
+  /* ── Petites touches ── */
+  :is(#lx, .luxe) .lx-touche.choice-o { margin: 0 0 6px; }
+  :is(#lx, .luxe) .lx-touche.tool-btn { margin: 0 0 6px; }
+  :is(#lx, .luxe) .lx-touche.sheet-close { width: 46px; min-height: 46px; margin: 0; padding: 0; }
+  :is(#lx, .luxe) .lx-touche.pc-btn { min-width: 46px; min-height: 46px; margin: 0 0 6px; padding: 0 12px; }
+  :is(#lx, .luxe) .lx-touche.pc-main { min-width: 112px; padding: 0 20px; }
+  :is(#lx, .luxe) .sheet-body { background: var(--lx-fond-carte); }
+
+  /* ── Champs ── */
+  :is(#lx, .luxe) .reflect textarea.lx-champ { min-height: 128px; }
+  :is(#lx, .luxe) .lx-champ:focus { border-color: var(--brand); }
+
+  /* ── Jauges, pastilles, médaillons ── */
+  :is(#lx, .luxe) .meter.lx-piste { margin: 12px 0; }
+  :is(#lx, .luxe) .badge-n.lx-medaillon { width: 32px; height: 32px; font-size: var(--t-chrome); }
+  :is(#lx, .luxe) .mini-n.lx-medaillon { width: 30px; height: 30px; font-size: var(--t-chrome); }
+  :is(#lx, .luxe) :is(.act-ic, .emb-disc, .tool-ic, .empty-ic, .lcard-ic, .chapter-n, .part-n, .w-bases-n, .step-n) { box-shadow: var(--lx-ombre-choix); }
+
+  /* ── Réglages, onglets, trois temps : un plateau creux, des touches ── */
+  :is(#lx, .luxe) .seg.lx-plateau { display: inline-flex; gap: 4px; padding: 5px 5px 7px; }
+  :is(#lx, .luxe) .seg .lx-touche { min-height: 44px; margin: 0 0 3px; padding: .3rem .7rem; }
+  :is(#lx, .luxe) .seg .lx-touche:disabled { opacity: .7; }
+  :is(#lx, .luxe) .tabs.lx-plateau { margin: 0; overflow: visible; }
+  :is(#lx, .luxe) .pz-steps.lx-plateau { display: grid; padding: 6px 6px 9px; }
+  :is(#lx, .luxe) .pz-steps .lx-onglet { min-height: 46px; padding: 8px 4px; color: var(--ink); }
+  :is(#lx, .luxe) .pz-steps .lx-onglet[aria-current] { transform: translateY(var(--lx-course-petite)); color: var(--feuille); background: var(--lx-fond-email); box-shadow: var(--lx-ombre-onglet-choisi); }
+
+  :is(#lx, .luxe) .pz-steps .lx-onglet[aria-current] span { background: var(--lx-encre-bande); color: #0d4f53; }
+
+  /* ── Lecture écran par écran ── */
+  :is(#lx, .luxe) .advance .lx-touche { min-height: 54px; margin: 0 0 8px; padding: 0 20px; animation: rise .2s var(--ease) both; }
+  :is(#lx, .luxe) .advance .advance-up { padding: 0 15px; }
+  :is(#lx, .luxe) .advance .advance-go.is-next { animation: nudge .3s var(--ease); }
+}
+
+@media (forced-colors: active) {
+  :is(#lx, .luxe) :is(.lx-touche[aria-pressed="true"], .lx-choix[aria-checked="true"], .lx-choix.is-on, .lx-onglet[aria-current]) { border: 3px solid Highlight; }
+  :is(#lx, .luxe) :is(.case-box, .fiche-box, .lx-clou) { border: 1px solid CanvasText; }
+  :is(#lx, .luxe) input:checked + .lx-choix :is(.case-box, .lx-clou) { border: 3px solid CanvasText; }
+  :is(#lx, .luxe) .choice .lx-choix[aria-checked="true"] .lx-clou { border: 6px solid CanvasText; }
+}
+
+/* sur le papier, la case native suffit */
+@media print { .case-box { display: none; } }

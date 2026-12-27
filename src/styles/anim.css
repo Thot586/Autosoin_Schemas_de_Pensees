@@ -1,7 +1,7 @@
 /* ───────── Constellation de l'accueil ───────── */
 
 /* ───────── Lecteur d'animation par étapes ───────── */
-.player { margin: 0; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius-l); box-shadow: var(--shadow-1); overflow: hidden; max-width: 760px; }
+.player { margin: 0; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius-l); box-shadow: var(--lx-ombre-choix); overflow: hidden; max-width: 760px; }
 .stage { position: relative; background: linear-gradient(180deg, var(--accent-soft), color-mix(in oklab, var(--accent-soft) 40%, var(--surface))); padding: clamp(10px, 3vw, 22px); container-type: inline-size; display: grid; align-items: center; }
 .stage > svg, .stage > div { width: 100%; height: 100%; max-height: 100%; }
 .player figcaption { padding: 14px clamp(14px, 3vw, 22px) 16px; }
@@ -26,16 +26,8 @@
 .player-transcript summary { cursor: pointer; font-weight: 700; color: var(--accent-ink); padding: 10px 0; min-height: 44px; }
 .player-transcript ol { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 6px; }
 
-/* ───────── Personnages ───────── */
 .fig { transition: transform 1.1s var(--ease); }
 .glass-left { transition: transform 1.2s var(--ease), opacity .8s var(--ease); }
-.fig-upper, .fig-arm, .fig-head { transition: transform .7s var(--ease); }
-.fig-leg { transition: transform .5s var(--ease); }
-.fig-leg-a { transform: rotate(3deg); } .fig-leg-b { transform: rotate(-3deg); }
-.fig-walk .fig-leg-a { animation: leg-a .6s ease-in-out infinite alternate; }
-.fig-walk .fig-leg-b { animation: leg-b .6s ease-in-out infinite alternate; }
-@keyframes leg-a { from { transform: rotate(-26deg); } to { transform: rotate(26deg); } }
-@keyframes leg-b { from { transform: rotate(26deg); } to { transform: rotate(-26deg); } }
 
 /* ───────── Éléments SVG communs ───────── */
 .sv { display: block; overflow: visible; }
@@ -44,13 +36,9 @@
 .sv-label { font: 800 12.5px var(--font-body); fill: var(--accent-ink); }
 .sv-italic { font: italic 600 13px var(--font-body); fill: var(--ink); }
 .sv-ghost-t { font: italic 600 12px var(--font-body); fill: var(--ink-2); }
-.sv-track { fill: var(--surface); stroke: var(--edge-strong); }
-.sv-fill { fill: var(--accent); transition: transform 1.2s var(--ease); }
 .sv-dash { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .sv-axis { stroke: var(--ink-2); stroke-width: 1.5; }
-.sv-ground { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
 .sv-bubble rect, .sv-bubble path { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
-.sv-bubble-fill rect, .sv-bubble-fill path { fill: var(--accent); }
 .sv-bubble-dark rect, .sv-bubble-dark path { fill: var(--ink); }
 .sv-bubble-dark text { font: 800 13.5px var(--font-body); fill: var(--bg); }
 .sv-bubble { animation: pop .5s var(--ease) both; transform-box: fill-box; transform-origin: left center; }
@@ -71,50 +59,17 @@
 /* deux mots de longueurs très inégales : chacun prend sa place */
 .sv-cols.sv-inegal > div:first-child { flex: 0 0 auto; }
 .sv-cols.sv-inegal > div:last-child { flex-basis: 6.5em; }
-.sv-rang { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; width: 100%; }
-.sv-rang.sv-debut { justify-content: flex-start; gap: 24px; text-align: start; }
 .scn .sv-mot { font-weight: 700; color: var(--ink); }
 .scn .sv-it { font-style: italic; font-weight: 600; }
 .scn .sv-accent { font-weight: 800; color: var(--accent-ink); }
-.scn .sv-marque { font-weight: 800; color: var(--brand-ink); }
 .scn .sv-fin { align-self: flex-end; text-align: end; }
-.scn .sv-voix-t { color: var(--b1-ink); }
 .scn .sv-capt { font-size: var(--t-chrome); font-weight: 800; letter-spacing: .05em; color: var(--ink-2); }
-.scn .sv-pastille { padding: 3px 12px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--accent); color: var(--accent-ink); font-size: var(--t-chrome); font-weight: 800; }
 .scn .sv-bulle { padding: 6px 14px; border-radius: 20px; background: var(--surface); border: 1.5px solid var(--accent); font-style: italic; font-weight: 600; }
-.scn .sv-pleine { background: var(--accent); color: var(--on-brand); font-style: normal; font-weight: 800; }
 .scn .sv-sombre { background: var(--ink); border-color: var(--ink); color: var(--bg); font-style: normal; font-weight: 800; }
-.sv-carte { width: 100%; padding: 10px 8px; border-radius: 14px; background: var(--surface); border: 2px dashed var(--accent); display: grid; gap: 6px; }
-.sv-duo b { font-weight: 800; color: var(--accent-ink); }
-.sv-duo i { color: var(--ink-2); }
 /* les repères numérotés du dessin, repris en liste */
-.sv-leg, .sv-etapes { list-style: none; margin: 0; padding: 0; width: 100%; text-align: left; }
-.sv-leg { display: grid; gap: 4px; }
-.sv-leg li, .sv-etapes li { display: flex; gap: 8px; align-items: center; margin: 0; max-width: none; line-height: 1.3; font-weight: 700; color: var(--ink-2); }
-.sv-leg li { padding: 3px 8px; border-radius: 12px; border: 1.5px solid transparent; }
-.sv-leg li b { flex-shrink: 0; width: 1.4em; text-align: center; font-weight: 800; color: var(--accent-ink); }
-.sv-leg li.is-on { background: var(--surface); border-color: var(--accent); color: var(--ink); }
-.sv-leg li.is-act { border-color: var(--ok); color: var(--ink); }
-.sv-etapes { display: grid; grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); gap: 6px; }
-.sv-etapes svg { flex-shrink: 0; width: 34px; height: 27px; fill: none; stroke: var(--ink-2); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.sv-etapes li.is-on { color: var(--brand-ink); }
-.sv-etapes li.is-on svg { stroke: var(--brand); }
-.sv-etapes li.is-cur { font-weight: 800; }
-.sv-etapes li.is-cur svg { fill: none; stroke-width: 3.2; }
 /* la petite voix, au-dessus du dessin : elle enfle et se réduit comme dans le dessin large */
-.sv-voix { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.scn .sv-voix-b { background: var(--b1-soft); border: 2px solid var(--b1); color: var(--b1-ink); font-weight: 700; transition: transform 1.3s var(--ease); transform-origin: 50% 100%; }
 /* dialogue des chaises : mêmes couleurs que les bulles du dessin */
-.scn .sv-bulle.ch-say-voice { background: var(--b1-soft); border-color: var(--b1); color: var(--b1-ink); }
-.scn .sv-bulle.ch-say-feel { border-color: var(--edge-strong); }
-.scn .sv-bulle.ch-say-firm { background: var(--brand); border-color: var(--brand); color: var(--on-brand); font-style: normal; font-weight: 800; }
-.scn .sv-bulle.ch-say-kind { background: var(--brand-soft); border-color: var(--brand); color: var(--brand-ink); }
 .sv-bulle > span { display: block; }
-/* jauge de confiance, reprise des marches */
-.sv-jauge { display: grid; gap: 4px; }
-.sv-jauge i { display: block; height: 14px; border-radius: 7px; background: var(--surface); border: 1px solid var(--edge-strong); overflow: hidden; }
-.sv-jauge b { display: block; height: 100%; background: var(--accent); transform-origin: left; transition: transform 1.2s var(--ease); }
-.sv-jauge .sv-bouts { display: flex; justify-content: space-between; font-size: var(--t-chrome); color: var(--ink-2); font-weight: 600; }
 
 /* ───────── 1. Lunettes ───────── */
 .lens { display: grid; gap: 12px; justify-items: center; }
@@ -138,13 +93,6 @@
 .scene-quote .quote { font-family: var(--font-title); font-size: var(--t); line-height: 1.4; color: var(--accent-ink); }
 .lens .scene-quote, .jour .scene-quote { opacity: 0; transform: translateY(6px); }
 .lens[data-step="4"] .scene-quote, .jour[data-step="4"] .scene-quote { opacity: 1; transform: none; }
-
-/* ───────── 2. Marches ───────── */
-.stair-b { fill: var(--surface); stroke: var(--edge-strong); stroke-width: 1.5; transition: fill .8s var(--ease), stroke .8s; }
-.stair-top { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
-.stair-t { font: 800 11px var(--font-body); fill: var(--ink); transition: fill .8s; }
-.stair.is-on .stair-b { fill: var(--accent); stroke: var(--accent); }
-.stair.is-on .stair-t { fill: var(--on-brand); }
 
 /* ───────── 3. Verre ───────── */
 .glass-line { fill: color-mix(in oklab, var(--surface) 55%, transparent); stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; paint-order: stroke; }
@@ -182,52 +130,6 @@
 .wave-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 3; }
 .wave-cut, .wave-end { animation: pop .6s var(--ease) both; }
 
-/* ───────── Cercle (partie 3) ───────── */
-.cy-arc { fill: none; stroke: var(--edge-strong); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s var(--ease), stroke .4s; }
-.cy-head { fill: none; stroke: var(--edge-strong); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s .6s, stroke .4s; }
-.cy-arcg.is-on .cy-arc { stroke-dashoffset: 0; stroke: var(--accent); }
-.cy-arcg.is-on .cy-head { opacity: 1; stroke: var(--accent); }
-.cy-arcg.is-all .cy-arc, .cy-arcg.is-all .cy-head { stroke-width: 4; }
-.sv-cycle[data-step="6"] .cy-arc { stroke: var(--edge-strong); stroke-dasharray: 5 7; stroke-dashoffset: 0; }
-.sv-cycle[data-step="6"] .cy-head { stroke: var(--edge-strong); opacity: 1; }
-.cy-node { transition: transform .8s var(--ease), opacity .6s; }
-.cy-dot { transform-box: view-box; transform-origin: 180px 168px; transition: transform 1.2s var(--ease), opacity .5s; }
-.cy-dot circle { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
-.cy-dot.is-lap { animation: cy-lap 7s linear infinite; }
-@keyframes cy-lap { from { transform: rotate(682.5deg); } to { transform: rotate(1042.5deg); } }
-.cy-node rect { fill: var(--surface); stroke: var(--edge-strong); stroke-width: 2; transition: fill .5s, stroke .5s; }
-.cy-node rect.lit { stroke: var(--accent); fill: var(--accent-soft); }
-.cy-node.is-active rect { fill: var(--accent); stroke: var(--accent); }
-.cy-node.is-active .cy-t, .cy-node.is-active .cy-badge-t { fill: var(--on-brand); }
-.cy-node.is-active .cy-badge { fill: var(--on-brand); }
-.cy-node.is-active .cy-badge-t { fill: var(--accent-ink); }
-.cy-node.is-act rect { stroke: var(--ok); fill: var(--ok-soft); }
-.cy-node.is-act .cy-t { fill: var(--ok); }
-:root[data-theme="dark"] .cy-node.is-act .cy-t { fill: var(--ink); }
-.cy-node.is-dim { opacity: .35; }
-.cy-badge { fill: var(--accent); }
-.cy-badge-t { font: 800 11px var(--font-body); fill: var(--on-brand); }
-.cy-t { font: 800 12.5px var(--font-body); fill: var(--ink); animation: cap-in .5s var(--ease); }
-.cy-ex { font: italic 600 14px/1.3 var(--font-body); color: var(--ink); text-align: center; display: grid; place-items: center; height: 100%; animation: pop .5s var(--ease) both; }
-.cy-force { transition: transform 1.2s var(--ease); }
-
-/* ───────── Adulte sain (partie 4) ───────── */
-.ad-child, .ad-adult { transition: transform 1s var(--ease), opacity 1s var(--ease); }
-.ad-pill { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
-.ad-pill-t { font: 800 12px var(--font-body); fill: var(--accent-ink); }
-.ad-env { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; }
-.ad-env-l { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; }
-.ad-firm { font: 800 13px var(--font-body); fill: var(--on-brand); }
-.ad-ask { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
-.ad-card { fill: var(--surface); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 4; }
-.ad-card-t { font: italic 700 15px var(--font-title); fill: var(--ink); }
-/* porte ouverte de la dernière étape : on peut y aller, et en repartir. Lumière chaude, comme le soleil du parapluie. */
-.ad-door { transition: opacity 1s var(--ease); }
-.ad-door-in { fill: color-mix(in oklab, var(--b2) 45%, var(--surface)); stroke: var(--ink-2); stroke-width: 2; }
-.ad-door-glow { fill: color-mix(in oklab, var(--b2) 55%, var(--surface)); fill-opacity: .35; }
-.ad-door-knob { fill: var(--ink-2); }
-.ad-door-leaf { fill: var(--surface); stroke: var(--ink-2); stroke-width: 2; stroke-linejoin: round; }
-
 /* ───────── Respiration guidée ───────── */
 /* Respiration guidée : le cercle se remplit à l'inspiration (4 s) et se vide à l'expiration (6 s) ;
    un halo très doux l'accompagne. Animations réduites : le niveau change seconde par seconde, sans glisser. */
@@ -247,7 +149,7 @@
   background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / .42), rgb(255 255 255 / 0) 44%);
   box-shadow: inset -10px -16px 28px rgb(0 0 0 / .14), inset 6px 8px 18px rgb(255 255 255 / .18); }
 .breath-count { z-index: 2; }
-.breath-count { position: absolute; inset: 0; margin: auto; width: 2.4em; height: 2.4em; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--ink); font: 800 1.5rem/1 var(--font-title); box-shadow: var(--shadow-1); }
+.breath-count { position: absolute; inset: 0; margin: auto; width: 2.4em; height: 2.4em; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--ink); font: 800 1.5rem/1 var(--font-title); box-shadow: var(--lx-ombre-choix); }
 .breath-l { font-family: var(--font-title); font-size: 1.35rem; min-height: 1.6em; margin: 0; }
 .breath-c { display: flex; gap: 8px; margin: 0; }
 .breath-c i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--edge-strong); transition: background .4s; }
@@ -265,3 +167,108 @@
   .player-caption { order: 1; margin: 0; padding: 14px 14px 16px; }
   .player-transcript { order: 2; margin: 0 14px; }
 }
+
+/* ═════════ Scènes peintes (Lina) : une image par étape, en fondu ═════════
+   L'image se montre entière (contain) : la rogner coupait des pieds. Ses bords latéraux se fondent dans le papier. */
+.player-peint .stage { padding: 0; background: #f6f1e5; }
+.player-peint .stage:has(.cercle) { background: linear-gradient(180deg, var(--accent-soft), var(--surface)); }
+.stage > .peint { gap: 0; }
+.peint-i { position: relative; aspect-ratio: 4 / 3; overflow: hidden; }
+.peint-i img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .3s var(--ease); -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.peint-i img.is-on { opacity: 1; }
+/* Le nom de l'étape, posé sur le papier en haut de l'image. */
+.peint-nom { text-align: start; position: absolute; top: 6px; left: 6px; margin: 0; padding: 1px 8px; border-radius: 99px; background: #fffdf8; border: 2px solid #0f5259; color: #17303a; font-size: var(--t-chrome); font-weight: 800; animation: cap-in .3s var(--ease) both; }
+
+/* Le cercle : 4 images rondes, le nom de l'étape au centre. */
+.stage > .cercle { position: relative; display: grid; place-items: center; gap: 0; padding: 10px; }
+.cercle > svg { width: min(100%, 330px); }
+.cercle > .ce-mot { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.ce-mot span { white-space: pre-line; font-size: var(--t); font-weight: 800; line-height: 1.2; color: var(--ink); animation: pop .3s var(--ease) both; }
+.ce-f path { fill: none; stroke: var(--edge-strong); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s; }
+.ce-f.is-on path { stroke: var(--accent); stroke-width: 6; }
+.ce-n image { opacity: .5; transition: opacity .3s var(--ease); }
+.cercle[data-step="0"] .ce-n image, .ce-n.is-on image { opacity: 1; }
+.ce-bord { fill: none; stroke: var(--edge-strong); stroke-width: 2.5; transition: stroke .3s; }
+.ce-n.is-on .ce-bord { stroke: var(--accent); stroke-width: 5; }
+.ce-n.is-act .ce-bord, .ce-c .ce-bord { stroke: var(--ok); stroke-width: 5; }
+.ce-num { fill: var(--accent); stroke: var(--surface); stroke-width: 2.5; }
+.ce-num-t { font: 800 19px var(--font-body); fill: var(--on-brand); }
+.ce-n.is-act .ce-num { fill: var(--ok); }
+.ce-c { transition: opacity .3s var(--ease); }
+
+/* Les façons de réagir : une figure en grand, puis les 3 côte à côte. Le papier reste clair dans les 2 thèmes. */
+.stage > .facons { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 4px; padding: 10px 8px 8px; }
+.facons, .facons b { color: #17303a; }
+.fa-voix { justify-self: center; margin: 0; padding: 3px 16px; border-radius: 99px; background: #fffdf8; border: 2px solid #0f5259; font-size: var(--t); font-style: italic; font-weight: 700; transition: transform .3s var(--ease); }
+.facons[data-step="4"] .fa-voix { transform: scale(1.1); }
+.facons[data-step="5"] .fa-voix { transform: scale(.88); }
+.fa-rang { display: flex; flex-wrap: wrap; justify-content: center; column-gap: clamp(0px, 10vw - 34px, 8px); margin: 0; padding: 0; list-style: none; text-align: start; }
+.fa-rang li { display: grid; justify-items: center; align-content: end; margin: 0; animation: pop .3s var(--ease) both; }
+.fa-rang li[hidden] { display: none; }
+.fa-rang li:not(.is-on) img { opacity: .4; }
+@media (max-width: 620px) { .facons[data-step="5"] li:not(.is-act) :is(b, i) { visibility: hidden; width: 0; white-space: nowrap; overflow: hidden; } }
+@media (max-width: 340px) { .facons[data-step="5"] li:not(.is-act) { display: none; } }
+.fa-rang img { width: auto; height: min(25svh, 330px); }
+.fa-rang b, .fa-rang i { font-size: var(--t-chrome); line-height: 1.2; }
+
+/* Les marches : Lina avance d'une marche à l'autre. Le papier reste clair dans les 2 thèmes. */
+.stage > .marches { gap: 6px; padding: 10px 12px 8px; color: #17303a; text-align: start; }
+.ma-jauge { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; }
+.ma-jauge p { margin: 0; font-size: var(--t-chrome); font-weight: 800; }
+.ma-jauge i { display: block; height: 14px; border-radius: 7px; background: #fffdf8; border: 1.5px solid #6d6a5c; overflow: hidden; }
+.ma-jauge b { display: block; height: 100%; background: #0f5259; transform-origin: left; transition: transform .3s var(--ease); }
+.ma-scene { position: relative; container-type: inline-size; width: min(100%, 60svh); margin-inline: auto; }
+.ma-scene > svg { display: block; width: 100%; }
+.ma-m { fill: #e6dbc2; transition: fill .3s var(--ease); }
+.is-on > .ma-m { fill: #9fc0bd; }
+.ma-sol { fill: none; stroke: #17303a; stroke-width: 2.5; stroke-linecap: round; }
+.ma-lina { transition: transform .3s var(--ease); }
+.ma-fig { animation: cap-in .3s var(--ease) both; }
+.ma-mot { position: absolute; top: 8%; left: 46%; right: 2%; margin: 0; font-size: var(--t); font-weight: 700; line-height: 1.25; animation: cap-in .3s var(--ease) both; }
+.ma-mot.a-gauche { left: 2%; right: 48%; text-align: end; }
+.ma-mot.a-droite { left: 53%; right: 0; }
+/* Scène étroite (petit téléphone, texte agrandi) : le mot va là où il ne touche ni Lina ni les marches. */
+@container (max-width: 14em) {
+  .ma-mot.au-debut { top: 0; left: 2%; right: 2%; }
+  .ma-mot.a-droite { top: -4px; line-height: 1.2; }
+  .ma-mot.a-gauche { left: 0; right: 39%; }
+}
+
+/* Le numéro de la carte se range à côté du titre : la place va à l'image. */
+.lcard:has(.player-peint) { padding-top: clamp(14px, 2vw, 22px); }
+.lcard:has(.player-peint) .lcard-count { float: right; margin: .35em 0 0 1em; }
+.lcard:has(.player-peint) h2 { margin-bottom: .45em; }
+
+/* Ordinateur : l'image à gauche, la phrase et les commandes à droite. Tout tient sur un écran. */
+@media screen and (min-width: 900px) {
+  .lesson-stage:has(.player-peint) { width: min(100% - 2 * var(--gutter), 58rem); }
+  .lcard .player-peint { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .player-peint figcaption { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+  .player-peint .peint-i { max-height: calc(100svh - 270px); min-height: 260px; width: 100%; }
+  .cercle > svg { width: min(100%, 430px, calc(100svh - 290px)); min-width: 260px; }
+  .fa-rang img { height: clamp(180px, 100svh - 400px, 420px); }
+}
+/* Téléphone : la carte se resserre pour garder l'image, la phrase et les commandes ensemble. */
+@media screen and (max-width: 620px) {
+  .player-peint .player-controls { padding-top: 8px; }
+  .player-peint .player-dots button { height: 30px; }
+  .player-peint .player-caption { padding: 10px 14px 12px; min-height: 0; }
+  .cercle > svg { width: min(100%, 330px, 37svh); }
+  .ce-mot span { font-size: var(--t-chrome); max-width: 6.2em; }
+  .player-peint .peint-i { max-height: 37svh; }
+}
+/* Téléphone avec ses barres : le compte des cartes et les points d'étape cèdent la place à la phrase, puis l'image rétrécit. */
+@media screen and (max-width: 620px) and (max-height: 780px) {
+  .lcard:has(.player-peint) { padding-top: 12px; }
+  .lcard:has(.player-peint) .lcard-count { position: absolute; float: none; margin: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lcard:has(.player-peint) h2 { margin-bottom: .3em; font-size: 1.22rem; }
+  .player-peint .player-dots { display: none; }
+  .player-peint .player-controls { padding: 4px 0 8px; }
+  .stage > .cercle { padding: 2px; }
+  .player-peint .player-caption { padding: 4px 12px 10px; line-height: 1.42; }
+  .cercle > svg { width: min(100%, 330px, max(12rem, 100svh - 26rem)); }
+  .fa-rang img { height: clamp(6rem, 100svh - 31.7rem, 25svh); }
+  .ma-scene { width: min(100%, max(13rem, (100svh - 29.5rem) * 1.85)); }
+  .player-peint .peint-i { max-height: clamp(7.5rem, 100svh - 27.4rem, 36svh); }
+}
+@media print { .peint-i img { opacity: 1; position: static; } }

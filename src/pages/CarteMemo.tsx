@@ -39,7 +39,7 @@ export default function CarteMemo() {
 
       <Section eyebrow="Mode d’emploi" title={C.titre}>
         <ol className="steps3 steps3-s">
-          {C.etapes.map((e, i) => <li key={e.titre} className="step3"><span className="badge-n">{i + 1}</span><h3>{e.titre}</h3><p>{e.texte}</p></li>)}
+          {C.etapes.map((e, i) => <li key={e.titre} className="lx-carte step3"><span className="lx-medaillon badge-n">{i + 1}</span><h3>{e.titre}</h3><p>{e.texte}</p></li>)}
         </ol>
         <Reveal>
           <div className="mt cm-ex">
@@ -55,7 +55,7 @@ export default function CarteMemo() {
           <form className="cm-form" onSubmit={(e) => { e.preventDefault(); if (!limit) save(); }}>
             <div className="field">
               <label htmlFor="cm-schema">Mon schéma</label>
-              <select id="cm-schema" value={slug} onChange={(e) => setSlug(e.target.value)}>
+              <select className="lx-champ" id="cm-schema" value={slug} onChange={(e) => setSlug(e.target.value)}>
                 {SCHEMAS.map((x) => <option key={x.slug} value={x.slug}>{x.name}{saved[x.slug] ? " ✓" : ""}{kept.includes(x.slug) ? " (gardé)" : ""}</option>)}
               </select>
               <p className="hint">{count} carte{count > 1 ? "s" : ""} enregistrée{count > 1 ? "s" : ""} sur 3.</p>
@@ -63,7 +63,7 @@ export default function CarteMemo() {
             {FIELDS.map((f) => (
               <div className="field" key={f.k}>
                 <label htmlFor={`cm-${f.k}`}>{C.champs[f.k]}</label>
-                <textarea id={`cm-${f.k}`} rows={f.rows} value={draft[f.k]} onChange={(e) => set(f.k, e.target.value)} />
+                <textarea className="lx-champ" id={`cm-${f.k}`} rows={f.rows} value={draft[f.k]} onChange={(e) => set(f.k, e.target.value)} />
               </div>
             ))}
             {limit && <Callout tone="care" title="Trois cartes au maximum">Pour en faire une nouvelle, je supprime d’abord une carte enregistrée (je la choisis dans la liste ci-dessus).</Callout>}

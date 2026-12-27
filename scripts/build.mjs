@@ -26,15 +26,10 @@ async function listFiles(dir, prefix = "") {
 
 export async function writeShell({ outDir, base, dev, js, css, buildId }) {
   const indexable = process.env.SITE_INDEXABLE === "1";
-  // polices auto-hébergées : on ne déclare que celles qui existent
-  const fontDir = p("public", "fonts");
-  let fontsCss = "";
-  if (existsSync(path.join(outDir, "fonts.css"))) fontsCss = `<link rel="stylesheet" href="${base}fonts.css">`;
   let html = await readFile(p("src", "index.html"), "utf8");
   html = html
     .replaceAll("{{BASE}}", base)
     .replace("{{ROBOTS}}", indexable ? "index, follow" : "noindex, nofollow")
-    .replace("{{FONTS}}", fontsCss)
     .replace("{{CSS}}", css.map((f) => `<link rel="stylesheet" href="${base}${f}">`).join("\n    "))
     .replace("{{JS}}", js.map((f) => `<script type="module" src="${base}${f}"></script>`).join("\n    "));
   await writeFile(path.join(outDir, "index.html"), html);
@@ -47,8 +42,8 @@ export async function writeShell({ outDir, base, dev, js, css, buildId }) {
     start_url: base,
     scope: base,
     display: "standalone",
-    background_color: "#F7F4EE",
-    theme_color: "#235F73",
+    background_color: "#f6f3ec",
+    theme_color: "#0d4f53",
     icons: [
       { src: `${base}icons/icon-192.png`, sizes: "192x192", type: "image/png" },
       { src: `${base}icons/icon-512.png`, sizes: "512x512", type: "image/png" },
@@ -104,17 +99,6 @@ function entryFiles(meta, outDir) {
 
 export async function copyPublic(outDir) {
   if (existsSync(p("public"))) await cp(p("public"), outDir, { recursive: true });
-  // fonts.css généré d'après les fichiers présents
-  const fdir = path.join(outDir, "fonts");
-  if (existsSync(fdir)) {
-    const files = (await readdir(fdir)).filter((f) => f.endsWith(".woff2"));
-    if (files.length) {
-      const css = await readFile(p("public", "fonts", "fonts.manifest.json"), "utf8").then(JSON.parse).catch(() => null);
-      if (css) {
-        await writeFile(path.join(outDir, "fonts.css"), css.map((f) => `@font-face{font-family:"${f.family}";font-style:${f.style};font-weight:${f.weight};font-display:swap;src:url("fonts/${f.file}") format("woff2");${f.range ? "unicode-range:" + f.range + ";" : ""}}`).join("\n"));
-      }
-    }
-  }
 }
 
 async function main() {

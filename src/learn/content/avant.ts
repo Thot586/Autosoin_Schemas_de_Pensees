@@ -1,6 +1,6 @@
 import type { Lesson } from "../types";
 
-// Chapitre « Avant de commencer » — textes NOUVEAUX (écrits pour le web), à relire.
+// Chapitre « Repères et limites » : textes NOUVEAUX (écrits pour le web), à relire.
 // Faits sur la thérapie des schémas : voir docs/CONTENU.md (§ sources vérifiées).
 
 export const AVANT: Lesson[] = [

@@ -2,6 +2,30 @@
 
 Version 0.2 (novembre 2026) : le support est réorganisé en **leçons courtes, une idée par écran**, pour des personnes qui ont du mal à se concentrer.
 
+## Changements du 26 décembre 2026, à relire
+
+L’essentiel d’abord. L’ordre pédagogique change : à valider par les auteurs.
+
+- **Parcours** : 6 leçons essentielles, dans cet ordre : « Un schéma, c’est quoi ? », « D’où viennent les schémas ? », « Le cercle qui entretient un schéma », « L’adulte sain », « La pause en trois temps », « Choisir un schéma, puis un pas à la fois » (environ 22 minutes). Les 18 autres forment « Pour aller plus loin ».
+- **À vérifier par les auteurs** : « Bienvenue », « Ce que ce support ne fait pas » et « Demander de l’aide » sont hors de l’essentiel.
+- **Mon parcours** (`src/pages/Apprendre.tsx`), textes nouveaux :
+  - « 6 leçons courtes, environ 22 minutes en tout. »
+  - « Vous êtes ici : étape N sur 6. » ; « L’essentiel est lu. Les 6 étapes sont terminées. »
+  - « Terminée », « Vous êtes ici », « À lire, 4 min » ; « N leçons terminées sur 6 ».
+  - « Choisir mon schéma » ; « Pour aller plus loin » ; « 18 leçons de plus, à lire quand vous voulez. »
+- **Accueil** :
+  - Première visite : « Suivre plutôt le parcours : 6 leçons, 22 minutes ».
+  - Ensuite : « Leçon N sur 6. » ou « Pour aller plus loin. » ; « Pour aller plus loin : N sur 18 ».
+  - Essentiel lu : « L’essentiel est lu », « Choisir un schéma », « Choisir mon schéma » (ou « Mes schémas », « Voir mes schémas »).
+- **Leçons** : « Leçon N sur 6 » ou « Pour aller plus loin » en tête ; « L’essentiel est lu. » et « Choisir mon schéma » à la fin.
+- **Mon espace** : « L’essentiel : N leçons sur 6. » et « Pour aller plus loin : N leçons. »
+- **Phrases adaptées**, pour qu’aucune leçon essentielle ne suppose une autre leçon :
+  - Cercle, « À retenir » : « Capituler, éviter, surcompenser soulagent… » devient « Les réactions automatiques soulagent… ».
+  - Adulte sain, aide de « Ma phrase » et dernière légende de l’animation : « carte-mémo » devient « carte-mémo, ma fiche personnelle ».
+  - Choisir un schéma, première étape : « la famille » devient « la famille de schémas ».
+- **Page d’un schéma** : carte « Un geste à essayer quand elle parle », avec le premier geste de « Dans le moment », mot pour mot. Pour deux schémas, la mise en garde d’« En autosoin » le suit (assujettissement, sacrifice de soi).
+- **Deux gestes précisés pour se lire seuls** : « Abandon » dit « mon ami part mardi » ; « Méfiance » dit « la personne dont je me méfie ». La leçon « Dans le moment » garde le texte d’origine.
+
 ## Changements du 18 décembre 2026, à relire
 
 Demandés après des retours d’utilisateurs qui se perdaient.
@@ -80,7 +104,7 @@ Légende : **Nouveau** = écrit pour le web · **Adapté** = repris du diaporama
 | Glossaire | `src/data/glossaire.ts` |
 | Leçons « L’imagerie » et « Le dialogue des chaises » | `src/learn/content/techniques.ts` |
 | Exercices guidés « Imaginer autrement » et « Deux places, deux voix » | `src/learn/content/exercices.ts` |
-| Légendes des animations | `src/scenes/` (`BaseScenes.tsx`, `ConceptScenes.tsx`, `NewScenes.tsx`) |
+| Légendes des animations | `src/scenes/` (`LinaScenes.tsx`, `BaseScenes.tsx`, `DeviceScenes.tsx`) |
 
 ## 2. Textes nouveaux, leçon par leçon
 
@@ -203,12 +227,14 @@ Les sept animations du diaporama sont gardées : lunettes, marches, verre, journ
 - **Accueil** : l’enfant et l’adulte d’aujourd’hui, main dans la main, à la place du logo (déjà dans l’en-tête).
 - **Outils** : le cercle de respiration a du volume ; dans « Un même message, quatre lectures », une paire de lunettes se teinte dès qu’un schéma est choisi ; dans la carte-mémo, l’aperçu se retourne (recto : quand il s’allume, la petite voix ; verso : le besoin, le geste, la phrase d’adulte sain). L’impression garde la carte complète.
 - **Trois façons de réagir** : sous chaque figure, le mot de la leçon et des questions (capituler, éviter, surcompenser), puis l’image (se figer, fuir, combattre).
-- **Un seul personnage** : tous les bonshommes ont un œil tourné vers l’avant ; l’adulte sain est de la couleur de marque dans l’adulte sain, l’imagerie, les chaises et les réactions (dans le chemin de la thérapie, cette couleur reste celle du thérapeute). Personnage partagé : `src/components/Person.tsx`.
+- **Un seul personnage** : tous les bonshommes ont un œil tourné vers l’avant ; l’adulte sain est de la couleur de marque dans l’adulte sain, l’imagerie, les chaises et les réactions (dans le chemin de la thérapie, cette couleur reste celle du thérapeute). Remplacé le 27 décembre 2026 par Lina, voir ci-dessous.
 - **Emblèmes (nouveaux)** : une image par schéma et par base, à côté du nom (liste et page des schémas, fiche « Retrouver mes schémas », widget des cinq bases). Pas dans les questions : une image propre à chaque schéma soufflerait la réponse. Des objets, jamais une personne en détresse : `src/components/Emblem.tsx`. Carence affective : cœur en pointillés ; abandon : valise ; méfiance : bouclier et œil ; isolement : un point à l’écart d’un groupe ; imperfection : masque ; échec : flèche à côté de la cible ; dépendance : plante sur un tuteur ; vulnérabilité : nuage d’orage ; relation fusionnelle : deux cercles fondus en une forme ; assujettissement : balance qui penche du côté des autres ; sacrifice de soi : bougie qui se consume ; contrôle émotionnel : marmite au couvercle fermé ; idéaux exigeants : liste à cocher sans fin ; droits exagérés : un point qui passe devant la file d’attente ; manque d’autocontrôle : sablier. Bases : abri avec un cœur, marches, bulle de parole, cerf-volant, garde-fou.
 
-**Textes réécrits pour sonner naturels.** Les textes du cercle, de l’adulte sain et des lunettes étaient assemblés automatiquement (« titre. texte. Exemple (abandon) : … »). Ils sont réécrits sans changer le sens : `ConceptScenes.tsx`, `BaseScenes.tsx`.
+**Lina, le fil rouge des images (27 décembre 2026).** Les bonshommes dessinés sont remplacés par des images peintes à la gouache : Lina, une personne inventée de 30 ans, et la même à 6 ans, en pull ocre toutes les deux. Elle remplace les personnages du parapluie, du cercle, de l’adulte sain, des trois façons de réagir, du chemin de la thérapie, de l’imagerie, des chaises et des marches de la confiance (`src/scenes/LinaScenes.tsx`, images dans `public/img/`). Les schémas sans personne (lunettes, verre, journée, vague) ne changent pas. Les règles des dessins d’avant restent : aucun cœur ni anneau près du thérapeute, l’adulte sain ne lève pas les bras, il tient la main de l’enfant à la fin. Une légende est raccourcie quand l’image dit déjà le détail ; le sens des étapes ne change pas.
 
-**Nouvelles animations, légendes (Nouveau)** : `src/scenes/NewScenes.tsx` (constantes `PARAPLUIE_CAPS`, `REACTIONS_CAPS`, `THERAPIE_CAPS`, `IMAGERIE_CAPS`, `CHAISES_CAPS`).
+**Textes réécrits pour sonner naturels.** Les textes du cercle, de l’adulte sain et des lunettes étaient assemblés automatiquement (« titre. texte. Exemple (abandon) : … »). Ils sont réécrits sans changer le sens : `LinaScenes.tsx`, `BaseScenes.tsx`.
+
+**Nouvelles animations, légendes (Nouveau)** : `src/scenes/LinaScenes.tsx` (constantes `PARAPLUIE_CAPS`, `REACTIONS_CAPS`, `THERAPIE_CAPS`, `IMAGERIE_CAPS`, `CHAISES_CAPS`).
 - **D’où vient un schéma (le parapluie)**, leçon « D’où viennent les schémas ? ».
 - **Trois façons de réagir** : capituler, éviter, surcompenser, présentés comme des réflexes (se figer, fuir, combattre).
 - **Le chemin d’une thérapie des schémas** : comprendre, ressentir, agir autrement, être en lien.

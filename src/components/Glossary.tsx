@@ -33,9 +33,9 @@ export function GlossaryProvider({ children }: { children: ReactNode }) {
             <p className="glossary-def"><CiteText text={e.def} /></p>
             {e.more && <p className="glossary-more"><CiteText text={e.more} /></p>}
             <div className="glossary-actions">
-              <button type="button" className="btn btn-primary" onClick={close}><Icon name="arrowLeft" size={18} /><span>Revenir à ma lecture</span></button>
-              {e.to && !here && <Link to={e.to} className="btn btn-soft" onClick={close}><span>{e.toLabel || "En savoir plus"}</span><Icon name="arrowRight" size={18} /></Link>}
-              <Link to={`/glossaire#${e.id}`} className="btn btn-ghost" onClick={close}><Icon name="book" size={18} /><span>Tous les mots</span></Link>
+              <button type="button" className="lx-touche lx-touche--pleine btn btn-primary" onClick={close}><Icon name="arrowLeft" size={18} /><span>Revenir à ma lecture</span></button>
+              {e.to && !here && <Link to={e.to} className="lx-touche btn btn-soft" onClick={close}><span>{e.toLabel || "En savoir plus"}</span><Icon name="arrowRight" size={18} /></Link>}
+              <Link to={`/glossaire#${e.id}`} className="lx-touche btn btn-ghost" onClick={close}><Icon name="book" size={18} /><span>Tous les mots</span></Link>
             </div>
           </div>
         )}

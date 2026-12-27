@@ -16,9 +16,16 @@ Méthode générale : skills du compte `conception-site-web`, `ecriture-sans-for
 - Chaque carte de leçon est une étape de l'historique : la touche Retour recule d'une carte (`src/lib/router.tsx`).
 - Page longue : le bouton « Avancer » descend d'un écran, sans sauter une ligne (`src/lib/paging.ts`, `src/components/Advance.tsx`).
   En bas, il mène au lien marqué `data-next`. Ni sur l'accueil, ni sur l'aide urgente, ni dans une leçon.
-- L'en-tête se retire quand on descend et revient dès qu'on remonte (`Shell.tsx`, `<html data-entete>`).
-  La ligne de lecture reste visible ; « Avancer » calcule l'écran suivant sans l'en-tête.
-- « Mon parcours » montre la carte des 6 étapes et dit « Vous êtes ici ».
+- L'en-tête reste en haut quand on descend (règle du propriétaire du 27 décembre 2026, pour tous nos sites). Dans une fenêtre
+  basse, il défile avec la page. Sa hauteur : `--entete-haut` ; « Avancer » et les ancres s'arrêtent dessous.
+- Accueil : « L'essentiel en 4 temps » tient entre les 2 barres d'un téléphone de 360 sur 640.
+- Le parcours : l'essentiel d'abord (6 leçons, liste `ESSENTIEL_IDS` dans `src/learn/lessons.ts`), puis « Pour aller plus loin »
+  (les autres, par chapitres). Nombres de leçons et durées se calculent, ils ne s'écrivent pas en dur dans le site.
+- « Mon parcours » montre la carte des 6 étapes (les 6 leçons essentielles, chacune un lien) et dit « Vous êtes ici ».
+  Aucun chapitre ne s'ouvre d'office tant que l'essentiel n'est pas lu.
+- Page d'un schéma : la petite voix, puis « Un geste à essayer quand elle parle » (`moment.steps[0]`), « Commencer », puis le besoin.
+  Le geste est repris mot pour mot, sauf « Abandon » et « Méfiance » (`SEUL` dans `SchemaPage.tsx`), qui citaient la scène.
+  Une mise en garde liée à ce geste dans « En autosoin » le suit sur la page (`GARDE` dans `SchemaPage.tsx`).
 - Le menu range ses liens en trois groupes (`MENU_GROUPS` dans `src/nav.ts`), puis « À propos » seul.
 - Une liste longue se replie. Un seul bloc ouvert à la fois. Un numéro d'urgence ne se replie jamais.
 - Les repères de l'accompagnant sont coupés par défaut.
@@ -34,12 +41,22 @@ Méthode générale : skills du compte `conception-site-web`, `ecriture-sans-for
 
 ## Relief et mouvement
 
-- `src/styles/relief.css` : 3 hauteurs d'ombre, un état enfoncé, des boutons en touches. Aucune ombre écrite ailleurs.
+- Formes, ombres et appui viennent du socle commun (`vendor/socle`, classes `lx-*`, chargé par `src/styles/socle.css`) ;
+  leurs réglages pour ce site sont dans `src/styles/luxe-site.css`. Aucune ombre écrite à la main : les jetons `--lx-ombre-*`.
+- `src/styles/relief.css` : les petits mouvements (flèches, rubriques qui s'ouvrent, cartes de leçon).
 - Un mouvement accompagne un geste ou une progression : 100 à 300 ms, `transform` et `opacity`. Coupé en mouvement réduit.
 - Le survol vit dans `@media (hover: hover)` : au doigt, il resterait collé.
 - `src/styles/matiere.css` : grain du papier, lavis d'aquarelle là où la couleur a un sens (les cinq besoins à l'accueil,
   la couleur du besoin sur la page d'un schéma), trait de feutre sous les titres. Retirés en sombre (grain),
   en contraste renforcé et à l'impression.
+
+## Images de Lina
+
+- Lina est une personne inventée, 30 ans et 6 ans, pull ocre. Ses scènes : `src/scenes/LinaScenes.tsx`, images dans `public/img/`.
+- Les images se refont dans `fenohasina-village`, dossier `illustrations/`, section « Lina » de son README. Elles ne se retouchent pas ici.
+- Une image se montre entière : rognée, elle perd des pieds. Aucun mot ne couvre une tête.
+- `data-image` entoure une image faite de calques. `npm run test:e2e` y vérifie que les mots ne touchent pas le dessin.
+- Le thérapeute est un homme plus âgé, assis en face, sans geste tendre. Rien autour de lui n'évoque un couple.
 
 ## Droits
 
@@ -49,5 +66,7 @@ Méthode générale : skills du compte `conception-site-web`, `ecriture-sans-for
 ## Avant un commit
 
     npm run typecheck && npm run check:text && npm run build && npm run test:e2e
+
+Rejouer seulement les pages en échec : `E2E_ROUTES=/,/apprendre/cercle npm run test:e2e`.
 
 Travail sur une branche. Fusion dans `main` seulement avec l'accord du propriétaire.

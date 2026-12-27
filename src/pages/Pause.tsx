@@ -31,10 +31,10 @@ export default function Pause() {
       <ToolHead title={C.titre} lead={C.resume} />
 
       <Section eyebrow="Je m’exerce, à froid" title="Vingt secondes, trois temps">
-        <div ref={stepsRef} className="pz" style={{ scrollMarginTop: 90 }}>
-          <ol className="pz-steps" aria-label="Les trois temps">
+        <div ref={stepsRef} className="lx-carte pz" style={{ scrollMarginTop: 90 }}>
+          <ol className="lx-plateau pz-steps" aria-label="Les trois temps">
             {C.etapes.map((e, i) => (
-              <li key={e.mot}><button type="button" className={i === step ? "is-on" : i < step ? "is-done" : ""} aria-current={i === step ? "step" : undefined} onClick={() => go(i)}><span>{i < step ? <Icon name="check" size={16} /> : i + 1}</span>{e.mot}</button></li>
+              <li key={e.mot}><button type="button" className={`lx-onglet ${i === step ? "is-on" : i < step ? "is-done" : ""}`} aria-current={i === step ? "step" : undefined} onClick={() => go(i)}><span>{i < step ? <Icon name="check" size={16} /> : i + 1}</span>{e.mot}</button></li>
             ))}
           </ol>
           <div className="pz-panel" key={step}>
@@ -49,7 +49,7 @@ export default function Pause() {
                 </div>
                 <div className="field">
                   <label htmlFor="pz-voix">Ce que dit la petite voix</label>
-                  <input id="pz-voix" type="text" value={voix} onChange={(e) => setVoix(e.target.value)} placeholder="« … »" />
+                  <input className="lx-champ" id="pz-voix" type="text" value={voix} onChange={(e) => setVoix(e.target.value)} placeholder="« … »" />
                 </div>
                 <p className="small muted">Je me dis : « Mon schéma s’est allumé. » Ce que je note reste sur cet appareil.</p>
               </div>
@@ -58,10 +58,10 @@ export default function Pause() {
               <div className="pz-form">
                 <div className="field">
                   <label htmlFor="pz-geste">Le plus petit geste possible. Un seul.</label>
-                  <input id="pz-geste" type="text" value={geste} onChange={(e) => setGeste(e.target.value)} placeholder="Par exemple : prendre note, puis en reparler plus tard" />
+                  <input className="lx-champ" id="pz-geste" type="text" value={geste} onChange={(e) => setGeste(e.target.value)} placeholder="Par exemple : prendre note, puis en reparler plus tard" />
                 </div>
                 {gestes.length > 0 && (
-                  <div><p className="small muted">Les gestes de mes cartes-mémo :</p><div className="choice">{gestes.map((g) => <button key={g} type="button" className="choice-o" onClick={() => setGeste(g)}>{g}</button>)}</div></div>
+                  <div><p className="small muted">Les gestes de mes cartes-mémo :</p><div className="choice">{gestes.map((g) => <button key={g} type="button" className="lx-touche lx-touche--petite choice-o" onClick={() => setGeste(g)}>{g}</button>)}</div></div>
                 )}
                 {gestes.length === 0 && <p className="small muted">Je n’ai pas encore de carte-mémo : <Link to="/outils/carte-memo">j’en fais une</Link> pour avoir mes gestes sous la main.</p>}
                 {(geste || voix || touched) && (
@@ -75,7 +75,7 @@ export default function Pause() {
             )}
             <div className="pz-nav">
               {step > 0 ? <Button variant="ghost" icon="arrowLeft" onClick={() => go(step - 1)}>Précédent</Button> : <span />}
-              {step < 2 && <Button iconRight="arrowRight" onClick={() => go(step + 1)}>{step === 0 && breathDone ? "Suite : nommer" : step === 0 ? "Passer à « nommer »" : "Suite : choisir"}</Button>}
+              {step < 2 && <Button variant={step === 0 && !breathDone ? "soft" : "primary"} iconRight="arrowRight" onClick={() => go(step + 1)}>{step === 0 && breathDone ? "Suite : nommer" : step === 0 ? "Passer à « nommer »" : "Suite : choisir"}</Button>}
             </div>
           </div>
         </div>

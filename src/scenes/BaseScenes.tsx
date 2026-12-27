@@ -1,6 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
 import { Cols, Hors, Player, unites, useEtroit } from "../components/Player";
-import { Figure } from "../components/Figure";
+import { MARCHES_CAPS, Marches } from "./LinaScenes";
 import type { AnimId } from "../data/types";
 import { deepFr } from "../lib/typo";
 
@@ -43,85 +43,6 @@ function Lunettes({ step }: { step: number }) {
         ))}
       </ul>
       <p className="scene-quote" aria-hidden={step < 4}><span className="quote">Les lunettes ne changent pas la réalité : elles changent ce qu’on en retient.</span></p>
-    </div>
-  );
-}
-
-/* ═════════ 2. Marches de la confiance (base 2) ═════════ */
-const STEP_LABELS = [["Choisir", "mon repas"], ["Rendre un", "travail", "« assez bien »"], ["Prendre un", "rendez-vous"], ["Faire un trajet", "sans vérifier"]];
-const MARCHES_CAPS = deepFr([
-  "« Quand je serai prêt(e)… » En attendant, rien ne bouge : la confiance ne monte pas seule.",
-  "C’est l’inverse : on essaie un petit pas, et la confiance suit. « Et si j’essayais un petit pas ? »",
-  "Un premier pas : choisir mon repas. La confiance monte un peu.",
-  "Chaque petit pas réussi ajoute un peu de confiance.",
-  "Un pas plus difficile, une petite erreur : la confiance baisse un peu.",
-  "Mais elle ne retombe pas à zéro : on réessaie, et elle remonte.",
-  "Marche après marche, la confiance se construit.",
-  "La confiance ne vient pas avant l’essai : elle vient après. Commencer par un tout petit pas suffit.",
-]);
-const LEVEL = [0.06, 0.06, 0.27, 0.44, 0.35, 0.58, 0.93, 0.93];
-const SH = 34;                       // hauteur d'une marche
-const FLOOR = 262;
-// position (x du milieu, y des pieds) selon l'étape
-const POS: [number, number][] = [[20, FLOOR], [20, FLOOR], [77, FLOOR - SH], [163, FLOOR - 2 * SH], [249, FLOOR - 3 * SH], [249, FLOOR - 3 * SH], [335, FLOOR - 4 * SH], [335, FLOOR - 4 * SH]];
-const POSE: ("stand" | "calm" | "cheer" | "shrug" | "fist")[] = ["stand", "calm", "calm", "cheer", "shrug", "fist", "cheer", "cheer"];
-
-function Marches({ step }: { step: number }) {
-  const w = useEtroit();
-  const fs = w ? unites(380, w) : 0;
-  const reached = step <= 1 ? 0 : step <= 2 ? 1 : step === 3 ? 2 : step <= 5 ? 3 : 4;
-  const [x, y] = POS[step];
-  const sc = 0.82;
-  const bubble = step === 0 ? "Quand je serai prêt(e)…" : step === 1 ? "Et si j’essayais un petit pas ?" : step === 5 ? "J’essaie encore." : "";
-  const bx = step === 5 ? 118 : 12;
-  const dessin = (
-    <svg viewBox={w ? "0 56 380 218" : "0 0 380 290"} className="sv sv-marches" data-step={step}>
-      {!w && <>
-      <text x="14" y="14" className="sv-cap">CONFIANCE EN MOI</text>
-      <rect x="14" y="22" width="352" height="14" rx="7" className="sv-track" />
-      <rect x="14" y="22" width="352" height="14" rx="7" className="sv-fill" style={{ transform: `scaleX(${LEVEL[step]})`, transformOrigin: "14px 29px" }} />
-      <text x="14" y="52" className="sv-tiny">faible</text><text x="366" y="52" textAnchor="end" className="sv-tiny">forte</text>
-      </>}
-      <line x1="0" y1={FLOOR} x2="36" y2={FLOOR} className="sv-ground" />
-      {[1, 2, 3, 4].map((k) => {
-        const x0 = 34 + (k - 1) * 86;
-        const top = FLOOR - k * SH;
-        return (
-          <g key={k} className={`stair ${reached >= k ? "is-on" : ""}`}>
-            <rect x={x0} y={top} width="86" height={k * SH} className="stair-b" />
-            <line x1={x0} y1={top} x2={x0 + 86} y2={top} className="stair-top" />
-            {w ? <text className="stair-t" textAnchor="middle" x={x0 + 43} y={top + fs + 3} style={{ fontSize: fs }}>{k}</text> : (
-              <text className="stair-t" textAnchor="middle" x={x0 + 43} y={top + (STEP_LABELS[k - 1].length === 1 ? 20 : 15)}>
-                {STEP_LABELS[k - 1].map((l, i) => <tspan key={i} x={x0 + 43} dy={i === 0 ? 0 : 13}>{l}</tspan>)}
-              </text>
-            )}
-          </g>
-        );
-      })}
-      <Figure x={x - 20 * sc} y={y - 74 * sc} scale={sc} pose={POSE[step]} />
-      {!w && bubble && (
-        <g className="sv-bubble" key={bubble}>
-          <rect x={bx} y="98" width={bubble.length * 6.3 + 22} height="30" rx="15" />
-          <text x={bx + 11} y="117" className="sv-italic">{bubble}</text>
-        </g>
-      )}
-    </svg>
-  );
-  if (!w) return dessin;
-  return (
-    <div className="scn">
-      <div className="sv-jauge">
-        <p className="sv-capt">CONFIANCE EN MOI</p>
-        <i><b style={{ transform: `scaleX(${LEVEL[step]})` }} /></i>
-        <p className="sv-bouts"><span>faible</span><span>forte</span></p>
-      </div>
-      <Hors step={step} n={MARCHES_CAPS.length} className="sv-haut">{(s) => (s === 0 || s === 1 || s === 5) && (
-        <p className="sv-bulle">{deepFr(s === 0 ? "Quand je serai prêt(e)…" : s === 1 ? "Et si j’essayais un petit pas ?" : "J’essaie encore.")}</p>
-      )}</Hors>
-      {dessin}
-      <ol className="sv-leg">
-        {STEP_LABELS.map((l, i) => <li key={i} className={reached > i ? "is-on" : ""}><b>{i + 1}</b><span>{deepFr(l.join(" "))}</span></li>)}
-      </ol>
     </div>
   );
 }
@@ -291,9 +212,9 @@ function Vague({ step }: { step: number }) {
 }
 
 /* ═════════ Assemblage ═════════ */
-const REG: Record<AnimId, { caps: ReactNode[]; render: (s: number) => ReactNode; aspect?: string }> = {
+const REG: Record<AnimId, { caps: ReactNode[]; render: (s: number) => ReactNode; aspect?: string; peint?: boolean }> = {
   lunettes: { caps: LENS_CAPS, render: (s) => <Lunettes step={s} /> },
-  marches: { caps: MARCHES_CAPS, render: (s) => <Marches step={s} />, aspect: "380 / 290" },
+  marches: { caps: MARCHES_CAPS, render: (s) => <Marches step={s} />, peint: true },
   verre: { caps: VERRE_CAPS, render: (s) => <Verre step={s} />, aspect: "360 / 300" },
   journee: { caps: JOURNEE_CAPS, render: (s) => <Journee step={s} /> },
   vague: { caps: VAGUE_CAPS, render: (s) => <Vague step={s} />, aspect: "380 / 270" },
@@ -302,7 +223,7 @@ const REG: Record<AnimId, { caps: ReactNode[]; render: (s: number) => ReactNode;
 export function BaseAnimation({ id, label }: { id: AnimId; label: string }) {
   const r = REG[id];
   return (
-    <Player label={label} captions={r.caps} aspect={r.aspect} render={(s) => r.render(s)}
+    <Player className={r.peint ? "player-peint" : ""} label={label} captions={r.caps} aspect={r.aspect} render={(s) => r.render(s)}
       transcript={<ol>{r.caps.map((c, i) => <li key={i}>{c}</li>)}</ol>} />
   );
 }

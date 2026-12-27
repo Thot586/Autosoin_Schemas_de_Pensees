@@ -150,7 +150,7 @@ const C = {
   // ───────── Partie 4 : Ce qui aide à s’en sortir (diapos 23 et 24)
   p4: {
     // AJOUT WEB : « pour retenir » des parties 3 et 4, à relire
-    retenir3: ["Une situation, une émotion, une réaction, une confirmation : le cercle se répète.", "Capituler, éviter, surcompenser soulagent sur le moment, mais entretiennent le schéma.", "On peut agir à chaque étape : repérer, nommer, choisir."],
+    retenir3: ["Une situation, une émotion, une réaction, une confirmation : le cercle se répète.", "Les réactions automatiques soulagent sur le moment, mais entretiennent le schéma.", "On peut agir à chaque étape : repérer, nommer, choisir."],
     retenir4: ["L’adulte sain n’est ni parfait ni sévère : il voit le besoin de l’enfant et y répond.", "Il se renforce avec l’entraînement, comme un muscle.", "Comprendre seul ne suffit pas : on ressent, on agit, on se relie."],
     adulte: {
       titre: "L’adulte sain, c’est quoi ?",
@@ -201,7 +201,7 @@ const C = {
       titre: "Comment ?",
       chapeau: "Trois étapes, à mon rythme. Un professionnel peut proposer un questionnaire pour mieux repérer mes schémas.",
       etapes: [
-        { titre: "Choisir un schéma", texte: "J’ouvre la famille où je me reconnais le plus, je lis les phrases, et je garde celle qui me parle. Je la vérifie sur une situation récente." },
+        { titre: "Choisir un schéma", texte: "J’ouvre la famille de schémas où je me reconnais le plus, je lis les phrases, et je garde celle qui me parle. Je la vérifie sur une situation récente." },
         { titre: "Repérer ce que ça fait sur moi", texte: "Quand il s’allume : ce que je ressens, ce que je me dis, ce que je fais ensuite. Je le note dans mon carnet." },
         { titre: "Un seul pas à la fois", texte: "Je choisis un geste, je le tente pendant une semaine, puis je note ce qui s’est vraiment passé." },
       ],

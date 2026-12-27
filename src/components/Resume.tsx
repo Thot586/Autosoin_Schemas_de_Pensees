@@ -41,11 +41,11 @@ export function Resume({ inputId, compact = false }: { inputId?: string; compact
     <div className="resume">
       {!compact && <p className="small muted">Le fichier s’appelle « mes-schemas-sauvegarde-… ». Je le cherche dans mes téléchargements, ou là où je l’ai rangé. Sur iPhone, si le fichier s’ouvre en aperçu dans Mail, je l’enregistre d’abord dans Fichiers.</p>}
       <input ref={fileRef} id={id} type="file" accept="application/json,.json" className="sr-only" onChange={(e) => pick(e.target.files?.[0])} />
-      <label htmlFor={id} className="btn btn-soft"><Icon name="plus" size={20} /><span>Choisir le fichier de ma copie</span></label>
+      <label htmlFor={id} className="lx-touche btn btn-soft"><Icon name="plus" size={20} /><span>Choisir le fichier de ma copie</span></label>
       <p className="small resume-err" role="alert">{error}</p>
 
       {picked && fileS && (
-        <div className="resume-cmp">
+        <div className="lx-creux resume-cmp">
           <div className="resume-col">
             <p className="resume-h"><Icon name="save" size={18} /> Dans ce fichier{picked.exportedAt ? ` (copie du ${dayLabel(picked.exportedAt).slice(3)})` : ""}</p>
             <p>{summaryParts(fileS).join(" · ") || "Rien pour l’instant."}</p>
@@ -58,8 +58,8 @@ export function Resume({ inputId, compact = false }: { inputId?: string; compact
             ? <p className="resume-warn"><Icon name="info" size={18} /> Cet appareil a des réponses plus récentes que ce fichier. Si je reprends le fichier, elles seront remplacées.</p>
             : hereHas && <p className="resume-warn"><Icon name="info" size={18} /> Ce qui est sur cet appareil sera remplacé par le contenu du fichier.</p>}
           <div className="row">
-            <button type="button" className="btn btn-primary" onClick={apply}><Icon name="check" size={20} /><span>Oui, reprendre ce fichier</span></button>
-            <button type="button" className="btn btn-ghost" onClick={clear}><span>Annuler</span></button>
+            <button type="button" className="lx-touche lx-touche--pleine btn btn-primary" onClick={apply}><Icon name="check" size={20} /><span>Oui, reprendre ce fichier</span></button>
+            <button type="button" className="lx-touche btn btn-ghost" onClick={clear}><span>Annuler</span></button>
           </div>
         </div>
       )}
@@ -68,8 +68,8 @@ export function Resume({ inputId, compact = false }: { inputId?: string; compact
         <div className="resume-ok" role="status">
           <p><Icon name="check" size={18} /> <b>C’est fait.</b> {done.length ? `J’ai retrouvé : ${done.join(" · ")}.` : ""}</p>
           <div className="row">
-            <Link to="/schemas" className="btn btn-primary btn-sm"><span>Ma liste</span><Icon name="arrowRight" size={18} /></Link>
-            <Link to="/" className="btn btn-ghost btn-sm"><span>Accueil</span></Link>
+            <Link to="/schemas" className="lx-touche lx-touche--pleine lx-touche--petite btn btn-primary btn-sm"><span>Ma liste</span><Icon name="arrowRight" size={18} /></Link>
+            <Link to="/" className="lx-touche lx-touche--petite btn btn-ghost btn-sm"><span>Accueil</span></Link>
           </div>
         </div>
       )}

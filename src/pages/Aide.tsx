@@ -35,13 +35,13 @@ export default function Aide() {
 
         <h2 className="h-sec">Pour me poser, tout de suite</h2>
         <div className="row">
-          <Link to="/outils/pause" className="btn btn-primary"><Icon name="wind" size={20} /><span>La pause en trois temps</span></Link>
+          <Link to="/outils/pause" className="lx-touche lx-touche--pleine btn btn-primary"><Icon name="wind" size={20} /><span>La pause en trois temps</span></Link>
         </div>
         <p className="muted small mt">Pieds au sol, trois respirations lentes : j’expire plus longtemps que j’inspire.</p>
 
         <h2 className="h-sec">{A.chapeau}</h2>
         <ol className="signs">
-          {A.signes.map((s, i) => <li key={i}><span className="mini-n">{i + 1}</span><span>{s}</span></li>)}
+          {A.signes.map((s, i) => <li key={i}><span className="lx-medaillon mini-n">{i + 1}</span><span>{s}</span></li>)}
         </ol>
         <ul className="plain">
           {A.parler.slice(0, 2).map((p) => <li key={p}>{p}</li>)}
@@ -56,14 +56,14 @@ export default function Aide() {
             const r = res[p.id] || { nom: "", tel: "" };
             const tel = r.tel.replace(/[^\d+]/g, "");
             return (
-              <li key={p.id} className="person">
+              <li key={p.id} className="lx-carte person">
                 <p className="person-l">{p.label}</p>
                 <div className="person-f">
                   <label><span className="sr-only">{p.label} : nom</span>
-                    <input type="text" value={r.nom} placeholder="Nom" autoComplete="off" onChange={(e) => set(p.id, { nom: e.target.value })} /></label>
+                    <input className="lx-champ" type="text" value={r.nom} placeholder="Nom" autoComplete="off" onChange={(e) => set(p.id, { nom: e.target.value })} /></label>
                   <label><span className="sr-only">{p.label} : téléphone</span>
-                    <input type="tel" value={r.tel} placeholder="Téléphone" autoComplete="off" inputMode="tel" onChange={(e) => set(p.id, { tel: e.target.value })} /></label>
-                  {tel.length >= 3 && <a href={`tel:${tel}`} className="btn btn-soft btn-sm"><Icon name="phone" size={18} /><span>Appeler</span></a>}
+                    <input className="lx-champ" type="tel" value={r.tel} placeholder="Téléphone" autoComplete="off" inputMode="tel" onChange={(e) => set(p.id, { tel: e.target.value })} /></label>
+                  {tel.length >= 3 && <a href={`tel:${tel}`} className="lx-touche lx-touche--petite btn btn-soft btn-sm"><Icon name="phone" size={18} /><span>Appeler</span></a>}
                 </div>
               </li>
             );
@@ -71,12 +71,12 @@ export default function Aide() {
         </ul>
 
         <h2 className="h-sec">Trouver un soutien</h2>
-        <Link to="/soutien" className="act-card">
+        <Link to="/soutien" className="lx-carte lx-carte--touche act-card">
           <span className="act-ic"><Icon name="users" size={26} /></span>
           <span className="act-t"><b>Où trouver un soutien</b><span>Médecin traitant, Mon soutien psy, thérapeute formé aux schémas, proche ou groupe.</span></span>
           <Icon name="arrowRight" size={24} className="act-go" />
         </Link>
-        <div className="row mt"><a className="btn btn-ghost" href={`${__BASE__}documents/quand-demander-de-l-aide.pdf`} download><Icon name="download" size={20} /><span>Télécharger la fiche « Quand demander de l’aide » (PDF)</span></a></div>
+        <div className="row mt"><a className="lx-touche btn btn-ghost" href={`${__BASE__}documents/quand-demander-de-l-aide.pdf`} download><Icon name="download" size={20} /><span>Télécharger la fiche « Quand demander de l’aide » (PDF)</span></a></div>
         {/* tout en bas, discret : d’où viennent les numéros (rien de surligné sur cette page) */}
         <p className="small muted mt">Sources des numéros <Cite ids={["n3114", "n114", "n3919", "masecurite-numeros", "servicepublic-urgences"]} />.</p>
       </div>

@@ -14,22 +14,15 @@ interface Box { el: HTMLElement; top: number; bottom: number }
 let pending: { target: number; at: number } | null = null;
 
 const main = () => document.getElementById("contenu") ?? document.body;
-/** Marge du haut de l'écran (encoche), lue sur l'en-tête. */
-const safeTop = () => parseFloat(getComputedStyle(document.querySelector(".header") ?? document.body).paddingTop) || 0;
-
-/** Au-dessus de cette position, l'en-tête reste affiché (même seuil que dans Shell.tsx). */
-const HEADER_KEEP = 120;
-
 /**
  * Zone lisible : entre le bas de l'en-tête et le haut du bouton « Avancer ».
- * L'en-tête se retire quand on descend et revient quand on remonte : `sens` dit où il sera après le saut.
+ * L'en-tête reste collé en haut, sauf dans une fenêtre basse, où il défile (layout.css). `apres` : la zone après un saut.
  */
-function area(sens?: "bas" | "haut") {
+function area(apres = false) {
   const header = document.querySelector<HTMLElement>(".header");
   const r = header?.getBoundingClientRect();
-  const hides = sens === "bas" && !header?.contains(document.activeElement);
-  // maintenant : le bas réel de l'en-tête ; retiré : la marge de l'encoche ; affiché : toute sa hauteur
-  const top = sens === undefined ? Math.max(0, r?.bottom ?? 0) : hides ? safeTop() : r?.height ?? 0;
+  const colle = !!header && getComputedStyle(header).position === "sticky";
+  const top = colle ? r!.height : apres ? 0 : Math.max(0, r?.bottom ?? 0);
   const tabs = document.querySelector(".tabbar")?.getBoundingClientRect();
   const end = tabs?.height ? tabs.top : window.innerHeight;
   const low = (document.querySelector(".advance")?.getBoundingClientRect().top ?? end + 6) - 6;
@@ -124,20 +117,14 @@ function scrollTo(y: number, calm: boolean) {
 export function pageDown(calm: boolean): boolean {
   if (readState().end) return false;
   const cur = from();
-  // ce qui est lisible maintenant : sous l'en-tête tel qu'il est
   const now = area();
   const b = breakAfter(main(), cur + now.top, cur + now.low);
-  // où poser le haut du bloc : l'en-tête sera retiré après le saut, sauf tout en haut de page
-  const aim = (top: number) => {
-    const ok = !!b && b.top - top - GAP > cur + MIN_STEP;
-    const wanted = ok ? b!.top - top - GAP : cur + (now.low - now.top) - OVERLAP;
-    const unread = firstUnread(cur + now.top, cur + now.low) - top - GAP;
-    return { ok, y: unread > cur + MIN_STEP ? Math.min(wanted, unread) : wanted };
-  };
-  let t = aim(area("bas").top);
-  if (t.y < HEADER_KEEP) t = aim(area("haut").top);
-  const ok = t.ok;
-  scrollTo(t.y, calm);
+  // où poser le haut du bloc
+  const { top } = area(true);
+  const ok = !!b && b.top - top - GAP > cur + MIN_STEP;
+  const wanted = ok ? b!.top - top - GAP : cur + (now.low - now.top) - OVERLAP;
+  const unread = firstUnread(cur + now.top, cur + now.low) - top - GAP;
+  scrollTo(unread > cur + MIN_STEP ? Math.min(wanted, unread) : wanted, calm);
   // l'œil retrouve tout de suite où reprendre
   if (ok && !calm) b!.el.animate?.([{ opacity: 0.35 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
   return true;
@@ -147,7 +134,7 @@ export function pageDown(calm: boolean): boolean {
 export function pageUp(calm: boolean): boolean {
   if (readState().top) return false;
   const { low } = area();
-  const { top } = area("haut");
+  const { top } = area(true);
   const cur = from(), line = cur + top, wanted = line - (low - top) + GAP;
   const tops = allTops(main()).filter((t) => t >= wanted && t < line - MIN_STEP).sort((a, b) => a - b);
   scrollTo(tops.length ? tops[0] - top - GAP : cur - (low - top) + OVERLAP, calm);

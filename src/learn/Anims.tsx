@@ -1,6 +1,5 @@
 import { BaseAnimation } from "../scenes/BaseScenes";
-import { AdulteAnimation, CycleAnimation } from "../scenes/ConceptScenes";
-import { ChaisesAnimation, ImagerieAnimation, ParapluieAnimation, ReactionsAnimation, TherapieAnimation } from "../scenes/NewScenes";
+import { AdulteAnimation, ChaisesAnimation, CycleAnimation, ImagerieAnimation, ParapluieAnimation, ReactionsAnimation, TherapieAnimation } from "../scenes/LinaScenes";
 import type { AnimKey } from "./types";
 
 export function Anim({ k, label }: { k: AnimKey; label: string }) {

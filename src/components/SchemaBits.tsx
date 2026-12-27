@@ -22,7 +22,7 @@ export function defaultCarte(s: SchemaData): Carte {
 export function CarteFlip({ c, tone }: { c: Carte; tone?: string }) {
   const [back, setBack] = useState(false);
   const face = (keys: typeof FIELDS, label: string, hidden: boolean, cls: string) => (
-    <div className={`carte flip-face ${cls} ${tone ? "tone-" + tone : ""}`} inert={hidden} aria-hidden={hidden}>
+    <div className={`lx-carte carte flip-face ${cls} ${tone ? "tone-" + tone : ""}`} inert={hidden} aria-hidden={hidden}>
       <p className="carte-top"><Icon name="layers" size={16} /> Ma carte-mémo · {label}</p>
       <p className="carte-s">{c.schema || "…"}</p>
       <dl>
@@ -36,7 +36,7 @@ export function CarteFlip({ c, tone }: { c: Carte; tone?: string }) {
         {face(FIELDS.slice(0, 2), "recto", back, "flip-front")}
         {face(FIELDS.slice(2), "verso", !back, "flip-back")}
       </div>
-      <button type="button" className="btn btn-soft flip-btn" aria-pressed={back} onClick={() => setBack((b) => !b)}>
+      <button type="button" className="lx-touche btn btn-soft flip-btn" aria-pressed={back} onClick={() => setBack((b) => !b)}>
         <Icon name="flip" size={20} /><span>{back ? "Revoir le recto" : "Retourner la carte"}</span>
       </button>
     </div>
@@ -45,7 +45,7 @@ export function CarteFlip({ c, tone }: { c: Carte; tone?: string }) {
 
 export function CarteView({ c, tone, id }: { c: Carte; tone?: string; id?: string }) {
   return (
-    <div className={`carte ${tone ? "tone-" + tone : ""}`} id={id}>
+    <div className={`lx-carte carte ${tone ? "tone-" + tone : ""}`} id={id}>
       <p className="carte-top"><Icon name="layers" size={16} /> Ma carte-mémo</p>
       <p className="carte-s">{c.schema || "…"}</p>
       <dl>

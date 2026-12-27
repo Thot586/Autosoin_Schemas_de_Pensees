@@ -14,6 +14,15 @@ import type { Card } from "../learn/types";
 import NotFound from "./NotFound";
 import { Terms } from "../learn/Rich";
 
+/** Une mise en garde écrite pour le premier geste (« En autosoin ») : elle le suit sur la page du schéma, mot pour mot. */
+const GARDE = /(Pas avec une personne dont j’ai peur\.|Si quelqu’un parle de se faire du mal.*)$/;
+
+/** Deux gestes parlent d'une personne citée dans la scène de « Dans le moment ». Ici le geste est seul : on dit de qui il s'agit. */
+const SEUL: Record<string, string> = {
+  abandon: "Deux colonnes : « Ce que je sais » (mon ami part mardi, il rentre jeudi) et « Ce que j’imagine » (il ne reviendra pas). Relire la première.",
+  "mefiance-abus": "Qu’a fait la personne dont je me méfie, concrètement ? Ai-je des faits (promesse non tenue, secret trahi) ou seulement un air de déjà-vu ?",
+};
+
 /** Page d'un schéma : sa phrase, son besoin, et ses trois temps. */
 export default function SchemaPage({ slug, tab }: { slug: string; tab?: string }) {
   const s = schemaBySlug(slug);
@@ -39,29 +48,36 @@ function SchemaHub({ slug }: { slug: string }) {
   const { prev, next } = neighbours(slug);
   const nextMine = inList ? nextInList(slug, kept, focus, st) : null;
   const nextMineS = nextMine ? schemaBySlug(nextMine) : undefined;
+  const geste = s.moment.steps[0];
+  const garde = GARDE.exec(s.autosoin.moment)?.[1];
   return (
     <Page title={s.name} tone={`b${s.base}`}>
-      <div className="wrap-narrow page-pad">
+      <div className="wrap-narrow page-pad sp">
         <Link to="/schemas" className="back"><Icon name="arrowLeft" size={18} /> Mes schémas</Link>
         <p className="base-tag"><span className="w-bases-n">{b.id}</span> {b.name}</p>
         <div className="sp-title"><span className="emb-disc emb-lg"><SchemaEmblem slug={slug} size={44} /></span><h1>{s.name}</h1></div>
-        <blockquote className="lc-quote lc-quote-xl"><span className="lc-quote-l">Sa petite voix</span><p>{s.phrase}</p></blockquote>
-        <Terms><p className="lead">Le besoin derrière : {s.besoin}</p></Terms>
+        <blockquote className="lc-quote lc-quote-xl sp-voix"><span className="lc-quote-l">Sa petite voix</span><p>{s.phrase}</p></blockquote>
+        <section className="lx-carte geste" aria-labelledby="geste-h">
+          <h2 id="geste-h">Un geste à essayer quand elle parle</h2>
+          <Terms><p><b className="geste-t">{geste.title}</b>{SEUL[slug] ?? geste.text}</p></Terms>
+          {garde && <p className="geste-garde"><Icon name="info" size={18} />{garde}</p>}
+        </section>
         <div className="row sp-go">
-          {go && <Link to={`/schemas/${slug}/${go}`} className="btn btn-primary btn-lg" data-next={begun ? "Continuer" : "Commencer"} data-to={`/schemas/${slug}/${go}`}><span>{begun ? `Continuer : ${partLabel(go)}` : "Commencer"}</span><Icon name="arrowRight" size={22} /></Link>}
+          {go && <Link to={`/schemas/${slug}/${go}`} className="lx-touche lx-touche--pleine btn btn-primary btn-lg" data-next={begun ? "Continuer" : "Commencer"} data-to={`/schemas/${slug}/${go}`}><span>{begun ? `Continuer : ${partLabel(go)}` : "Commencer"}</span><Icon name="arrowRight" size={22} /></Link>}
           {inList
-            ? <button type="button" className="btn btn-ghost" aria-pressed="true" onClick={() => removeFromList(slug)}><Icon name="check" size={20} /><span>Dans ma liste</span><span className="sr-only"> : retirer</span></button>
-            : <button type="button" className="btn btn-soft" aria-pressed="false" onClick={() => addToList(slug)} disabled={full}><Icon name="plus" size={20} /><span>{full ? "Ma liste est pleine" : "Garder dans ma liste"}</span></button>}
+            ? <button type="button" className="lx-touche btn btn-ghost" aria-pressed="true" onClick={() => removeFromList(slug)}><Icon name="check" size={20} /><span>Dans ma liste</span><span className="sr-only"> : retirer</span></button>
+            : <button type="button" className="lx-touche btn btn-soft" aria-pressed="false" onClick={() => addToList(slug)} disabled={full}><Icon name="plus" size={20} /><span>{full ? "Ma liste est pleine" : "Garder dans ma liste"}</span></button>}
         </div>
         {full && <p className="muted">Votre liste a déjà 3 schémas. <Link to="/schemas">Retirez un schéma de votre liste</Link>.</p>}
 
+        <Terms><p className="lead">Le besoin derrière : {s.besoin}</p></Terms>
         <h2 className="h-sec">En trois temps</h2>
         <ol className="parts">
           {SCHEMA_PARTS.map((p, i) => {
             const ps = st[`schema:${slug}:${p.id}`];
             return (
               <li key={p.id}>
-                <Link to={`/schemas/${slug}/${p.id}`} className={`part ${ps?.done ? "is-done" : ""}`}>
+                <Link to={`/schemas/${slug}/${p.id}`} className={`lx-carte lx-carte--touche part ${ps?.done ? "is-done" : ""}`}>
                   <span className="part-n">{ps?.done ? <Icon name="check" size={20} /> : i + 1}</span>
                   <span className="part-t"><b>{p.label}</b><span>{p.short}</span><small>Environ {p.minutes} minutes{ps?.done ? " · déjà lu" : (ps?.pos ?? 0) > 0 ? " · commencé" : ""}</small></span>
                   <Icon name="chevronRight" size={22} />
@@ -71,17 +87,17 @@ function SchemaHub({ slug }: { slug: string }) {
           })}
         </ol>
 
-        <p className="mt"><Link to={`/outils/carte-memo?schema=${slug}`} className="btn btn-ghost"><Icon name="copy" size={20} /><span>Ma carte-mémo pour ce schéma</span></Link></p>
+        <p className="mt"><Link to={`/outils/carte-memo?schema=${slug}`} className="lx-touche btn btn-ghost"><Icon name="copy" size={20} /><span>Ma carte-mémo pour ce schéma</span></Link></p>
 
         {inList ? (
           <nav className="pager" aria-label="Ma liste">
-            <Link to="/schemas" className="pager-l"><Icon name="layers" size={18} /><span><small>Ma liste</small>Voir ma liste</span></Link>
-            {nextMineS ? <Link to={`/schemas/${nextMineS.slug}`} className="pager-r"><span><small>Suivant dans ma liste</small>{nextMineS.name}</span><Icon name="arrowRight" size={18} /></Link> : <span />}
+            <Link to="/schemas" className="lx-carte lx-carte--touche pager-l"><Icon name="layers" size={18} /><span><small>Ma liste</small>Voir ma liste</span></Link>
+            {nextMineS ? <Link to={`/schemas/${nextMineS.slug}`} className="lx-carte lx-carte--touche pager-r"><span><small>Suivant dans ma liste</small>{nextMineS.name}</span><Icon name="arrowRight" size={18} /></Link> : <span />}
           </nav>
         ) : (
           <nav className="pager" aria-label="Autres schémas">
-            {prev ? <Link to={`/schemas/${prev.slug}`} className="pager-l"><Icon name="arrowLeft" size={18} /><span><small>Précédent</small>{prev.name}</span></Link> : <span />}
-            {next ? <Link to={`/schemas/${next.slug}`} className="pager-r"><span><small>Suivant</small>{next.name}</span><Icon name="arrowRight" size={18} /></Link> : <span />}
+            {prev ? <Link to={`/schemas/${prev.slug}`} className="lx-carte lx-carte--touche pager-l"><Icon name="arrowLeft" size={18} /><span><small>Précédent</small>{prev.name}</span></Link> : <span />}
+            {next ? <Link to={`/schemas/${next.slug}`} className="lx-carte lx-carte--touche pager-r"><span><small>Suivant</small>{next.name}</span><Icon name="arrowRight" size={18} /></Link> : <span />}
           </nav>
         )}
       </div>
@@ -143,7 +159,7 @@ function ListPanel({ slug, part, st, kept, focus, close }: { slug: string; part:
           const cur = p.id === part;
           return (
             <li key={p.id}>
-              <Link to={`/schemas/${slug}/${p.id}`} className={`ep is-${ps} ${cur ? "is-cur" : ""}`} aria-current={cur ? "page" : undefined} onClick={close}>
+              <Link to={`/schemas/${slug}/${p.id}`} className={`lx-carte lx-carte--touche ep is-${ps} ${cur ? "is-cur" : ""}`} aria-current={cur ? "page" : undefined} onClick={close}>
                 <span className="ep-n" aria-hidden="true">{ps === "lu" ? <Icon name="check" size={16} /> : i + 1}</span>
                 <span className="ep-t">{p.label}{cur && <small> · en ce moment</small>}<span className="sr-only">{ps === "lu" ? " (lu)" : ps === "en-cours" ? " (commencé)" : " (à voir)"}</span></span>
               </Link>
@@ -159,7 +175,7 @@ function ListPanel({ slug, part, st, kept, focus, close }: { slug: string; part:
             const ep = nextEpisode(o, st);
             return (
               <li key={o}>
-                <Link to={ep ? `/schemas/${o}/${ep}` : `/schemas/${o}`} className={`lp-o tone-b${os.base}`} onClick={close}>
+                <Link to={ep ? `/schemas/${o}/${ep}` : `/schemas/${o}`} className={`lx-carte lx-carte--touche lp-o tone-b${os.base}`} onClick={close}>
                   <span className="emb-disc"><SchemaEmblem slug={o} size={26} /></span>
                   <span><b>{os.name}</b><small>{ep ? `Reprendre : ${partLabel(ep)}` : "Lu"} · {partsRead(o, st)} sur 3</small></span>
                 </Link>
@@ -168,7 +184,7 @@ function ListPanel({ slug, part, st, kept, focus, close }: { slug: string; part:
           })}
         </ul>
       </>}
-      <p className="lp-foot"><Link to="/schemas" className="btn btn-ghost btn-sm" onClick={close}><Icon name="layers" size={18} /><span>{kept.length ? "Voir toute ma liste" : "Voir les 15 schémas"}</span></Link></p>
+      <p className="lp-foot"><Link to="/schemas" className="lx-touche lx-touche--petite btn btn-ghost btn-sm" onClick={close}><Icon name="layers" size={18} /><span>{kept.length ? "Voir toute ma liste" : "Voir les 15 schémas"}</span></Link></p>
     </div>
   );
 }

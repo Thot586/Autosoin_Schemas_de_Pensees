@@ -51,7 +51,7 @@ export default function PlanPage() {
         <div className="plan" id="plan-print">
           <div className="field">
             <label htmlFor="pl-schema">{C.lignes[0].titre}</label>
-            <select id="pl-schema" value={slug} onChange={(e) => plan.set((x) => ({ ...x, slug: e.target.value, geste: "" }))}>
+            <select className="lx-champ" id="pl-schema" value={slug} onChange={(e) => plan.set((x) => ({ ...x, slug: e.target.value, geste: "" }))}>
               <option value="">Je choisis…</option>
               {SCHEMAS.map((x) => <option key={x.slug} value={x.slug}>{x.name}{kept.includes(x.slug) ? " (gardé)" : ""}</option>)}
             </select>
@@ -62,12 +62,12 @@ export default function PlanPage() {
             return (
               <div className="field" key={l.id}>
                 <label htmlFor={`pl-${l.id}`}>{l.titre}</label>
-                <textarea id={`pl-${l.id}`} rows={2} value={p[id]} onChange={(e) => set(id, e.target.value)} />
+                <textarea className="lx-champ" id={`pl-${l.id}`} rows={2} value={p[id]} onChange={(e) => set(id, e.target.value)} />
                 <p className="hint">{l.aide}</p>
                 {id === "geste" && s && (
                   <div className="plan-sug">
                     <p className="small muted">Pistes de « {s.name} » (je peux en prendre une, puis la raccourcir) :</p>
-                    <div className="plan-chips">{s.semaines.steps.map((st) => <button key={st.level} type="button" className="choice-o" onClick={() => set("geste", st.text)}>{st.level}</button>)}</div>
+                    <div className="plan-chips">{s.semaines.steps.map((st) => <button key={st.level} type="button" className="lx-touche lx-touche--petite choice-o" onClick={() => set("geste", st.text)}>{st.level}</button>)}</div>
                   </div>
                 )}
               </div>
@@ -80,21 +80,21 @@ export default function PlanPage() {
         <div className="plan">
           <div className="field">
             <label htmlFor="pl-bq">{C.bilan.questions[0]} {C.bilan.questions[1]}</label>
-            <textarea id="pl-bq" rows={3} value={p.bilanQu} onChange={(e) => set("bilanQu", e.target.value)} />
+            <textarea className="lx-champ" id="pl-bq" rows={3} value={p.bilanQu} onChange={(e) => set("bilanQu", e.target.value)} />
           </div>
           <div className="field">
             <label htmlFor="pl-bg">{C.bilan.questions[2]}</label>
-            <textarea id="pl-bg" rows={3} value={p.bilanGarde} onChange={(e) => set("bilanGarde", e.target.value)} />
+            <textarea className="lx-champ" id="pl-bg" rows={3} value={p.bilanGarde} onChange={(e) => set("bilanGarde", e.target.value)} />
           </div>
           <p className="small muted"><Icon name="info" size={14} /> {C.bilan.pied}</p>
         </div>
 
-        <div className="ics mt">
+        <div className="lx-carte ics mt">
           <h3><Icon name="calendar" size={22} /> Un rappel pour mon bilan</h3>
           <p className="small muted">Je choisis le jour et l’heure : le fichier se crée sur mon appareil et s’ouvre dans mon agenda (Google, Apple, Outlook…). Rien n’est envoyé nulle part.</p>
           <div className="ics-f">
-            <div className="field"><label htmlFor="pl-date">Jour du bilan</label><input id="pl-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} /></div>
-            <div className="field"><label htmlFor="pl-time">Heure</label><input id="pl-time" type="time" value={time} onChange={(e) => setTime(e.target.value)} /></div>
+            <div className="field"><label htmlFor="pl-date">Jour du bilan</label><input className="lx-champ" id="pl-date" type="date" value={date} onChange={(e) => setDate(e.target.value)} /></div>
+            <div className="field"><label htmlFor="pl-time">Heure</label><input className="lx-champ" id="pl-time" type="time" value={time} onChange={(e) => setTime(e.target.value)} /></div>
           </div>
           <div className="row">
             <Button icon="download" onClick={ics}>Ajouter à mon agenda (.ics)</Button>

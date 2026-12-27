@@ -18,15 +18,15 @@ export default function Continuer() {
   const send = (
     <Section key="send" eyebrow="Depuis cet appareil" title="Je fais passer une copie">
       <ol className="steps3 steps3-s">
-        <li className="step3"><span className="badge-n">1</span><h3>Je garde une copie</h3><p>Le bouton ci-dessous crée un petit fichier avec mon travail.</p></li>
-        <li className="step3"><span className="badge-n">2</span><h3>Je me l’envoie</h3><p>Par mail ou par message à moi-même, ou dans mon espace de stockage (Drive, iCloud). Sur téléphone, le bouton propose directement ces choix.</p></li>
-        <li className="step3"><span className="badge-n">3</span><h3>Je la reprends là-bas</h3><p>Sur l’autre appareil, j’ouvre ce site, puis « Reprendre mon travail », et je choisis le fichier.</p></li>
+        <li className="lx-carte step3"><span className="lx-medaillon badge-n">1</span><h3>Je garde une copie</h3><p>Le bouton ci-dessous crée un petit fichier avec mon travail.</p></li>
+        <li className="lx-carte step3"><span className="lx-medaillon badge-n">2</span><h3>Je me l’envoie</h3><p>Par mail ou par message à moi-même, ou dans mon espace de stockage (Drive, iCloud). Sur téléphone, le bouton propose directement ces choix.</p></li>
+        <li className="lx-carte step3"><span className="lx-medaillon badge-n">3</span><h3>Je la reprends là-bas</h3><p>Sur l’autre appareil, j’ouvre ce site, puis « Reprendre mon travail », et je choisis le fichier.</p></li>
       </ol>
       <div className="mt"><SaveButton /></div>
       <CopyStatus className="mt" />
       <p className="small muted mt"><Icon name="lock" size={15} /> La copie contient mes notes : je l’envoie seulement à moi-même. Rien ne part sur internet sans mon geste.</p>
       <div className="mt">
-        <button type="button" className="btn btn-ghost" aria-expanded={show} onClick={() => setShow((v) => !v)}><Icon name="play" size={18} /><span>{show ? "Masquer l’animation" : "Voir comment faire"}</span></button>
+        <button type="button" className="lx-touche btn btn-ghost" aria-expanded={show} onClick={() => setShow((v) => !v)}><Icon name="play" size={18} /><span>{show ? "Masquer l’animation" : "Voir comment faire"}</span></button>
         {show && <div className="mt"><ContinuerAnimation /></div>}
       </div>
     </Section>

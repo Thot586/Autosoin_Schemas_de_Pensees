@@ -13,35 +13,6 @@ function MenuItem({ m, path }: { m: MenuLink; path: string }) {
   return <li><Link to={m.to} aria-current={path === m.to ? "page" : undefined}><Icon name={m.icon} size={22} /><span>{m.label}</span></Link></li>;
 }
 
-/**
- * L'en-tête se retire quand la personne descend et revient dès qu'elle remonte : tout l'écran sert à lire.
- * Il reste en haut de page, quand le focus est dedans, quand un volet est ouvert, et à chaque changement de page.
- * État posé sur <html data-entete="visible|cachee"> : la ligne de lecture et le calcul d'« Avancer » s'y fient.
- */
-function useEnteteRetractable(path: string) {
-  useEffect(() => {
-    const root = document.documentElement;
-    const header = document.querySelector<HTMLElement>(".header");
-    let last = window.scrollY, raf = 0;
-    const set = (v: "visible" | "cachee") => { if (root.dataset.entete !== v) root.dataset.entete = v; };
-    set("visible");
-    root.dataset.defile = window.scrollY > 8 ? "oui" : "non";
-    const read = () => {
-      raf = 0;
-      const y = window.scrollY, d = y - last;
-      root.dataset.defile = y > 8 ? "oui" : "non";
-      const keep = y < 120 || !!header?.contains(document.activeElement) || root.classList.contains("is-locked") || !!document.querySelector("dialog[open]");
-      if (keep) { set("visible"); last = y; return; }
-      if (d > 6) { set("cachee"); last = y; } else if (d < -6) { set("visible"); last = y; }
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(read); };
-    const onFocus = () => set("visible");
-    window.addEventListener("scroll", onScroll, { passive: true });
-    header?.addEventListener("focusin", onFocus);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", onScroll); header?.removeEventListener("focusin", onFocus); };
-  }, [path]);
-}
-
 function MenuSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { path } = useLocation();
   useEffect(() => { if (open) onClose(); /* fermer à la navigation */ // eslint-disable-next-line
@@ -65,9 +36,9 @@ function MenuSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
 function Header() {
   const [menu, setMenu] = useState(false);
   const { path } = useLocation();
-  useEnteteRetractable(path);
   return (
-    <header className="header">
+    <>
+    <header className="lx-bande lx-bande--haut header">
       <div className="header-in wrap-wide">
         <Link to="/" className="brand" aria-label="Comprendre ses schémas, accueil">
           <BrandMark size={30} />
@@ -76,25 +47,27 @@ function Header() {
         <nav className="nav" aria-label="Navigation principale">
           {TABS.map((t) => {
             const on = t.match(path);
-            return <Link key={t.to} to={t.to} className={`nav-btn ${on ? "is-active" : ""}`} aria-current={on ? "page" : undefined}>{t.label}</Link>;
+            return <Link key={t.to} to={t.to} className={`lx-touche lx-touche--sombre nav-btn ${on ? "is-active" : ""}`} aria-current={on ? "page" : undefined}>{t.label}</Link>;
           })}
         </nav>
         <div className="header-end">
-          <Link to="/aide" className={`help-pill ${path === "/aide" ? "is-here" : ""}`} aria-label="Aide : numéros d’urgence et soutien">
+          <Link to="/aide" className={`lx-touche lx-touche--petite help-pill ${path === "/aide" ? "is-here" : ""}`} aria-label="Aide : numéros d’urgence et soutien">
             <Icon name="heart" size={18} /><span>Aide</span>
           </Link>
-          <button type="button" className="icon-btn" onClick={() => setMenu(true)} aria-label="Menu et réglages" aria-haspopup="dialog"><Icon name="menu" size={24} /></button>
+          <button type="button" className="lx-touche lx-touche--sombre icon-btn" onClick={() => setMenu(true)} aria-label="Menu et réglages" aria-haspopup="dialog"><Icon name="menu" size={24} /></button>
         </div>
       </div>
-      <MenuSheet open={menu} onClose={() => setMenu(false)} />
     </header>
+    {/* hors de l’en-tête : le volet ne prend pas les couleurs de la bande sombre */}
+    <MenuSheet open={menu} onClose={() => setMenu(false)} />
+    </>
   );
 }
 
 function TabBar() {
   const { path } = useLocation();
   return (
-    <nav className="tabbar" aria-label="Navigation principale">
+    <nav className="lx-socle tabbar" aria-label="Navigation principale">
       {TABS.map((t) => {
         const on = t.match(path);
         return (
@@ -110,7 +83,7 @@ function TabBar() {
 
 function Footer() {
   return (
-    <footer className="footer">
+    <footer className="lx-bande lx-bande--bas footer">
       <div className="wrap-wide footer-grid">
         <div className="footer-credits">
           <img className="footer-logo" src={`${__BASE__}img/crr-logo.png`} alt="Centre Ressource de Réhabilitation psychosociale (CRR)" width="114" height="65" loading="lazy" />
@@ -120,7 +93,7 @@ function Footer() {
         <div className="footer-note">
           <p className="small"><Icon name="lock" size={14} /> Mes réponses restent sur cet appareil. Pas de compte, pas de cookie de suivi, pas de statistiques.</p>
           <p className="small muted">Ce support ne remplace pas un suivi avec un professionnel formé. En urgence : 3114, 15 ou 112.</p>
-          {META.statut && <p className="small"><span className="status-tag">{META.statut}</span></p>}
+          {META.statut && <p className="small"><span className="lx-plaque status-tag">{META.statut}</span></p>}
         </div>
         <ul className="footer-links">
           <li><Link to="/aide">Besoin d’aide ?</Link></li>

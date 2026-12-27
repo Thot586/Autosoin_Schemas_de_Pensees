@@ -1,0 +1,147 @@
+import type { ReactNode } from "react";
+import { Hors, Player } from "../components/Player";
+import { href } from "../lib/router";
+import { deepFr } from "../lib/typo";
+
+/* Les scènes peintes : une image de Lina par étape, l'une remplace l'autre en fondu.
+   Images à la gouache, 1080 × 810, dans public/img ; Lina est une personne inventée. */
+
+/** Les images d'une scène, superposées : celle de l'étape se montre. `mots` : ce qui se dit, sous l'image. */
+function Fondu({ step, images, mots }: { step: number; images: string[]; mots?: (s: number) => ReactNode }) {
+  return (
+    <div className="scn peint">
+      <div className="peint-i">
+        {images.map((im, s) => images.indexOf(im) === s && (
+          <img key={im} src={href(`/img/${im}.webp`)} width={1080} height={810} alt="" decoding="async" loading="lazy" className={images[step] === im ? "is-on" : ""} />
+        ))}
+      </div>
+      {mots && <Hors step={step} n={images.length} className="peint-m">{mots}</Hors>}
+    </div>
+  );
+}
+
+const texte = (caps: ReactNode[]) => <ol>{caps.map((c, i) => <li key={i}>{c}</li>)}</ol>;
+
+/* ═════════ D'où vient un schéma : le parapluie ═════════ */
+const PARAPLUIE: ReactNode[] = deepFr([
+  "Tout enfant a des besoins : être en sécurité, être aimé, être écouté.",
+  "Parfois, un besoin manque, et pas seulement une fois : souvent, pendant longtemps.",
+  "L’enfant fait comme il peut pour se protéger. Il ouvre un parapluie. C’est une adaptation, pas un défaut.",
+  "Lina a grandi. Elle garde le parapluie ouvert, même quand il fait beau. Et il lui cache aussi le soleil.",
+  "Un schéma ressemble à ce parapluie. Petit à petit, on peut apprendre à le refermer quand il n’est plus utile.",
+]);
+const PARAPLUIE_IMG = ["parapluie-1", "parapluie-2", "parapluie-3", "parapluie-4", "parapluie-5"];
+
+export function ParapluieAnimation() {
+  return <Player className="player-peint" label="D’où vient un schéma : le parapluie" captions={PARAPLUIE} render={(s) => <Fondu step={s} images={PARAPLUIE_IMG} />} transcript={texte(PARAPLUIE)} />;
+}
+
+/* ═════════ Le cercle qui entretient un schéma ═════════ */
+const CERCLE: ReactNode[] = deepFr([
+  "Un schéma s’entretient comme un cercle. On peut en comprendre chaque étape… et en sortir.",
+  "Tout commence par une situation qui ressemble à une ancienne blessure. Ici, un message reste sans réponse.",
+  "Le schéma s’allume : l’émotion monte, plus forte que la situation. Ici, c’est l’angoisse.",
+  "Vient la réaction automatique : Lina relance, encore et encore, avec insistance.",
+  "Son amie finit par s’agacer… et le schéma se confirme : « Je le savais. »",
+  "Puis le cercle recommence. À chaque tour, le schéma se renforce un peu plus.",
+  "Mais on peut l’interrompre à chaque étape : repérer la situation, nommer l’émotion, choisir une autre réaction.",
+]);
+const ETAPES = deepFr([
+  { x: 180, y: 58, mot: "Une situation" },
+  { x: 302, y: 180, mot: "Le schéma s’allume" },
+  { x: 180, y: 302, mot: "La réaction" },
+  { x: 58, y: 180, mot: "Le schéma se confirme" },
+]);
+const AU_CENTRE = deepFr(["4 étapes", ...ETAPES.map((n) => n.mot), "Encore un tour", ""]);
+const R = 122, RI = 47;
+const point = (a: number) => [180 + R * Math.cos((a * Math.PI) / 180), 180 + R * Math.sin((a * Math.PI) / 180)];
+function fleche(a0: number, a1: number) {
+  const [x0, y0] = point(a0), [x1, y1] = point(a1), r = (a1 * Math.PI) / 180;
+  const h = (k: number) => `${(x1 + 10 * Math.sin(r) + k * 6 * Math.cos(r)).toFixed(1)} ${(y1 - 10 * Math.cos(r) + k * 6 * Math.sin(r)).toFixed(1)}`;
+  return { d: `M${x0.toFixed(1)} ${y0.toFixed(1)} A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`, tete: `M${h(1)} L${x1.toFixed(1)} ${y1.toFixed(1)} L${h(-1)}` };
+}
+// angles : 0° à droite, dans le sens des aiguilles d'une montre
+const FLECHES = [fleche(-63, -28), fleche(27, 62), fleche(117, 152), fleche(207, 242)];
+
+function Cercle({ step }: { step: number }) {
+  const sortie = step === 6;
+  const on = (i: number) => step === i + 1 || step === 5 || (sortie && i < 3);
+  return (
+    <div className="scn cercle" data-step={step}>
+      <svg viewBox="0 0 360 360" className="sv" aria-hidden="true">
+        <defs>{ETAPES.map((n, i) => <clipPath key={i} id={`rond-${i}`}><circle cx={n.x} cy={n.y} r={RI} /></clipPath>)}<clipPath id="rond-c"><circle cx="180" cy="180" r="52" /></clipPath></defs>
+        {FLECHES.map((f, i) => (
+          <g key={i} className={`ce-f ${step > i && !sortie ? "is-on" : ""}`}><path d={f.d} /><path d={f.tete} /></g>
+        ))}
+        {ETAPES.map((n, i) => (
+          <g key={i} className={`ce-n ${on(i) ? "is-on" : ""} ${sortie && i < 3 ? "is-act" : ""}`}>
+            <image href={href(`/img/rond-${i + 1}.webp`)} x={n.x - RI} y={n.y - RI} width={2 * RI} height={2 * RI} clipPath={`url(#rond-${i})`} />
+            <circle cx={n.x} cy={n.y} r={RI} className="ce-bord" />
+            <circle cx={n.x - 34} cy={n.y - 34} r="16" className="ce-num" /><text x={n.x - 34} y={n.y - 27.4} textAnchor="middle" className="ce-num-t">{i + 1}</text>
+          </g>
+        ))}
+        <g className="ce-c" style={{ opacity: sortie ? 1 : 0 }}>
+          <image href={href("/img/rond-5.webp")} x="128" y="128" width="104" height="104" clipPath="url(#rond-c)" /><circle cx="180" cy="180" r="52" className="ce-bord" />
+        </g>
+      </svg>
+      {AU_CENTRE[step] && <p className="ce-mot" key={step}><span>{AU_CENTRE[step]}</span></p>}
+    </div>
+  );
+}
+
+export function CycleAnimation() {
+  return <Player className="player-peint" label="Le cercle qui entretient un schéma" captions={CERCLE} render={(s) => <Cercle step={s} />} transcript={texte(CERCLE)} />;
+}
+
+/* ═════════ L'adulte sain : deux parts d'une même personne ═════════ */
+const ADULTE: ReactNode[] = deepFr([
+  "Petit(e), il m’a manqué quelque chose d’important : faire partie d’un groupe. Cette part de moi le ressent encore aujourd’hui.",
+  "Une invitation à un anniversaire arrive, et le schéma s’allume. Sa petite voix répète, comme si c’était vrai : « Je ne suis pas comme eux. »",
+  "Pour me protéger, je réagis sans réfléchir : je ne réponds pas. Et le besoin reste sans réponse.",
+  "C’est là qu’intervient l’adulte sain, la part de moi qui a mon âge d’aujourd’hui. Avec douceur : « Je comprends que tu aies peur. » Et avec fermeté : « Et je fais quand même le pas. »",
+  "Pour le retrouver, je me demande : « Quel âge ai-je l’impression d’avoir, là, maintenant ? » Si c’est l’âge de l’enfant, l’adulte prend le relais.",
+  "Ce que l’adulte sain dit à l’enfant, je l’écris sur ma carte-mémo, ma fiche personnelle : « Je peux y aller, et repartir quand je veux. »",
+]);
+const ADULTE_IMG = ["adulte-1", "adulte-2", "adulte-3", "adulte-4", "lina-4", "adulte-6"];
+
+export function AdulteAnimation() {
+  return <Player className="player-peint" label="L’adulte sain" captions={ADULTE} render={(s) => <Fondu step={s} images={ADULTE_IMG} />} transcript={texte(ADULTE)} />;
+}
+
+/* ═════════ Trois façons de réagir ═════════ */
+const REACTIONS: ReactNode[] = deepFr([
+  "Le schéma s’allume, et sa petite voix murmure : “Si on me connaissait vraiment, on ne m’aimerait pas.”",
+  "Parfois, je la crois et je me fais tout(e) petit(e) : c’est capituler. Le corps se fige.",
+  "Parfois, je m’éloigne de tout ce qui pourrait la réveiller : c’est éviter. Je fuis.",
+  "Et parfois, je fais tout l’inverse, en trop : je me montre très sûr(e) de moi. C’est surcompenser, comme pour combattre.",
+  "Sur le moment, chacune soulage un peu. Mais à chaque fois, la petite voix parle plus fort.",
+  "Ce sont des réflexes : on les repère, on n’est pas obligé de les suivre. L’adulte sain peut choisir un autre geste.",
+]);
+const FACONS = deepFr([
+  { im: "figure-capituler", mot: "capituler", geste: "se figer" },
+  { im: "figure-eviter", mot: "éviter", geste: "fuir" },
+  { im: "figure-surcompenser", mot: "surcompenser", geste: "combattre" },
+  { im: "figure-choisir", mot: "choisir", geste: "l’adulte sain" },
+]);
+
+/** Les 4 figures côte à côte, toujours à la même place : celle de l'étape s'éclaire. */
+function Reactions({ step }: { step: number }) {
+  const on = (i: number) => (i === 3 ? step === 5 : step === i + 1 || step === 4);
+  return (
+    <div className="scn facons" data-step={step}>
+      <p className="fa-voix">{deepFr("« On ne m’aimerait pas. »")}</p>
+      <ol className="fa-rang">
+        {FACONS.map((f, i) => (
+          <li key={f.im} className={`${on(i) ? "is-on" : ""} ${i === 3 ? "is-act" : ""}`}>
+            <img src={href(`/img/${f.im}.webp`)} width={540} height={900} alt="" decoding="async" loading="lazy" />
+            <b>{f.mot}</b><i>{f.geste}</i>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+export function ReactionsAnimation() {
+  return <Player className="player-peint" label="Trois façons de réagir" captions={REACTIONS} render={(s) => <Reactions step={s} />} transcript={texte(REACTIONS)} />;
+}

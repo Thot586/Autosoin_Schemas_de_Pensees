@@ -250,16 +250,18 @@
   .ce-mot span { font-size: var(--t-chrome); max-width: 6.2em; }
   .player-peint .peint-i { max-height: 37svh; }
 }
-/* Téléphone avec ses barres : le compte des cartes et les points d'étape cèdent la place à la phrase. */
-@media screen and (max-width: 620px) and (max-height: 720px) {
+/* Téléphone avec ses barres : le compte des cartes et les points d'étape cèdent la place à la phrase, puis l'image rétrécit. */
+@media screen and (max-width: 620px) and (max-height: 780px) {
   .lcard:has(.player-peint) { padding-top: 12px; }
   .lcard:has(.player-peint) .lcard-count { position: absolute; float: none; margin: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .lcard:has(.player-peint) h2 { margin-bottom: .3em; font-size: 1.4rem; }
+  .lcard:has(.player-peint) h2 { margin-bottom: .3em; font-size: 1.22rem; }
   .player-peint .player-dots { display: none; }
   .player-peint .player-controls { padding: 4px 0 8px; }
   .stage > .cercle { padding: 2px; }
   .player-peint .player-caption { padding: 4px 12px 10px; line-height: 1.42; }
-  .cercle > svg { width: min(100%, 330px, 36svh); }
-  .player-peint .peint-i { max-height: 36svh; }
+  .cercle > svg { width: min(100%, 330px, max(11.5rem, 100svh - 26rem)); }
+  .fa-rang img { height: clamp(6rem, 100svh - 31rem, 25svh); }
+  .ma-scene > svg { width: min(100%, max(13rem, (100svh - 29.5rem) * 1.85)); }
+  .player-peint .peint-i { max-height: clamp(7.5rem, 100svh - 27rem, 36svh); }
 }
 @media print { .peint-i img { opacity: 1; position: static; } }

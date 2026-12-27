@@ -96,9 +96,9 @@ export function CycleAnimation() {
 /* ═════════ L'adulte sain : deux parts d'une même personne ═════════ */
 const ADULTE: ReactNode[] = deepFr([
   "Petit(e), il m’a manqué quelque chose d’important : faire partie d’un groupe. Cette part de moi le ressent encore aujourd’hui.",
-  "Une invitation à un anniversaire arrive, et le schéma s’allume. Sa petite voix répète, comme si c’était vrai : « Je ne suis pas comme eux. »",
+  "Une invitation arrive, et le schéma s’allume. Sa petite voix répète, comme si c’était vrai : « Je ne suis pas comme eux. »",
   "Pour me protéger, je réagis sans réfléchir : je ne réponds pas. Et le besoin reste sans réponse.",
-  "C’est là qu’intervient l’adulte sain, la part de moi qui a mon âge d’aujourd’hui. Avec douceur : « Je comprends que tu aies peur. » Et avec fermeté : « Et je fais quand même le pas. »",
+  "L’adulte sain, la part de moi qui a mon âge, répond avec douceur : « Je comprends que tu aies peur. » Puis avec fermeté : « Je fais quand même le pas. »",
   "Pour le retrouver, je me demande : « Quel âge ai-je l’impression d’avoir, là, maintenant ? » Si c’est l’âge de l’enfant, l’adulte prend le relais.",
   "Ce que l’adulte sain dit à l’enfant, je l’écris sur ma carte-mémo, ma fiche personnelle : « Je peux y aller, et repartir quand je veux. »",
 ]);

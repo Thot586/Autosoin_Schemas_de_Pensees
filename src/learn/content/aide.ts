@@ -13,7 +13,7 @@ export const AIDE: Lesson[] = [
     title: "L’adulte sain",
     short: "La part de moi qui voit le besoin et y répond.",
     cards: [
-      { id: "a1", kind: "anim", anim: "adulte", title: "Deux parts d’une même personne", pro: P4.adulte.pro },
+      { id: "a1", kind: "anim", anim: "adulte", title: "Deux parts de moi", pro: P4.adulte.pro },
       { id: "a2", kind: "text", icon: "heart", title: "Bienveillance et fermeté",
         body: ["L’adulte sain voit le besoin de l’enfant et y répond."],
         quote: "« Je comprends que tu aies peur. Et je fais quand même le pas. »" },

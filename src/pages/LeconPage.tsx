@@ -12,7 +12,6 @@ export default function LeconPage({ id }: { id: string }) {
   return (
     <Page title={`${l.title} (sur une page)`} tone={l.tone}>
       <div className="wrap-narrow page-pad">
-        <Link to="/apprendre" className="back"><Icon name="arrowLeft" size={18} /> Mon parcours</Link>
         <p className="base-tag">{isEssential(l.id) ? "L’essentiel" : chapterOf(l).title}</p>
         <h1>{l.title}</h1>
         <p className="lead">{l.short}</p>

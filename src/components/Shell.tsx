@@ -3,7 +3,8 @@ import { Link, useLocation } from "../lib/router";
 import { Icon, BrandMark } from "./Icon";
 import { Sheet } from "./Sheet";
 import { Settings } from "./Settings";
-import { MENU_END, MENU_GROUPS, TABS, type MenuLink } from "../nav";
+import { MENU_END, MENU_GROUPS, TABS, parentOf, type MenuLink } from "../nav";
+import { Gestes } from "./Gestes";
 import { prefs } from "../lib/state";
 import { Advance } from "./Advance";
 import { GlossaryProvider } from "./Glossary";
@@ -18,11 +19,12 @@ function MenuSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   useEffect(() => { if (open) onClose(); /* fermer à la navigation */ // eslint-disable-next-line
   }, [path]);
   return (
-    <Sheet open={open} onClose={onClose} label="Menu" side="right" className="menu-sheet">
+    <Sheet open={open} onClose={onClose} label="Menu" side="right" className="menu-sheet"
+      title={<h2>Menu</h2>} dit="Le menu mène aux autres pages. En bas, vous réglez l’affichage.">
       <nav className="menu" aria-label="Menu">
         {MENU_GROUPS.map((g) => (
           <section key={g.title} className="menu-group" aria-labelledby={`menu-${g.title}`}>
-            <h2 className="menu-h" id={`menu-${g.title}`}>{g.title}</h2>
+            <h3 className="menu-h" id={`menu-${g.title}`}>{g.title}</h3>
             <ul className="menu-links">{g.links.map((m) => <MenuItem key={m.to} m={m} path={path} />)}</ul>
           </section>
         ))}
@@ -40,12 +42,14 @@ function Header() {
     <>
     <header className="lx-bande lx-bande--haut header">
       <div className="header-in wrap-wide">
-        <Link to="/" className="brand" aria-label="Comprendre ses schémas, accueil">
+        <Gestes path={path} parent={parentOf(path)} />
+        <p className="brand">
           <BrandMark size={30} />
           <span className="brand-t">Comprendre ses schémas</span>
-        </Link>
+        </p>
         <nav className="nav" aria-label="Navigation principale">
-          {TABS.map((t) => {
+          {/* l'accueil est déjà la maison, en tête de barre */}
+          {TABS.filter((t) => t.to !== "/").map((t) => {
             const on = t.match(path);
             return <Link key={t.to} to={t.to} className={`lx-touche lx-touche--sombre nav-btn ${on ? "is-active" : ""}`} aria-current={on ? "page" : undefined}>{t.label}</Link>;
           })}

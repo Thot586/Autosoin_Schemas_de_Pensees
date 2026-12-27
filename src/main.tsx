@@ -13,6 +13,8 @@ import "./styles/essentiel.css";
 import "./styles/relief.css";
 import "./styles/luxe-site.css";
 import "./styles/print.css";
+// « Retour » et « i » : une seule écoute pour toute la page.
+import "../vendor/socle/naviguer.js";
 import { App } from "./App";
 import { applyPrefs, prefs } from "./lib/state";
 import { BASE } from "./lib/router";

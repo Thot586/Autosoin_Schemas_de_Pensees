@@ -14,7 +14,7 @@
 
   /* ── En-tête, barre du bas, pied ── */
   :is(#lx, .luxe) .header.lx-bande { border: 0; }
-  :is(#lx, .luxe) .header a.brand { color: inherit; text-decoration: none; }
+  :is(#lx, .luxe) .header .brand { color: inherit; }
   /* sur la bande sombre, les cinq barres du signe prennent les teintes claires des besoins */
   :is(#lx, .luxe) .header .brandmark { --b1: #F0A090; --b2: #DDAE57; --b3: #7FC9A3; --b4: #7DB8E3; --b5: #B6A3E3; }
   :is(#lx, .luxe) .header .lx-touche { min-height: 44px; margin: 0 0 5px; }
@@ -34,13 +34,13 @@
   :is(#lx, .luxe) .lesson-left { display: flex; gap: 6px; }
   :is(#lx, .luxe) .lesson-top :is(.lesson-title, .lesson-kicker) { color: inherit; }
   :is(#lx, .luxe) .lesson-top .lesson-kicker { opacity: .85; }
-  :is(#lx, .luxe) .lesson-top .lesson-quit { padding: 0 .75rem 0 .5rem; }
+  :is(#lx, .luxe) .lesson-top .lesson-aside { padding: 0 .75rem 0 .5rem; }
   :is(#lx, .luxe) .lesson-progress { padding-top: 10px; padding-bottom: 2px; }
   :is(#lx, .luxe) .lesson-nav.lx-socle { border: 0; padding-top: 9px; padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
   :is(#lx, .luxe) .lesson-nav .lx-touche { min-height: 54px; margin: 0 0 7px; padding: .4rem .8rem; }
   :is(#lx, .luxe) .lesson-nav .lesson-prev { padding: .5rem .9rem; }
   :is(#lx, .luxe) .lcard.lx-carte { border-top: 6px solid var(--accent); }
-  @media (max-width: 420px) { :is(#lx, .luxe) .lesson-top .lesson-quit { padding: 0 .5rem; min-width: 44px; } }
+  @media (max-width: 420px) { :is(#lx, .luxe) .lesson-top .lesson-aside { padding: 0 .5rem; min-width: 44px; } }
 
   /* ── Cartes et rangées qu'on touche : une tranche plus fine qu'une grande carte ── */
   :is(#lx, .luxe) :is(.act-card, .srow, .lrow, .part, .ep, .doc, .numero, .next-card, .lp-o, .nextup, .schemacard, .pager a).lx-carte { box-shadow: var(--lx-ombre-choix); }
@@ -104,7 +104,7 @@
   /* ── Petites touches ── */
   :is(#lx, .luxe) .lx-touche.choice-o { margin: 0 0 6px; }
   :is(#lx, .luxe) .lx-touche.tool-btn { margin: 0 0 6px; }
-  :is(#lx, .luxe) .lx-touche.sheet-close { width: 46px; min-height: 46px; margin: 0; padding: 0; }
+  :is(#lx, .luxe) .fenetre-tete .lx-touche { margin: 0 0 6px; }
   :is(#lx, .luxe) .lx-touche.pc-btn { min-width: 46px; min-height: 46px; margin: 0 0 6px; padding: 0 12px; }
   :is(#lx, .luxe) .lx-touche.pc-main { min-width: 112px; padding: 0 20px; }
   :is(#lx, .luxe) .sheet-body { background: var(--lx-fond-carte); }

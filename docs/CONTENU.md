@@ -42,7 +42,7 @@ Demandés après des retours d’utilisateurs qui se perdaient.
 ## L’essentiel
 
 **Ce qui change pour la personne.**
-- Les huit longues parties deviennent **24 leçons de 2 à 5 minutes**, en six étapes. Chaque écran porte une seule idée : un titre et deux ou trois phrases. Les boutons « Retour » et « Suivant » sont en bas de l’écran, sous le pouce. « Quitter » garde la position, et le bouton « Aide » reste toujours visible.
+- Les huit longues parties deviennent **24 leçons de 2 à 5 minutes**, en six étapes. Chaque écran porte une seule idée : un titre et deux ou trois phrases. Les boutons « Précédent » et « Suivant » sont en bas de l’écran, sous le pouce. En haut, l’accueil et le retour gardent la position, et le bouton « Aide » reste toujours visible.
 - **Rappels** à trois niveaux :
   - une question d’une leçon précédente ouvre chaque leçon ;
   - chaque leçon se termine par « À retenir » ;
@@ -58,11 +58,11 @@ Demandés après des retours d’utilisateurs qui se perdaient.
 - **Mots expliqués** : les termes techniques et les notions difficiles sont surlignés dans le texte.
   - Au survol de la souris (ou au clavier), une phrase simple s’affiche.
   - Au clic ou au toucher, le détail s’ouvre dans un volet, sans quitter la page ; « Revenir à ma lecture » le referme.
-  - La page « Les mots du support » les regroupe (55 mots). Son bouton « Revenir à ma page » ramène à la même carte de la leçon.
+  - La page « Les mots du support » les regroupe (55 mots). « Retour », en haut, ramène à la même carte de la leçon.
   - Un mot n’est surligné qu’une fois par carte. La page « Besoin d’aide ? » n’en a aucun, pour ne pas distraire.
   - Les questions des quiz n’ont pas de mot surligné, car l’infobulle pourrait souffler la réponse. L’explication qui suit la réponse en a.
   - Ce système remplace les « phrases-ponts » (une phrase de plus dans le texte pour préparer un mot entendu en séance) : le mot reste dans le texte, et seuls ceux qui le veulent ouvrent l’explication. Exemple : « mode », dans la leçon sur l’adulte sain.
-- **Références** : chaque source est citée au format APA 7, adaptation française (« et » entre deux auteurs, « et al. » à partir de trois ; guide des bibliothèques de l’Université de Montréal). Un clic mène à sa fiche dans la page « Références » ; « Revenir à ma page » ramène à la même carte.
+- **Références** : chaque source est citée au format APA 7, adaptation française (« et » entre deux auteurs, « et al. » à partir de trois ; guide des bibliothèques de l’Université de Montréal). Un clic mène à sa fiche dans la page « Références » ; « Retour » ramène à la même carte.
   - Dans les leçons, les citations sont dans le volet « Pour aller plus loin » (ou « Sources ») de la carte, pas dans le texte principal : il reste court.
   - 56 sources (§ 5). Chacune a une **pastille de fiabilité** : preuve solide, modérée, préliminaire ou indirecte, avis d’experts, source officielle. La couleur suit le type d’étude (échelle de la HAS, 2013). GRADE n’est cité que si les auteurs l’ont utilisé : aucune des revues citées ne l’a fait.
   - Seules trois sources sont classées « preuve solide » : les deux grands essais (Bamelis 2014, Arntz 2022) et la méta-analyse de Kip (2023).

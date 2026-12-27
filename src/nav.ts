@@ -9,6 +9,13 @@ export const TABS: { to: string; label: string; short?: string; icon: IconName; 
   { to: "/outils", label: "Mes outils", short: "Outils", icon: "sliders", match: (p) => p === "/outils" || p.startsWith("/outils/") || p === "/mon-espace" },
 ];
 
+/** La page parente, pour « Retour ». Quelques pages ne sont pas rangées sous leur parente par leur adresse. */
+const PARENTS: Record<string, string> = { "/soutien": "/aide", "/therapie": "/soutien", "/faire-le-point": "/schemas", "/mon-espace": "/outils" };
+export function parentOf(path: string): string | null {
+  if (path === "/") return null;
+  return PARENTS[path] ?? (path.lastIndexOf("/") > 0 ? path.slice(0, path.indexOf("/", 1)) : "/");
+}
+
 /** Le menu : ce qui sert moins souvent, rangé en trois groupes, puis « À propos » seul. */
 export type MenuLink = { to: string; label: string; icon: IconName };
 export const MENU_GROUPS: { title: string; links: MenuLink[] }[] = [

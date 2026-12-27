@@ -71,7 +71,6 @@
 @media (forced-colors: active) { .term { text-decoration-color: LinkText; } .term-tip { border: 1px solid CanvasText; } }
 
 /* Le mot, en détail (volet) */
-.glossary h2 { margin: .1rem 48px .5rem 0; }
 .glossary-k { margin: 0; font-size: var(--t); font-weight: 800; color: var(--ink-3); }
 .glossary-short { font-size: 1.2rem; font-weight: 700; line-height: 1.4; margin: 0 0 .8rem; color: var(--ink); }
 .glossary-def { font-size: var(--t); margin: 0 0 .7rem; }

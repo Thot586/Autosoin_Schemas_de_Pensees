@@ -1,4 +1,12 @@
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from "react";
+
+/** Vrai quand l'écran répond à la requête CSS. */
+export function useMedia(query: string): boolean {
+  return useSyncExternalStore(
+    (f) => { const m = window.matchMedia(query); m.addEventListener("change", f); return () => m.removeEventListener("change", f); },
+    () => window.matchMedia(query).matches
+  );
+}
 
 /** Vrai dès que l'élément est (en partie) visible ; reste vrai si `once`. */
 export function useInView<T extends Element>(opts: { once?: boolean; margin?: string; threshold?: number } = {}): [RefObject<T | null>, boolean] {

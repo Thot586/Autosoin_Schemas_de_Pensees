@@ -45,9 +45,6 @@
 .advance { position: fixed; z-index: 45; right: max(var(--gutter), calc((100vw / var(--zoom) - 1120px) / 2)); bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px); display: flex; gap: 10px; }
 .advance .btn { animation: rise .2s var(--ease) both; }
 @media (min-width: 900px) { .advance { bottom: 24px; } }
-/* le texte s'efface sous le bouton : rien n'est à moitié caché, et l'on voit que la page continue */
-.advance::before { content: ""; position: fixed; z-index: -1; left: 0; right: 0; bottom: 0; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 92px); pointer-events: none; background: linear-gradient(to top, var(--bg) 72%, transparent); }
-@media (min-width: 900px) { .advance::before { height: 104px; } }
 .advance-up .icon { transform: rotate(90deg); }
 .advance-go:not(.is-next) .icon { transform: rotate(90deg); }
 @media (hover: hover) { .advance .advance-up:hover .icon { transform: rotate(90deg) translateX(-3px) !important; } .advance .advance-go:not(.is-next):hover .icon { transform: rotate(90deg) translateX(3px) !important; } }

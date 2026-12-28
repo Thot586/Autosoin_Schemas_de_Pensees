@@ -30,9 +30,9 @@ export const COMPRENDRE: Lesson[] = [
         options: ["Une façon de voir, apprise tôt", "Un défaut de caractère", "Une maladie, qui se diagnostique"], answer: 0,
         explain: P1.recues[0].reponse } },
       { id: "sq2", kind: "quiz", title: "Une question", quiz: {
-        id: "schema-reveil", q: "Je lis « OK » et je pense que mon ami m’en veut. Qu’est-ce qui a pu réveiller mon schéma ?",
+        id: "schema-reveil", q: "Dans quelle situation un schéma se réveille-t-il le plus souvent ?",
         options: ["Dans une situation qui rappelle une ancienne", "Quand je repense à mon enfance", "Seulement lors d’un événement grave"], answer: 0,
-        explain: "Le message est le fait. L’idée que mon ami m’en veut vient de ma lecture. Cette situation peut en rappeler une ancienne, sans que je m’en rende compte." } },
+        explain: "Je lis « OK » et je pense que mon ami m’en veut. Le message est un fait. L’idée que mon ami m’en veut vient de ma lecture. La situation peut en rappeler une ancienne, sans que je m’en rende compte." } },
       { id: "sq3", kind: "quiz", title: "Une question", quiz: {
         id: "schema-comprendre", q: "Une fois que j’ai compris mon schéma…",
         options: ["Il peut encore s’allumer : j’apprends à y répondre", "Il disparaît de lui-même", "Je peux le faire taire en raisonnant"], answer: 0,
@@ -107,7 +107,7 @@ export const COMPRENDRE: Lesson[] = [
   },
   {
     id: "quinze", chapter: "comprendre", minutes: 3, icon: "flag",
-    ouverture: { situation: "Plusieurs petites voix me parlent.", objectif: "Je retrouve les schémas liés à un même besoin." },
+    ouverture: { situation: "Plusieurs pensées se bousculent.", objectif: "Je retrouve les schémas liés à un même besoin." },
     title: "Les 15 schémas, d’un coup d’œil",
     short: "Quinze schémas, rangés en cinq familles.",
     cards: [

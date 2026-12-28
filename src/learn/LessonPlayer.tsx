@@ -81,6 +81,9 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
   useEffect(() => () => stopSpeaking(), []);
 
   const isQuiz = card.kind === "quiz" || card.kind === "rappel";
+  const intro = !isQuiz && (i === 0 || (i === 1 && cards[0].kind === "rappel")) ? ouverture : undefined;
+  const texteLu = speechOf(card);
+  if (intro) texteLu.splice(1, 0, intro.situation ?? "", intro.objectif);
   const unanswered = isQuiz && picked[card.id] === undefined;
   // Carte d'entrée d'un exercice : on n'avance qu'une fois toutes les cases cochées.
   const gateBlocked = card.kind === "gate" && !card.items.every((_, k) => gates[card.id]?.[k]);
@@ -171,16 +174,16 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
           {isQuiz && <p className="lcard-kicker">{card.title}</p>}
           <h2 id="lcard-h" ref={head} tabIndex={-1}>{isQuiz ? <Rich text={card.quiz.q} terms={false} /> : card.title}</h2>
           <div className="lcard-body">
-            {ouverture && (i === 0 || (i === 1 && cards[0].kind === "rappel")) && !isQuiz && (
+            {intro && (
               <div className="lesson-ouverture">
-                {ouverture.situation && <p>{ouverture.situation}</p>}
-                <p><b>{ouverture.objectif}</b></p>
+                {intro.situation && <p>{intro.situation}</p>}
+                <p><b>{intro.objectif}</b></p>
               </div>
             )}
             <CardBody card={card} picked={picked[card.id]} onPick={pick} gate={{ checked: gates[card.id] ?? [], toggle: toggleGate }} />
           </div>
           <div className="lcard-tools">
-            {card.kind !== "end" && <SpeakButton k={`${storeKey}:${card.id}`} parts={speechOf(card)} />}
+            {card.kind !== "end" && <SpeakButton k={`${storeKey}:${card.id}`} parts={texteLu} />}
           </div>
           <CardExtras card={card} />
         </article>

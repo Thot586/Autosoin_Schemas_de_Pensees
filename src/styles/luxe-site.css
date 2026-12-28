@@ -31,6 +31,9 @@
   /* la page où je suis : une touche d'ivoire sur la bande, en clair comme en sombre */
   :is(#lx, .luxe) .nav .lx-touche.is-active { background: var(--lx-encre-bande); color: #0d4f53; }
   :is(#lx, .luxe) .lx-touche.help-pill { padding: 0 14px; background: var(--lx-brique-pale); color: var(--care-ink); font-size: var(--t-chrome); }
+  @container (max-width: 10rem) {
+    :is(#lx, .luxe) .lx-touche.help-pill { padding-inline: var(--pas-2); }
+  }
   :is(#lx, .luxe) .lx-touche.icon-btn { width: 46px; padding: 0; }
   :is(#lx, .luxe) .tabbar.lx-socle { border: 0; }
   :is(#lx, .luxe) .footer.lx-bande { border: 0; }

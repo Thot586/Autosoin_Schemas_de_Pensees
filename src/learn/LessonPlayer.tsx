@@ -9,15 +9,16 @@ import { CardBody, CardExtras, SpeakButton, speechOf } from "./Cards";
 import { Rich, TermScope } from "./Rich";
 import { exoRatings, lessonState, markLessonDone, recordAnswer, setLessonPos } from "./progress";
 import { stopSpeaking } from "./speech";
-import type { Card, Tone } from "./types";
+import type { Card, Ouverture, Tone } from "./types";
 
 /**
  * Lecteur « une idée par écran » : une carte à la fois, les boutons en bas (zone du pouce).
  * « Précédent » et « Suivant » en bas. En haut, accueil et retour (la position est gardée). Flèches du clavier, voix haute.
  */
-export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", exitTo, path, record = true, aside }: {
+export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", exitTo, path, ouverture, record = true, aside }: {
   storeKey: string; title: string; kicker?: string; cards: Card[]; tone?: Tone; exitTo: string; path: string;
   /** Un bouton en haut qui ouvre un panneau (ex. « Ma liste » pendant un temps d'un schéma). Le contenu reçoit de quoi refermer le panneau. */
+  ouverture?: Ouverture;
   aside?: { label: string; dit: string; content: (close: () => void) => ReactNode };
   /** Faux pour les séances de rappel (pas de position à garder). */
   record?: boolean;
@@ -170,6 +171,12 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
           {isQuiz && <p className="lcard-kicker">{card.title}</p>}
           <h2 id="lcard-h" ref={head} tabIndex={-1}>{isQuiz ? <Rich text={card.quiz.q} terms={false} /> : card.title}</h2>
           <div className="lcard-body">
+            {ouverture && (i === 0 || (i === 1 && cards[0].kind === "rappel")) && !isQuiz && (
+              <div className="lesson-ouverture">
+                {ouverture.situation && <p>{ouverture.situation}</p>}
+                <p><b>{ouverture.objectif}</b></p>
+              </div>
+            )}
             <CardBody card={card} picked={picked[card.id]} onPick={pick} gate={{ checked: gates[card.id] ?? [], toggle: toggleGate }} />
           </div>
           <div className="lcard-tools">

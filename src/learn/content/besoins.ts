@@ -1,7 +1,7 @@
 import type { Card, Lesson, Tone } from "../types";
 import { BASES } from "../../data/bases";
 import { schemasOfBase } from "../../data/schemas";
-import { baseNeedQuiz, phraseQuiz } from "../gen";
+import { baseNeedQuiz, baseNeedScene, phraseQuiz } from "../gen";
 
 // Chapitre « Les 5 besoins, un par un » : diapos 9 à 18 (une base et son animation par leçon).
 
@@ -45,6 +45,7 @@ export const BESOINS: Lesson[] = BASES.map((b) => {
     id: `base-${b.slug}`, chapter: "besoins", minutes: 3, tone, icon: "layers",
     title: `${b.id}. ${b.name}`,
     short: b.manque,
+    ouverture: { situation: baseNeedScene(b.id), objectif: "Je nomme le besoin de l’enfant dans cette situation." },
     cards,
     retain: RETAIN[b.id],
   };

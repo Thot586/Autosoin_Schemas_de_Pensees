@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { LessonPlayer } from "../learn/LessonPlayer";
-import { ESSENTIELLES, isEssential, lessonById, nextLessonAfter, openerFor } from "../learn/lessons";
+import { ESSENTIELLES, chapterOf, isEssential, lessonById, nextLessonAfter, openerFor } from "../learn/lessons";
 import { lessonState } from "../learn/progress";
 import type { Card } from "../learn/types";
 import { deepFr } from "../lib/typo";
@@ -39,7 +39,7 @@ export default function Lecon({ id }: { id: string }) {
   if (!lesson || !cards) return <NotFound />;
   return (
     <LessonPlayer storeKey={lesson.id} path={`/apprendre/${lesson.id}`} title={lesson.title}
-      kicker={isEssential(lesson.id) ? `Leçon ${ESSENTIELLES.findIndex((l) => l.id === lesson.id) + 1} sur ${ESSENTIELLES.length}` : "Pour aller plus loin"}
-      cards={cards} tone={lesson.tone ?? "brand"} exitTo="/apprendre" />
+      kicker={isEssential(lesson.id) ? `Leçon ${ESSENTIELLES.findIndex((l) => l.id === lesson.id) + 1} sur ${ESSENTIELLES.length}` : chapterOf(lesson).title}
+      ouverture={lesson.ouverture} cards={cards} tone={lesson.tone ?? "brand"} exitTo="/apprendre" />
   );
 }

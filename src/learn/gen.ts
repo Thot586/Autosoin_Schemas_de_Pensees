@@ -89,6 +89,8 @@ const NEED_SCENES: Record<number, { scene: string; good: [number, number]; wrong
 };
 const need = ([base, i]: [number, number]) => BASES[base - 1].besoins[i];
 
+export const baseNeedScene = (id: number) => NEED_SCENES[id].scene;
+
 export function baseNeedQuiz(id: number): QuizItem {
   const b = BASES[id - 1];
   const sc = NEED_SCENES[id];

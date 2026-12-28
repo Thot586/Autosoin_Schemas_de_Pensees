@@ -48,3 +48,8 @@
   .sv-cap { font-size: 10px; }
   .sv-tiny { font-size: 10.5px; }
 }
+
+@media print {
+  .rappel-papier details::details-content { content-visibility: visible; }
+  .rappel-papier summary { display: none; }
+}

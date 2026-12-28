@@ -10,6 +10,7 @@ const P5 = CONTENT.p5;
 export const COMPRENDRE: Lesson[] = [
   {
     id: "schema", chapter: "comprendre", minutes: 4, icon: "eye",
+    ouverture: { situation: "Je lis « OK » dans un message.", objectif: "Je distingue les mots reçus du sens que je leur donne." },
     title: "Un schéma, c’est quoi ?",
     short: "Une façon apprise de voir, qui colore tout.",
     cards: [
@@ -29,9 +30,9 @@ export const COMPRENDRE: Lesson[] = [
         options: ["Une façon de voir, apprise tôt", "Un défaut de caractère", "Une maladie, qui se diagnostique"], answer: 0,
         explain: P1.recues[0].reponse } },
       { id: "sq2", kind: "quiz", title: "Une question", quiz: {
-        id: "schema-reveil", q: "Un schéma se réveille surtout…",
+        id: "schema-reveil", q: "Je lis « OK » et je pense que mon ami m’en veut. Qu’est-ce qui a pu réveiller mon schéma ?",
         options: ["Dans une situation qui rappelle une ancienne", "Quand je repense à mon enfance", "Seulement lors d’un événement grave"], answer: 0,
-        explain: "Une situation d’aujourd’hui, même petite, qui rappelle l’ancienne le rallume, souvent sans qu’on le remarque." } },
+        explain: "Le message est le fait. L’idée que mon ami m’en veut vient de ma lecture. Cette situation peut en rappeler une ancienne, sans que je m’en rende compte." } },
       { id: "sq3", kind: "quiz", title: "Une question", quiz: {
         id: "schema-comprendre", q: "Une fois que j’ai compris mon schéma…",
         options: ["Il peut encore s’allumer : j’apprends à y répondre", "Il disparaît de lui-même", "Je peux le faire taire en raisonnant"], answer: 0,
@@ -45,6 +46,7 @@ export const COMPRENDRE: Lesson[] = [
   },
   {
     id: "origines", chapter: "comprendre", minutes: 4, icon: "wind",
+    ouverture: { situation: "Je prends encore mon parapluie quand il ne pleut plus.", objectif: "Je distingue ce qui aidait hier de ce qui aide aujourd’hui." },
     title: "D’où viennent les schémas ?",
     short: "Un besoin d’enfant resté sans réponse, et une adaptation.",
     cards: [
@@ -80,6 +82,7 @@ export const COMPRENDRE: Lesson[] = [
   },
   {
     id: "besoins", chapter: "comprendre", minutes: 4, icon: "layers",
+    ouverture: { situation: "Un enfant se trompe en essayant seul.", objectif: "Je retrouve les cinq besoins et je les distingue." },
     title: "Les 5 besoins",
     short: "Cinq besoins de tout enfant, et ce qui se passe quand ils manquent.",
     cards: [
@@ -104,6 +107,7 @@ export const COMPRENDRE: Lesson[] = [
   },
   {
     id: "quinze", chapter: "comprendre", minutes: 3, icon: "flag",
+    ouverture: { situation: "Plusieurs petites voix me parlent.", objectif: "Je retrouve les schémas liés à un même besoin." },
     title: "Les 15 schémas, d’un coup d’œil",
     short: "Quinze schémas, rangés en cinq familles.",
     cards: [
@@ -130,6 +134,7 @@ export const COMPRENDRE: Lesson[] = [
   },
   {
     id: "methode", chapter: "comprendre", minutes: 3, icon: "flag",
+    ouverture: { situation: "Plusieurs schémas me parlent en même temps.", objectif: "Je choisis par quel schéma et quel pas commencer." },
     title: "Choisir un schéma, puis un pas à la fois",
     short: "Trois étapes, à mon rythme.",
     cards: [

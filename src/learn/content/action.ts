@@ -9,6 +9,7 @@ const TRAME_ICONS = { besoin: "heart", voix: "chat", reaction: "bolt", adulte: "
 export const ACTION: Lesson[] = [
   {
     id: "six-mots", chapter: "action", minutes: 3, icon: "book",
+    ouverture: { situation: "Je veux retrouver une phrase utile au bon moment.", objectif: "Je distingue les six mots qui me guident." },
     title: "Les six mots de la méthode",
     short: "Besoin, petite voix, réaction, adulte sain, geste, carte-mémo.",
     cards: [
@@ -35,6 +36,7 @@ export const ACTION: Lesson[] = [
   },
   {
     id: "pause", chapter: "action", minutes: 3, icon: "wind",
+    ouverture: { situation: "Je suis sur le point d’envoyer une réponse sèche.", objectif: "Je nomme les trois temps de la pause." },
     title: "La pause en trois temps",
     short: "Stop, nommer, choisir : vingt secondes.",
     cards: [
@@ -69,6 +71,7 @@ export const ACTION: Lesson[] = [
   },
   {
     id: "dire", chapter: "action", minutes: 3, icon: "chat",
+    ouverture: { situation: "Je voudrais parler d’un désaccord sans répondre à chaud.", objectif: "Je prépare les quatre temps d’une demande." },
     title: "Dire ce qui ne va pas, sans attaquer",
     short: "Quatre temps, préparés par écrit.",
     cards: [

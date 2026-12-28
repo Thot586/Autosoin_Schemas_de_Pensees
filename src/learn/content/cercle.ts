@@ -8,6 +8,7 @@ const R = P3.reactions.cartes;
 export const CERCLE: Lesson[] = [
   {
     id: "cercle", chapter: "cercle", minutes: 4, icon: "replay",
+    ouverture: { situation: "Lina attend une réponse à son message.", objectif: "Je distingue la situation, l’émotion, la réaction et sa suite." },
     title: "Le cercle qui entretient un schéma",
     short: "Une situation, une émotion, une réaction… et le schéma se confirme.",
     cards: [
@@ -37,6 +38,7 @@ export const CERCLE: Lesson[] = [
   },
   {
     id: "reactions", chapter: "cercle", minutes: 4, icon: "users",
+    ouverture: { situation: "Une pensée me pousse à me taire ou à répondre sèchement.", objectif: "Je distingue céder, éviter et surcompenser." },
     title: "Trois façons de réagir",
     short: "Capituler, éviter, surcompenser : trois réflexes à repérer.",
     cards: [
@@ -68,6 +70,7 @@ export const CERCLE: Lesson[] = [
   },
   {
     id: "signes", chapter: "cercle", minutes: 3, icon: "bolt",
+    ouverture: { situation: "Un détail m’occupe longtemps après une conversation.", objectif: "Je repère les signes qui me font examiner ma réaction." },
     title: "Reconnaître un schéma allumé",
     short: "Quatre signes, et une question qui aide.",
     cards: [

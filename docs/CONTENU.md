@@ -106,6 +106,14 @@ Légende : **Nouveau** = écrit pour le web · **Adapté** = repris du diaporama
 | Exercices guidés « Imaginer autrement » et « Deux places, deux voix » | `src/learn/content/exercices.ts` |
 | Légendes des animations | `src/scenes/` (`LinaScenes.tsx`, `BaseScenes.tsx`, `DeviceScenes.tsx`) |
 
+## Repères d’ouverture et questions sur papier
+
+Les 24 leçons et les trois temps de chacun des 15 schémas annoncent un geste à savoir faire.
+Les situations fictives de départ reprennent un exemple existant ou préparent une distinction de la leçon.
+Les cartes, leurs positions et les identifiants des questions des rappels sont conservés.
+La lecture sur une page reprend la première question de la leçon et son explication, visibles ensemble sur papier.
+Les précautions, les citations et les exercices guidés suivent les parcours existants.
+
 ## 2. Textes nouveaux, leçon par leçon
 
 ### Avant de commencer — **Nouveau**

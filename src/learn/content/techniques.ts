@@ -7,6 +7,7 @@ import type { Lesson } from "../types";
 export const TECHNIQUES: Lesson[] = [
   {
     id: "imagerie", chapter: "aide", minutes: 5, icon: "eye",
+    ouverture: { situation: "Un souvenir reste douloureux quand j’y pense.", objectif: "Je distingue le travail en séance de ce que je peux faire seul." },
     title: "L’imagerie : revoir une scène autrement",
     short: "Revivre une scène ancienne, et y apporter enfin ce qui a manqué.",
     cards: [
@@ -54,6 +55,7 @@ export const TECHNIQUES: Lesson[] = [
   },
   {
     id: "chaises", chapter: "aide", minutes: 5, icon: "users",
+    ouverture: { situation: "Deux parts de moi se contredisent.", objectif: "Je distingue les voix et la place de l’adulte sain." },
     title: "Le dialogue des chaises",
     short: "Donner une place à chaque voix, et laisser le dernier mot à l’adulte sain.",
     cards: [

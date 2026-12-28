@@ -96,6 +96,11 @@ export function schemaLesson(slug: string, part: SchemaPartId): Lesson | undefin
   const lesson: Lesson = deepFr({
     id: `schema:${slug}:${part}`, chapter: "action", minutes: meta.minutes, tone, icon: meta.icon,
     title: `${s.name} · ${meta.label}`, short: meta.short, cards, retain,
+    ouverture: {
+      comprendre: { situation: s.moment.scene, objectif: "Je relie la petite voix à un besoin." },
+      moment: { objectif: "Je formule une réponse de l’adulte sain à la petite voix." },
+      semaines: { objectif: "Je choisis mon premier pas parmi les trois proposés." },
+    }[part],
   });
   cache.set(key, lesson);
   return lesson;

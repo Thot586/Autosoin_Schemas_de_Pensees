@@ -583,3 +583,7 @@
 .lrow-t { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 340px) { .chapter .lessons { padding-inline: 6px; } .lrow { gap: 8px; } }
 .ml-item .eps:not(.eps-col) .ep { flex-direction: row; justify-content: flex-start; text-align: left; gap: 10px; padding: 8px 12px; }
+
+.lesson-ouverture { border-inline-start: .2rem solid var(--accent-ink); padding-inline-start: .8rem; margin-block-end: 1.2rem; }
+.lesson-ouverture p { margin: 0 0 .45rem; }
+.rappel-papier summary { cursor: pointer; min-block-size: 44px; align-content: center; }

@@ -6,6 +6,7 @@ import type { Lesson } from "../types";
 export const AVANT: Lesson[] = [
   {
     id: "bienvenue", chapter: "avant", minutes: 2, icon: "sparkles",
+    ouverture: { situation: "Un exercice me bouleverse.", objectif: "Je repère où demander de l’aide." },
     title: "Bienvenue",
     short: "De quoi parle ce support, et quand m’arrêter.",
     cards: [
@@ -28,6 +29,7 @@ export const AVANT: Lesson[] = [
   },
   {
     id: "therapie", chapter: "avant", minutes: 5, icon: "users",
+    ouverture: { situation: "Je cherche à comprendre ce qui se passe en thérapie.", objectif: "Je distingue les séances du travail que je fais seul." },
     title: "La thérapie des schémas",
     short: "D’où vient cette approche, comment elle se pratique, ce qu’on en sait.",
     cards: [
@@ -71,6 +73,7 @@ export const AVANT: Lesson[] = [
   },
   {
     id: "limites", chapter: "avant", minutes: 3, icon: "shield",
+    ouverture: { situation: "Une phrase du support me ressemble.", objectif: "Je distingue une piste de lecture d’un diagnostic." },
     title: "Ce que ce support ne fait pas",
     short: "Ses limites, pour l’utiliser en sécurité.",
     cards: [

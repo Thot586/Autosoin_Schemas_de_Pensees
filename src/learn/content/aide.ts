@@ -10,6 +10,7 @@ const LEV_ICONS = { comprendre: "eye", ressentir: "heart", agir: "flag", lien: "
 export const AIDE: Lesson[] = [
   {
     id: "adulte-sain", chapter: "aide", minutes: 4, icon: "user",
+    ouverture: { situation: "La petite voix me parle durement après une erreur.", objectif: "Je formule une réponse qui tient compte de mon besoin." },
     title: "L’adulte sain",
     short: "La part de moi qui voit le besoin et y répond.",
     cards: [
@@ -39,6 +40,7 @@ export const AIDE: Lesson[] = [
   },
   {
     id: "leviers", chapter: "aide", minutes: 4, icon: "flag",
+    ouverture: { situation: "Je connais mon schéma et je réagis encore comme avant.", objectif: "Je distingue les quatre façons de travailler ce schéma." },
     title: "Ce qui aide à s’en sortir",
     short: "Quatre leviers qui se combinent.",
     cards: [
@@ -70,6 +72,7 @@ export const AIDE: Lesson[] = [
   },
   {
     id: "demander-aide", chapter: "aide", minutes: 4, icon: "phone",
+    ouverture: { situation: "Les exercices deviennent trop lourds pour moi.", objectif: "Je repère à qui demander de l’aide." },
     title: "Demander de l’aide, trouver un thérapeute",
     short: "Quand demander de l’aide, et à qui.",
     cards: [

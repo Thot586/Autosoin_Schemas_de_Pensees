@@ -142,7 +142,7 @@ function SchemaPart({ slug, part }: { slug: string; part: SchemaPartId }) {
   };
   return (
     <LessonPlayer storeKey={`schema:${slug}:${part}`} path={`/schemas/${slug}/${part}`} title={s.name} kicker={`Temps ${idx + 1} sur 3 : ${meta.label.charAt(0).toLowerCase()}${meta.label.slice(1)}`}
-      cards={cards} tone={lesson.tone} exitTo={`/schemas/${slug}`} aside={aside} />
+      ouverture={lesson.ouverture} cards={cards} tone={lesson.tone} exitTo={`/schemas/${slug}`} aside={aside} />
   );
 }
 

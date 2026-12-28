@@ -76,12 +76,15 @@ export type ChapterId = "avant" | "comprendre" | "besoins" | "cercle" | "aide" |
 
 export interface Chapter { id: ChapterId; title: string; short: string; icon: IconName }
 
+export type Ouverture = { situation?: string; objectif: string };
+
 export interface Lesson {
   id: string;
   chapter: ChapterId;
   title: string;
   /** Une phrase : ce que j'apprends dans cette leçon. */
   short: string;
+  ouverture?: Ouverture;
   minutes: number;
   tone?: Tone;
   icon?: IconName;

@@ -257,7 +257,10 @@ task("le parcours : l’essentiel puis la suite", async (check) => {
   const kicker = async () => (await text(".lesson-kicker")).toLowerCase();
 
   await go("/apprendre");
-  const six = await hrefs(".steps-map a.step-b"), autres = await hrefs(".chapters a.lrow");
+  const etapes = page.getByRole("navigation", { name: "Les 6 étapes de l’essentiel" });
+  await etapes.waitFor();
+  const six = await etapes.locator("a[href]").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+  const autres = await hrefs(".chapters a.lrow");
   check(JSON.stringify(six) === JSON.stringify(ESSENTIEL.map((i) => `/apprendre/${i}`)), `parcours : les 6 leçons essentielles, dans l’ordre ${JSON.stringify(six)}`);
   check(autres.length === 18 && new Set([...six, ...autres]).size === 24, `parcours : 18 leçons en plus, 24 en tout, aucune en double (${autres.length})`);
   check((await text(".lead")).includes("environ 22 minutes") && (await text(".steps-here")).includes("étape 1 sur 6"), "parcours : durée de l’essentiel et « étape 1 sur 6 »");
@@ -266,7 +269,7 @@ task("le parcours : l’essentiel puis la suite", async (check) => {
   const b = await page.locator(".course-sum .btn-primary").boundingBox();
   check(!!b && b.y + b.height < 844 - 66, "parcours : le bouton principal est visible sans défiler");
   await go("/apprendre/therapie");
-  check(await kicker() === "pour aller plus loin", "leçon hors essentiel : « Pour aller plus loin »");
+  check(await kicker() === "pour aller plus loin · repères et limites", "leçon hors essentiel : « Pour aller plus loin » et son chapitre");
 
   // les 6 leçons à la suite, par le bouton de fin
   await setLessons(page, {});

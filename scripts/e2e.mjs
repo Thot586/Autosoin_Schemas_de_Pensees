@@ -470,6 +470,23 @@ task("lecture dans les cartes de leçon", async (check) => {
   await page.keyboard.press("Space");
   check(await option.getAttribute("aria-pressed") === "true" && await page.locator(".quiz-fb-in").count() === 1, "quiz : Espace sur une réponse la sélectionne et affiche l’explication");
 
+  const answered = await count();
+  const reminders = await page.evaluate(() => localStorage.getItem("autosoin:v1:rappels"));
+  const hasSelection = () => page.evaluate(() => {
+    const bookmark = JSON.parse(localStorage.getItem("autosoin:v1:lecons"))?.schema;
+    return [history.state, bookmark].some((state) => Object.keys(state ?? {}).some((key) => /answer|picked|choice/i.test(key)));
+  });
+  check(!(await hasSelection()), "quiz : le choix ne figure ni dans l’historique ni dans le signet");
+  const quizHelp = await page.locator(".lesson-top .help-pill").boundingBox();
+  await page.mouse.click(quizHelp.x + quizHelp.width / 2, quizHelp.y + quizHelp.height / 2);
+  await page.waitForSelector("main .sos");
+  await page.goBack();
+  await page.waitForSelector(".quiz-fb-in");
+  check(await count() === answered && await option.getAttribute("aria-pressed") === "true", "quiz : après l’aide, le choix et l’explication sont encore visibles");
+  check(!(await hasSelection()) && await page.evaluate(() => localStorage.getItem("autosoin:v1:rappels")) === reminders, "quiz : le retour ne garde pas le choix dans le signet et ne compte pas une nouvelle réponse");
+  await page.reload({ waitUntil: "networkidle" });
+  check(await count() === answered && await option.getAttribute("aria-pressed") === "false", "quiz : après actualisation, la carte revient et le choix de l’onglet est effacé");
+
   await ctx.close();
   const moving = await browser.newContext({ viewport: { width: 320, height: 550 }, reducedMotion: "no-preference" });
   const animated = await moving.newPage();

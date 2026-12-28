@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { Sheet } from "../components/Sheet";
 import { Gestes } from "../components/Gestes";
 import { Icon } from "../components/Icon";
-import { fromPrevCard, historyCard, historyCardAnswer, historyCardDetails, historyCardScroll, Link, pushCard, rememberCardScroll, rememberCardView, stampCard } from "../lib/router";
+import { fromPrevCard, historyCard, historyCardAnswer, historyCardDetails, historyCardScroll, Link, pushCard, rememberCardAnswer, rememberCardDetails, rememberCardScroll, stampCard } from "../lib/router";
 import { useDocTitle, useMedia } from "../lib/hooks";
 import { createPaging } from "../lib/paging";
 import { astuces, last, useReducedMotion } from "../lib/state";
@@ -115,7 +115,7 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
     const onToggle = (event: Event) => {
       if (!ready || historyCard(storeKey) !== i || !(event.target instanceof HTMLDetailsElement)) return;
       details = Array.from(cardElement?.querySelectorAll("details") ?? []).flatMap((detail, index) => detail.open ? [index] : []);
-      if ((historyCardDetails(storeKey) ?? []).join() !== details.join()) rememberCardView(storeKey, { details });
+      if ((historyCardDetails(storeKey) ?? []).join() !== details.join()) rememberCardDetails(storeKey, details);
       save();
       ask();
     };
@@ -232,7 +232,7 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
     if (card.kind !== "quiz" && card.kind !== "rappel") return;
     if (picked[card.id] !== undefined) return;
     setPicked((p) => ({ ...p, [card.id]: k }));
-    rememberCardView(storeKey, { answer: { id: card.quiz.id, picked: k } });
+    rememberCardAnswer(storeKey, { id: card.quiz.id, picked: k });
     recordAnswer(card.quiz.id, k === card.quiz.answer);
   };
   const nextLabel = tooHigh ? "Aujourd’hui, je fais plutôt la pause"

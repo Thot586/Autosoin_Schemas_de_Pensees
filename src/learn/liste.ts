@@ -1,6 +1,6 @@
 import { schemaBySlug } from "../data/schemas";
 import { focusSchema, retained } from "../lib/state";
-import type { LessonState } from "./progress";
+import { lessonStarted, type LessonState } from "./progress";
 import { SCHEMA_PARTS, type SchemaPartId } from "./schemaLessons";
 
 /* « Ma liste » : les un à trois schémas que je travaille, comme une série d'épisodes.
@@ -15,7 +15,7 @@ export const partKey = (slug: string, part: SchemaPartId) => `schema:${slug}:${p
 /** État d'un temps : lu, commencé, ou à voir. */
 export function partStatus(slug: string, part: SchemaPartId, st: St): "lu" | "en-cours" | "a-voir" {
   const s = st[partKey(slug, part)];
-  return s?.done ? "lu" : (s?.pos ?? 0) > 0 ? "en-cours" : "a-voir";
+  return s?.done ? "lu" : lessonStarted(s) ? "en-cours" : "a-voir";
 }
 
 /** Nombre de temps lus (0 à 3). */

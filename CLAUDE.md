@@ -16,7 +16,11 @@ Méthode générale : skills du compte `conception-site-web`, `ecriture-sans-for
 - Chaque carte de leçon est une étape de l'historique : la touche Retour recule d'une carte (`src/lib/router.tsx`).
 - Page longue : le bouton « Avancer » descend d'un écran, sans sauter une ligne (`src/lib/paging.ts`, `src/components/Advance.tsx`).
   En bas, il mène au lien marqué `data-next`. L’accueil, l’aide urgente, les références et le glossaire
-  se parcourent en défilement natif. Une leçon a son propre bouton « Suivant ».
+  se parcourent en défilement natif.
+- Dans une leçon, « Lire la suite » montre le bloc suivant de la carte. « Suivant », « Passer » ou « Terminer »
+  apparaît quand le bas de la carte est lisible. « Remonter » revient dans la carte avant de proposer « Précédent ».
+  Les touches de lecture ont la même fonction. Un quiz peut être passé avec le bouton « Passer ».
+  La reprise retrouve la hauteur de lecture et les rubriques ouvertes de la carte, sur cet appareil.
 - L'en-tête reste en haut quand on descend (règle du propriétaire du 27 décembre 2026, pour tous nos sites). Dans une fenêtre
   basse, il défile avec la page. Sa hauteur : `--entete-haut` ; « Avancer » et les ancres s'arrêtent dessous.
 - Accueil : « L'essentiel en 4 temps » tient entre les 2 barres d'un téléphone de 360 sur 640.

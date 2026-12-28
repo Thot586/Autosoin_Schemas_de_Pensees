@@ -79,7 +79,7 @@ export function parseBackup(text: string): ParseResult {
     carnet: Array.isArray(d.carnet)
       ? d.carnet.filter(isObj).slice(0, 2000).map((r, i) => ({ id: str(r.id) || String(Date.now() + i), date: str(r.date).slice(0, 10), situation: str(r.situation), emotion: str(r.emotion), voix: str(r.voix), base: str(r.base).slice(0, 1), fait: str(r.fait), adulte: str(r.adulte) }))
       : [],
-    lecons: recordOf<LessonState>(d.lecons, (v) => (isObj(v) ? { pos: Math.max(0, Math.min(200, num(v.pos) ?? 0)), done: num(v.done), at: num(v.at) } : null)),
+    lecons: recordOf<LessonState>(d.lecons, (v) => (isObj(v) ? { pos: Math.max(0, Math.min(200, num(v.pos) ?? 0)), y: num(v.y), details: Array.isArray(v.details) ? v.details.filter((n) => Number.isInteger(n) && n >= 0 && n < 20).slice(0, 20) : undefined, done: num(v.done), at: num(v.at) } : null)),
     rappels: recordOf<QState>(d.rappels, (v) => (isObj(v) && num(v.box) !== undefined && num(v.due) !== undefined
       ? { box: Math.max(0, Math.min(5, num(v.box)!)), due: num(v.due)!, seen: num(v.seen) ?? 0, ok: num(v.ok) ?? 0 } : null)),
     ressources: recordOf<Ressource>(d.ressources, (v) => (isObj(v) ? { nom: str(v.nom).slice(0, 200), tel: str(v.tel).slice(0, 40) } : null)),

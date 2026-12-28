@@ -3,7 +3,7 @@ import { Icon } from "../components/Icon";
 import { Essentiel, PremierEcran } from "../components/Essentiel";
 import { Link, href } from "../lib/router";
 import { AUTRES, dueToday, ESSENTIELLES, isEssential, LESSONS, nextToDo } from "../learn/lessons";
-import { lessonState, quizState } from "../learn/progress";
+import { lessonStarted, lessonState, quizState } from "../learn/progress";
 import { focusSchema, retained } from "../lib/state";
 import { continueTarget, listOrder, partLabel, partsRead } from "../learn/liste";
 import { SCHEMA_PARTS } from "../learn/schemaLessons";
@@ -24,17 +24,17 @@ export default function Home() {
   const order = listOrder(kept, focus);
   const cont = continueTarget(kept, focus, st);
   const contS = cont ? schemaBySlug(cont.slug) : undefined;
-  const pos = next ? st[next.id]?.pos ?? 0 : 0;
+  const reprise = next && lessonStarted(st[next.id]);
   // Les comptes : sur l'essentiel tant qu'il n'est pas lu, sur la suite après.
   const lues = ESSENTIELLES.filter((l) => st[l.id]?.done).length;
   const essentielLu = lues === ESSENTIELLES.length;
   const enPlus = AUTRES.filter((l) => st[l.id]?.done).length;
   const compte = essentielLu ? `Pour aller plus loin : ${enPlus} sur ${AUTRES.length}` : `${lues} leçon${lues > 1 ? "s" : ""} sur ${ESSENTIELLES.length}`;
   // l'essentiel lu et rien en cours : la prochaine étape est un schéma
-  const versSchemas = !cont && !!next && essentielLu && pos === 0;
+  const versSchemas = !cont && !!next && essentielLu && !reprise;
 
   // Première visite : rien n'est commencé ni gardé. L'essentiel d'abord, le parcours ensuite.
-  if (!cont && order.length === 0 && done === 0 && pos === 0) {
+  if (!cont && order.length === 0 && done === 0 && !reprise) {
     return (
       <Page title="">
         <div className="wrap page-pad home home-neuf">
@@ -68,12 +68,12 @@ export default function Home() {
               </section>
             ) : next && !versSchemas ? (
               <section className="lx-carte lx-carte--grande next-lesson" aria-labelledby="nl-h">
-                <p className="next-kicker">{done === 0 && pos === 0 ? "Pour commencer" : pos > 0 ? "Ma leçon en cours" : "Ma prochaine leçon"}</p>
+                <p className="next-kicker">{done === 0 && !reprise ? "Pour commencer" : reprise ? "Ma leçon en cours" : "Ma prochaine leçon"}</p>
                 <h2 id="nl-h">{next.title}</h2>
                 <p>{next.short}</p>
                 <p className="next-meta"><Icon name="clock" size={18} />{next.minutes} minutes. {isEssential(next.id) ? `Leçon ${ESSENTIELLES.indexOf(next) + 1} sur ${ESSENTIELLES.length}.` : "Pour aller plus loin."}</p>
                 {isEssential(next.id) && <div className="lx-piste meter" role="img" aria-label={`${lues} leçon${lues > 1 ? "s" : ""} terminée${lues > 1 ? "s" : ""} sur ${ESSENTIELLES.length}`}><i className="lx-plein" style={{ width: `${(lues / ESSENTIELLES.length) * 100}%` }} /></div>}
-                <Link to={`/apprendre/${next.id}`} className="lx-touche lx-touche--pleine btn btn-primary btn-lg"><span>{pos > 0 ? "Reprendre" : done === 0 ? "Commencer" : "Continuer"}</span><Icon name="arrowRight" size={22} /></Link>
+                <Link to={`/apprendre/${next.id}`} className="lx-touche lx-touche--pleine btn btn-primary btn-lg"><span>{reprise ? "Reprendre" : done === 0 ? "Commencer" : "Continuer"}</span><Icon name="arrowRight" size={22} /></Link>
               </section>
             ) : versSchemas ? (
               <section className="lx-carte lx-carte--grande next-lesson" aria-labelledby="nl-h">

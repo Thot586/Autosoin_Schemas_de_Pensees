@@ -7,7 +7,7 @@ import { neighbours, schemaBySlug } from "../data/schemas";
 import { baseById } from "../data/bases";
 import { retained, focusSchema } from "../lib/state";
 import { addToList, LIST_MAX, listOrder, nextEpisode, nextInList, partLabel, partsRead, partStatus, removeFromList } from "../learn/liste";
-import { lessonState } from "../learn/progress";
+import { lessonStarted, lessonState } from "../learn/progress";
 import { SCHEMA_PARTS, schemaLesson, type SchemaPartId } from "../learn/schemaLessons";
 import { LessonPlayer } from "../learn/LessonPlayer";
 import type { Card } from "../learn/types";
@@ -78,7 +78,7 @@ function SchemaHub({ slug }: { slug: string }) {
               <li key={p.id}>
                 <Link to={`/schemas/${slug}/${p.id}`} className={`lx-carte lx-carte--touche part ${ps?.done ? "is-done" : ""}`}>
                   <span className="part-n">{ps?.done ? <Icon name="check" size={20} /> : i + 1}</span>
-                  <span className="part-t"><b>{p.label}</b><span>{p.short}</span><small>Environ {p.minutes} minutes{ps?.done ? " · déjà lu" : (ps?.pos ?? 0) > 0 ? " · commencé" : ""}</small></span>
+                  <span className="part-t"><b>{p.label}</b><span>{p.short}</span><small>Environ {p.minutes} minutes{ps?.done ? " · déjà lu" : lessonStarted(ps) ? " · commencé" : ""}</small></span>
                   <Icon name="chevronRight" size={22} />
                 </Link>
               </li>

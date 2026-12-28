@@ -7,7 +7,7 @@ import { CERCLE } from "./content/cercle";
 import { AIDE } from "./content/aide";
 import { ACTION } from "./content/action";
 import { TECHNIQUES } from "./content/techniques";
-import { dayNumber, lessonState, quizState, shuffle, type LessonState, type QState } from "./progress";
+import { lessonStarted, dayNumber, lessonState, quizState, shuffle, type LessonState, type QState } from "./progress";
 import { SCHEMA_PARTS, schemaQuizzes } from "./schemaLessons";
 import { SCHEMAS } from "../data/schemas";
 
@@ -67,7 +67,7 @@ export function nextLessonAfter(id: string): Lesson | undefined {
 
 /** Prochaine leçon à faire : celle en cours, sinon la première non terminée de l'essentiel, puis des autres. */
 export function nextToDo(st: Record<string, LessonState>): Lesson | undefined {
-  const inProgress = PARCOURS.filter((l) => !st[l.id]?.done && (st[l.id]?.pos ?? 0) > 0).sort((a, b) => (st[b.id]?.at ?? 0) - (st[a.id]?.at ?? 0))[0];
+  const inProgress = PARCOURS.filter((l) => !st[l.id]?.done && lessonStarted(st[l.id])).sort((a, b) => (st[b.id]?.at ?? 0) - (st[a.id]?.at ?? 0))[0];
   return inProgress ?? PARCOURS.find((l) => !st[l.id]?.done);
 }
 

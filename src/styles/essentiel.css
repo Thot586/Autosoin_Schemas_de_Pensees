@@ -1,5 +1,5 @@
 /* Accueil d'une première visite : l'image, la phrase, un bouton ; puis l'essentiel en 4 temps. */
-.home-neuf .pe { display: grid; gap: 12px; margin: 0; }
+.home-neuf .pe { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; }
 .pe h1 { margin: 0 0 6px; }
 .pe .lead { margin: 0 0 2px; }
 .pe-img { display: block; width: 100%; height: auto; max-height: 40dvh; object-fit: cover; object-position: 50% 45%; border-radius: var(--radius-l); box-shadow: var(--sh-2); background: var(--surface-2); }

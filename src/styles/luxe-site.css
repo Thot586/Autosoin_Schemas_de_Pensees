@@ -19,6 +19,15 @@
   :is(#lx, .luxe) .header .brandmark { --b1: #F0A090; --b2: #DDAE57; --b3: #7FC9A3; --b4: #7DB8E3; --b5: #B6A3E3; }
   :is(#lx, .luxe) .header .lx-touche { min-height: 44px; margin: 0 0 5px; }
   :is(#lx, .luxe) .nav .lx-touche { padding: 0 12px; font-size: var(--t-chrome); }
+  @container (max-width: 36rem) {
+    :is(#lx, .luxe) .nav .lx-touche {
+      min-width: 0;
+      padding-inline: var(--pas-2);
+      white-space: normal;
+      overflow-wrap: anywhere;
+      text-align: center;
+    }
+  }
   /* la page où je suis : une touche d'ivoire sur la bande, en clair comme en sombre */
   :is(#lx, .luxe) .nav .lx-touche.is-active { background: var(--lx-encre-bande); color: #0d4f53; }
   :is(#lx, .luxe) .lx-touche.help-pill { padding: 0 14px; background: var(--lx-brique-pale); color: var(--care-ink); font-size: var(--t-chrome); }

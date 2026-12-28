@@ -39,7 +39,7 @@ export default function Lecon({ id }: { id: string }) {
   if (!lesson || !cards) return <NotFound />;
   return (
     <LessonPlayer storeKey={lesson.id} path={`/apprendre/${lesson.id}`} title={lesson.title}
-      kicker={isEssential(lesson.id) ? `Leçon ${ESSENTIELLES.findIndex((l) => l.id === lesson.id) + 1} sur ${ESSENTIELLES.length}` : chapterOf(lesson).title}
+      kicker={isEssential(lesson.id) ? `Leçon ${ESSENTIELLES.findIndex((l) => l.id === lesson.id) + 1} sur ${ESSENTIELLES.length}` : `Pour aller plus loin · ${chapterOf(lesson).title}`}
       ouverture={lesson.ouverture} cards={cards} tone={lesson.tone ?? "brand"} exitTo="/apprendre" />
   );
 }

@@ -165,15 +165,17 @@ export function Term({ id, children }: { id: string; children: ReactNode }) {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const enter = () => {
-    if (!window.matchMedia("(hover: hover)").matches) return;  // au toucher : pas d'infobulle, le clic ouvre le détail
-    clear(); timer.current = window.setTimeout(() => setHover(true), 300);
+  const move = () => {
+    // Une carte qui s'ouvre sous le pointeur déclenche mouseenter. Attendre un mouvement vers le mot.
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    clear();
+    if (!hover) timer.current = window.setTimeout(() => setHover(true), 300);
   };
   const leave = () => { clear(); timer.current = window.setTimeout(() => setHover(false), 120); };
   const keyFocus = (el: HTMLElement) => { try { return el.matches(":focus-visible"); } catch { return true; } };
   const detail = () => { clear(); setHover(false); setFocus(false); g.open(id); };
   return (
-    <span className={`term-w${open ? " is-open" : ""}${below ? " is-below" : ""}`} ref={wrap} onMouseEnter={enter} onMouseLeave={leave}>
+    <span className={`term-w${open ? " is-open" : ""}${below ? " is-below" : ""}`} ref={wrap} onMouseMove={move} onMouseLeave={leave}>
       <button type="button" className="term" onClick={detail} onFocus={(ev) => setFocus(keyFocus(ev.currentTarget))} onBlur={() => setFocus(false)}
         aria-haspopup="dialog" aria-describedby={e ? tipId : undefined}>{children}</button>
       {e && <span id={tipId} role="tooltip" className="term-tip" onClick={detail}>{e.short}<span className="term-tip-more">Cliquer pour en savoir plus</span></span>}

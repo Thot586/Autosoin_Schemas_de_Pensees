@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Sheet } from "../components/Sheet";
 import { Gestes } from "../components/Gestes";
 import { Icon } from "../components/Icon";
-import { fromPrevCard, historyCard, Link, pushCard, stampCard } from "../lib/router";
+import { fromPrevCard, historyCard, historyCardAnswer, historyCardDetails, historyCardScroll, Link, pushCard, rememberCardAnswer, rememberCardDetails, rememberCardScroll, stampCard } from "../lib/router";
 import { useDocTitle, useMedia } from "../lib/hooks";
-import { astuces, last } from "../lib/state";
+import { createPaging } from "../lib/paging";
+import { astuces, last, useReducedMotion } from "../lib/state";
 import { CardBody, CardExtras, SpeakButton, speechOf } from "./Cards";
 import { Rich, TermScope } from "./Rich";
-import { exoRatings, lessonState, markLessonDone, recordAnswer, setLessonPos } from "./progress";
+import { exoRatings, lessonState, markLessonDone, recordAnswer, saveLessonScroll, setLessonPos } from "./progress";
 import { stopSpeaking } from "./speech";
 import type { Card, Ouverture, Tone } from "./types";
 
@@ -24,13 +25,17 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
   record?: boolean;
 }) {
   const n = cards.length;
-  const [i, setI] = useState(() => {
-    const back = historyCard(storeKey); // retour depuis une autre page : la même carte
-    if (back !== null) return Math.max(0, Math.min(n - 1, back));
-    if (!record) return 0;
-    const pos = lessonState.get()[storeKey]?.pos ?? 0;
-    return Math.max(0, Math.min(n - 2, pos));
+  const clampCard = useCallback((index: number) => Math.max(0, Math.min(n - 1, index)), [n]);
+  const [place, setPlace] = useState<{ index: number; y: number | "end"; details?: number[] }>(() => {
+    const back = historyCard(storeKey);
+    if (back !== null) return { index: clampCard(back), y: historyCardScroll(storeKey) };
+    const saved = record ? lessonState.get()[storeKey] : undefined;
+    const pos = Math.min(n - 2, saved?.pos ?? 0);
+    return saved?.pos === pos
+      ? { index: clampCard(pos), y: saved.y ?? 0, details: saved.details }
+      : { index: clampCard(pos), y: 0 };
   });
+  const i = place.index;
   const [picked, setPicked] = useState<Record<string, number>>({});
   const [asideOpen, setAsideOpen] = useState(false);
   // une seule astuce, une seule fois : où trouver « Ma liste » pendant la lecture
@@ -41,8 +46,22 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
   const ratings = exoRatings.use();
   const head = useRef<HTMLHeadingElement>(null);
   const first = useRef(true);
+  const stage = useRef<HTMLDivElement>(null);
+  const article = useRef<HTMLElement>(null);
+  const top = useRef<HTMLElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  const [reading, setReading] = useState({ top: true, end: true });
+  const calm = useReducedMotion();
+  const paging = useMemo(() => createPaging(() => stage.current ?? document.body, (after) => {
+    const header = top.current;
+    const rect = header?.getBoundingClientRect();
+    const sticky = header && getComputedStyle(header).position === "sticky";
+    const low = nav.current?.getBoundingClientRect().top ?? window.innerHeight;
+    return { top: sticky ? rect!.height : after ? 0 : Math.max(0, rect?.bottom ?? 0), low };
+  }, true), []);
   const card = cards[Math.min(i, n - 1)];
   const isEnd = card.kind === "end";
+  const isQuiz = card.kind === "quiz" || card.kind === "rappel";
   // la carte arrive du côté où l'on va
   const move = useRef({ i, dir: "fwd" });
   if (move.current.i !== i) move.current = { i, dir: i < move.current.i ? "back" : "fwd" };
@@ -59,28 +78,98 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
 
   useEffect(() => { last.set({ path, title, at: Date.now() }); }, [path, title]);
 
-  // Mode concentration : l'en-tête, la barre du bas et le pied de page disparaissent pendant la leçon.
-  useEffect(() => {
-    document.documentElement.classList.add("is-focus");
-    return () => document.documentElement.classList.remove("is-focus");
-  }, []);
-
-  useEffect(() => {
-    if (!record) return;
-    if (isEnd) markLessonDone(storeKey);
-    else setLessonPos(storeKey, i);
-  }, [i, isEnd, storeKey, record]);
-
-  // À chaque carte : on remonte en haut et on place le focus sur le titre (lecteurs d'écran).
+  // La leçon a ses propres barres. Les installer avant de mesurer la place de lecture.
   useLayoutEffect(() => {
+    const html = document.documentElement;
+    html.classList.add("is-focus");
+    return () => {
+      html.classList.remove("is-focus");
+      html.style.removeProperty("--lesson-nav-height");
+    };
+  }, []);
+  useLayoutEffect(() => {
+    paging.reset();
     stopSpeaking();
-    if (first.current) { first.current = false; return; }
-    window.scrollTo(0, 0);
-    head.current?.focus({ preventScroll: true });
-  }, [i]);
+    const sameEntry = historyCard(storeKey) === i;
+    const target = place.y === "end" || !sameEntry ? place.y : historyCardScroll(storeKey);
+    const answer = sameEntry ? historyCardAnswer(storeKey) : undefined;
+    if (isQuiz && answer?.id === card.quiz.id) {
+      setPicked((current) => current[card.id] === answer.picked ? current : { ...current, [card.id]: answer.picked });
+    }
+    let details = (sameEntry ? historyCardDetails(storeKey) : place.details) ?? [];
+    if (!sameEntry) stampCard(storeKey, i, typeof target === "number" ? target : 0, details);
+    if (!first.current) head.current?.focus({ preventScroll: true });
+    first.current = false;
+
+    let frame = 0, saveTimer = 0, restoreFrame = 0;
+    let ready = false, disposed = false, y = 0;
+    const read = () => {
+      frame = 0;
+      if (nav.current) document.documentElement.style.setProperty("--lesson-nav-height", `${nav.current.offsetHeight}px`);
+      const { top, end } = paging.readState();
+      setReading((s) => s.top === top && s.end === end ? s : { top, end });
+    };
+    const ask = () => { if (!frame) frame = requestAnimationFrame(read); };
+    const save = () => { if (ready && record && !isEnd) saveLessonScroll(storeKey, i, y, details); };
+    const cardElement = article.current;
+    const onToggle = (event: Event) => {
+      if (!ready || historyCard(storeKey) !== i || !(event.target instanceof HTMLDetailsElement)) return;
+      details = Array.from(cardElement?.querySelectorAll("details") ?? []).flatMap((detail, index) => detail.open ? [index] : []);
+      if ((historyCardDetails(storeKey) ?? []).join() !== details.join()) rememberCardDetails(storeKey, details);
+      save();
+      ask();
+    };
+    const onScroll = () => {
+      if (ready && historyCard(storeKey) === i) {
+        y = window.scrollY;
+        rememberCardScroll(storeKey, i);
+        clearTimeout(saveTimer);
+        saveTimer = window.setTimeout(save, 180);
+      }
+      ask();
+    };
+    const onHide = () => {
+      if (!ready) return;
+      rememberCardScroll(storeKey, i, true);
+      save();
+    };
+    const restore = () => {
+      cardElement?.querySelectorAll("details").forEach((detail, index) => { if (details.includes(index)) detail.open = true; });
+      read();
+      window.scrollTo({ top: target === "end" ? paging.bottom() : target, behavior: "instant" });
+      y = window.scrollY;
+      ready = true;
+      if (record) {
+        if (isEnd) markLessonDone(storeKey);
+        else setLessonPos(storeKey, i, y, details);
+      }
+      rememberCardScroll(storeKey, i);
+      read();
+    };
+    if (target === 0) restore();
+    else void document.fonts.ready.then(() => { if (!disposed) restoreFrame = requestAnimationFrame(restore); });
+
+    const observer = new ResizeObserver(ask);
+    for (const element of [article.current, stage.current, top.current, nav.current]) if (element) observer.observe(element);
+    cardElement?.addEventListener("toggle", onToggle, true);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", ask);
+    window.addEventListener("pagehide", onHide);
+    return () => {
+      disposed = true;
+      save();
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(restoreFrame);
+      clearTimeout(saveTimer);
+      observer.disconnect();
+      cardElement?.removeEventListener("toggle", onToggle, true);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", ask);
+      window.removeEventListener("pagehide", onHide);
+    };
+  }, [card, i, isEnd, isQuiz, paging, place, record, storeKey]);
   useEffect(() => () => stopSpeaking(), []);
 
-  const isQuiz = card.kind === "quiz" || card.kind === "rappel";
   const intro = !isQuiz && (i === 0 || (i === 1 && cards[0].kind === "rappel")) ? ouverture : undefined;
   const texteLu = speechOf(card);
   if (intro) texteLu.splice(1, 0, intro.situation ?? "", intro.objectif);
@@ -90,21 +179,31 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
   // Exercice guidé : si l'émotion est déjà à 7 sur 10 ou plus avant de commencer, on ne continue pas (la pause est proposée).
   const tooHigh = card.kind === "widget" && card.widget === "echelle" && !!card.param?.endsWith("-avant") && (ratings[card.param] ?? -1) >= 7;
   const blocked = gateBlocked || tooHigh;
-  // Chaque carte est une étape de l'historique : la touche Retour du téléphone recule d'une carte, comme « Précédent ».
-  const go = useCallback((d: number) => {
-    const to = Math.max(0, Math.min(n - 1, i + d));
-    if (to === i) return;
-    if (d > 0) { pushCard(storeKey, to); setI(to); }
-    else if (fromPrevCard()) history.back(); // l'étape d'avant existe : le navigateur y revient, et l'effet ci-dessous suit
-    else { stampCard(storeKey, to); setI(to); }
-  }, [i, n, storeKey]);
+  const forward = useCallback((allowSkip: boolean, repeat = false) => {
+    if (paging.pageDown(calm) || blocked || isEnd || repeat || (unanswered && !allowSkip) || i === n - 1) return;
+    rememberCardScroll(storeKey, i, true);
+    pushCard(storeKey, i + 1);
+    setPlace({ index: i + 1, y: 0 });
+  }, [paging, calm, blocked, isEnd, unanswered, i, n, storeKey]);
+  const backward = useCallback((repeat = false) => {
+    if (paging.pageUp(calm) || i === 0 || repeat) return;
+    rememberCardScroll(storeKey, i, true);
+    if (fromPrevCard()) history.back();
+    else {
+      stampCard(storeKey, i - 1);
+      setPlace({ index: i - 1, y: "end" });
+    }
+  }, [paging, calm, i, storeKey]);
   useEffect(() => {
-    if (historyCard(storeKey) === null) stampCard(storeKey, i);
-    const onPop = () => { const c = historyCard(storeKey); if (c !== null) setI(Math.max(0, Math.min(n - 1, c))); };
+    const onPop = () => {
+      const index = historyCard(storeKey);
+      if (index === null) return;
+      if (index > i && blocked) { history.back(); return; }
+      setPlace({ index: clampCard(index), y: historyCardScroll(storeKey) });
+    };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
-    // eslint-disable-next-line
-  }, [storeKey, n]);
+  }, [blocked, clampCard, i, storeKey]);
   const toggleGate = (k: number) => setGates((g) => {
     const cur = (g[card.id] ?? []).slice();
     cur[k] = !cur[k];
@@ -113,32 +212,37 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (t.closest("input, textarea, select, [contenteditable], dialog")) return;
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
-      // Entrée et Espace avancent aussi, sauf sur un bouton ou un lien (il garde son action), devant une question sans réponse,
-      // et pour Espace tant qu'il reste du texte plus bas (Espace fait alors défiler).
-      const onControl = !!t.closest("a, button, summary, [role='button'], [role='radio']");
-      const more = document.documentElement.scrollHeight - window.innerHeight - window.scrollY > 4;
-      const key = !onControl && !unanswered && (e.key === "Enter" || (e.key === " " && !e.shiftKey && !more));
-      if (e.key === "ArrowRight" || key) { e.preventDefault(); if (!blocked && !isEnd) go(1); }
-      else if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || document.fullscreenElement || document.querySelector("dialog[open]")) return;
+      const t = e.target instanceof Element ? e.target : null;
+      if (t?.closest("input, textarea, select, [contenteditable], [role='tab'], [role='radio'], [role='slider'], [role='menu'], video, audio, .player")) return;
+      const onControl = !!t?.closest("a, button, summary, [role='button'], [role='switch'], [tabindex]:not([tabindex='-1'])");
+      const press = !onControl && (e.key === "Enter" || e.key === " ");
+      const next = e.key === "ArrowRight" || e.key === "PageDown" || (press && !e.shiftKey);
+      const prev = e.key === "ArrowLeft" || e.key === "PageUp" || (press && e.key === " " && e.shiftKey);
+      if (!next && !prev) return;
+      e.preventDefault();
+      if (next) forward(false, e.repeat);
+      else backward(e.repeat);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, blocked, unanswered, isEnd]);
+  }, [forward, backward]);
 
   const pick = (k: number) => {
     if (card.kind !== "quiz" && card.kind !== "rappel") return;
     if (picked[card.id] !== undefined) return;
     setPicked((p) => ({ ...p, [card.id]: k }));
+    rememberCardAnswer(storeKey, { id: card.quiz.id, picked: k });
     recordAnswer(card.quiz.id, k === card.quiz.answer);
   };
+  const nextLabel = tooHigh ? "Aujourd’hui, je fais plutôt la pause"
+    : gateBlocked ? "Je coche les cases pour commencer"
+      : unanswered ? "Passer" : i === n - 2 ? "Terminer" : "Suivant";
   const cardTone = card.tone ?? tone;
 
   return (
     <div className={`lesson tone-${tone}`}>
-      <header className="lx-bande lx-bande--haut lesson-top">
+      <header ref={top} className="lx-bande lx-bande--haut lesson-top">
         <div className="lesson-left">
           <Gestes path={path} parent={exitTo} />
           {aside && (
@@ -165,9 +269,9 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
         </p>
       )}
 
-      <div className="lesson-stage">
+      <div ref={stage} className="lesson-stage">
         <TermScope card={card}>
-        <article className={`lx-carte lx-carte--grande lcard lcard-${card.kind} tone-${cardTone}`} key={card.id + i} data-dir={dir} aria-labelledby="lcard-h">
+        <article ref={article} className={`lx-carte lx-carte--grande lcard lcard-${card.kind} tone-${cardTone}`} key={card.id + i} data-dir={dir} aria-labelledby="lcard-h">
           <p className="lcard-count">{i + 1} sur {n}</p>
           {"icon" in card && card.icon && <span className="lcard-ic" aria-hidden="true"><Icon name={card.icon} size={28} /></span>}
           {card.kind === "end" && <span className="lcard-ic lcard-ic-end" aria-hidden="true"><Icon name="check" size={30} /></span>}
@@ -190,16 +294,22 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
         </TermScope>
       </div>
 
-      {!isEnd && (
-        <nav className="lx-socle lesson-nav" aria-label="Navigation dans la leçon">
-          <button type="button" className="lx-touche btn btn-ghost lesson-prev" onClick={() => go(-1)} disabled={i === 0}>
-            <Icon name="arrowLeft" size={22} /><span>Précédent</span>
+      <nav ref={nav} className="lx-socle lesson-nav" aria-label="Navigation dans la leçon">
+        <button type="button" className="lx-touche btn btn-ghost lesson-prev" onClick={() => backward()} disabled={i === 0 && reading.top}>
+          <Icon name="arrowLeft" size={22} />
+          <span className="lesson-nav-label">
+            <span aria-hidden={!reading.top}>Précédent</span><span aria-hidden={reading.top}>Remonter</span>
+          </span>
+        </button>
+        {(!isEnd || !reading.end) && (
+          <button type="button" className={`lx-touche btn ${unanswered ? "btn-soft" : "lx-touche--pleine btn-primary"} lesson-next`} onClick={() => forward(true)} disabled={reading.end && blocked}>
+            <span className="lesson-nav-label">
+              <span aria-hidden={reading.end}>Lire la suite</span><span aria-hidden={!reading.end}>{nextLabel}</span>
+            </span>
+            <span aria-hidden="true" className={reading.end && blocked ? "lesson-next-no-icon" : undefined}><Icon name="arrowRight" size={22} /></span>
           </button>
-          <button type="button" className={`lx-touche btn ${unanswered ? "btn-soft" : "lx-touche--pleine btn-primary"} lesson-next`} onClick={() => go(1)} disabled={blocked}>
-            <span>{tooHigh ? "Aujourd’hui, je fais plutôt la pause" : gateBlocked ? "Je coche les cases pour commencer" : unanswered ? "Passer" : i === n - 2 ? "Terminer" : "Suivant"}</span>{!blocked && <Icon name="arrowRight" size={22} />}
-          </button>
-        </nav>
-      )}
+        )}
+      </nav>
     </div>
   );
 }

@@ -3,9 +3,12 @@ import { persisted } from "../lib/store";
 // Tout reste sur l'appareil (localStorage). Ces données font partie de la sauvegarde
 // et de « Tout effacer », comme les cases cochées et les notes.
 
-/** Où j'en suis dans chaque leçon : position de la carte, date de fin. */
-export interface LessonState { pos: number; done?: number; at?: number }
+// Où j'en suis dans chaque leçon : carte, position de lecture et date de fin.
+export interface LessonState { pos: number; y?: number; details?: number[]; done?: number; at?: number }
 export const lessonState = persisted<Record<string, LessonState>>("lecons", {});
+
+/** Lire une partie de la première carte suffit pour proposer de reprendre. */
+export const lessonStarted = (state?: LessonState) => (state?.pos ?? 0) > 0 || (state?.y ?? 0) > 0;
 
 /**
  * Rappels espacés (boîtes de Leitner, simplifiées) :
@@ -32,8 +35,14 @@ export function recordAnswer(id: string, ok: boolean) {
   });
 }
 
-export function setLessonPos(id: string, pos: number) {
-  lessonState.set((all) => ({ ...all, [id]: { ...all[id], pos, at: Date.now() } }));
+export function setLessonPos(id: string, pos: number, y: number, details: number[]) {
+  lessonState.set((all) => ({ ...all, [id]: { ...all[id], pos, y, details: details.length ? details : undefined, at: Date.now() } }));
+}
+
+export function saveLessonScroll(id: string, pos: number, y: number, details: number[]) {
+  const state = lessonState.get()[id];
+  if (state?.pos !== pos || (state.y === y && (state.details ?? []).join() === details.join())) return;
+  lessonState.set((all) => ({ ...all, [id]: { ...state, y, details: details.length ? details : undefined } }));
 }
 
 export function markLessonDone(id: string) {

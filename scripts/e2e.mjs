@@ -45,6 +45,19 @@ const plain = (s) => (s ?? "").replace(/\s+/g, " ").trim();
 const lues = (ids) => Object.fromEntries(ids.map((id) => [id, { pos: 0, done: 1, at: 1 }]));
 /** Ouvre le site avec des leçons déjà enregistrées (écrites une seule fois, avant la visite). */
 const setLessons = async (page, st) => { await page.goto(origin + "/a-propos", { waitUntil: "networkidle" }); await page.evaluate((st) => { localStorage.clear(); localStorage.setItem("autosoin:v1:lecons", JSON.stringify(st)); }, st); };
+const nextCard = async (page) => {
+  const count = page.locator(".lcard-count");
+  const before = await count.innerText();
+  for (let k = 0; k < 40; k++) {
+    await page.locator(".lesson-next").click();
+    if (await count.innerText() !== before) return;
+  }
+  throw new Error("La carte suivante n’a pas été atteinte.");
+};
+const bottomOfCard = async (page) => {
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  await page.waitForFunction(() => document.querySelector(".lesson-next")?.innerText.trim() !== "Lire la suite");
+};
 /** Avance jusqu'à la carte de fin ; renvoie le nombre de questions répondues. */
 const finir = async (page) => {
   let q = 0;
@@ -52,7 +65,7 @@ const finir = async (page) => {
     await page.waitForSelector(".lcard");
     if (await page.locator(".lcard-end").count()) break;
     if (await page.locator(".lcard-quiz").count()) { await page.locator(".quiz-o").first().click(); q++; }
-    await page.click(".lesson-next");
+    await nextCard(page);
   }
   return q;
 };
@@ -156,7 +169,7 @@ task("une leçon en entier", async (check) => {
     if (await page.locator(".lcard-quiz").count()) { await page.locator(".quiz-o").first().click(); asked++; }
     const nav = await page.locator(".lesson-nav").boundingBox();
     if (k === 0) check(!!nav && nav.y + nav.height <= 844 + 1, "leçon : barre Précédent / Suivant visible en bas de l'écran");
-    await page.click(".lesson-next");
+    await nextCard(page);
   }
   check(await page.locator(".lcard-end").count() === 1, "leçon : carte de fin atteinte");
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:lecons") || "{}"));
@@ -185,12 +198,13 @@ task("ne pas se perdre", async (check) => {
   check(/6 leçons, 22 minutes/.test(plain(await lien.innerText())), "accueil, première visite : le lien du parcours dit 6 leçons et 22 minutes");
   await lien.click(); await page.waitForSelector(".steps-map");
   await page.click(".course-sum .btn-primary"); await page.waitForSelector(".lesson-next");
-  for (let k = 0; k < 2; k++) await page.click(".lesson-next");
+  for (let k = 0; k < 2; k++) await nextCard(page);
   check((await count()).startsWith("3 "), "leçon : 3e carte");
   await page.goBack();
   check((await count()).startsWith("2 ") && page.url().endsWith("/apprendre/schema"), "touche Retour : la carte d’avant, pas la sortie de la leçon");
   await page.goForward();
   check((await count()).startsWith("3 "), "touche Suivant du navigateur : la carte d’après");
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.click(".lesson-prev"); await page.waitForFunction(() => document.querySelector(".lcard-count").textContent.startsWith("2 "));
   await page.goBack(); check((await count()).startsWith("1 "), "bouton « Précédent » puis touche Retour : première carte");
   await page.goBack(); await page.waitForSelector(".steps-map");
@@ -199,7 +213,8 @@ task("ne pas se perdre", async (check) => {
   check(new URL(page.url()).pathname === "/", "touche Retour ensuite : l’accueil");
 
   await go("/apprendre/origines");
-  await page.keyboard.press("Enter"); check((await count()).startsWith("2 "), "clavier : Entrée avance d’une carte");
+  await bottomOfCard(page);
+  await page.keyboard.press("Enter"); check((await count()).startsWith("2 "), "clavier : Entrée passe à la carte suivante au bas de la carte");
   await page.locator(".lcard-tools button").first().focus(); await page.keyboard.press("Tab");
   // un lien reçu : sans page d'avant, « Retour » mène à la page parente, puis à l'accueil, sans revenir à la leçon
   const recu = await ctx.newPage();
@@ -391,6 +406,100 @@ task("lecture écran par écran", async (check) => {
   }
 });
 
+// Une carte longue se lit avant de poursuivre, même quand les barres prennent de la place.
+task("lecture dans les cartes de leçon", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 550 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  const next = page.locator(".lesson-next"), previous = page.locator(".lesson-prev");
+  const count = () => page.locator(".lcard-count").innerText();
+  const y = () => page.evaluate(() => scrollY);
+  await page.goto(origin + "/apprendre/schema", { waitUntil: "networkidle" });
+  await page.evaluate(() => document.fonts.ready.then(() => null));
+  const first = await count();
+  await next.click();
+  check(await count() === first && await y() > 0, "leçon : le bouton montre la suite de la même carte");
+  const lower = await y();
+  if (await count() !== first) { await ctx.close(); return; }
+  await previous.click();
+  check(await count() === first && await y() < lower, "leçon : le bouton précédent remonte dans la carte");
+  await page.locator(".lcard h2").focus();
+  await page.keyboard.press("Enter");
+  check(await count() === first && await y() > 0, "leçon : Entrée lit la suite depuis le texte");
+  const mark = await y();
+  const help = await page.locator(".lesson-top .help-pill").boundingBox();
+  await page.mouse.click(help.x + help.width / 2, help.y + help.height / 2);
+  await page.waitForURL(/\/aide$/);
+  await page.waitForSelector("main .sos");
+  await page.goBack();
+  await page.waitForFunction((y) => !!document.querySelector(".lcard") && Math.abs(scrollY - y) < 3, mark);
+  check(await count() === first, "leçon : après l’aide, retour à la même carte et à la même hauteur");
+  await page.reload({ waitUntil: "networkidle" });
+  await page.waitForFunction((y) => !!document.querySelector(".lcard") && Math.abs(scrollY - y) < 3, mark);
+  check(await count() === first, "leçon : après actualisation, la lecture reprend à la même hauteur");
+
+  await page.goto(origin + "/apprendre", { waitUntil: "networkidle" });
+  const resume = page.locator(".course-sum .btn-primary");
+  check((await resume.innerText()).includes("Reprendre"), "parcours : la première carte partiellement lue peut être reprise");
+  await resume.click();
+  await page.waitForFunction((y) => !!document.querySelector(".lcard") && Math.abs(scrollY - y) < 3, mark);
+
+  await next.focus();
+  for (let k = 0; k < 15 && await count() === first; k++) await page.keyboard.press("Space");
+  check(await count() !== first && await y() < 5, "leçon : Espace sur Suivant agit une fois et la carte suivante commence en haut");
+  if (await count() !== first) {
+    await page.goBack();
+    await page.waitForFunction(() => document.querySelector(".lcard-count")?.textContent?.startsWith("1 "));
+    check(await y() >= mark, "leçon : Retour du navigateur retrouve la fin de la carte quittée");
+    await page.goForward();
+    await page.waitForFunction(() => document.querySelector(".lcard-count")?.textContent?.startsWith("2 "));
+    check(await y() < 5, "leçon : Suivant du navigateur rend la place prise sur la carte suivante");
+  }
+
+  for (let k = 0; k < 15 && !await page.locator(".quiz-o").count(); k++) await nextCard(page);
+  await bottomOfCard(page);
+  const question = await count();
+  await page.locator(".lcard h2").evaluate((h) => h.focus({ preventScroll: true }));
+  for (const key of ["Enter", "Space", "ArrowRight", "PageDown"]) await page.keyboard.press(key);
+  check(await count() === question && plain(await next.innerText()) === "Passer", "quiz : les touches de lecture laissent la question et le choix Passer");
+  await next.focus();
+  await page.keyboard.press("Enter");
+  check(await count() !== question, "quiz : Entrée sur Passer active ce choix");
+  await bottomOfCard(page);
+  const option = page.locator(".quiz-o").first();
+  await option.focus();
+  await page.keyboard.press("Space");
+  check(await option.getAttribute("aria-pressed") === "true" && await page.locator(".quiz-fb-in").count() === 1, "quiz : Espace sur une réponse la sélectionne et affiche l’explication");
+
+  const answered = await count();
+  const reminders = await page.evaluate(() => localStorage.getItem("autosoin:v1:rappels"));
+  const hasSelection = () => page.evaluate(() => {
+    const bookmark = JSON.parse(localStorage.getItem("autosoin:v1:lecons"))?.schema;
+    return [history.state, bookmark].some((state) => Object.keys(state ?? {}).some((key) => /answer|picked|choice/i.test(key)));
+  });
+  check(!(await hasSelection()), "quiz : le choix ne figure ni dans l’historique ni dans le signet");
+  const quizHelp = await page.locator(".lesson-top .help-pill").boundingBox();
+  await page.mouse.click(quizHelp.x + quizHelp.width / 2, quizHelp.y + quizHelp.height / 2);
+  await page.waitForSelector("main .sos");
+  await page.goBack();
+  await page.waitForSelector(".quiz-fb-in");
+  check(await count() === answered && await option.getAttribute("aria-pressed") === "true", "quiz : après l’aide, le choix et l’explication sont encore visibles");
+  check(!(await hasSelection()) && await page.evaluate(() => localStorage.getItem("autosoin:v1:rappels")) === reminders, "quiz : le retour ne garde pas le choix dans le signet et ne compte pas une nouvelle réponse");
+  await page.reload({ waitUntil: "networkidle" });
+  check(await count() === answered && await option.getAttribute("aria-pressed") === "false", "quiz : après actualisation, la carte revient et le choix de l’onglet est effacé");
+
+  await ctx.close();
+  const moving = await browser.newContext({ viewport: { width: 320, height: 550 }, reducedMotion: "no-preference" });
+  const animated = await moving.newPage();
+  await animated.goto(origin + "/apprendre/schema", { waitUntil: "networkidle" });
+  await animated.locator(".lesson-next").evaluate((button) => {
+    for (let k = 0; k < 4; k++) button.click();
+  });
+  check((await animated.locator(".lcard-count").innerText()).startsWith("1 "), "leçon : des appuis rapides ne quittent pas la carte pendant le défilement");
+  await animated.getByRole("button", { name: "Suivant", exact: true }).click();
+  check((await animated.locator(".lcard-count").innerText()).startsWith("2 "), "leçon : la carte suivante s’ouvre quand la fin est visible");
+  await moving.close();
+});
+
 // 3. Toutes les cartes : chaque leçon, chaque temps de chaque schéma, la fiche, et chaque étape d'animation.
 task("toutes les cartes, téléphone", async (check) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -414,6 +523,7 @@ task("toutes les cartes, téléphone", async (check) => {
         for (let j = 0; j < 9 && (await fwd.isEnabled()); j++) { await fwd.click(); steps++; }
       }
       if (await page.locator(".lcard-gate").count()) {
+        await bottomOfCard(page);
         if (!(await page.locator(".lesson-next").isDisabled())) { bad++; check(false, `${r} : la carte d’entrée laisse passer sans cocher`); }
         for (const b of await page.locator(".gate .fiche-c").all()) await b.click();
       }
@@ -432,7 +542,7 @@ task("toutes les cartes, téléphone", async (check) => {
       }));
       terms += tw.n;
       if (tw.nested || tw.dup || tw.clip || tw.quiz) { bad++; check(false, `${r} carte ${k + 1} : mot expliqué mal placé ou répété ${JSON.stringify(tw)}`); }
-      await page.click(".lesson-next");
+      await nextCard(page);
     }
     if (!reached || !navOk || errs.length) { bad++; check(false, `${r} : ${JSON.stringify({ fin: reached, barre: navOk, errs: errs.slice(0, 3) })}`); }
   }
@@ -449,7 +559,7 @@ task("scènes peintes", async (check) => {
     const page = await ctx.newPage();
     for (const [r, scene] of [["/apprendre/cercle", ".cercle"], ["/apprendre/base-autonomie-competence", ".marches"]]) {
       await page.goto(origin + r, { waitUntil: "networkidle" });
-      for (let k = 0; k < 20 && !(await page.locator(scene).count()); k++) await page.click(".lesson-next");
+      for (let k = 0; k < 20 && !(await page.locator(scene).count()); k++) await nextCard(page);
       const fwd = page.locator('.pc-btn[aria-label="Étape suivante"]');
       for (let j = 0; j < 9; j++) {
         const t = await page.evaluate((scene) => {
@@ -488,7 +598,7 @@ for (const [name, w, h, size] of [["ordinateur", 1366, 768], ["petit téléphone
       if (await page.locator(".quiz-o").count()) { await page.locator(".quiz-o").first().click(); lay.bad.push(...(await layout(page)).bad); }
       if (lay.bad.length) { bad++; check(false, `${name} ${r} carte ${k + 1} : mise en page ${JSON.stringify(lay.bad.slice(0, 4))}`); }
       if (await page.locator(".lcard-end").count()) break;
-      await page.click(".lesson-next");
+      await nextCard(page);
     }
   }
   check(bad === 0, `toutes les cartes, ${name} : ${n} cartes, ${bad} problème(s) de mise en page`);
@@ -501,15 +611,28 @@ task("exercice guidé", async (check) => {
   const page = await ctx.newPage();
   await page.goto(origin + "/outils/imagerie", { waitUntil: "networkidle" });
   check(await page.locator(".lcard h2").innerText() === "À savoir avant d’essayer", "exercice : commence par un avertissement");
-  await page.click(".lesson-next");
+  await nextCard(page);
   check((await page.locator(".lc-links a").count()) >= 2, "exercice : puis une carte d’orientation (soutien, numéros)");
-  await page.click(".lesson-next");
+  await nextCard(page);
   for (const b of await page.locator(".gate .fiche-c").all()) await b.click();
-  await page.click(".lesson-next");
+  await nextCard(page);
   await page.locator(".w-scale input[type=range]").fill("8");
+  await bottomOfCard(page);
   check(await page.locator(".lesson-next").isDisabled() && (await page.locator(".lesson-next").innerText()).includes("pause"), "exercice : à 8 sur 10, « Suivant » bloqué, la pause est proposée");
   await page.locator(".w-scale input[type=range]").fill("3");
   check(!(await page.locator(".lesson-next").isDisabled()), "exercice : à 3 sur 10, on peut continuer");
+  await nextCard(page);
+  await page.goBack();
+  const scale = page.locator(".w-scale input[type=range]");
+  await scale.fill("7");
+  await scale.focus();
+  await page.keyboard.press("ArrowRight");
+  check(await scale.inputValue() === "8", "exercice : la flèche règle l’échelle quand elle a le focus");
+  await bottomOfCard(page);
+  const idx = await page.evaluate(() => history.state.idx);
+  await page.goForward();
+  await page.waitForFunction((idx) => history.state.idx === idx, idx);
+  check(await scale.count() === 1 && await page.locator(".lesson-next").isDisabled(), "exercice : Suivant du navigateur respecte aussi la garde devenue active");
   await ctx.close();
 });
 
@@ -518,7 +641,7 @@ task("mots expliqués et glossaire", async (check) => {
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
   const page = await ctx.newPage();
   await page.goto(origin + "/apprendre/therapie", { waitUntil: "networkidle" });
-  for (let k = 0; k < 8 && !(await page.locator(".lcard h2").innerText()).includes("Est-ce que ça marche"); k++) await page.click(".lesson-next");
+  for (let k = 0; k < 8 && !(await page.locator(".lcard h2").innerText()).includes("Est-ce que ça marche"); k++) await nextCard(page);
   const card = await page.locator(".lcard h2").innerText();
   const term = page.locator(".lcard .term").first();
   check(await term.count() === 1, "mots expliqués : un mot surligné sur la carte");
@@ -542,7 +665,7 @@ task("mots expliqués et glossaire", async (check) => {
   await page.waitForURL(/\/apprendre\/therapie$/);
   await page.waitForSelector(".lcard h2");
   check(await page.locator(".lcard h2").innerText() === card, "glossaire : « Retour » ramène à la même carte");
-  for (let k = 0; k < 6 && !(await page.locator(".lcard h2").innerText()).includes("Et ce support"); k++) await page.click(".lesson-next");
+  for (let k = 0; k < 6 && !(await page.locator(".lcard h2").innerText()).includes("Et ce support"); k++) await nextCard(page);
   check(!(await page.locator(".lcard .term").allInnerTexts()).some((t) => /^bases?$/i.test(t)), "mots expliqués : « les idées de base » n’est pas pris pour une des 5 bases");
   await page.goto(origin + "/glossaire", { waitUntil: "networkidle" });
   check(await page.locator(".header .barre-retour").getAttribute("href") === "/", "glossaire ouvert directement : « Retour » mène à l’accueil");
@@ -574,7 +697,7 @@ task("infobulles au clavier", async (check) => {
       });
       if (r) { seen++; if (!r.shown || r.l < 0 || r.r > 390 || r.t < 0) bad.push(r); }
     }
-    await page.click(".lesson-next");
+    await nextCard(page);
   }
   check(seen >= 5 && bad.length === 0, `téléphone, clavier : ${seen} infobulles ouvertes, toutes dans l’écran ${bad.length ? JSON.stringify(bad.slice(0, 3)) : ""}`);
   await ctx.close();
@@ -609,20 +732,23 @@ task("références et citations", async (check) => {
   check(n === ids.size && badges === n, `page Références : ${n} fiches affichées, chacune avec sa pastille de fiabilité`);
   // depuis une carte de leçon : la citation mène à sa fiche, et « Revenir à ma page » ramène à la même carte
   await page.goto(origin + "/apprendre/imagerie", { waitUntil: "networkidle" });
-  for (let k = 0; k < 12 && !(await page.locator(".lcard h2").innerText()).includes("Ce qu’on en sait"); k++) await page.click(".lesson-next");
+  for (let k = 0; k < 12 && !(await page.locator(".lcard h2").innerText()).includes("Ce qu’on en sait"); k++) await nextCard(page);
   const card = await page.locator(".lcard h2").innerText();
   await page.locator(".lcard details summary").first().click();
   const cite = page.locator(".lcard a.cite").first();
   const href = await cite.getAttribute("href");
+  await cite.evaluate((node) => node.addEventListener("click", () => { window.__citationY = scrollY; }, { once: true }));
   await cite.click();
   await page.waitForURL(/\/references#/);
+  const yFromCitation = await page.evaluate(() => window.__citationY);
   const id = new URL(page.url()).hash.slice(1);
   await page.waitForFunction((x) => { const el = document.getElementById(x); if (!el) return false; const r = el.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }, id, { timeout: 4000 }).catch(() => {});
   check(!!href && href.endsWith(`#${id}`) && await page.evaluate((x) => { const r = document.getElementById(x)?.getBoundingClientRect(); return !!r && r.top >= 0 && r.top < innerHeight; }, id), `citation : un clic mène à la fiche (#${id}), visible à l’écran`);
   await page.click(".header .barre-retour");
   await page.waitForURL(/\/apprendre\/imagerie$/);
   await page.waitForSelector(".lcard h2");
-  check(await page.locator(".lcard h2").innerText() === card, "références : « Retour » ramène à la même carte");
+  await page.waitForFunction((y) => !!document.querySelector(".lcard details[open]") && Math.abs(scrollY - y) < 3, yFromCitation);
+  check(await page.locator(".lcard h2").innerText() === card, "références : « Retour » rend la même carte, le volet et la hauteur de lecture");
   await ctx.close();
 });
 

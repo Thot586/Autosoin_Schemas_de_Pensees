@@ -2,7 +2,7 @@ import { Page } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { Link } from "../lib/router";
 import { AUTRES, CHAPTERS, ESSENTIELLES, lessonsOf, MINUTES_ESSENTIEL, nextToDo } from "../learn/lessons";
-import { lessonState } from "../learn/progress";
+import { lessonStarted, lessonState } from "../learn/progress";
 
 /** « Mon parcours » : l'essentiel en six étapes, puis « Pour aller plus loin » par chapitres. */
 export default function Apprendre() {
@@ -16,7 +16,8 @@ export default function Apprendre() {
   // aucun chapitre ouvert d'office tant que l'essentiel n'est pas lu
   const cur = essentielLu ? next?.chapter : undefined;
   const chapitres = CHAPTERS.filter((c) => lessonsOf(c.id).length > 0);
-  const debut = done === 0 && !(next && (st[next.id]?.pos ?? 0) > 0);
+  const reprise = next && lessonStarted(st[next.id]);
+  const action = reprise ? "Reprendre" : done === 0 ? "Commencer" : "Continuer";
   return (
     <Page title="Mon parcours">
       <div className="wrap page-pad">
@@ -27,7 +28,7 @@ export default function Apprendre() {
           <p className="steps-here">{ici ? <>Vous êtes ici : étape {rang} sur {ESSENTIELLES.length}.</> : <><b>L’essentiel est lu.</b> Les {ESSENTIELLES.length} étapes sont terminées.</>}</p>
           {essentielLu
             ? <Link to="/schemas" className="lx-touche lx-touche--pleine btn btn-primary" data-next="Mes schémas" data-to="/schemas"><span>Choisir mon schéma</span><Icon name="arrowRight" size={20} /></Link>
-            : next && <Link to={`/apprendre/${next.id}`} className="lx-touche lx-touche--pleine btn btn-primary" data-next={debut ? "Commencer" : "Continuer"} data-to={`/apprendre/${next.id}`}><span>{(st[next.id]?.pos ?? 0) > 0 ? "Reprendre" : debut ? "Commencer" : "Continuer"} : {next.title}</span><Icon name="arrowRight" size={20} /></Link>}
+            : next && <Link to={`/apprendre/${next.id}`} className="lx-touche lx-touche--pleine btn btn-primary" data-next={action} data-to={`/apprendre/${next.id}`}><span>{action} : {next.title}</span><Icon name="arrowRight" size={20} /></Link>}
           <nav className="steps-map" aria-label={`Les ${ESSENTIELLES.length} étapes de l’essentiel`}>
             <ol>
               {ESSENTIELLES.map((l, i) => {
@@ -63,7 +64,7 @@ export default function Apprendre() {
                 <ol className="lessons">
                   {ls.map((l) => {
                     const s = st[l.id];
-                    const state = s?.done ? "done" : (s?.pos ?? 0) > 0 ? "doing" : next?.id === l.id ? "next" : "todo";
+                    const state = s?.done ? "done" : lessonStarted(s) ? "doing" : next?.id === l.id ? "next" : "todo";
                     return (
                       <li key={l.id}>
                         <Link to={`/apprendre/${l.id}`} className={`lx-carte lx-carte--touche lrow is-${state} ${l.tone ? "tone-" + l.tone : ""}`}>

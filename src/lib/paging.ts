@@ -11,14 +11,12 @@ const MIN_STEP = 48;  // un saut plus petit ne vaut pas la peine
 const OVERLAP = 64;   // recouvrement quand aucun bloc ne convient
 
 interface Box { el: HTMLElement; top: number; bottom: number }
-let pending: { target: number; at: number } | null = null;
-
 const main = () => document.getElementById("contenu") ?? document.body;
 /**
  * Zone lisible : entre le bas de l'en-tête et le haut du bouton « Avancer ».
  * L'en-tête reste collé en haut, sauf dans une fenêtre basse, où il défile (layout.css). `apres` : la zone après un saut.
  */
-function area(apres = false) {
+function pageArea(apres = false) {
   const header = document.querySelector<HTMLElement>(".header");
   const r = header?.getBoundingClientRect();
   const colle = !!header && getComputedStyle(header).position === "sticky";
@@ -29,10 +27,10 @@ function area(apres = false) {
   return { top, low: low > top + 120 ? low : end };
 }
 /** Bas du contenu de la page, pied de page exclu. */
-function contentBottom(): number {
-  const wraps = kids(main());
+function contentBottom(root: HTMLElement): number {
+  const wraps = kids(root);
   const last = wraps.length ? deepBottom(wraps[wraps.length - 1].el) : 0;
-  return last || main().getBoundingClientRect().bottom + window.scrollY;
+  return last || root.getBoundingClientRect().bottom + window.scrollY;
 }
 /** Bas du dernier bloc visible, sans les marges intérieures de ses parents. */
 function deepBottom(el: HTMLElement, depth = 0): number {
@@ -40,23 +38,6 @@ function deepBottom(el: HTMLElement, depth = 0): number {
   if (!ks.length || depth > 4) return el.getBoundingClientRect().bottom + window.scrollY;
   return Math.max(...ks.map((k) => k.bottom), depth < 4 ? deepBottom(ks.reduce((a, b) => (b.bottom > a.bottom ? b : a)).el, depth + 1) : 0);
 }
-const maxScroll = () => {
-  const { low } = area();
-  return Math.max(0, Math.min(document.documentElement.scrollHeight - window.innerHeight, contentBottom() + 8 - low));
-};
-
-function from(): number {
-  if (pending && performance.now() - pending.at < 700 && Math.abs(window.scrollY - pending.target) > 2) return pending.target;
-  pending = null;
-  return window.scrollY;
-}
-
-/** Tient dans l'écran, déjà en haut, déjà en bas. */
-export function readState() {
-  const max = maxScroll(), y = from();
-  return { fits: max < 24, top: y <= 4, end: y >= max - 6, ratio: max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1 };
-}
-
 function kids(el: Element): Box[] {
   const out: Box[] = [];
   for (const c of Array.from(el.children)) {
@@ -84,9 +65,9 @@ function breakAfter(root: Element, line: number, cut: number, depth = 0): Box | 
 }
 
 /** Haut de la première ligne de texte qui n'était pas entièrement lisible : le saut ne la dépasse jamais. */
-function firstUnread(line: number, cut: number): number {
+function firstUnread(root: HTMLElement, line: number, cut: number): number {
   let best = Infinity;
-  const w = document.createTreeWalker(main(), NodeFilter.SHOW_TEXT), range = document.createRange();
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), range = document.createRange();
   while (w.nextNode()) {
     const el = w.currentNode.parentElement;
     if (!w.currentNode.textContent?.trim() || !el || el.closest(".sr-only, svg") || (el.checkVisibility && !el.checkVisibility())) continue;
@@ -107,36 +88,67 @@ function allTops(root: Element, depth = 0, out: number[] = []): number[] {
   return out;
 }
 
-function scrollTo(y: number, calm: boolean) {
-  const target = Math.round(Math.max(0, Math.min(y, maxScroll())));
-  pending = { target, at: performance.now() };
-  window.scrollTo({ top: target, behavior: calm ? "instant" : "smooth" });
+/** Les pages et les leçons ont leur propre zone lisible et leur propre saut en cours. */
+export function createPaging(root = main, area = pageArea, waitForScroll = false) {
+  let pending: { target: number; at: number } | null = null;
+
+  const maxScroll = () => {
+    const { low } = area();
+    return Math.max(0, Math.min(document.documentElement.scrollHeight - window.innerHeight, contentBottom(root()) + 8 - low));
+  };
+
+  function from(): number {
+    if (pending && performance.now() - pending.at < 700 && Math.abs(window.scrollY - pending.target) > 2) return pending.target;
+    pending = null;
+    return window.scrollY;
+  }
+
+  /** Tient dans l'écran, déjà en haut, déjà en bas. */
+  function readState() {
+    const max = maxScroll(), y = waitForScroll ? window.scrollY : from();
+    return { fits: max < 24, top: y <= 4, end: y >= max - 6, ratio: max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 1 };
+  }
+
+  function scrollTo(y: number, calm: boolean) {
+    const target = Math.round(Math.max(0, Math.min(y, maxScroll())));
+    pending = { target, at: performance.now() };
+    window.scrollTo({ top: target, behavior: calm ? "instant" : "smooth" });
+  }
+
+  /** Descend d'un écran. Faux si la page est déjà en bas. `calm` : sans mouvement. */
+  function pageDown(calm: boolean): boolean {
+    const state = readState();
+    if (state.end) return false;
+    const cur = from();
+    if (waitForScroll && cur >= maxScroll() - 6) return true;
+    const now = area();
+    const b = breakAfter(root(), cur + now.top, cur + now.low);
+    // où poser le haut du bloc
+    const { top } = area(true);
+    const ok = !!b && b.top - top - GAP > cur + MIN_STEP;
+    const wanted = ok ? b!.top - top - GAP : cur + (now.low - now.top) - Math.min(OVERLAP, (now.low - now.top) / 2);
+    const unread = firstUnread(root(), cur + now.top, cur + now.low) - top - GAP;
+    const next = unread > cur + MIN_STEP ? Math.min(wanted, unread) : wanted;
+    scrollTo(next, calm);
+    // l'œil retrouve tout de suite où reprendre
+    if (ok && next === wanted && !calm) b!.el.animate?.([{ opacity: 0.35 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
+    return true;
+  }
+
+  /** Remonte d'un écran. Faux si la page est déjà en haut. */
+  function pageUp(calm: boolean): boolean {
+    if (readState().top) return false;
+    const cur = from();
+    if (waitForScroll && cur <= 4) return true;
+    const { low } = area();
+    const { top } = area(true);
+    const line = cur + top, wanted = line - (low - top) + GAP;
+    const tops = allTops(root()).filter((t) => t >= wanted && t < line - MIN_STEP).sort((a, b) => a - b);
+    scrollTo(tops.length ? tops[0] - top - GAP : cur - (low - top) + Math.min(OVERLAP, (low - top) / 2), calm);
+    return true;
+  }
+
+  return { readState, pageDown, pageUp, bottom: maxScroll, reset: () => { pending = null; } };
 }
 
-/** Descend d'un écran. Faux si la page est déjà en bas. `calm` : sans mouvement. */
-export function pageDown(calm: boolean): boolean {
-  if (readState().end) return false;
-  const cur = from();
-  const now = area();
-  const b = breakAfter(main(), cur + now.top, cur + now.low);
-  // où poser le haut du bloc
-  const { top } = area(true);
-  const ok = !!b && b.top - top - GAP > cur + MIN_STEP;
-  const wanted = ok ? b!.top - top - GAP : cur + (now.low - now.top) - OVERLAP;
-  const unread = firstUnread(cur + now.top, cur + now.low) - top - GAP;
-  scrollTo(unread > cur + MIN_STEP ? Math.min(wanted, unread) : wanted, calm);
-  // l'œil retrouve tout de suite où reprendre
-  if (ok && !calm) b!.el.animate?.([{ opacity: 0.35 }, { opacity: 1 }], { duration: 300, easing: "ease-out" });
-  return true;
-}
-
-/** Remonte d'un écran. Faux si la page est déjà en haut. */
-export function pageUp(calm: boolean): boolean {
-  if (readState().top) return false;
-  const { low } = area();
-  const { top } = area(true);
-  const cur = from(), line = cur + top, wanted = line - (low - top) + GAP;
-  const tops = allTops(main()).filter((t) => t >= wanted && t < line - MIN_STEP).sort((a, b) => a - b);
-  scrollTo(tops.length ? tops[0] - top - GAP : cur - (low - top) + OVERLAP, calm);
-  return true;
-}
+export const { readState, pageDown, pageUp } = createPaging();

@@ -41,28 +41,63 @@ export function navigate(to: string, opts: { replace?: boolean } = {}) {
   const url = new URL(href(to), window.location.href);
   if (url.origin !== window.location.origin) { window.location.href = url.href; return; }
   const idx = depth();
+  if (typeof history.state?.lesson === "string") cardScroll.set(idx, window.scrollY);
   try { history.replaceState({ ...history.state, y: window.scrollY, idx }, ""); } catch { /* ignore */ }
   // Pas 2 fois la même adresse dans l'historique : « Retour » resterait sur place.
-  if (opts.replace || url.href === window.location.href) history.replaceState({ y: 0, idx }, "", url);
-  else history.pushState({ y: 0, idx: idx + 1 }, "", url);
+  if (opts.replace || url.href === window.location.href) {
+    cardAnswers.delete(idx);
+    history.replaceState({ y: 0, idx }, "", url);
+  } else {
+    for (const entry of cardAnswers.keys()) if (entry > idx) cardAnswers.delete(entry);
+    history.pushState({ y: 0, idx: idx + 1 }, "", url);
+  }
   lastNav = "push";
   current = read();
   emit();
 }
 
 /* Cartes d'une leçon : chacune est une étape de l'historique, à la même adresse. */
+const cardScroll = new Map<number, number>();
+// Le choix affiché n'est gardé que dans cette page, le temps d'un aller-retour.
+type CardAnswer = { id: string; picked: number };
+const cardAnswers = new Map<number, CardAnswer>();
 const onCard = (key: string) => history.state?.lesson === key && typeof history.state?.card === "number";
-/** La carte notée dans l'étape courante de l'historique, pour cette leçon. */
-export const historyCard = (key: string): number | null => (onCard(key) ? history.state.card : null);
+/** La carte et la hauteur enregistrées dans l'étape courante de cette leçon. */
+export const historyCard = (key: string): number | null => onCard(key) ? history.state.card : null;
+export const historyCardScroll = (key: string): number => onCard(key) ? cardScroll.get(depth()) ?? history.state.y ?? 0 : 0;
+export const historyCardDetails = (key: string): number[] | undefined => onCard(key) ? history.state.details : undefined;
+export const historyCardAnswer = (key: string): CardAnswer | undefined => onCard(key) ? cardAnswers.get(depth()) : undefined;
+export function rememberCardAnswer(key: string, answer: CardAnswer) {
+  if (onCard(key)) cardAnswers.set(depth(), answer);
+}
+/** Les volets ouverts appartiennent à cette étape du navigateur. */
+export function rememberCardDetails(key: string, details: number[]) {
+  if (!onCard(key)) return;
+  try { history.replaceState({ ...history.state, details }, ""); } catch { /* ignore */ }
+}
+/** Le défilement natif peut être suivi sans écrire dans l'historique à chaque image. */
+export function rememberCardScroll(key: string, card: number, save = false) {
+  if (historyCard(key) !== card) return;
+  const y = window.scrollY;
+  cardScroll.set(depth(), y);
+  if (save && history.state.y !== y) {
+    try { history.replaceState({ ...history.state, y }, ""); } catch { /* ignore */ }
+  }
+}
 /** Note la carte affichée dans l'étape courante, sans en créer une. */
-export function stampCard(key: string, card: number) {
-  try { history.replaceState({ ...history.state, idx: depth(), lesson: key, card }, ""); } catch { /* ignore */ }
+export function stampCard(key: string, card: number, y = 0, details?: number[]) {
+  cardScroll.set(depth(), y);
+  cardAnswers.delete(depth());
+  try { history.replaceState({ ...history.state, idx: depth(), lesson: key, card, y, details }, ""); } catch { /* ignore */ }
 }
 /** Vrai si l'étape précédente de l'historique est une carte de la même leçon. */
 export const fromPrevCard = () => history.state?.fromCard === true;
 /** Crée une étape pour la carte suivante. */
 export function pushCard(key: string, card: number) {
-  try { history.pushState({ y: 0, idx: depth() + 1, lesson: key, card, fromCard: true }, ""); } catch { /* ignore */ }
+  const idx = depth() + 1;
+  for (const entry of cardScroll.keys()) if (entry >= idx) cardScroll.delete(entry);
+  for (const entry of cardAnswers.keys()) if (entry >= idx) cardAnswers.delete(entry);
+  try { history.pushState({ y: 0, idx, lesson: key, card, fromCard: true }, ""); } catch { /* ignore */ }
 }
 
 export function useLocation(): Loc {

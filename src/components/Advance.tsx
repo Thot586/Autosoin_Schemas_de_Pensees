@@ -18,7 +18,7 @@ export function Advance() {
   const { path } = useLocation();
   const calm = useReducedMotion();
   useReadingAnchors(path, calm);
-  const [s, setS] = useState({ fits: true, inWeek: false, top: true, end: false, next: "", pleine: false });
+  const [s, setS] = useState({ fits: true, inExercise: false, top: true, end: false, next: "", pleine: false });
   const bar = useRef<HTMLElement>(null);
   // Un exercice possède déjà ses propres touches de progression.
   const on = !WITHOUT.has(path) && !/^\/outils\/(gestes|semaines|avec-les-autres|pieges|progres)(\/|$)/.test(path);
@@ -33,9 +33,9 @@ export function Advance() {
       const next = document.querySelector("#contenu [data-next]")?.getAttribute("data-next") ?? "";
       const pleine = !!document.querySelector("#contenu .lx-touche--pleine"); // la page a déjà sa touche pleine
       // Laisser les réponses et le calendrier dégagés même à l’arrivée par un lien direct.
-      const bounds = document.querySelector(".week-history")?.getBoundingClientRect();
-      const inWeek = !!bounds && bounds.top < innerHeight && bounds.bottom > 0;
-      setS((p) => (p.inWeek === inWeek && p.fits === r.fits && p.top === r.top && p.end === r.end && p.next === next && p.pleine === pleine ? p : { inWeek, fits: r.fits, top: r.top, end: r.end, next, pleine }));
+      const bounds = document.querySelector(".week-history, [data-align-tool]")?.getBoundingClientRect();
+      const inExercise = !!bounds && bounds.top < innerHeight && bounds.bottom > 0;
+      setS((p) => (p.inExercise === inExercise && p.fits === r.fits && p.top === r.top && p.end === r.end && p.next === next && p.pleine === pleine ? p : { inExercise, fits: r.fits, top: r.top, end: r.end, next, pleine }));
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(read); };
     read();
@@ -74,7 +74,7 @@ export function Advance() {
   return (
     <>
       <div className="read-line" aria-hidden="true" hidden={s.fits}><i ref={bar as React.RefObject<HTMLElement>} /></div>
-      {!s.fits && !s.inWeek && (
+      {!s.fits && !s.inExercise && (
         <div className="advance" role="group" aria-label="Lecture écran par écran">
           {!s.top && (
             <button type="button" className="lx-touche btn btn-raised advance-up" onClick={() => pageUp(calm)} aria-label="Reculer d’un écran"><Icon name="arrowLeft" size={22} /></button>

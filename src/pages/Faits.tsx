@@ -3,11 +3,10 @@ import { ToolHead } from "../components/ToolBits";
 import { Button, Page, Section, Tabs, Term, tabPanelProps } from "../components/ui";
 import { alignTool } from "../lib/anchors";
 import { Link } from "../lib/router";
-import { noterSuite, notes, useReducedMotion } from "../lib/state";
+import { FAITS_CHAMPS as keys, noterSuite, notes, useReducedMotion } from "../lib/state";
 
 type Moment = "avant" | "apres";
-const tabs: { id: Moment; label: string }[] = [{ id: "avant", label: "Avant" }, { id: "apres", label: "Après" }];
-const keys = ["faits-situation", "faits-pensee", "faits-suite"] as const;
+const tabs: { id: Moment; label: string }[] = [{ id: "avant", label: "Au début" }, { id: "apres", label: "Plus tard" }];
 
 export default function Faits() {
   const draft = notes.use();
@@ -59,13 +58,14 @@ export default function Faits() {
   };
   return (
     <Page title="Les faits et mes pensées">
-      <ToolHead title="Les faits et mes pensées" lead="Je choisis une situation du quotidien, sans danger.">
+      <ToolHead title="Les faits et mes pensées">
         <p>Mon amie tarde à répondre. C’est un fait.</p>
-        <p>Je me dis « Elle m’en veut ». C’est mon <Term id="interpretation">interprétation</Term>.</p>
+        <p>Je me dis « Elle ne veut plus me voir ». C’est mon <Term id="interpretation">interprétation</Term>.</p>
       </ToolHead>
       <Section className="pause-practice" title="Qu’est-ce que je sais vraiment ?"
         lead="Je note ce que j’observe et ce que j’imagine. Plus tard, je compare avec la suite.">
-        <div className="lx-carte pz facts" ref={box}>
+        <p className="tool-hint" id="faits-consigne">Je choisis une situation du quotidien, sans danger.</p>
+        <div id="exercice" data-align-tool="" aria-describedby="faits-consigne" role="group" aria-label="Les faits et mes pensées" className="lx-carte pz facts" ref={box}>
           {saved ? (
             <div className="stack">
               <p role="status" tabIndex={-1}>J’ai gardé ma comparaison dans <Link to="/outils/carnet#carnet-liste">mon carnet</Link>.</p>
@@ -77,12 +77,12 @@ export default function Faits() {
               <div {...tabPanelProps("faits", step)} className="pz-panel">
                 {!before && !ready ? (
                   <><p>Je commence par le fait et la pensée qui me vient.</p>
-                    <Button variant="soft" onClick={() => go("avant")}>Remplir « Avant »</Button></>
+                    <Button variant="soft" onClick={() => go("avant")}>Remplir « Au début »</Button></>
                 ) : (
                   <>
                     <div className="pz-form">
                       {before ? field(0, "Ce que je sais", "Mon amie n’a pas répondu.") : field(1, "Ce que j’imaginais", "", true)}
-                      {before ? field(1, "Ce que j’imagine", "Elle m’en veut.") : field(2, "Ce qui s’est passé", "Elle a répondu après sa réunion.")}
+                      {before ? field(1, "Ce que j’imagine", "Elle ne veut plus me voir.") : field(2, "Ce qui s’est passé", "Elle a répondu après sa réunion.")}
                     </div>
                     <div className="pz-nav">
                       {before

@@ -693,9 +693,15 @@ task("accueil et glossaire au toucher", async (check) => {
       await page.evaluate(() => localStorage.setItem("autosoin:v1:lecons", JSON.stringify({ bienvenue: { pos: 5, done: 1, at: 1 } })));
       await page.reload({ waitUntil: "networkidle" });
     }
-    const header = page.locator(returning ? ".home-hero" : ".pe-t");
-    check(await header.locator("h1").innerText() === "Comprendre ses schémas de pensées" &&
-      (await header.innerText()).includes("Lina"), "accueil : nom complet et exemple de Lina");
+    const header = page.locator(returning ? ".home-hero" : ".pe");
+    check(plain(await header.locator("h1").innerText()) === "Comprendre ses schémas de pensées", "accueil : nom complet");
+    if (returning) {
+      check(await page.locator(".next-lesson").isVisible() && !await page.locator(".es-scene").count(),
+        "accueil : une leçon commencée passe avant l’exemple");
+    } else {
+      check((await header.innerText()).includes("Lina") && await insideScreen(page, ".es-scene, .pe-sens, .pe-recul, .pe-a .btn"),
+        "accueil : exemple et deux actions visibles dès le premier écran à 360 × 640");
+    }
     await header.locator(".term").tap();
     await page.waitForURL(/\/glossaire#schema$/);
     const def = page.locator("#schema details[open] p");
@@ -705,6 +711,45 @@ task("accueil et glossaire au toucher", async (check) => {
     await header.waitFor();
   }
   await ctx.close();
+});
+
+task("accueil, de l’exemple au brouillon", async (check) => {
+  for (const [width, height, size] of [[390, 844, 1], [320, 568, 1.4]]) {
+    const ctx = await browser.newContext({ viewport: { width, height }, hasTouch: true, reducedMotion: "reduce" });
+    if (size > 1) await withTextSize(ctx, size);
+    const page = await ctx.newPage();
+    await page.goto(origin + "/", { waitUntil: "networkidle" });
+    const first = page.locator(".pe .btn-primary");
+    check(await insideScreen(page, ".pe-a .btn"), "accueil : les choix tiennent à " + width + " × " + height + ", taille " + size);
+    if (size === 1) {
+      check(await insideScreen(page, ".pe") && await page.locator(".pe .btn-soft").getAttribute("href") === "/outils/pause",
+        "accueil : exercice et pause restent accessibles en un geste");
+      await first.tap();
+    } else {
+      await first.focus();
+      await page.keyboard.press("Enter");
+    }
+    await page.waitForURL(/\/outils\/faits#exercice$/);
+    await page.waitForFunction(() => document.activeElement?.id === "exercice");
+    const facts = page.locator(".facts");
+    check(await insideScreen(page, ".facts") && !await page.locator(".advance").isVisible() &&
+      await facts.locator("textarea").evaluateAll((fields) => fields.length === 2 && fields.every((f) => !f.value)),
+      "accueil : les champs vides et la commande tiennent ensemble, sans recopier l’exemple");
+    await page.setViewportSize({ width: height, height: width });
+    await page.waitForTimeout(250);
+    check(await insideScreen(page, ".facts") && !await page.locator(".advance").isVisible(),
+      "accueil : la comparaison reste entière après rotation à " + height + " × " + width);
+    await page.fill("#faits-situation", "La porte est fermée.");
+    await page.goto(origin + "/", { waitUntil: "networkidle" });
+    const resume = page.getByRole("link", { name: "Reprendre mon exercice" });
+    check(await resume.isVisible() && !(await page.locator("main").innerText()).includes("La porte") &&
+      !await page.locator(".es-scene").count(), "accueil : reprise du brouillon sans révéler le texte");
+    await resume.tap();
+    check(await page.locator("#faits-situation").inputValue() === "La porte est fermée." &&
+      !await page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:carnet") || "[]").length),
+      "accueil : la reprise retrouve le texte sans l’ajouter au carnet");
+    await ctx.close();
+  }
 });
 
 task("mots expliqués et glossaire", async (check) => {

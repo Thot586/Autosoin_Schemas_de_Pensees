@@ -2,6 +2,7 @@ import {
   createContext, useCallback, useLayoutEffect, useRef, useSyncExternalStore,
   type AnchorHTMLAttributes, type MouseEvent, type ReactElement, type ReactNode,
 } from "react";
+import { alignTool } from "./anchors";
 
 export const BASE: string = __BASE__;
 
@@ -177,7 +178,8 @@ function scrollToHash(hash: string) {
       for (let parent = el.parentElement; parent; parent = parent.parentElement) {
         if (parent instanceof HTMLDetailsElement) parent.open = true;
       }
-      el.scrollIntoView({ block: "start", behavior: "instant" });
+      if (el.hasAttribute("data-align-tool")) alignTool(el, true);
+      else el.scrollIntoView({ block: "start", behavior: "instant" });
       if (!el.matches("a[href], button, summary, [tabindex]")) el.tabIndex = -1;
       el.focus({ preventScroll: true });
       return;

@@ -22,6 +22,20 @@ But : voir où l'on se perd. Le site est testé, pas la personne.
 | « Vous voulez savoir quels schémas sont les vôtres. » | Elle trouve « Faire le point avec un professionnel » | 2 appuis |
 | « Trouvez un numéro d'aide. » | Elle ouvre la page d'aide | 1 appui, depuis toute page |
 
+## Observer la première impression
+
+Commencer par la première tâche du tableau, avant de prononcer le mot « schéma ». Montrer un seul accueil à chaque personne. Après dix secondes, cacher l’écran et noter ce qu’elle a compris de l’utilité du site. Lui rendre ensuite l’écran et lui laisser tout le temps de lire. Les dix secondes concernent la première impression, pas la vitesse de lecture.
+
+| Question ou situation inventée | Ce qu’on cherche à comprendre |
+| --- | --- |
+| « Racontez ce qui se passe avec cette amie. De quoi êtes-vous sûr ? » | La personne sépare l’absence de réponse de la crainte d’un rejet. Signaler si elle croit le rejet confirmé. |
+| « Qu’est-ce qui revient dans ces deux situations ? » | Elle reconnaît le sens que Lina donne chaque fois à ce qui se passe. Retenir son prénom ne suffit pas. |
+| « Votre collègue n’a pas dit bonjour. Vous pensez avoir fait une erreur. Où pourriez-vous essayer avec cet exemple ? » | Elle trouve l’exercice et distingue l’événement de la pensée sans devoir se confier. |
+| « Vous préférez attendre demain. Que se passe-t-il si vous quittez le guide ? » | Elle reprend le brouillon sans que le texte apparaisse sur l’accueil et sait ce qui a été ajouté au carnet. |
+| « Qu’est-ce qui vous a aidé ou gêné ? » | Relever toute impression de jugement, de diagnostic ou d’obligation de s’identifier au personnage. |
+
+Pour départager la version avec Lina et la version anonyme, alterner les premières versions entre lecteurs en gardant la scène et l’action comparables. Laisser chacun regarder l’autre version une fois les réponses recueillies. Si les lecteurs racontent la vie de Lina et peinent à utiliser une autre situation, simplifier la scène ou l’écarter. Cinq essais servent à repérer les difficultés, sans établir la supériorité statistique d’une version.
+
 ## Tester « Avec les autres » et la préparation d’une séance
 
 Utiliser une situation inventée. Ne demander ni nom ni confidence. La personne peut choisir de s’arrêter à chaque étape. Garder la même fenêtre pendant tout l’essai. Fermer l’aperçu d’impression sans enregistrer le document.

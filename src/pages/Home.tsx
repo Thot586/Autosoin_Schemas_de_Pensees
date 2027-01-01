@@ -1,10 +1,10 @@
 import { Page } from "../components/ui";
 import { Icon } from "../components/Icon";
-import { Essentiel, Introduction, PremierEcran } from "../components/Essentiel";
+import { Introduction, PourContinuer, PremierEcran } from "../components/Essentiel";
 import { Link, href } from "../lib/router";
 import { AUTRES, dueToday, ESSENTIELLES, isEssential, LESSONS, nextToDo } from "../learn/lessons";
 import { lessonStarted, lessonState, quizState } from "../learn/progress";
-import { focusSchema, retained } from "../lib/state";
+import { FAITS_CHAMPS, focusSchema, notes, retained } from "../lib/state";
 import { continueTarget, listOrder, partLabel, partsRead } from "../learn/liste";
 import { SCHEMA_PARTS } from "../learn/schemaLessons";
 import { schemaBySlug } from "../data/schemas";
@@ -18,6 +18,7 @@ export default function Home() {
   quizState.use();
   const kept = retained.use();
   const focus = focusSchema.use();
+  const draft = notes.use();
   const next = nextToDo(st);
   const done = LESSONS.filter((l) => st[l.id]?.done).length;
   const due = done > 0 ? dueToday(3, st) : [];
@@ -33,13 +34,15 @@ export default function Home() {
   // l'essentiel lu et rien en cours : la prochaine étape est un schéma
   const versSchemas = !cont && !!next && essentielLu && !reprise;
 
-  // Première visite : rien n'est commencé ni gardé. L'essentiel d'abord, le parcours ensuite.
-  if (!cont && order.length === 0 && done === 0 && !reprise) {
+  // Première visite ou exercice libre. Les parcours en cours gardent la priorité.
+  const libre = !cont && order.length === 0 && done === 0 && !reprise;
+  const repriseFaits = libre && FAITS_CHAMPS.some((key) => draft[key]?.trim());
+  if (libre && !repriseFaits) {
     return (
       <Page title="">
         <div className="wrap page-pad home home-neuf">
           <PremierEcran />
-          <Essentiel />
+          <PourContinuer />
         </div>
       </Page>
     );
@@ -57,7 +60,14 @@ export default function Home() {
 
         <div className="home-cols">
           <div className="home-main">
-            {cont && contS ? (
+            {repriseFaits ? (
+              <section className="lx-carte lx-carte--grande next-lesson" aria-labelledby="nl-h">
+                <p className="next-kicker">Mon exercice en cours</p>
+                <h2 id="nl-h">Les faits et mes pensées</h2>
+                <p>Votre brouillon est dans ce navigateur.</p>
+                <Link to="/outils/faits#exercice" className="lx-touche lx-touche--pleine btn btn-primary btn-lg"><span>Reprendre mon exercice</span><Icon name="arrowRight" size={22} /></Link>
+              </section>
+            ) : cont && contS ? (
               <section className={`lx-carte lx-carte--grande next-lesson tone-b${contS.base}`} aria-labelledby="nl-h">
                 <p className="next-kicker">Mon schéma en cours</p>
                 <h2 id="nl-h">{contS.name}</h2>

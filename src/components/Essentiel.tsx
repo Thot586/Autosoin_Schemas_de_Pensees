@@ -1,80 +1,107 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { Term } from "./ui";
 import { Icon } from "./Icon";
 import { Link, href } from "../lib/router";
-import { deepFr } from "../lib/typo";
 import { ESSENTIELLES, MINUTES_ESSENTIEL } from "../learn/lessons";
 
-/* L'accueil d'une première visite : l'idée centrale en une image, puis en 4 temps, avant toute leçon.
-   Lina est une personne inventée ; elle revient dans toutes les images du site. */
-
-const TEMPS = deepFr<{ titre: string; texte: string[]; img: string; alt: string }[]>([
-  { titre: "Le message sans réponse", texte: ["Lina écrit à une amie.", "Pas de réponse."],
-    img: "lina-0", alt: "Lina, assise, regarde son téléphone d’un air inquiet." },
-  { titre: "Ce que Lina imagine", texte: ["« Elle va me laisser. »", "Enfant, Lina attendait seule."],
-    img: "lina-2", alt: "Lina pose une main sur sa poitrine. Derrière elle, un souvenir : enfant, elle attend seule et serre son lapin en tissu." },
-  { titre: "Ce que Lina fait par peur", texte: ["Lina envoie dix messages de suite.", "Son amie s’éloigne. La peur grandit."],
-    img: "lina-3", alt: "Lina, penchée sur son téléphone, envoie une longue file de messages. Plus loin, son amie s’en va." },
-  { titre: "Une autre réponse possible", texte: ["Lina se dit « Mon amie travaille peut-être. »", "Elle pose son téléphone et attend ce soir."],
-    img: "lina-4", alt: "Le téléphone est posé sur une table. Lina, une main sur la poitrine, regarde avec douceur l’enfant de son souvenir." },
-]);
-
+// Lors d’une reprise, laisser la première place à ce qui est en cours.
 export function Introduction() {
   return (
     <>
       <h1>Comprendre ses schémas de pensées</h1>
-      <p className="lead">Une amie tarde à répondre. Lina pense aussitôt « Elle m’abandonne. »</p>
-      <p className="lead">Pour Lina, un silence signifie souvent un rejet. Cette habitude d’interpréter les silences est un <Term id="schema">schéma de pensées</Term>.</p>
+      <p className="lead">Un <Term id="schema">schéma de pensées</Term> donne le même sens à différentes situations.</p>
     </>
+  );
+}
+
+// Une scène quotidienne, puis la même pensée à une autre occasion.
+function Exemple() {
+  return (
+    <div className="es">
+      <div className="es-scene">
+        <img className="pe-img" src={href("/img/lina-0.webp")} width={1080} height={810}
+          alt="Lina regarde son téléphone avec inquiétude." fetchPriority="high" />
+        <div className="es-voix">
+          <p>Une amie tarde à répondre.</p>
+          <p className="es-pensee">Lina se dit
+            <strong>« Elle ne veut plus me voir. »</strong>
+          </p>
+        </div>
+      </div>
+    </div>
   );
 }
 
 export function PremierEcran() {
-  const voir = () => {
-    const h = document.getElementById("essentiel-h");
-    h?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    h?.focus({ preventScroll: true });
-  };
+  // À fort grossissement, avancer les choix dans l’ordre de lecture et de tabulation.
+  const ref = useRef<HTMLElement>(null);
+  const [place, setPlace] = useState<"titre" | "scene" | "fin">("fin");
+  useLayoutEffect(() => {
+    const intro = ref.current;
+    const bar = document.querySelector<HTMLElement>(".tabbar");
+    const top = document.querySelector<HTMLElement>(".header");
+    if (!intro || !bar || !top) return;
+    const measure = () => {
+      const style = getComputedStyle(intro);
+      const height = (selector: string) => intro.querySelector(selector)!.getBoundingClientRect().height;
+      const nav = getComputedStyle(bar).position === "fixed" ? bar.getBoundingClientRect().height : 0;
+      const padding = intro.getBoundingClientRect().top - intro.parentElement!.getBoundingClientRect().top;
+      const available = innerHeight - nav - top.getBoundingClientRect().height - padding - 4;
+      const scene = height("h1") + height(".es") + height(".pe-a") + 2 * parseFloat(style.rowGap);
+      if (intro.getBoundingClientRect().height <= available) setPlace("fin");
+      else if (style.gridTemplateAreas === "none" && scene <= available) setPlace("scene");
+      else setPlace("titre");
+    };
+    const observer = new ResizeObserver(measure);
+    for (const el of [intro, top, bar]) observer.observe(el);
+    window.addEventListener("resize", measure);
+    measure();
+    return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
+  }, []);
+  const actions = (
+    <div key="choix" className="pe-a">
+      <Link to="/outils/faits#exercice" className="lx-touche lx-touche--pleine btn btn-primary btn-lg">
+        <span>Distinguer fait et pensée</span><Icon name="arrowRight" size={22} />
+      </Link>
+      <Link to="/outils/pause" className="lx-touche btn btn-soft"><Icon name="wind" size={21} /><span>Faire une pause</span></Link>
+    </div>
+  );
   return (
-    <header className="pe">
-      <div className="pe-t">
-        <Introduction />
+    <header ref={ref} className="pe" data-choix={place}>
+      <h1>Comprendre ses <span>schémas de pensées</span></h1>
+      {place === "titre" && actions}
+      <Exemple />
+      {place === "scene" && actions}
+      <div className="pe-sens">
+        <p>Si son amie annule une sortie, Lina craint aussi un rejet.</p>
+        <p>Cette façon de penser qui revient, c’est un <Term id="schema">schéma de pensées</Term>.</p>
       </div>
-      <img className="pe-img" src={href("/img/lina-1.webp")} width={1800} height={1500} fetchPriority="high"
-        alt="Lina, adulte, attend une réponse sur son téléphone, l’air inquiet. Derrière elle, un souvenir : enfant, elle attendait seule près d’une fenêtre, dans la même position." />
-      <div className="pe-a">
-        <button type="button" className="lx-touche lx-touche--pleine btn btn-primary btn-lg" onClick={voir}><span>Voir l’essentiel, en 1 minute</span><Icon name="arrowDown" size={22} /></button>
-        <Link to="/aide" className="lx-touche btn btn-care"><Icon name="heart" size={20} /><span>Ça ne va pas maintenant</span></Link>
+      <div className="pe-recul">
+        <p>Que sait Lina au juste ?</p>
+        <strong>« Mon amie n’a pas répondu. J’ignore pourquoi. »</strong>
       </div>
+      {place === "fin" && actions}
     </header>
   );
 }
 
-export function Essentiel() {
+export function PourContinuer() {
   return (
-    <>
-      <section className="es" aria-labelledby="essentiel-h">
-        <h2 id="essentiel-h" tabIndex={-1}>L’essentiel en 4 temps</h2>
-        <ol className="es-l">
-          {TEMPS.map((t, i) => (
-            <li key={t.titre} className={i === 3 ? "lx-carte es-c es-aide" : "lx-carte es-c"}>
-              <div className="es-i" data-image>
-                <img src={href(`/img/${t.img}.webp`)} width={1080} height={810} loading="lazy" decoding="async" alt={t.alt} />
-                <span className="badge-n" aria-hidden="true">{i + 1}</span>
-              </div>
-              <h3>{t.titre}</h3>
-              <div>{t.texte.map((x) => <p key={x}>{x}</p>)}</div>
-            </li>
-          ))}
-        </ol>
-        <p className="es-fin">Lina sait que son amie tarde à répondre. <b>Elle ignore encore pourquoi.</b></p>
-      </section>
-
-      <section className="es-suite" aria-labelledby="suite-h">
-        <h2 id="suite-h">Et vous ?</h2>
-        <Link to="/schemas" className="lx-touche lx-touche--pleine btn btn-primary btn-lg"><span>Trouver une pensée qui me revient souvent</span><Icon name="arrowRight" size={22} /></Link>
-        <p><Link to="/apprendre">Suivre plutôt le parcours : {ESSENTIELLES.length} leçons, {MINUTES_ESSENTIEL} minutes</Link></p>
-        <p className="es-note">Ce site aide à comprendre. Il ne remplace pas un soignant. Lina est une personne inventée.</p>
-      </section>
-    </>
+    <section className="es-suite" aria-labelledby="suite-h">
+      <h2 id="suite-h">Pour mieux comprendre mes réactions</h2>
+      <div className="es-choix">
+        <Link to="/schemas" className="lx-carte lx-carte--touche act-card">
+          <span className="act-ic"><Icon name="layers" size={25} /></span>
+          <span className="act-t"><b>Reconnaître une pensée qui revient</b><span>15 schémas de pensées, classés par besoin</span></span>
+          <Icon name="chevronRight" className="act-go" size={23} />
+        </Link>
+        <Link to="/apprendre" className="lx-carte lx-carte--touche act-card">
+          <span className="act-ic"><Icon name="route" size={25} /></span>
+          <span className="act-t"><b>Suivre le parcours</b><span>{ESSENTIELLES.length} leçons, {MINUTES_ESSENTIEL} minutes</span></span>
+          <Icon name="chevronRight" className="act-go" size={23} />
+        </Link>
+      </div>
+      <p className="es-note">Lina est une personne inventée. Ce guide peut vous aider avant ou pendant une thérapie. Il ne remplace pas une consultation.</p>
+    </section>
   );
 }

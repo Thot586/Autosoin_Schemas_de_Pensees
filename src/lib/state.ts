@@ -30,6 +30,7 @@ export const retained = persisted<string[]>("retained", []);          // schéma
 export const focusSchema = persisted<string | null>("focus", null);   // « je commence par celui-ci »
 export const situations = persisted<Record<string, string>>("situations", {});
 export const visited = persisted<Record<string, number>>("visited", {});
+export const FAITS_CHAMPS = ["faits-situation", "faits-pensee", "faits-suite"] as const;
 export const notes = persisted<Record<string, string>>("notes", {});
 export const stepsDone = persisted<Record<string, boolean[]>>("steps", {});
 export const onboarded = persisted<boolean>("onboarded", false);

@@ -325,7 +325,7 @@ Les références sont passées par PubMed, Crossref et Europe PMC, avec DOI, tit
 
 ## Relecture des six chapitres et des parcours personnels
 
-Les deux accueils partent du silence d’une amie de Lina. Le terme courant « schéma de pensées » décrit une habitude d’interprétation. Les leçons et le glossaire précisent le rôle des souvenirs, des émotions et des sensations. Le nom de la thérapie des schémas reste inchangé.
+Le premier accueil part du silence d’une amie de Lina. L’accueil de reprise donne la priorité au travail en cours. Le terme courant « schéma de pensées » décrit une habitude d’interprétation. Les leçons et le glossaire précisent le rôle des souvenirs, des émotions et des sensations. Le nom de la thérapie des schémas reste inchangé.
 
 Les ajouts pédagogiques à relire avec un professionnel et des lecteurs concernés sont les suivants.
 
@@ -463,3 +463,16 @@ Les questions sur les relations laissent la possibilité de garder ses distances
 **Suivi.** Chaque note garde sa date, son schéma et ses réponses. Le calendrier compte les notes. Les observations ne comptent ni comme des réussites de l’exercice hebdomadaire ni comme des échanges. « Je ne sais pas » et « Pas de signe clair » ont des libellés distincts dans le bilan et le CSV. Le site ne calcule aucun score et ne déduit aucune amélioration clinique.
 
 La comparaison réunit les observations des semaines antérieures du même schéma, avec un lien vers la semaine de chaque note. Les corrections gardent leur propre brouillon et remplacent la note choisie. Supprimer une note retire seulement le brouillon de sa correction. La sauvegarde du navigateur comprend les réponses. Les notes peuvent être relues lors de la préparation du rendez-vous, sans copie automatique sur la fiche imprimée.
+
+## Accueil et premier exercice à relire
+
+À la découverte du guide, Lina attend une réponse. Elle pense « Elle ne veut plus me voir. » Une sortie annulée lui fait aussi craindre un rejet. Ces deux circonstances permettent d’expliquer la répétition sans attribuer une intention à son amie. La question « Que sait Lina au juste ? » ramène au message. La peur est réelle. La raison du silence reste inconnue.
+
+Le choix de Lina sert à préciser qui pense « elle ne veut plus me voir ». Sa présence reste à évaluer avec les lecteurs. La [méta-analyse de Shen, Sheer et Li](https://scispace.com/papers/impact-of-narratives-on-persuasion-in-health-communication-a-2lol83a75p) porte sur la persuasion. Elle ne permet pas de trancher la question de la compréhension de cet accueil. Les [concepts de la thérapie des schémas](https://schematherapysociety.org/Schema-Therapy) et les [conseils du NHS pour examiner ses pensées](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/) éclairent deux aspects distincts, le thème qui revient et le geste à essayer dans l’instant.
+
+### Points à vérifier avec les lecteurs et un professionnel
+
+- Le lecteur comprend que Lina peut avoir cette crainte et que d’autres explications existent. Un épisode isolé ne permet de conclure ni à un abandon ni à un diagnostic.
+- La première page simplifie la notion de schéma de pensées. Le glossaire précise les liens avec les souvenirs, les émotions et les sensations. La scène de l’enfance reste dans les leçons.
+- L’exercice « Les faits et mes pensées » porte sur une situation quotidienne sans danger. On peut attendre avant de comparer avec la suite. Les exemples restent des indications dans les champs vides. Seule la personne décide de garder une comparaison dans son carnet.
+- Un schéma ou une leçon en cours garde la priorité à l’accueil. Sinon, le brouillon de l’exercice peut être repris sans en afficher le texte. Ce brouillon reste accessible à toute personne qui utilise le même profil du navigateur.

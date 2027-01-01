@@ -28,6 +28,12 @@ function distance(el: Element, box: ReturnType<typeof area>) {
     }
   }
   const gap = Math.max(0, box.space - r.height);
+  // Depuis un lien direct, garder la consigne au-dessus des champs quand elle tient en entier.
+  const hint = el.previousElementSibling;
+  if (hint?.matches(".tool-hint")) {
+    const height = r.top - hint.getBoundingClientRect().top;
+    return r.top - box.top - (height <= gap ? height : 0);
+  }
   return r.top - box.top - Math.min(42, gap / 2);
 }
 

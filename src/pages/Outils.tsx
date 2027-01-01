@@ -1,3 +1,7 @@
+import { useState } from "react";
+import { SCHEMAS } from "../data/schemas";
+import { PaperActions } from "../components/PaperActions";
+import { workbook } from "../lib/paper";
 import { Page } from "../components/ui";
 import { Icon, type IconName } from "../components/Icon";
 import { Link } from "../lib/router";
@@ -60,6 +64,7 @@ function Group({ id, title, tools }: { id: string; title: string; tools: Tool[] 
 }
 
 export default function Outils() {
+  const [book, setBook] = useState("");
   return (
     <Page title="Mes outils">
       <div className="wrap page-pad">
@@ -87,6 +92,17 @@ export default function Outils() {
 
         <details className="lx-carte fold" id="documents">
           <summary><span>Les versions à imprimer</span><Icon name="chevronRight" size={22} /></summary>
+          <div className="paper-book">
+            <b>Mon cahier d’exercices</b>
+            <p>Le cahier contient l’exemple de Luma et cinq fiches par schéma. Mes notes personnelles restent à part. Je peux aussi imprimer une seule fiche depuis son exercice.</p>
+            <label>À emporter · <b aria-live="polite">{book ? 5 : 76} pages</b>
+              <select className="lx-champ" value={book} onChange={(e) => setBook(e.target.value)}>
+                <option value="">Tout le cahier</option>
+                {SCHEMAS.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
+              </select>
+            </label>
+            <PaperActions name={book ? "fiches-" + book : "cahier-des-15-schemas"} source={() => ({ models: workbook(book) })} />
+          </div>
           <ul className="docs">
             {DOCS.map((d) => (
               <li key={d.file}>

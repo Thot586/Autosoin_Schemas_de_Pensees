@@ -51,7 +51,8 @@ Application web de psychoéducation et d’autosoin autour des **15 schémas de 
   - la carte-mémo ;
   - **Dire ce qui ne va pas** (méthode DESC). Je prépare la discussion. Après, je peux noter son résultat dans mon carnet.
   - le plan de la semaine, avec un rappel d’agenda `.ics` ;
-  - le carnet, avec export CSV. Les colonnes « Mes réponses à l’exercice » et « Ce qui s’est passé ensuite » apparaissent uniquement si elles contiennent des données. Les anciens carnets restent lisibles.
+  - **Sur papier**. Les 75 exercices et l’exemple de Luma proposent un modèle illustré. Les fiches vierges se téléchargent en PDF ou s’impriment séparément. Dans « Mes outils », ouvrez « Les versions à imprimer » pour choisir les cinq fiches d’un schéma ou le cahier complet. Après un exercice, « Garder la date » permet de retrouver son titre au carnet sans y saisir ses réponses.
+  - **Mon carnet**. Les notes personnelles peuvent être téléchargées en PDF ou imprimées directement. L’export CSV reste disponible. Les colonnes « Mes réponses à l’exercice » et « Ce qui s’est passé ensuite » apparaissent uniquement si elles contiennent des données. Les anciens carnets restent lisibles.
   - deux **exercices guidés** à faire seul(e) : « Imaginer autrement » (imagerie) et « Deux places, deux voix » (chaises). Ils commencent par une carte d’entrée à cocher, expliquent « Pourquoi cette étape ? » et notent l’émotion de 0 à 10, avant et après ;
   - des versions à imprimer (PDF, Word).
 - **Aide** : numéros à un geste (3114, 15, 112, 114, 3919) et « Mes personnes ressources ».
@@ -114,7 +115,9 @@ Le workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) constru
 | Boutons, cartes et champs en relief | socle commun copié dans `vendor/socle` (ne pas modifier à la main) ; réglages de ce site dans `src/styles/luxe-site.css` |
 | Le lecteur de leçons et ses styles | `src/learn/LessonPlayer.tsx`, `src/learn/Cards.tsx`, `src/styles/learn.css` |
 | Les animations | `src/scenes/` et `src/styles/anim.css` ; les images peintes de Luma sont dans `public/img/`, montrées par `LumaScenes.tsx` |
-| Les versions à imprimer | `public/documents/` |
+| Les modèles sur papier | `src/lib/paper.ts`, `src/data/paperDrawings.ts`, `src/components/PaperModel.tsx` |
+| La mise en page A4 et les PDF du carnet et des exercices | `src/lib/paperPages.ts`, `src/lib/paperPdf.ts`, `src/components/PaperActions.tsx` |
+| Les autres versions à imprimer | `public/documents/` |
 
 Une carte de leçon a un type parmi les suivants :
 - `text` : titre, paragraphes, liste, citation ;
@@ -133,6 +136,7 @@ Citer une source : `[@kip2023]` donne « (Kip et al., 2023) », `[@morina2017; @
 ## Choix techniques
 
 - **React 19 et TypeScript**, avec **esbuild** (`scripts/build.mjs`) : fichiers statiques avec empreintes, chaque page étant chargée à la demande.
+- **PDF locaux**. Le téléchargement charge `pdf-lib` et `@pdf-lib/fontkit` à la demande. Les variantes 400 et 700 de la police Atkinson Hyperlegible Next intégrées aux PDF sont issues de la police variable du socle. Leur licence OFL figure dans `public/polices/`.
 - **Routeur maison** (History API) et **stockage local observable** (`src/lib/store.ts`) : pas de dépendance en plus.
 - **CSS écrit à la main** (variables CSS) et animations en SVG et CSS, sans bibliothèque.
 - Les **écrans géants** sont gérés par la propriété CSS `zoom` posée par paliers sur `html`. Les hauteurs en `dvh` sont divisées par `--zoom`, car le zoom les agrandit aussi.

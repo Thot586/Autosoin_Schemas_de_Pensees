@@ -1,3 +1,5 @@
+import { PaperButton } from "../components/PaperModel";
+import { paperModel } from "../lib/paper";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SchemaEmblem } from "../components/Emblem";
 import { Icon } from "../components/Icon";
@@ -342,6 +344,8 @@ function Activity({ schema, mode, du, source, edit }: {
                   <span className="practice-track" aria-hidden="true">
                     {steps.map((s, i) => <i key={s.id} data-active={i <= index || undefined} />)}
                   </span>
+                  {schema && !edit && mode !== "retour" && mode !== "rdv" && mode !== "bilan" &&
+                    <PaperButton model={paperModel(schema, mode)} day={day} />}
                 </div>}
               <h2 tabIndex={-1} id="practice-question">{question}</h2>
             </div>

@@ -1,0 +1,57 @@
+import { useState } from "react";
+import { createPortal, flushSync } from "react-dom";
+import { makePages, paperFont, type PageInk, type PaperSource } from "../lib/paperPages";
+import { printPage } from "../lib/print";
+import { Icon } from "./Icon";
+
+// Garder la feuille hors du dialogue et de la table. Aucune autre note ne doit
+// pouvoir rejoindre une fiche vierge, même en imprimant depuis le carnet.
+function PrintPages({ pages, id }: { pages: PageInk[]; id: string }) {
+  return createPortal(<div id={id} className="paper-output">
+    {pages.map((page, i) => <svg key={i} viewBox="0 0 595 842" fontFamily={paperFont} style={{ fontKerning: "none" }}>
+      {page.map((p, j) => "text" in p
+        ? <text key={j} x={p.x} y={p.y} fontSize={p.size} fontWeight={p.bold ? 700 : 400} fill={p.color}>{p.text}</text>
+        : <path key={j} d={p.path} transform={`translate(${p.x} ${p.y}) scale(${p.scale})`} stroke={p.stroke}
+            strokeWidth={p.width} strokeLinecap="round" strokeLinejoin="round" fill={p.fill ?? "none"} />)}
+    </svg>)}
+  </div>, document.body);
+}
+
+export function PaperActions({ source, name, compact = false }: {
+  source: () => PaperSource; name: string; compact?: boolean;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [printing, setPrinting] = useState<PageInk[]>();
+  const [error, setError] = useState(false);
+  const id = name === "mon-carnet" ? "carnet-print" : "modele-print";
+  const run = async (pdf: boolean) => {
+    setBusy(true);
+    setError(false);
+    try {
+      await document.fonts.ready;
+      const pages = makePages(source());
+      if (pdf) {
+        const { downloadPdf } = await import("../lib/paperPdf");
+        await downloadPdf(pages, name);
+      } else {
+        flushSync(() => setPrinting(pages));
+        window.addEventListener("afterprint", () => setPrinting(undefined), { once: true });
+        printPage(id);
+      }
+    } catch {
+      setError(true);
+    } finally { setBusy(false); }
+  };
+  return <>
+    <span className="paper-actions noprint" aria-busy={busy}>
+      <button type="button" className="paper-pdf" title="Télécharger le PDF" aria-label="Télécharger le PDF" disabled={busy} onClick={() => run(true)}>
+        <Icon name="download" size={19} />{busy ? "…" : "PDF"}
+      </button>
+      <button type="button" title="Imprimer" aria-label="Imprimer" className="paper-print" disabled={busy} onClick={() => run(false)}>
+        <Icon name="print" size={19} />{!compact && "Imprimer"}
+      </button>
+    </span>
+    {error && <span role="alert">Fichier indisponible. Je peux réessayer ou imprimer.</span>}
+    {printing && <PrintPages pages={printing} id={id} />}
+  </>;
+}

@@ -24,6 +24,7 @@ function readSuivi(data: unknown, date: string): Suivi | undefined {
   if (!SLUGS.has(slug) || !validWeek(lundi) || !validDay(date)) return;
   if (bilan ? date < lundi : monday(date) !== lundi) return;
   const type = data.type;
+  if (type === "papier" && !bilan) return { slug, lundi, bilan, type, valeurs: {} };
   if (type !== undefined && (bilan || (!isMarker(type) && type !== "autres" && type !== "retour" && type !== "moment"))) return;
   const origine = type === "retour" ? str(data.origine) : undefined;
   if (type === "retour" && !/^\d{1,20}$/.test(origine || "")) return;

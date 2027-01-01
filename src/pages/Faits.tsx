@@ -1,3 +1,5 @@
+import { PaperButton } from "../components/PaperModel";
+import { luma } from "../lib/paper";
 import { useRef, useState } from "react";
 import { ToolHead } from "../components/ToolBits";
 import { Button, Page, Section, Tabs, Term, tabPanelProps } from "../components/ui";
@@ -84,10 +86,13 @@ export default function Faits() {
                       {before ? field(0, "Ce que je sais", "Mon amie n’a pas répondu.") : field(1, "Ce que j’imaginais", "", true)}
                       {before ? field(1, "Ce que j’imagine", "Elle ne veut plus me voir.") : field(2, "Ce qui s’est passé", "Elle a répondu après sa réunion.")}
                     </div>
-                    <div className="pz-nav">
-                      {before
-                        ? <Button disabled={!ready} onClick={() => go("apres")}>Je compare</Button>
-                        : <Button disabled={!suite.trim()} onClick={save}>Garder au carnet</Button>}
+                    <div className="facts-actions">
+                      <PaperButton model={luma} />
+                      <div className="pz-nav">
+                        {before
+                          ? <Button disabled={!ready} onClick={() => go("apres")}>Je compare</Button>
+                          : <Button disabled={!suite.trim()} onClick={save}>Garder au carnet</Button>}
+                      </div>
                     </div>
                   </>
                 )}

@@ -14,13 +14,14 @@ export interface Suivi {
   lundi: string;
   bilan: boolean;
   // Sans type, il s’agit d’un essai hebdomadaire ou de son bilan.
-  type?: "moment" | "autres" | "retour" | MarkerMode;
+  type?: "moment" | "autres" | "retour" | "papier" | MarkerMode;
   origine?: string;
   valeurs: Record<string, string>;
 }
 
 export function noteType(s: Suivi) {
   if (s.bilan) return "Bilan";
+  if (s.type === "papier") return "Sur papier";
   if (s.type === "moment") return "Dans le moment";
   if (s.type === "autres") return "Préparation";
   if (s.type === "retour") return "Suite";

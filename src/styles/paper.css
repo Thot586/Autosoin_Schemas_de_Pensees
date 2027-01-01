@@ -142,7 +142,9 @@
   html:has(.paper-output[data-print-target]), html:has(.paper-output[data-print-target]) body { margin: 0; padding: 0; zoom: 1; }
   .paper-output[data-print-target] { page: modele; display: block; }
   .paper-output svg { display: block; width: 210mm; height: 296.8mm; max-width: none; break-inside: avoid; }
-  .paper-output svg + svg { break-before: page; }
+  .paper-page { position: relative; break-inside: avoid; }
+  .paper-page + .paper-page { break-before: page; }
+  .paper-destination { position: absolute; left: 2mm; top: 2mm; width: 1px; height: 1px; }
 }
 
 /* Un champ à la fois, même si les réponses occupent plusieurs pages à l’impression. */

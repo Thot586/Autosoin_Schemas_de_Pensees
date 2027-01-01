@@ -1654,14 +1654,21 @@ task("modèles sur papier et carnet PDF", async (check) => {
 });
 
 task("outils et fiches à emporter", async (check) => {
-  const { PDFDocument } = await import("pdf-lib");
+  const { PDFDocument, PDFArray, PDFDict, PDFName } = await import("pdf-lib");
   const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, reducedMotion: "reduce", acceptDownloads: true });
   await withTextSize(ctx, 1.4);
   const page = await ctx.newPage();
   await page.addInitScript(() => {
     window.print = () => {
       window.sheet = document.querySelector("[data-print-target]")?.textContent;
-      window.sheetCount = document.querySelectorAll("[data-print-target] > svg").length;
+      const sheets = [...document.querySelectorAll("[data-print-target] .paper-page svg")];
+      window.bookPages = sheets.map((sheet, i) => ({
+        numbered: sheet.lastElementChild && [...sheet.querySelectorAll("text")].at(-1)?.textContent === (i + 1) + " / " + sheets.length,
+        links: [...sheet.querySelectorAll("a")].map((link) => {
+          const id = link.getAttribute("href").slice(1);
+          return document.getElementById(id) ? Number(id.split("-").at(-1)) : 0;
+        }),
+      }));
       window.dispatchEvent(new Event("afterprint"));
     };
   });
@@ -1673,17 +1680,35 @@ task("outils et fiches à emporter", async (check) => {
   };
   const book = page.locator(".tool-book select");
   await page.goto(origin + "/outils#documents");
-  for (const [choice, count] of [["", 14], ["outils-complets", 44], ["outils-et-exercices", 120], ["memos", 15], ["plans", 15], ["pause", 1]]) {
+  for (const [choice, count] of [["", 14], ["outils-complets", 46], ["outils-et-exercices", 124], ["memos", 15], ["plans", 15], ["pause", 1]]) {
     await book.selectOption(choice);
     const [file] = await Promise.all([page.waitForEvent("download"), page.locator(".tool-book .paper-pdf").tap()]);
     const pdf = await PDFDocument.load(readFileSync(await file.path()));
     check(pdf.getPageCount() === count && pdf.getPages().every((p) => p.getHeight() === 842 && p.getWidth() === 595),
       "fiches A4 · " + (choice || "modèles de base") + " · " + count);
-    if (count >= 44) {
+    if (count === 46 || count === 124) {
       const printed = await print(".tool-book");
-      check(await page.evaluate(() => window.sheetCount) === count && printed.includes("La pause en trois temps") &&
-        printed.includes("Ma carte-mémo") && printed.includes("Mon plan de la semaine") && printed.includes("Luma") === (count === 120),
-        "impression groupée en une seule fois · " + count + " pages");
+      const sheets = await page.evaluate(() => window.bookPages);
+      const opening = count === 46 ? 2 : 4;
+      check(sheets.length === count && sheets.every((s) => s.numbered) && printed.includes("La pause en trois temps") &&
+        printed.includes("Ma carte-mémo") && printed.includes("Mon plan de la semaine") && printed.includes("Luma") === (count === 124) &&
+        (await page.locator(".tool-book .book-choice label").innerText()).includes(count + " pages"),
+        "impression groupée et numérotation continue · " + count + " pages");
+      const refs = pdf.getPages().map((p) => p.ref.toString());
+      const links = pdf.getPages().map((p) => {
+        const list = p.node.lookup(PDFName.of("Annots"), PDFArray);
+        return list.asArray().map((ref) => {
+          const target = pdf.context.lookup(ref, PDFDict).lookup(PDFName.of("Dest"), PDFArray);
+          return refs.indexOf(target.get(0).toString()) + 1;
+        });
+      });
+      check(pdf.catalog.has(PDFName.of("Outlines")) && links.every((targets, i) => targets.length &&
+        !targets.includes(0) && targets.join() === sheets[i].links.join()), "signets et liens internes PDF et impression · " + count);
+      const reached = links.slice(1, opening).flat().filter((n) => n > opening);
+      check(reached.length === count - opening && links.slice(opening).every((targets, i) => {
+        const toc = opening === 2 || i < 14 ? 2 : i < 44 ? 3 : 4;
+        return targets.length === 1 && targets[0] === toc && links[toc - 1].includes(i + opening + 1);
+      }), "chaque fiche accessible depuis le sommaire, avec retour à la bonne rubrique · " + count);
     }
   }
   const missed = [];

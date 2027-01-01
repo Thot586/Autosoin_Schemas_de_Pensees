@@ -52,7 +52,7 @@ Application web de psychoéducation et d’autosoin autour des **15 schémas de 
   - **Dire ce qui ne va pas** (méthode DESC). Je prépare la discussion. Après, je peux noter son résultat dans mon carnet.
   - le plan de la semaine, avec un rappel d’agenda `.ics` ;
   - **Sur papier**. Les 75 exercices et l’exemple de Luma proposent un modèle illustré. Les fiches vierges se téléchargent en PDF ou s’impriment séparément. Dans « Mes outils », ouvrez « Les versions à imprimer » pour choisir les cinq fiches d’un schéma ou le cahier complet. Après un exercice, « Garder la date » permet de retrouver son titre au carnet sans y saisir ses réponses.
-  - **Les autres outils**. Dans « Les versions à imprimer », choisissez « Tous les outils » pour imprimer en une fois les 14 modèles, les 15 cartes-mémo et les 15 plans de la semaine. « Outils et exercices » ajoute le cahier de 76 pages au même PDF. Vous pouvez aussi choisir une seule fiche ou une seule série. Pour préparer une carte ou un plan, sélectionnez un schéma dans son outil. Le bouton « Sur papier » montre un exemple adapté et une fiche à remplir à la main. Le bouton PDF de la carte ou du plan rempli reprend vos réponses.
+  - **Les autres outils**. Dans « Les versions à imprimer », choisissez « Tous les outils » pour imprimer en une fois les 14 modèles, les 15 cartes-mémo et les 15 plans de la semaine. « Outils et exercices » ajoute l’exemple de Luma et les 75 exercices. Avec la couverture et le sommaire cliquable, les deux recueils comptent respectivement 46 et 124 pages. Pour imprimer les fiches seules, choisissez les pages 3 à 46 ou 5 à 124. Vous pouvez aussi choisir une seule fiche ou une seule série. Pour préparer une carte ou un plan, sélectionnez un schéma dans son outil. Le bouton « Sur papier » montre un exemple adapté et une fiche à remplir à la main. Le bouton PDF de la carte ou du plan rempli reprend vos réponses.
   - **Mon carnet**. Les notes personnelles peuvent être téléchargées en PDF ou imprimées directement. L’export CSV reste disponible. Les colonnes « Mes réponses à l’exercice » et « Ce qui s’est passé ensuite » apparaissent uniquement si elles contiennent des données. Les anciens carnets restent lisibles.
   - deux **exercices guidés** à faire seul(e) : « Imaginer autrement » (imagerie) et « Deux places, deux voix » (chaises). Ils commencent par une carte d’entrée à cocher, expliquent « Pourquoi cette étape ? » et notent l’émotion de 0 à 10, avant et après ;
   - des versions à imprimer (PDF, Word).
@@ -117,6 +117,7 @@ Le workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) constru
 | Le lecteur de leçons et ses styles | `src/learn/LessonPlayer.tsx`, `src/learn/Cards.tsx`, `src/styles/learn.css` |
 | Les animations | `src/scenes/` et `src/styles/anim.css` ; les images peintes de Luma sont dans `public/img/`, montrées par `LumaScenes.tsx` |
 | Les modèles sur papier | `src/data/paperTools.ts`, `src/lib/paper.ts`, `src/data/paperDrawings.ts`, `src/components/PaperModel.tsx` |
+| Les couvertures et sommaires des recueils | `src/data/paperCover.ts`, `src/lib/paperBook.ts` |
 | La mise en page A4 et les PDF du carnet et des exercices | `src/lib/paperPages.ts`, `src/lib/paperPdf.ts`, `src/components/PaperActions.tsx` |
 | Les autres versions à imprimer | `public/documents/` |
 

@@ -1,12 +1,47 @@
-import { PDFDocument, rgb, LineCapStyle } from "pdf-lib";
+import { PDFDocument, PDFHexString, PDFName, type PDFRef, rgb, LineCapStyle } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { paperFont, type PageInk } from "./paperPages";
 
 const color = (hex: string) => rgb(...[1, 3, 5].map((n) => parseInt(hex.slice(n, n + 2), 16) / 255) as [number, number, number]);
 
+// Les destinations internes désignent des pages du document, même hors connexion.
+function navigation(doc: PDFDocument, pages: PageInk[]) {
+  const ctx = doc.context;
+  const destination = (to: number) => [doc.getPage(to - 1).ref, "Fit"];
+  pages.forEach(({ links }, index) => {
+    const page = doc.getPage(index);
+    for (const { x, y, width, height, to, label } of links ?? []) {
+      const annotation = ctx.obj({
+        Type: "Annot", Subtype: "Link", Rect: [x, 842 - y - height, x + width, 842 - y],
+        Dest: destination(to), Border: [0, 0, 0], Contents: PDFHexString.fromText(label),
+      });
+      page.node.addAnnot(ctx.register(annotation));
+    }
+  });
+
+  // Le volet des signets permet également de parcourir le cahier au clavier.
+  const root = ctx.nextRef();
+  const branches = pages.map((p, i) => ({ page: i + 1, title: p.bookmark!, parent: p.parent ?? 0 }));
+  function bookmarks(id: number, parent: PDFRef) {
+    const children = branches.filter((b) => b.parent === id);
+    if (!children.length) return {};
+    const refs = children.map(() => ctx.nextRef());
+    children.forEach((b, i) => {
+      ctx.assign(refs[i], ctx.obj({
+        Title: PDFHexString.fromText(b.title), Parent: parent, Dest: destination(b.page),
+        ...(i ? { Prev: refs[i - 1] } : {}), ...(i + 1 < refs.length ? { Next: refs[i + 1] } : {}),
+        ...bookmarks(b.page, refs[i]),
+      }));
+    });
+    return { First: refs[0], Last: refs[refs.length - 1], Count: id ? -refs.length : refs.length };
+  }
+  ctx.assign(root, ctx.obj({ Type: "Outlines", ...bookmarks(0, root) }));
+  doc.catalog.set(PDFName.of("Outlines"), root);
+}
+
 export async function downloadPdf(pages: PageInk[], filename: string) {
   const doc = await PDFDocument.create();
-  doc.setTitle(filename.replaceAll("-", " "));
+  doc.setTitle(pages[0]?.bookmark ?? filename.replaceAll("-", " "));
   doc.setLanguage("fr-FR");
   doc.registerFontkit(fontkit);
   const fonts = await Promise.all([400, 700].map(async (weight) => {
@@ -46,6 +81,7 @@ export async function downloadPdf(pages: PageInk[], filename: string) {
       }
     }
   }
+  if (pages[0]?.bookmark) navigation(doc, pages);
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([new Uint8Array(await doc.save())], { type: "application/pdf" }));
   link.download = filename + ".pdf";

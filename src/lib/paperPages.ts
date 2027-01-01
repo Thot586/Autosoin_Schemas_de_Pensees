@@ -1,3 +1,4 @@
+import { assembleBook, type Book } from "./paperBook";
 import { BASES } from "../data/bases";
 import { pen, sketch } from "../data/paperDrawings";
 import type { PaperModel } from "./paper";
@@ -12,11 +13,12 @@ export type PersonalSheet = {
   title: string; drawing: PaperModel["drawing"]; fields: [string, string][];
   format?: "memo" | "plan";
 };
-export type PaperSource = { models: PaperModel[] } | { rows: CarnetRow[] } | { personal: PersonalSheet };
+export type PaperSource = { models: PaperModel[]; book?: Book } | { rows: CarnetRow[] } | { personal: PersonalSheet };
 type Words = { text: string; size: number; bold: boolean; color: string };
 type Shape = { path: string; fill?: string; stroke?: string; width: number; scale: number };
 export type Ink = { x: number; y: number } & (Words | Shape);
-export type PageInk = Ink[];
+type PageLink = { x: number; y: number; width: number; height: number; to: number; label: string };
+export type PageInk = Ink[] & { links?: PageLink[]; bookmark?: string; parent?: number };
 export const paperFont = '"Atkinson Hyperlegible Next Variable", sans-serif';
 const teal = "#0d5658", dark = "#213638", pale = "#e9f4f0", gold = "#dfae51", quiet = "#415957";
 const left = 40, right = 555, width = right - left;
@@ -32,13 +34,17 @@ export function makePages(source: PaperSource) {
     page.push({ x, y, path: "M0 0 h" + w + " v" + h + " h-" + w + "Z", fill, width: 0, scale: 1 });
   const measure = document.createElement("canvas").getContext("2d")!;
   measure.fontKerning = "none";
-  function wrap(value: string, size: number, max: number, bold = false) {
+  function wrap(value: string, size: number, max: number, bold = false, balance = false) {
     measure.font = (bold ? "700 " : "400 ") + "100px " + paperFont;
     const fits = (s: string) => measure.measureText(s).width * size / 100 <= max - 3;
     const lines: string[] = [];
     for (const paragraph of value.split(/\r?\n/)) {
       let row = "";
-      for (const word of paragraph.trim().split(/[ \t]+/)) {
+      const french = "models" in source;
+      const words = (french ? paragraph.replace(/ +([?!:;»])/g, " $1").replace(/« +/g, "« ") : paragraph)
+        .trim().split(/[ \t]+/);
+      const start = lines.length;
+      for (const word of words) {
         const joined = row ? row + " " + word : word;
         if (fits(joined)) { row = joined; continue; }
         if (row) lines.push(row);
@@ -47,6 +53,19 @@ export function makePages(source: PaperSource) {
           if (!fits(row + ch)) { lines.push(row); row = ""; }
           row += ch;
         }
+      }
+      // Équilibrer les titres. Dans le corps, éviter une dernière ligne d’un seul mot.
+      if (french && lines.length > start) {
+        const previous = lines.at(-1)!.split(" ");
+        const target = balance ? .75 : .38;
+        while (previous.length > 1 && measure.measureText(row).width < measure.measureText(previous.join(" ")).width * target) {
+          if (!balance && /[.!?]$/.test(previous.at(-1)!)) break;
+          const next = previous.at(-1) + " " + row;
+          if (!fits(next)) break;
+          previous.pop();
+          row = next;
+        }
+        lines[lines.length - 1] = previous.join(" ");
       }
       lines.push(row);
     }
@@ -134,28 +153,28 @@ export function makePages(source: PaperSource) {
       start(model.section);
       illustrate(model.drawing);
       let y = 86;
-      for (const s of wrap(model.title, 22, 407, true)) { text(left, y, s, 22, true); y += 25; }
-      for (const s of wrap(model.lead, 12.5, 407)) { text(left, y, s, 12.5); y += 16; }
-      y = Math.max(y + 5, 157);
+      for (const s of wrap(model.title, 22, 407, true, true)) { text(left, y, s, 22, true); y += 33; }
+      for (const s of wrap(model.lead, 12.5, 407)) { text(left, y, s, 12.5); y += 18.75; }
+      y = Math.max(y + 3, 153);
       if (model.safety) {
-        for (const s of wrap(model.safety, 12, width, true)) { text(left, y, s, 12, true, "#923f26"); y += 16; }
+        for (const s of wrap(model.safety, 12, width, true)) { text(left, y, s, 12, true, "#923f26"); y += 18; }
         y += 4;
       }
-      for (const s of wrap(model.material, 12, width)) { text(left, y, s, 12, false, quiet); y += 16; }
+      for (const s of wrap(model.material, 12, width)) { text(left, y, s, 12, false, quiet); y += 18; }
       y += 10;
       const examples = model.lines.map((l) => {
         const label = l.label ?? (model.tool ? l.question : "");
         return wrap(label ? label + " · " + l.example : l.example, 12, width - 63);
       });
-      const height = 37 + examples.reduce((n, rows) => n + 21 + (rows.length - 1) * 15, 0);
+      const height = 37 + examples.reduce((n, rows) => n + 21 + (rows.length - 1) * 18, 0);
       rect(left, y, width, height, pale);
       rect(left, y, 3, height, teal);
       text(55, y + 20, model.slug || model.tool ? "Exemple rempli" : "L’exemple de Luma", 12, true, teal);
       y += 42;
       examples.forEach((lines, index) => {
         text(55, y, String(index + 1) + ".", 12, true, teal);
-        for (const s of lines) { text(79, y, s, 12); y += 15; }
-        y += 6;
+        for (const s of lines) { text(79, y, s, 12); y += 18; }
+        y += 3;
       });
       y += 21;
       text(left, y, "À moi, avec mes mots", 16, true, teal);
@@ -177,14 +196,15 @@ export function makePages(source: PaperSource) {
           const a = x + i * w + 10;
           rect(a - 4, y + 50, w - 12, 31, pale);
           text(a, y + 71, (i + 1) + ". " + label, 15, true, teal);
-          wrap(cues[i], 12, w - 20).forEach((s, j) => text(a, y + 102 + j * 16, s, 12));
+          wrap(cues[i], 12, w - 20).forEach((s, j) => text(a, y + 102 + j * 18, s, 12));
           for (let j = 0; j < 5; j++) line(a, y + 163 + j * 26, a + w - 20);
         });
       } else if (repeat === "echec") {
         for (let i = 0; i < 3; i++) {
           text(left, y, "Réussite " + (i + 1), 12, true, teal);
           for (const prompt of prompts) {
-            text(left + 86, y, prompt[0], 12, true);
+            prompt.forEach((s, j) => text(left + 86, y + j * 18, s, 12, true));
+            y += (prompt.length - 1) * 18;
             line(left + 86, y + 23, right);
             y += 50;
           }
@@ -192,8 +212,7 @@ export function makePages(source: PaperSource) {
       } else if (repeat === "relation-fusionnelle" || repeat === "controle-emotionnel") {
         const evening = repeat === "controle-emotionnel";
         for (const prompt of prompts) {
-          text(left, y, prompt[0], 12.5, true);
-          y += 19;
+          for (const s of prompt) { text(left, y, s, 12.5, true); y += 18.75; }
         }
         const count = evening ? 7 : 10;
         const space = (722 - y) / count;
@@ -203,16 +222,21 @@ export function makePages(source: PaperSource) {
           line(left + (evening ? 48 : 25), y, right);
         }
       } else {
-        const space = Math.min(115, ((model.tool === "plan" ? 675 : 731) - y) / prompts.length);
+        // Les questions sur plusieurs lignes conservent le même espace de réponse.
+        const leading = 12.5 * 1.5;
+        const extra = prompts.reduce((n, rows) => n + (rows.length - 1) * leading, 0);
+        const space = Math.min(115, ((model.tool === "plan" ? 675 : 731) - y - extra) / prompts.length);
         for (const lines of prompts) {
-          lines.forEach((s, j) => text(left, y + 16 * j, s, 12.5, true));
-          for (let d = (lines.length - 1) * 16 + 24; d <= space - 13; d += 23) line(left, y + d, right);
+          lines.forEach((s, j) => text(left, y + leading * j, s, 12.5, true));
+          y += (lines.length - 1) * leading;
+          for (let d = 24; d <= space - 13; d += 23) line(left, y + d, right);
           y += space;
         }
       }
       if (model.tool === "plan") week(690);
-      wrap(model.after, 12, width).forEach((s, i) => text(left, 745 + 15 * i, s, 12, false, quiet));
+      wrap(model.after, 12, width).forEach((s, i) => text(left, 744 + 18 * i, s, 12, false, quiet));
     }
+    if (source.book) return assembleBook(source.book, source.models, pages);
   } else {
     let y = 999;
     const newPage = () => {

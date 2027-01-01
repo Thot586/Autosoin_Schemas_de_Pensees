@@ -498,6 +498,21 @@ Le cahier des outils rassemble quatorze modèles illustrés. Les exemples sont f
 - Les contacts de confiance, les observations à évoquer avec un professionnel et les questions pour une séance ont des fiches séparées. Aucun item du questionnaire de Young n’y figure.
 - Pour les deux exercices guidés, les feuilles servent au retour sur l’expérience, une fois revenu au présent. Elles ne demandent ni de revivre ni de décrire un souvenir. Dans le parcours, on y accède à la fin, après les précautions et les étapes de retour au calme. Ces deux fiches du cahier peuvent aussi être utilisées avec un professionnel.
 
-Le menu « Les versions à imprimer » permet de télécharger ou d’imprimer toutes les fiches en une fois. « Tous les outils » regroupe les 14 modèles (pages 1 à 14), les 15 cartes-mémo (15 à 29) et les 15 plans (30 à 44). « Outils et exercices » ajoute l’exemple de Luma et les 75 exercices (45 à 120). La numérotation continue permet de choisir une plage de pages dans la fenêtre d’impression.
+### Retrouver une fiche dans les recueils
+
+Dans « Les versions à imprimer », deux recueils ont une couverture illustrée et un sommaire cliquable. Les numéros comptent la couverture comme page 1. Ils correspondent aux pages du lecteur PDF et de la fenêtre d’impression.
+
+| Contenu | Tous les outils | Outils et exercices |
+|---|---:|---:|
+| Sommaire | 2 | 2 à 4 |
+| 14 modèles de base | 3 à 16 | 5 à 18 |
+| 15 cartes-mémo | 17 à 31 | 19 à 33 |
+| 15 plans de la semaine | 32 à 46 | 34 à 48 |
+| L’exemple de Luma | | 49 |
+| 5 exercices par schéma | | 50 à 124 |
+
+Dans les tableaux du sommaire, chaque numéro renvoie à la fiche indiquée. Le lien en bas de la fiche ramène à sa rubrique. Le PDF téléchargé contient aussi un signet pour chaque page. En imprimant, on peut sélectionner une seule page ou une série. Pour découper une carte ou la bande de la pause, imprimer en recto simple.
+
+La couverture et le sommaire sont propres aux deux recueils. Les fiches séparées restent sur une page A4. Les textes suivent un interligne de 1,5 et les questions gardent de la place pour écrire. Les exemples, les précautions et les zones à découper restent sur la même feuille.
 
 Le PDF vierge contient uniquement les consignes et les exemples du guide. Les commandes de la carte remplie, du plan rempli, du bilan, des phrases préparées et du rendez-vous exportent les réponses du document concerné. Dans le carnet, utiliser la commande associée au rendez-vous pour isoler cette note du reste du carnet. Le navigateur produit ces fichiers localement. Une réponse trop longue pour une carte pliée est conservée en entier sur une ou plusieurs pages.

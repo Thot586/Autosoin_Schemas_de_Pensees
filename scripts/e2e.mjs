@@ -99,11 +99,14 @@ function readingControls() {
     for (const label of document.querySelectorAll(".tab-l")) {
       const rect = label.getBoundingClientRect();
       if (label.scrollWidth > label.clientWidth + 1) errors.push("onglet coupé : " + label.textContent);
+      if (!previous && rect.left - bar.left < 6) errors.push("moins de 6 px avant le premier onglet");
       if (previous && rect.left - previous.right < 8) errors.push("moins de 8 px avant l’onglet " + label.textContent);
       previous = rect;
     }
+    if (group?.height && previous && group.left - previous.right < 8)
+      errors.push("moins de 8 px entre le dernier onglet et les flèches");
     const tabs = document.querySelector(".tab-links").getBoundingClientRect();
-    if (group?.height && (group.top < bar.top || group.bottom > bar.bottom || group.left < tabs.right || group.right > bar.right))
+    if (group?.height && (group.top < bar.top || group.bottom > bar.bottom || group.left < tabs.right || group.right > bar.right - 4))
       errors.push("commandes de lecture hors de leur place dans la barre");
   } else if (group?.height) {
     for (const el of document.querySelectorAll(":is(main, .footer) :is(a, button, summary, input, select, textarea, [tabindex='0'])")) {

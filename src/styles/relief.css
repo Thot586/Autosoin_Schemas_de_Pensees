@@ -51,17 +51,21 @@
   .tabbar:has(.advance) .tab-links { min-width: max-content; }
   .tabbar:has(.advance) .tab-item { flex: 1 0 auto; }
   .tabbar:has(.advance) .tab-ic { width: 44px; }
-  /* L'espace entre deux noms reste tactile. Les bords de la barre ont déjà leur marge. */
+  /* Laisser aussi de l'espace avant Accueil et après Outils, dans la zone tactile. */
   @media (min-width: 320px) {
     .tabbar:has(.advance) .tab-item {
-      padding-inline: clamp(4px, 5vw - 15px, 6px);
-      &:first-child { padding-inline-start: 0; }
-      &:last-child { padding-inline-end: 0; }
+      --marge-onglet: clamp(4px, 5vw - 15px, 6px);
+      padding-inline: var(--marge-onglet);
+      &:first-child { padding-inline-start: calc(var(--marge-onglet) - 2px); }
+      &:last-child { padding-inline-end: calc(var(--marge-onglet) - 2px); }
     }
   }
-  /* Dès que les deux flèches passent côte à côte, garder 8 px entre les noms à 16 px. */
-  @media (360px <= width < 375px) {
+  /* Les deux flèches côte à côte laissent moins de place aux noms, surtout avec A+. */
+  @media (360px <= width < 520px) {
     .tabbar:has(.advance) .tab-l { letter-spacing: -.02em; }
+  }
+  @media (360px <= width < 375px) {
+    .advance { margin-inline-end: 0; } /* La barre conserve ses 4 px à droite. */
   }
   @container lecture (width < 124px) { .advance-go span { display: none; } }
   @container lecture (124px <= width < 152px) {

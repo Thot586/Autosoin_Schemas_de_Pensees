@@ -1,3 +1,5 @@
+import { PaperButton } from "../components/PaperModel";
+import { paperTools } from "../data/paperTools";
 import { useCallback, useRef, useState } from "react";
 import { Page, Section, Reveal, Callout, Invite, NextUp, Pro, Button, Quote } from "../components/ui";
 import { Icon } from "../components/Icon";
@@ -35,7 +37,7 @@ export default function Pause() {
     <Page title="La pause en trois temps">
       <ToolHead title={C.titre} lead={C.resume} />
 
-      <Section className="pause-practice" eyebrow="Je m’exerce quand je suis calme" title="La pause en pratique" lead={C.etapes[step].texte}>
+      <Section className="pause-practice" eyebrow="Je m’exerce quand je suis calme" title={<span className="paper-heading">La pause en pratique<PaperButton model={paperTools.pause} /></span>} lead={C.etapes[step].texte}>
         <div ref={stepsRef} className="lx-carte pz" data-step={step}>
           <ol className="lx-plateau pz-steps" aria-label="Les trois temps">
             {C.etapes.map((e, i) => (

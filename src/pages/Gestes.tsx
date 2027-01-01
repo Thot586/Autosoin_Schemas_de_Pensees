@@ -1,3 +1,4 @@
+import { paperTools } from "../data/paperTools";
 import { PaperButton } from "../components/PaperModel";
 import { paperModel } from "../lib/paper";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -323,6 +324,9 @@ function Activity({ schema, mode, du, source, edit }: {
   const savedLabel = du ? "Bilan gardé au carnet" : social ? "Préparation gardée" : appointment ? "Fiche gardée au carnet"
     : dated ? "Note gardée au carnet" : "Exercice gardé au carnet";
   const tracked = dated || !!du;
+  const sheet = mode === "rdv" ? paperTools.rdv : mode === "retour" || mode === "bilan"
+    ? { ...paperTools[mode], slug, section: name }
+    : schema && paperModel(schema, mode);
   const question = !safe ? "Avant de commencer" : saved ? savedLabel : review ? (du ? "Mon bilan" : "Mes réponses")
     : slug === "abandon" && step.kind === "timer" ? first + " pendant que j’attends." : step.question;
   return (
@@ -344,8 +348,7 @@ function Activity({ schema, mode, du, source, edit }: {
                   <span className="practice-track" aria-hidden="true">
                     {steps.map((s, i) => <i key={s.id} data-active={i <= index || undefined} />)}
                   </span>
-                  {schema && !edit && mode !== "retour" && mode !== "rdv" && mode !== "bilan" &&
-                    <PaperButton model={paperModel(schema, mode)} day={day} />}
+                  {sheet && !edit && <PaperButton model={sheet} day={day} minDay={source?.date} />}
                 </div>}
               <h2 tabIndex={-1} id="practice-question">{question}</h2>
             </div>

@@ -1,3 +1,5 @@
+import { PaperButton } from "../components/PaperModel";
+import { paperTools } from "../data/paperTools";
 import { Page, Callout } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { Link } from "../lib/router";
@@ -36,6 +38,7 @@ export default function Soutien() {
           })}
         </ul>
 
+        <div className="paper-slot"><PaperButton model={paperTools.soutien} /></div>
         <p><Link to="/outils/rendez-vous" className="lx-touche btn btn-soft"><Icon name="pencil" size={20} /><span>Préparer mon rendez-vous</span></Link></p>
         <p><Link to="/therapie" className="lx-touche btn btn-ghost"><Icon name="book" size={20} /><span>La thérapie des schémas, en détail</span></Link></p>
 

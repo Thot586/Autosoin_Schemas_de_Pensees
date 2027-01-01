@@ -1,8 +1,24 @@
 /* Le modèle s'ouvre au même endroit, sans modifier la hauteur de l'exercice. */
 .es-paper { border-left: 4px solid var(--lx-laiton-vif); padding-left: 1em; margin: 0 0 1.4em; }
-.paper-book { padding-block: 16px; }
-.paper-book p { margin-bottom: .65em; }
-.paper-book select { display: block; width: 100%; max-width: 32rem; margin-block: 6px; }
+.paper-heading { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.paper-slot { display: flex; margin-block: .6rem; }
+.paper-slot .paper-trigger { margin-left: 0; }
+.paper-notice { color: var(--care-ink); }
+:is(.paper-book, .tool-book) { padding-block: 16px; }
+.tool-book { border-bottom: 1px solid var(--edge); }
+:is(.paper-book, .tool-book) p { margin-bottom: .65em; }
+.book-choice { max-width: 32rem; line-height: 1.25; }
+.book-current { display: flex; position: relative; align-items: center; justify-content: space-between; gap: 6px; margin-block: 6px; }
+.book-current svg { flex: none; }
+.book-current select { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; opacity: 0; font: inherit; }
+.book-current:focus-within { outline: 3px solid var(--brand-ink); outline-offset: 2px; }
+.book-choice + p { margin-top: .65em; }
+.book-choice .row { gap: 5px; }
+@media (max-height: 425px) {
+  .book-choice { font-size: var(--t-chrome); }
+  .book-choice .row { gap: 2px; }
+  .book-choice .row button { padding-inline: 5px; }
+}
 .paper-actions, .facts-actions, .paper-nav, .paper-toolbar { display: flex; align-items: center; gap: 6px; }
 .paper-actions { flex-wrap: wrap; }
 .facts-actions, .paper-nav { justify-content: space-between; }
@@ -127,4 +143,68 @@
   .paper-output[data-print-target] { page: modele; display: block; }
   .paper-output svg { display: block; width: 210mm; height: 296.8mm; max-width: none; break-inside: avoid; }
   .paper-output svg + svg { break-before: page; }
+}
+
+/* Un champ à la fois, même si les réponses occupent plusieurs pages à l’impression. */
+@media screen {
+  .tool-fields { display: grid; gap: clamp(8px, 2dvh, 18px); grid-template-columns: minmax(0, 1fr); }
+  .tool-fields .tool-other { display: none; }
+  .tool-current { min-width: 0; outline: none; }
+  .tool-current .field :is(select, input, textarea) { width: 100%; min-width: 0; }
+  .tool-current label { overflow-wrap: anywhere; }
+  .tool-fields .pz-nav { flex-wrap: nowrap; gap: 5px; }
+  .tool-fields .practice-count { color: var(--brand-ink); }
+  .tool-fields .paper-trigger { white-space: nowrap; }
+  .tool-fields :is(.paper-actions, .practice-count) { flex-wrap: nowrap; }
+  .tool-fields .pz-nav .btn { overflow-wrap: normal; }
+  .cm-form, .plan, .tool-fields { min-width: 0; }
+  .cm-form, .plan { grid-template-columns: minmax(0, 1fr); }
+  @container (max-width: 355px) {
+    :is(#lx, .luxe) .tool-fields .pz-nav .btn { font-size: 16px; padding-inline: 8px; }
+    :is(#lx, .luxe) .tool-fields .pz-nav .tool-prev { padding-inline: 0; width: 46px; }
+    .tool-fields .tool-prev span { display: none; }
+    .tool-fields .pz-nav .tool-prev .icon { display: block; }
+  }
+  html[data-space="short"] .tool-fields { gap: 5px; }
+  html[data-space="short"] .tool-fields :is(.practice-count, .paper-trigger) { font-size: 16px; }
+  html[data-space="short"] .tool-fields .tool-current textarea { height: 65px; font-size: var(--t); line-height: 1.15; }
+  html[data-space="short"] .tool-fields .field label { font-size: 19px; line-height: 1.12; }
+  @container (min-width: 365px) {
+    html[data-space="short"] .tool-fields .tool-current .field { grid-template-columns: 39% minmax(0, 1fr); gap: 5px; align-items: center; }
+    html[data-space="short"] .tool-fields .age-scale { grid-column: 2; }
+  }
+  @media (max-height: 315px), (max-width: 413px) and (max-height: 427px) {
+    body:has(.tool-fields) { padding-bottom: 0; }
+    body:has(.tool-fields) .tabbar { position: static; }
+  }
+}
+
+@media screen {
+  .cm-preview { min-width: 0; }
+  .flip { width: 100%; gap: 6px; grid-template-columns: minmax(0, 1fr); container-type: inline-size; }
+  .flip-in { grid-template-columns: minmax(0, 1fr); }
+  .flip .flip-face { min-width: 0; padding: 14px 14px 8px; width: 100%; }
+  .flip .carte-top { font-size: 16px; line-height: 1.15; margin: 0 0 6px; }
+  .flip dl {
+    display: block; columns: 1; column-fill: auto; column-gap: 0; overflow: hidden;
+    height: clamp(88px, calc(var(--reading-h, 70dvh) - 119px), 380px);
+    line-height: 1.25; overflow-wrap: anywhere;
+  }
+  .flip dl > div { break-inside: avoid; padding-bottom: 6px; }
+  .flip .carte-s { font-weight: 700; font-size: 1.1em; }
+  .flip-actions { display: flex; width: 100%; align-items: center; justify-content: center; gap: 5px; font-size: 16px; }
+  .flip-actions button:not(.btn) { width: 44px; height: 44px; border: 0; color: var(--brand-ink); background: var(--brand-soft); border-radius: 12px; }
+  :is(#lx, .luxe) .flip-actions .flip-btn { min-height: 44px; padding: 4px 10px; font-size: 16px; margin: 0 0 6px; }
+  .flip-actions button:disabled { opacity: .48; }
+  .dire-write .case { margin-top: 6px; }
+  html[data-space="short"] :is(#lx, .luxe) .dire-write .case .check { font-size: 19px; padding: 5px 6px; min-height: 44px; line-height: 1.1; }
+  @container (min-width: 365px) {
+    html[data-space="short"] .dire-write { display: grid; grid-template-columns: 45% minmax(0, 1fr); gap: 4px 12px; }
+    html[data-space="short"] .dire-write .field { display: contents; }
+    html[data-space="short"] .dire-write .case { margin-top: 0; }
+    html[data-space="short"] .tool-fields .dire-write textarea { grid-area: 1 / 2 / 3; height: 100%; }
+  }
+  @container (max-width: 325px) {
+    .flip-actions .flip-btn .icon { display: none; }
+  }
 }

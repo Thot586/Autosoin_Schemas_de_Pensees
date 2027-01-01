@@ -13,16 +13,20 @@ function Drawing({ model }: { model: PaperModel }) {
   </svg>;
 }
 
-function ModelDialog({ model, close, day }: { model: PaperModel; close: () => void; day: string }) {
+type SheetProps = { model: PaperModel; day?: string; minDay?: string };
+function ModelDialog({ model, close, day = today(), minDay }: SheetProps & { close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const body = useRef<HTMLDivElement>(null);
+  const notice = model.tool && model.safety;
+  const lines = notice ? [{ question: notice, example: "" }, ...model.lines] : model.lines;
   const [index, setIndex] = useState(-1);
-  const [pages, setPages] = useState(() => model.lines.map((_, i) => i));
+  const [pages, setPages] = useState(() => lines.map((_, i) => i));
   const [date, setDate] = useState(day);
+  const correctDay = validDay(date) && (!minDay || date >= minDay);
   const [stage, setStage] = useState<"read" | "date" | "saved">("read");
   const part = Math.max(0, pages.filter((n) => n <= index).length - 1);
-  const start = pages[part], end = pages[part + 1] ?? model.lines.length;
-  const last = end === model.lines.length;
+  const start = pages[part], end = pages[part + 1] ?? lines.length;
+  const last = end === lines.length;
   useLayoutEffect(() => {
     const d = dialog.current!;
     d.showModal();
@@ -62,7 +66,7 @@ function ModelDialog({ model, close, day }: { model: PaperModel; close: () => vo
     return () => observer.disconnect();
   }, [stage]);
   const save = () => {
-    if (!validDay(date)) return;
+    if (!correctDay) return;
     markPaper(model, date);
     setStage("saved");
   };
@@ -77,7 +81,7 @@ function ModelDialog({ model, close, day }: { model: PaperModel; close: () => vo
       <div className="paper-frame" data-split={stage === "read" && pages[0] === -1}>
         <div className="paper-toolbar">
           <strong>Sur papier</strong>
-          <PaperActions compact source={() => ({ models: [model] })} name={model.slug ? "fiche-" + model.slug + "-" + model.mode : "carnet-de-luma"} />
+          <PaperActions compact source={() => ({ models: [model] })} name={model.tool ?? (model.slug ? "fiche-" + model.slug + "-" + model.mode : "carnet-de-luma")} />
           <button type="button" aria-label="Fermer et revenir à l’exercice" title="Fermer" onClick={close}><Icon name="close" /></button>
         </div>
         {stage === "read" ? <>
@@ -86,9 +90,11 @@ function ModelDialog({ model, close, day }: { model: PaperModel; close: () => vo
             <div><h2>{model.title}</h2><p>{model.material}</p></div>
           </div>
           <div ref={body} className="paper-leaf" aria-live="polite" aria-hidden={start === -1}>
-            {model.lines.map((line, i) => <div key={i} className="paper-line" aria-hidden={i < start || i >= end}>
-              <b><span>{i + 1}</span> {line.question}</b>
-              <p><small>{model.slug ? "Exemple" : "Luma"}</small> {line.example}</p>
+            {lines.map((line, i) => <div key={i} className="paper-line" aria-hidden={i < start || i >= end}>
+              {notice && i === 0 ? <b className="paper-notice">{notice}</b> : <>
+                <b><span>{notice ? i : i + 1}</span> {line.question}</b>
+                <p><small>{model.slug || model.tool ? "Exemple" : "Luma"}</small> {line.example}</p>
+              </>}
             </div>)}
           </div>
           <div className="paper-nav">
@@ -99,14 +105,14 @@ function ModelDialog({ model, close, day }: { model: PaperModel; close: () => vo
         </> : stage === "date" ? <>
           <div className="paper-summary">
             <h2>Exercice fait sur papier</h2>
-            {validDay(date)
+            {correctDay
               ? <p>Je peux garder la date et le titre. Mes réponses restent sur papier.</p>
-              : <p role="alert">Je choisis aujourd’hui ou un jour passé.</p>}
-            <label>Jour de l’exercice<input className="lx-champ" type="date" value={date} max={today()} onChange={(e) => setDate(e.target.value)} /></label>
+              : <p role="alert">{minDay ? "Entre la préparation et aujourd’hui." : "Je choisis aujourd’hui ou un jour passé."}</p>}
+            <label>Jour de l’exercice<input className="lx-champ" type="date" min={minDay} value={date} max={today()} onChange={(e) => setDate(e.target.value)} /></label>
           </div>
           <div className="paper-nav">
             <button type="button" onClick={back} aria-label="Revoir le modèle"><Icon name="arrowLeft" /></button>
-            <Button className="paper-save" disabled={!validDay(date)} onClick={save}>Garder la date</Button>
+            <Button className="paper-save" disabled={!correctDay} onClick={save}>Garder la date</Button>
           </div>
         </> : <div className="paper-summary">
           <Drawing model={model} />
@@ -118,12 +124,12 @@ function ModelDialog({ model, close, day }: { model: PaperModel; close: () => vo
     </dialog>, document.body);
 }
 
-export function PaperButton({ model, day = today() }: { model: PaperModel; day?: string }) {
+export function PaperButton({ model, day, minDay }: SheetProps) {
   const [open, setOpen] = useState(false);
   return <>
-    <button className="paper-trigger" type="button" aria-haspopup="dialog" aria-label="Voir le modèle sur papier" onClick={() => setOpen(true)}>
+    <button className="paper-trigger" type="button" aria-haspopup="dialog" data-paper={model.tool ?? model.mode ?? "luma"} aria-label="Voir le modèle sur papier" onClick={() => setOpen(true)}>
       <Icon name="pencil" size={18} />Sur papier
     </button>
-    {open && <ModelDialog model={model} day={day} close={() => setOpen(false)} />}
+    {open && <ModelDialog model={model} day={day} minDay={minDay} close={() => setOpen(false)} />}
   </>;
 }

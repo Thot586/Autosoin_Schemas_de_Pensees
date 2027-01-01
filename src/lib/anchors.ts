@@ -1,7 +1,7 @@
 import { useLayoutEffect } from "react";
 
 // L'en-tête défile lui aussi en paysage. Les mesures du navigateur incluent déjà les zones sûres.
-const tools = ".pz, .breath-alone, .player, .w-verre, .w-vague, .w-lens-body, .w-scale, .w-age";
+const tools = ".pz, .flip, .book-choice, .breath-alone, .player, .w-verre, .w-vague, .w-lens-body, .w-scale, .w-age";
 const sections = ".section-head, .h-sec, .es, .es-suite, .page-pad > section, .page-pad > h2, .dire-step, .ics";
 const fields = "input, textarea, select, [contenteditable], [role=slider]";
 const editing = () => document.activeElement?.matches(fields) || document.querySelector("dialog[open]");

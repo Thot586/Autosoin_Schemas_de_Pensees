@@ -81,6 +81,7 @@ export default function MonEspace() {
         </Section>
       )}
 
+      <div className="wrap noprint"><Link to="/outils#documents">Les modèles à remplir sur papier</Link></div>
       <Section title="Mon parcours">
         <div className="lx-piste meter" role="img" aria-label={`L’essentiel : ${nEssentiel} leçon${nEssentiel > 1 ? "s" : ""} terminée${nEssentiel > 1 ? "s" : ""} sur ${ESSENTIELLES.length}`}><i className="lx-plein" style={{ width: `${(nEssentiel / ESSENTIELLES.length) * 100}%` }} /></div>
         <p>{nPartsDone === 0 ? "Je n’ai pas encore terminé de leçon." : `L’essentiel : ${nEssentiel} leçon${nEssentiel > 1 ? "s" : ""} sur ${ESSENTIELLES.length}.`}</p>

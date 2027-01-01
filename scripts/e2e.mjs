@@ -433,7 +433,8 @@ task("lecture écran par écran", async (check) => {
     await page.keyboard.press("ArrowLeft"); await page.waitForTimeout(60);
     check(y > 100 && (await page.evaluate(() => scrollY)) < 5, `clavier, ${w} px : Espace avance d’un écran, ← revient`);
     await page.goto(origin + "/outils/plan", { waitUntil: "networkidle" });
-    const ta = page.locator("main textarea").first(); await ta.focus(); await page.keyboard.type("a b"); await page.keyboard.press("Enter");
+    await page.locator("#plan-print .tool-next").click();
+    const ta = page.locator("#pl-geste"); await ta.focus(); await page.keyboard.type("a b"); await page.keyboard.press("Enter");
     check((await ta.inputValue()).startsWith("a b") && (await page.locator(".advance").isVisible()) === (w >= 900), `écriture, ${w} px : les touches écrivent, le bouton s’efface sur téléphone`);
     for (const r of ["/", "/aide", "/apprendre/schema"]) { await page.goto(origin + r, { waitUntil: "networkidle" }); if (await page.locator(".advance").isVisible()) check(false, `${r} : pas de bouton « Avancer » ici`); }
     await ctx.close();
@@ -1477,6 +1478,7 @@ task("faits, pensées et suite de la discussion", async (check) => {
   check(await page.locator("#faits-situation").inputValue() === "" && (await rows()).length === 1, "effacer un brouillon préserve les situations du carnet");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(origin + "/outils/dire", { waitUntil: "networkidle" });
+  for (let i = 0; i < 2; i++) await page.locator(".dire-panel .tool-next").click();
   await page.locator("#m-dire-chef-2").fill("Phrase préparée seulement");
   await page.fill("#dire-suite", "Nous reparlerons du dossier lundi.");
   await page.locator("#dire-proche").click();
@@ -1563,8 +1565,11 @@ task("carnet et sauvegarde", async (check) => {
   const tmp = mkdtempSync(path.join(tmpdir(), "autosoin-"));
   await page.goto(origin + "/outils/carnet", { waitUntil: "networkidle" });
   check(await page.locator("button[type=submit]").isDisabled(), "carnet : ajout impossible sans situation");
+  await page.locator(".carnet-form .tool-next").click();
   await page.fill("#cn-sit", "Mon collègue ne répond pas");
+  await page.locator(".carnet-form .tool-next").click();
   await page.fill("#cn-emo", "Inquiétude");
+  await page.locator(".carnet-form .tool-next").click();
   await page.locator("#cn-lvl").fill("6");
   await page.click("button[type=submit]");
   const rows = await page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:carnet") || "[]"));
@@ -1645,6 +1650,123 @@ task("modèles sur papier et carnet PDF", async (check) => {
   check(await download(".paper-book") === 76, "un cahier de 75 fiches et l’exemple de Luma");
   await page.locator(".paper-book select").selectOption("abandon");
   check(await download(".paper-book") === 5, "un seul schéma donne cinq fiches");
+  await ctx.close();
+});
+
+task("outils et fiches à emporter", async (check) => {
+  const { PDFDocument } = await import("pdf-lib");
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, reducedMotion: "reduce", acceptDownloads: true });
+  await withTextSize(ctx, 1.4);
+  const page = await ctx.newPage();
+  await page.addInitScript(() => {
+    window.print = () => {
+      window.sheet = document.querySelector("[data-print-target]")?.textContent;
+      window.sheetCount = document.querySelectorAll("[data-print-target] > svg").length;
+      window.dispatchEvent(new Event("afterprint"));
+    };
+  });
+  const print = async (target) => {
+    await page.evaluate(() => { window.sheet = ""; });
+    await page.locator(target + " .paper-print").tap();
+    await page.waitForFunction(() => window.sheet);
+    return page.evaluate(() => window.sheet);
+  };
+  const book = page.locator(".tool-book select");
+  await page.goto(origin + "/outils#documents");
+  for (const [choice, count] of [["", 14], ["outils-complets", 44], ["outils-et-exercices", 120], ["memos", 15], ["plans", 15], ["pause", 1]]) {
+    await book.selectOption(choice);
+    const [file] = await Promise.all([page.waitForEvent("download"), page.locator(".tool-book .paper-pdf").tap()]);
+    const pdf = await PDFDocument.load(readFileSync(await file.path()));
+    check(pdf.getPageCount() === count && pdf.getPages().every((p) => p.getHeight() === 842 && p.getWidth() === 595),
+      "fiches A4 · " + (choice || "modèles de base") + " · " + count);
+    if (count >= 44) {
+      const printed = await print(".tool-book");
+      check(await page.evaluate(() => window.sheetCount) === count && printed.includes("La pause en trois temps") &&
+        printed.includes("Ma carte-mémo") && printed.includes("Mon plan de la semaine") && printed.includes("Luma") === (count === 120),
+        "impression groupée en une seule fois · " + count + " pages");
+    }
+  }
+  const missed = [];
+  for (const id of await book.locator("optgroup option").evaluateAll((options) => options.map((o) => o.value))) {
+    await book.selectOption(id);
+    await page.locator(".tool-book .paper-trigger").tap();
+    const modal = page.locator(".paper-modal");
+    const seen = new Set();
+    for (let i = 0; i < 10 && await modal.locator(".paper-next").count(); i++) {
+      const current = await modal.evaluate((d) => {
+        const nav = d.querySelector(".paper-nav").getBoundingClientRect();
+        const lines = [...d.querySelectorAll('.paper-line[aria-hidden="false"]')];
+        return {
+          cut: d.scrollWidth > d.clientWidth + 1 || d.scrollHeight > d.clientHeight + 1 ||
+            lines.some((l) => l.getBoundingClientRect().bottom > nav.top + 1),
+          ids: lines.map((l) => l.textContent), total: d.querySelectorAll(".paper-line").length,
+        };
+      });
+      if (current.cut) missed.push(id);
+      current.ids.forEach((v) => seen.add(v));
+      await modal.locator(".paper-next").tap();
+      if (!await modal.locator(".paper-next").count() && seen.size !== current.total) missed.push(id);
+    }
+    if (!await modal.locator(".paper-save").isVisible()) missed.push(id);
+    await page.keyboard.press("Escape");
+  }
+  check(!missed.length && !await page.evaluate(() => localStorage.getItem("autosoin:v1:carnet")),
+    "modèles complets à 140 %, sans inscrire une lecture au carnet " + missed.join(", "));
+  for (const [path, code, id, container] of [["carte-memo", "memo", "cm", ".cm-form"], ["plan", "plan", "pl", "#plan-print"]]) {
+    await page.goto(origin + "/outils/" + path);
+    await page.selectOption("#" + id + "-schema", "abandon");
+    await page.locator(container + " .tool-next").tap();
+    const field = page.locator(container + " .tool-current textarea");
+    await field.fill("Exemple personnel confidentiel");
+    await page.locator(container + " .paper-trigger").tap();
+    const empty = await print(".paper-modal");
+    check(empty.includes("Abandon") && !empty.includes("confidentiel"), code + " · exemple du schéma choisi sans la saisie privée");
+    await page.keyboard.press("Escape");
+    check(await field.inputValue() === "Exemple personnel confidentiel" && (await print(container)).includes("confidentiel"),
+      code + " · saisie retrouvée et impression personnelle distincte");
+  }
+  await ctx.close();
+});
+
+task("formulaires et carte retournée sur un écran", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, reducedMotion: "reduce" });
+  await withTextSize(ctx, 1.4);
+  const page = await ctx.newPage();
+  const misses = [];
+  let count = 0;
+  for (const route of ["carte-memo", "plan", "dire", "carnet"]) {
+    await page.goto(origin + "/outils/" + route);
+    await page.locator(".tool-fields").first().waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    for (const element of await page.locator(".tool-fields").all()) {
+      const tool = await element.getAttribute("data-tool");
+      const selector = '[data-tool="' + tool + '"]';
+      for (let i = 0; i < 10; i++) {
+        await page.setViewportSize(i % 2 ? { width: 568, height: 320 } : { width: 320, height: 568 });
+        await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))));
+        await element.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+        if (!await insideScreen(page, selector) || !await element.locator(".tool-current").isVisible()) misses.push([tool, i]);
+        count++;
+        if (await element.locator("#cn-sit").isVisible()) {
+          check(await element.locator(".tool-next").isDisabled(), "le carnet attend la situation avant les champs facultatifs");
+          await element.locator("#cn-sit").fill("Mon bus est en retard.");
+        }
+        if (!await element.locator(".tool-next").count()) break;
+        await element.locator(".tool-next").tap();
+      }
+    }
+    if (route === "carte-memo") {
+      await page.locator("#cm-phrase").fill("Je prends le temps. ".repeat(30) + "Dernier mot.");
+      await page.locator(".flip-btn").tap();
+      await page.locator(".flip-next").waitFor();
+      const last = await page.locator(".flip-next").evaluate((b) => {
+        const dl = document.querySelector(".flip-back dl");
+        return { width: dl.scrollWidth, visible: dl.clientWidth, enabled: !b.disabled };
+      });
+      check(last.enabled && last.width > last.visible && await insideScreen(page, ".flip"), "une phrase longue reste accessible au verso");
+    }
+  }
+  check(count === 26 && !misses.length, "26 étapes des outils entre les barres, à 140 % " + JSON.stringify(misses));
   await ctx.close();
 });
 

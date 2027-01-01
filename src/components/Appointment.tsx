@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { APPOINTMENT } from "../data/autres";
-import { printPage } from "../lib/print";
+import { PaperActions } from "./PaperActions";
 import { localDay } from "../lib/semaines";
 import type { CarnetRow } from "../lib/state";
-import { Button } from "./ui";
 
 // Le choix d'une note à consulter est temporaire. Son contenu ne rejoint jamais
 // la fiche. Seuls les mots saisis pour le rendez-vous entrent dans l'impression.
@@ -32,17 +31,7 @@ export function NoteReader({ rows }: { rows: CarnetRow[] }) {
 // Placer la feuille seule hors du tableau. Les autres notes restent masquées,
 // y compris lorsque la demande d’impression vient de la liste du carnet.
 export function AppointmentPrint({ text }: { text: string }) {
-  const print = () => {
-    const sheet = document.createElement("article");
-    sheet.id = "appointment-sheet";
-    const title = document.createElement("h1");
-    title.textContent = APPOINTMENT.title;
-    const words = document.createElement("p");
-    words.textContent = text;
-    sheet.append(title, words);
-    document.body.append(sheet);
-    window.addEventListener("afterprint", () => sheet.remove(), { once: true });
-    printPage(sheet.id);
-  };
-  return <Button className="appointment-print noprint" icon="print" variant="soft" onClick={print}>Imprimer ma fiche</Button>;
+  return <PaperActions personal printClass="appointment-print" name="mon-rendez-vous" source={() => ({
+    personal: { title: APPOINTMENT.title, drawing: "contact", fields: [["Mes mots pour la séance", text]] },
+  })} />;
 }

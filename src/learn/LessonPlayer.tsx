@@ -16,7 +16,8 @@ import type { Card, Ouverture, Tone } from "./types";
  * Lecteur « une idée par écran » : une carte à la fois, les boutons en bas (zone du pouce).
  * « Précédent » et « Suivant » en bas. En haut, accueil et retour (la position est gardée). Flèches du clavier, voix haute.
  */
-export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", exitTo, path, ouverture, record = true, aside }: {
+export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", exitTo, path, ouverture, record = true, aside, endExtra }: {
+  endExtra?: ReactNode;
   storeKey: string; title: string; kicker?: string; cards: Card[]; tone?: Tone; exitTo: string; path: string;
   /** Un bouton en haut qui ouvre un panneau (ex. « Ma liste » pendant un temps d'un schéma). Le contenu reçoit de quoi refermer le panneau. */
   ouverture?: Ouverture;
@@ -284,6 +285,7 @@ export function LessonPlayer({ storeKey, title, kicker, cards, tone = "brand", e
                 <p><b>{intro.objectif}</b></p>
               </div>
             )}
+            {isEnd && endExtra}
             <CardBody card={card} picked={picked[card.id]} onPick={pick} gate={{ checked: gates[card.id] ?? [], toggle: toggleGate }} />
           </div>
           <div className="lcard-tools">

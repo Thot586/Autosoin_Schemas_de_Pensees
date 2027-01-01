@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { schemaSheet, toolsBook } from "../data/paperTools";
+import { PaperButton } from "../components/PaperModel";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { alignTool } from "../lib/anchors";
+import { useReducedMotion } from "../lib/state";
 import { SCHEMAS } from "../data/schemas";
 import { PaperActions } from "../components/PaperActions";
 import { workbook } from "../lib/paper";
 import { Page } from "../components/ui";
 import { Icon, type IconName } from "../components/Icon";
-import { Link } from "../lib/router";
+import { Link, useLocation } from "../lib/router";
 import { Terms } from "../learn/Rich";
 
 interface Tool { to: string; icon: IconName; title: string; when: string }
@@ -63,7 +67,76 @@ function Group({ id, title, tools }: { id: string; title: string; tools: Tool[] 
   );
 }
 
+function sheetsFor(choice: string, models: ReturnType<typeof toolsBook>) {
+  const series = (tool: "memo" | "plan") => SCHEMAS.map((schema) => schemaSheet(tool, schema));
+  if (choice === "memos") return series("memo");
+  if (choice === "plans") return series("plan");
+  if (choice === "outils-complets" || choice === "outils-et-exercices") {
+    const tools = [...models, ...series("memo"), ...series("plan")];
+    return choice === "outils-complets" ? tools : [...tools, ...workbook()];
+  }
+  return choice ? models.filter((model) => model.tool === choice) : models;
+}
+
+type Edition = { id: string; title: string; pages?: number };
+
+// Le navigateur garde son sélecteur natif. Le titre choisi peut occuper plusieurs lignes.
+function BookChoice({ value, change, count, editions, individual, children }: {
+  value: string; change: (id: string) => void; count: number;
+  editions: Edition[]; individual?: Edition[]; children: ReactNode;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const last = useRef(value);
+  const calm = useReducedMotion();
+  useLayoutEffect(() => {
+    if (last.current === value) return;
+    last.current = value;
+    alignTool(box.current, calm);
+  }, [value, calm]);
+  const options = (list: Edition[]) => list.map(({ id, title, pages }) => <option key={id} value={id}>{title}{pages && " (" + pages + " p.)"}</option>);
+  const current = editions.find((e) => e.id === value) ?? individual?.find((e) => e.id === value);
+  return <div ref={box} className="book-choice">
+    <label>Choix · <b aria-live="polite">{count} page{count > 1 ? "s" : ""}</b>
+      <span className="lx-champ book-current">
+        <span aria-hidden="true">{current?.title}</span>
+        <Icon name="chevronDown" size={20} />
+        <select value={value} onChange={(e) => change(e.target.value)}>
+          {options(editions)}
+          {individual && <optgroup label="Une seule fiche">{options(individual)}</optgroup>}
+        </select>
+      </span>
+    </label>
+    <div className="row">{children}</div>
+  </div>;
+}
+
+const editions = [
+  { id: "", title: "Les 14 modèles de base" },
+  { id: "outils-complets", title: "Tous les outils", pages: 44 },
+  { id: "outils-et-exercices", title: "Outils et exercices", pages: 120 },
+  { id: "memos", title: "Les 15 cartes-mémo" },
+  { id: "plans", title: "Les 15 plans de la semaine" },
+];
+
+function OtherSheets() {
+  const [choice, setChoice] = useState("");
+  const models = toolsBook();
+  const selected = sheetsFor(choice, models);
+  return <div className="tool-book">
+    <b>Mes outils sur papier</b>
+    <p>Les modèles utilisent des exemples fictifs. Mes réponses restent à part.</p>
+    <BookChoice value={choice} change={setChoice} count={selected.length} editions={editions}
+      individual={models.map((m) => ({ id: m.tool!, title: m.title }))}>
+      <PaperActions name={choice || "mes-outils"} source={() => ({ models: selected })} />
+      {selected.length === 1 && <PaperButton model={selected[0]} />}
+    </BookChoice>
+    {choice === "outils-complets" && <p>Les 14 modèles, les 15 cartes-mémo et les 15 plans de semaine.</p>}
+    {choice === "outils-et-exercices" && <p>Les 44 fiches d’outils, puis les 76 pages du cahier d’exercices.</p>}
+  </div>;
+}
+
 export default function Outils() {
+  const { hash } = useLocation();
   const [book, setBook] = useState("");
   return (
     <Page title="Mes outils">
@@ -90,18 +163,16 @@ export default function Outils() {
           </ul>
         </details>
 
-        <details className="lx-carte fold" id="documents">
+        <details className="lx-carte fold" id="documents" open={hash === "#documents" || undefined}>
           <summary><span>Les versions à imprimer</span><Icon name="chevronRight" size={22} /></summary>
+          <OtherSheets />
           <div className="paper-book">
             <b>Mon cahier d’exercices</b>
             <p>Le cahier contient l’exemple de Luma et cinq fiches par schéma. Mes notes personnelles restent à part. Je peux aussi imprimer une seule fiche depuis son exercice.</p>
-            <label>À emporter · <b aria-live="polite">{book ? 5 : 76} pages</b>
-              <select className="lx-champ" value={book} onChange={(e) => setBook(e.target.value)}>
-                <option value="">Tout le cahier</option>
-                {SCHEMAS.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
-              </select>
-            </label>
-            <PaperActions name={book ? "fiches-" + book : "cahier-des-15-schemas"} source={() => ({ models: workbook(book) })} />
+            <BookChoice value={book} change={setBook} count={book ? 5 : 76}
+              editions={[{ id: "", title: "Tout le cahier" }, ...SCHEMAS.map((s) => ({ id: s.slug, title: s.name }))]}>
+              <PaperActions name={book ? "fiches-" + book : "cahier-des-15-schemas"} source={() => ({ models: workbook(book) })} />
+            </BookChoice>
           </div>
           <ul className="docs">
             {DOCS.map((d) => (

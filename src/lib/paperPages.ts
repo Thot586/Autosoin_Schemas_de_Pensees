@@ -6,7 +6,13 @@ import type { CarnetRow } from "./state";
 
 // Coordonnées en points sur A4. L'impression du navigateur et le fichier PDF
 // emploient les mêmes tracés, retours à la ligne et sauts de page.
-export type PaperSource = { models: PaperModel[] } | { rows: CarnetRow[] };
+// Une feuille personnelle a sa propre source. Aucune valeur saisie ne peut
+// se glisser dans un modèle destiné à être distribué.
+export type PersonalSheet = {
+  title: string; drawing: PaperModel["drawing"]; fields: [string, string][];
+  format?: "memo" | "plan";
+};
+export type PaperSource = { models: PaperModel[] } | { rows: CarnetRow[] } | { personal: PersonalSheet };
 type Words = { text: string; size: number; bold: boolean; color: string };
 type Shape = { path: string; fill?: string; stroke?: string; width: number; scale: number };
 export type Ink = { x: number; y: number } & (Words | Shape);
@@ -52,12 +58,81 @@ export function makePages(source: PaperSource) {
     rect(left, 36, 5, 15, gold);
     text(left + 13, 48, label, 11, true, teal);
   }
-  if ("models" in source) {
+  function illustrate(kind: PaperModel["drawing"]) {
+    for (const [path, fill, stroke = pen] of sketch(kind)) {
+      page.push({ x: 461, y: 58, width: 2.7, scale: .78, path, fill, stroke: stroke === "none" ? undefined : stroke });
+    }
+  }
+  // Deux faces à replier dos à dos, ou trois volets en accordéon.
+  function panels(y: number, n: number, h: number, label: string) {
+    const w = n === 2 ? 243 : 170;
+    const x = (595 - n * w) / 2;
+    text(x, y - 14, label, 11, true, teal);
+    page.push({ x, y, path: "M0 0 h" + (n * w) + " v" + h + " h-" + (n * w) + "Z", stroke: teal, width: 1.1, scale: 1 });
+    for (let i = 1; i < n; i++) {
+      const dash = Array.from({ length: Math.floor(h / 7) }, (_, j) => "M0 " + (j * 7) + " v4").join(" ");
+      page.push({ x: x + i * w, y, path: dash, stroke: quiet, width: .9, scale: 1 });
+    }
+    return { x, w };
+  }
+  function card(y: number, fields: [string, string][]) {
+    const { x, w } = panels(y, 2, 168, "Découper le contour, puis plier sur les pointillés");
+    for (const [i, title] of ["Recto   /   Ma pensée", "Verso   /   Ma réponse"].entries()) {
+      const a = x + w * i + 10;
+      rect(a - 5, y + 5, w - 10, 22, pale);
+      text(a, y + 20, title, 12, true, teal);
+      fields.slice(i * 3, i * 3 + 3).forEach(([label, value], j) => {
+        const b = y + 41 + j * 43;
+        text(a, b, label, 10.5, true, quiet);
+        if (!value) {
+          line(a, b + 22, a + w - 20);
+        } else {
+          wrap(value, 11, w - 20).forEach((s, k) => text(a, b + 13 + k * 12, s, 11));
+        }
+      });
+    }
+  }
+  function week(y: number) {
+    text(left, y, "Les jours où j’ai essayé", 12, true, teal);
+    ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"].forEach((d, i) => {
+      const x = left + 74 * i;
+      page.push({ x, y: y + 12, path: "M0 0 h13 v13 h-13Z", stroke: quiet, width: 1, scale: 1 });
+      text(x + 19, y + 23, d, 11, true, quiet);
+    });
+  }
+  if ("personal" in source) {
+    const { title, drawing, fields, format } = source.personal;
+    const first = () => {
+      start("Mes outils   /   Notes personnelles");
+      illustrate(drawing);
+      text(left, 87, title, 21, true, teal);
+    };
+    first();
+    if (format === "memo" && fields.every(([, v]) => wrap(v, 11, 223).length <= 2)) {
+      card(177, fields);
+      text(left, 387, "Je garde ma carte à l’abri des regards.", 12, false, quiet);
+    } else {
+      // La place sur la carte ne limite jamais le texte saisi.
+      let y = 157;
+      const continuation = () => { first(); y = 157; };
+      for (const [label, value] of fields) {
+        if (y + 40 > 765) continuation();
+        text(left, y, label, 12, true, teal);
+        y += 21;
+        if (!value.trim()) { line(left, y + 5, right); y += 18; }
+        else for (const s of wrap(value.normalize("NFC"), 13, width)) {
+          if (y > 765) continuation();
+          text(left, y, s);
+          y += 18;
+        }
+        y += 17;
+      }
+      if (format === "plan") { if (y > 730) continuation(); week(y); }
+    }
+  } else if ("models" in source) {
     for (const model of source.models) {
       start(model.section);
-      for (const [path, fill, stroke = pen] of sketch(model.drawing)) {
-        page.push({ x: 461, y: 58, width: 2.7, scale: .78, path, fill, stroke: stroke === "none" ? undefined : stroke });
-      }
+      illustrate(model.drawing);
       let y = 86;
       for (const s of wrap(model.title, 22, 407, true)) { text(left, y, s, 22, true); y += 25; }
       for (const s of wrap(model.lead, 12.5, 407)) { text(left, y, s, 12.5); y += 16; }
@@ -68,11 +143,14 @@ export function makePages(source: PaperSource) {
       }
       for (const s of wrap(model.material, 12, width)) { text(left, y, s, 12, false, quiet); y += 16; }
       y += 10;
-      const examples = model.lines.map((l) => wrap(l.label ? l.label + " · " + l.example : l.example, 12, width - 63));
+      const examples = model.lines.map((l) => {
+        const label = l.label ?? (model.tool ? l.question : "");
+        return wrap(label ? label + " · " + l.example : l.example, 12, width - 63);
+      });
       const height = 37 + examples.reduce((n, rows) => n + 21 + (rows.length - 1) * 15, 0);
       rect(left, y, width, height, pale);
       rect(left, y, 3, height, teal);
-      text(55, y + 20, model.slug ? "Exemple rempli" : "L’exemple de Luma", 12, true, teal);
+      text(55, y + 20, model.slug || model.tool ? "Exemple rempli" : "L’exemple de Luma", 12, true, teal);
       y += 42;
       examples.forEach((lines, index) => {
         text(55, y, String(index + 1) + ".", 12, true, teal);
@@ -87,7 +165,22 @@ export function makePages(source: PaperSource) {
       const prompts = model.lines.map((l, i) => wrap((i + 1) + ". " + l.question + (l.optional ? " (facultatif)" : ""), 12.5, width, true));
       // Conserver les répétitions d’une même semaine sur la feuille.
       const repeat = model.mode === "semaine" && model.slug;
-      if (repeat === "echec") {
+      if (model.tool === "memo") {
+        text(left, y, "Je prépare ma phrase avant de remplir ma carte.", 12, true, quiet);
+        line(left, y + 24, right);
+        line(left, y + 47, right);
+        card(y + 99, model.lines.map((l) => [l.question, ""]));
+      } else if (model.tool === "pause") {
+        const { x, w } = panels(y + 44, 3, 244, "Découper le contour et plier en accordéon sur les pointillés");
+        const cues = ["Pieds au sol, je respire à mon rythme.", "Quelle émotion ? Quelle force, de 0 à 10 ?", "Quel geste puis-je faire maintenant ?"];
+        ["Stop", "Nommer", "Choisir"].forEach((label, i) => {
+          const a = x + i * w + 10;
+          rect(a - 4, y + 50, w - 12, 31, pale);
+          text(a, y + 71, (i + 1) + ". " + label, 15, true, teal);
+          wrap(cues[i], 12, w - 20).forEach((s, j) => text(a, y + 102 + j * 16, s, 12));
+          for (let j = 0; j < 5; j++) line(a, y + 163 + j * 26, a + w - 20);
+        });
+      } else if (repeat === "echec") {
         for (let i = 0; i < 3; i++) {
           text(left, y, "Réussite " + (i + 1), 12, true, teal);
           for (const prompt of prompts) {
@@ -110,13 +203,14 @@ export function makePages(source: PaperSource) {
           line(left + (evening ? 48 : 25), y, right);
         }
       } else {
-        const space = Math.min(115, (731 - y) / prompts.length);
+        const space = Math.min(115, ((model.tool === "plan" ? 675 : 731) - y) / prompts.length);
         for (const lines of prompts) {
           lines.forEach((s, j) => text(left, y + 16 * j, s, 12.5, true));
           for (let d = (lines.length - 1) * 16 + 24; d <= space - 13; d += 23) line(left, y + d, right);
           y += space;
         }
       }
+      if (model.tool === "plan") week(690);
       wrap(model.after, 12, width).forEach((s, i) => text(left, 745 + 15 * i, s, 12, false, quiet));
     }
   } else {

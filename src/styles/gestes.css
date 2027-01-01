@@ -155,10 +155,7 @@
 .appointment-reader select { width: 100%; min-width: 0; }
 .appointment-reader[open] > :not(summary) { margin: .65em 0; }
 .appointment-reader[open] { padding: 0 1rem .7rem; }
-#appointment-sheet { display: none; }
 @media print {
-  #appointment-sheet[data-print-target] { display: block; }
-  #appointment-sheet p { white-space: pre-wrap; overflow-wrap: anywhere; }
   .appointment-reader, .social-follow { display: none !important; }
 }
 

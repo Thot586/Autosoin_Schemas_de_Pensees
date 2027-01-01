@@ -17,9 +17,11 @@ function PrintPages({ pages, id }: { pages: PageInk[]; id: string }) {
   </div>, document.body);
 }
 
-export function PaperActions({ source, name, compact = false }: {
-  source: () => PaperSource; name: string; compact?: boolean;
+export function PaperActions({ source, name, compact = false, personal = false, printClass = "" }: {
+  source: () => PaperSource; name: string; compact?: boolean; personal?: boolean; printClass?: string;
 }) {
+  const downloadLabel = personal ? "Télécharger mes réponses en PDF" : "Télécharger le PDF";
+  const printLabel = personal ? "Imprimer mes réponses" : "Imprimer";
   const [busy, setBusy] = useState(false);
   const [printing, setPrinting] = useState<PageInk[]>();
   const [error, setError] = useState(false);
@@ -44,10 +46,10 @@ export function PaperActions({ source, name, compact = false }: {
   };
   return <>
     <span className="paper-actions noprint" aria-busy={busy}>
-      <button type="button" className="paper-pdf" title="Télécharger le PDF" aria-label="Télécharger le PDF" disabled={busy} onClick={() => run(true)}>
+      <button type="button" className="paper-pdf" title={downloadLabel} aria-label={downloadLabel} disabled={busy} onClick={() => run(true)}>
         <Icon name="download" size={19} />{busy ? "…" : "PDF"}
       </button>
-      <button type="button" title="Imprimer" aria-label="Imprimer" className="paper-print" disabled={busy} onClick={() => run(false)}>
+      <button type="button" title={printLabel} aria-label={printLabel} className={"paper-print " + printClass} disabled={busy} onClick={() => run(false)}>
         <Icon name="print" size={19} />{!compact && "Imprimer"}
       </button>
     </span>

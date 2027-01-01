@@ -1,3 +1,5 @@
+import { PaperButton } from "../components/PaperModel";
+import { paperTools } from "../data/paperTools";
 import { Page } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { Link } from "../lib/router";
@@ -51,6 +53,7 @@ export default function FaireLePoint() {
           <h2 id="pt-dire" className="h-sec">Ce que vous pouvez dire</h2>
           <blockquote className="lc-quote"><p>« J’ai lu un support sur les schémas. {names.length ? `Je me reconnais dans ${names.join(", ")}.` : "Je me reconnais dans certaines phrases."} J’aimerais faire le point avec vous. Connaissez-vous le questionnaire de Young ? »</p></blockquote>
           <p>Vos notes peuvent aider le professionnel. Vous pouvez les imprimer.</p>
+          <div className="paper-slot"><PaperButton model={paperTools.point} /></div>
           <div className="row">
             <Link to="/mon-espace" className="lx-touche btn btn-soft"><Icon name="user" size={20} /><span>Mes notes, dans Mon espace</span></Link>
           </div>

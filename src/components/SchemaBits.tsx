@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { alignTool } from "../lib/anchors";
+import { useReducedMotion } from "../lib/state";
 import { Icon } from "./Icon";
 import { CONTENT } from "../data/content";
 import type { Carte } from "../lib/state";
@@ -21,24 +23,57 @@ export function defaultCarte(s: SchemaData): Carte {
  *  au verso, la réponse (besoin, geste, phrase d'adulte sain). Écran seulement : l'impression garde la carte complète. */
 export function CarteFlip({ c, tone }: { c: Carte; tone?: string }) {
   const [back, setBack] = useState(false);
+  const [part, setPart] = useState(0);
+  const [pages, setPages] = useState(1);
+  const box = useRef<HTMLDivElement>(null);
+  const calm = useReducedMotion();
+  // Le navigateur répartit les phrases en colonnes de la largeur de la carte.
+  // Une touche donne accès à la colonne suivante sans défilement dans la carte.
+  useLayoutEffect(() => {
+    const active = box.current!.querySelector<HTMLElement>('.flip-face[aria-hidden="false"] dl')!;
+    const size = () => {
+      if (!active.clientWidth) return;
+      const count = Math.max(1, Math.round(active.scrollWidth / active.clientWidth));
+      const i = Math.min(part, count - 1);
+      setPages(count);
+      if (i !== part) setPart(i);
+      active.scrollLeft = count === 1 ? 0 : (active.scrollWidth - active.clientWidth) * i / (count - 1);
+    };
+    const observer = new ResizeObserver(size);
+    observer.observe(active);
+    size();
+    return () => observer.disconnect();
+  }, [back, part, c]);
+  const turn = (n: number) => {
+    setPart(n);
+    alignTool(box.current, calm);
+  };
   const face = (keys: typeof FIELDS, label: string, hidden: boolean, cls: string) => (
     <div className={`lx-carte carte flip-face ${cls} ${tone ? "tone-" + tone : ""}`} inert={hidden} aria-hidden={hidden}>
       <p className="carte-top"><Icon name="layers" size={16} /> Ma carte-mémo · {label}</p>
-      <p className="carte-s">{c.schema || "…"}</p>
       <dl>
+        <div><dt className="sr-only">Schéma</dt><dd className="carte-s">{c.schema || "…"}</dd></div>
         {keys.map((f) => <div key={f.k}><dt>{C.champs[f.k]}</dt><dd>{c[f.k] || <span className="muted">…</span>}</dd></div>)}
       </dl>
     </div>
   );
   return (
-    <div className="flip">
+    <div className="flip" ref={box}>
       <div className={`flip-in ${back ? "is-back" : ""}`}>
         {face(FIELDS.slice(0, 2), "recto", back, "flip-front")}
         {face(FIELDS.slice(2), "verso", !back, "flip-back")}
       </div>
-      <button type="button" className="lx-touche btn btn-soft flip-btn" aria-pressed={back} onClick={() => setBack((b) => !b)}>
-        <Icon name="flip" size={20} /><span>{back ? "Revoir le recto" : "Retourner la carte"}</span>
-      </button>
+      <div className="flip-actions">
+        {pages > 1 && <>
+          <button type="button" aria-label="Partie précédente" className="flip-prev" disabled={!part} onClick={() => turn(part - 1)}><Icon name="arrowLeft" /></button>
+          <span aria-live="polite">{part + 1} / {pages}</span>
+          <button type="button" aria-label="Partie suivante" className="flip-next" disabled={part === pages - 1} onClick={() => turn(part + 1)}><Icon name="arrowRight" /></button>
+        </>}
+        <button type="button" className="lx-touche btn btn-soft flip-btn" aria-pressed={back}
+          onClick={() => { setBack(!back); turn(0); }}>
+          <Icon name="flip" size={20} /><span>{pages > 1 ? (back ? "Recto" : "Verso") : (back ? "Revoir le recto" : "Retourner la carte")}</span>
+        </button>
+      </div>
     </div>
   );
 }

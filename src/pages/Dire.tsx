@@ -1,3 +1,6 @@
+import { ToolFields } from "../components/ToolFields";
+import { PaperActions } from "../components/PaperActions";
+import { conversationSheet } from "../data/paperTools";
 import { useState } from "react";
 import { Button, Page, Section, Reveal, Callout, Invite, NextUp, Pro, Tabs, tabPanelProps, Term } from "../components/ui";
 import { Icon } from "../components/Icon";
@@ -54,23 +57,26 @@ export default function Dire() {
           <Callout tone="alert" title="Si je me sens en danger" icon="phone">
             J’ai peur de l’autre ou je suis sous son <Term id="emprise">emprise</Term> ? Je ne mène pas cette discussion seul(e). <Link to="/aide">Je demande de l’aide</Link>.
           </Callout>
-          <ol className="dire-steps">
-            {sit.phrases.map((ph, i) => {
+          <ToolFields model={conversationSheet(sid)} hint={(i) => (
+            <p className="quote dire-q">« {sit.phrases[i]} »</p>
+          )} finish={<PaperActions personal name="mes-phrases" compact source={() => ({ personal: {
+            title: sit.titre, drawing: "cards",
+            fields: LABELS.map((label, i) => [label, n[key(i)] || ""]),
+          } })} />}>
+            {sit.phrases.map((_, i) => {
               const k = key(i);
               const mine = n[k] || "";
               return (
-                <li key={k} className={`lx-carte dire-step ${spoken[k] ? "is-spoken" : ""}`}>
-                  <div className="dire-h"><span className="lx-medaillon badge-n">{i + 1}</span><b>{LABELS[i]}</b></div>
-                  <p className="quote dire-q">« {ph.replace(/^«\s?|\s?»$/g, "")} »</p>
+                <div key={k} className="dire-write">
                   <div className="field">
-                    <label htmlFor={`m-${k}`} className="small">Avec mes mots <span className="muted">(facultatif)</span></label>
+                    <label htmlFor={`m-${k}`}>{LABELS[i]}</label>
                     <textarea className="lx-champ" id={`m-${k}`} rows={2} value={mine} placeholder="Ma version…" onChange={(e) => notes.set((x) => ({ ...x, [k]: e.target.value }))} />
                   </div>
-                  <span className="case"><input id={`lu-${k}`} type="checkbox" checked={!!spoken[k]} onChange={(e) => setSpoken((x) => ({ ...x, [k]: e.target.checked }))} /><label className="lx-choix check" htmlFor={`lu-${k}`}><span className="case-box" aria-hidden="true"><Icon name="check" size={18} /></span>Je l’ai lue à voix haute</label></span>
-                </li>
+                  <span className="case"><input id={`lu-${k}`} type="checkbox" checked={!!spoken[k]} onChange={(e) => setSpoken((x) => ({ ...x, [k]: e.target.checked }))} /><label className="lx-choix check" htmlFor={`lu-${k}`}><span className="case-box" aria-hidden="true"><Icon name="check" size={18} /></span>Lu à voix haute</label></span>
+                </div>
               );
             })}
-          </ol>
+          </ToolFields>
           <div className="lx-carte pz mt dire-outcome">
             <h3>Après la discussion</h3>
             <div className="field">

@@ -1,4 +1,7 @@
-import { printPage } from "../lib/print";
+import { ToolFields } from "../components/ToolFields";
+import { PaperActions } from "../components/PaperActions";
+import { paperTools, schemaSheet } from "../data/paperTools";
+import { alignTool } from "../lib/anchors";
 import { useState } from "react";
 import { Page, Section, Callout, Invite, NextUp, Pro, Button } from "../components/ui";
 import { Icon } from "../components/Icon";
@@ -55,25 +58,11 @@ export default function PlanPage() {
       <Section eyebrow="Le dimanche soir" title="Six lignes, un seul geste">
         {other && s && <Callout tone="care" title="Un seul schéma par semaine" icon="info"><p>Mon plan de cette semaine porte sur « {s.name} ». Pour travailler « {other.name} », je le choisis dans la première ligne : le geste actuel sera remplacé.</p></Callout>}
         <div className="plan" id="plan-print">
-          <div className="field">
-            <label htmlFor="pl-schema">{C.lignes[0].titre}</label>
-            <select className="lx-champ" id="pl-schema" value={slug} onChange={(e) => {
-              setPicked(true);
-              plan.set((x) => ({ ...x, slug: e.target.value, geste: "" }));
-            }}>
-              <option value="">Je choisis…</option>
-              {SCHEMAS.map((x) => <option key={x.slug} value={x.slug}>{x.name}{kept.includes(x.slug) ? " (gardé)" : ""}</option>)}
-            </select>
-            <p className="hint">{C.lignes[0].aide}</p>
-          </div>
-          {C.lignes.slice(1).map((l) => {
-            const id = l.id as LineId;
-            return (
-              <div className="field" key={l.id}>
-                <label htmlFor={`pl-${l.id}`}>{l.titre}</label>
-                <textarea className="lx-champ" id={`pl-${l.id}`} rows={2} value={p[id]} onChange={(e) => set(id, e.target.value)} />
-                <p className="hint">{l.aide}</p>
-                {id === "geste" && s && (
+          <ToolFields model={schemaSheet("plan", s)} initial={!p.geste && suggestion ? 1 : 0}
+            finish={<Button onClick={() => alignTool(document.querySelector('[data-tool="bilan"]'), true)}>Mon bilan</Button>}
+            hint={(index) => <div className="noprint">
+              <p className="hint">{C.lignes[index].aide}</p>
+                {index === 1 && s && (
                   <div className="plan-sug">
                     <div className="row noprint">
                       <Button variant="soft" to={weeklyPath(slug)}>{SEMAINES[slug].title}</Button>
@@ -83,9 +72,34 @@ export default function PlanPage() {
                     <div className="plan-chips">{s.semaines.steps.map((st) => <button key={st.level} type="button" className="lx-touche lx-touche--petite choice-o" onClick={() => set("geste", st.text)}>{st.level}</button>)}</div>
                   </div>
                 )}
-              </div>
-            );
-          })}
+            </div>}>
+            <div className="field">
+              <label htmlFor="pl-schema">{C.lignes[0].titre}</label>
+              <select className="lx-champ" id="pl-schema" value={slug} onChange={(e) => {
+                setPicked(true);
+                plan.set((x) => ({ ...x, slug: e.target.value, geste: "" }));
+              }}>
+                <option value="">Je choisis…</option>
+                {SCHEMAS.map((x) => <option key={x.slug} value={x.slug}>{x.name}{kept.includes(x.slug) ? " (gardé)" : ""}</option>)}
+              </select>
+            </div>
+            {C.lignes.slice(1).map((l) => {
+              const id = l.id as LineId;
+              return (
+                <div className="field" key={l.id}>
+                  <label htmlFor={`pl-${l.id}`}>{l.titre}</label>
+                  <textarea className="lx-champ" id={`pl-${l.id}`} rows={2} value={p[id]} onChange={(e) => set(id, e.target.value)} />
+                </div>
+              );
+            })}
+          </ToolFields>
+          <div className="row noprint">
+            <b>Mon plan rempli</b>
+            <PaperActions personal name="mon-plan" source={() => ({ personal: {
+              title: C.titre, format: "plan", drawing: "calendar",
+              fields: C.lignes.map((l) => [l.titre, l.id === "schema" ? s?.name ?? "" : p[l.id as LineId]]),
+            } })} />
+          </div>
         </div>
       </Section>
 
@@ -94,14 +108,20 @@ export default function PlanPage() {
           <Button variant="soft" to={trackingPath(slug, monday())}>Relire mes essais et garder un bilan daté</Button>
         </div>}
         <div className="plan">
-          <div className="field">
-            <label htmlFor="pl-bq">{C.bilan.questions[0]} {C.bilan.questions[1]}</label>
-            <textarea className="lx-champ" id="pl-bq" rows={3} value={p.bilanQu} onChange={(e) => set("bilanQu", e.target.value)} />
-          </div>
-          <div className="field">
-            <label htmlFor="pl-bg">{C.bilan.questions[2]}</label>
-            <textarea className="lx-champ" id="pl-bg" rows={3} value={p.bilanGarde} onChange={(e) => set("bilanGarde", e.target.value)} />
-          </div>
+          <ToolFields model={{ ...paperTools.bilan, slug: s?.slug, section: s?.name ?? "Mes outils" }}
+            finish={<PaperActions personal name="mon-bilan" compact source={() => ({ personal: {
+              title: "Mon bilan de la semaine", drawing: "calendar",
+              fields: [["Ce qui s’est passé", p.bilanQu], ["Ce que je garde ou change", p.bilanGarde]],
+            } })} />}>
+            <div className="field">
+              <label htmlFor="pl-bq">{C.bilan.questions[0]} {C.bilan.questions[1]}</label>
+              <textarea className="lx-champ" id="pl-bq" rows={3} value={p.bilanQu} onChange={(e) => set("bilanQu", e.target.value)} />
+            </div>
+            <div className="field">
+              <label htmlFor="pl-bg">{C.bilan.questions[2]}</label>
+              <textarea className="lx-champ" id="pl-bg" rows={3} value={p.bilanGarde} onChange={(e) => set("bilanGarde", e.target.value)} />
+            </div>
+          </ToolFields>
           <p className="small muted"><Icon name="info" size={14} /> {C.bilan.pied}</p>
         </div>
 
@@ -114,7 +134,6 @@ export default function PlanPage() {
           </div>
           <div className="row">
             <Button icon="download" onClick={ics}>Ajouter à mon agenda (.ics)</Button>
-            <Button variant="soft" icon="print" onClick={() => printPage("plan-print")}>Imprimer mon plan</Button>
             {!confirm ? <Button variant="ghost" icon="trash" onClick={() => setConfirm(true)}>Nouvelle semaine</Button>
               : <><Button variant="danger" onClick={() => { plan.set({ ...emptyPlan }); setConfirm(false); setMsg("Plan effacé : je peux en écrire un nouveau."); }}>Oui, effacer ce plan</Button><Button variant="ghost" onClick={() => setConfirm(false)}>Annuler</Button></>}
           </div>

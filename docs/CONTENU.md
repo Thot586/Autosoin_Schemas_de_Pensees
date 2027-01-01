@@ -486,3 +486,18 @@ Un carnet, des cartes, une montre ou un agenda peuvent aider à pratiquer loin d
 La personne décide si elle veut conserver une trace de son exercice sur papier. Le carnet garde la date et l’intitulé, avec le schéma et la rubrique quand ils existent. Pour un même exercice, il ne crée qu’une trace par jour. Le calendrier distingue ces dates des essais détaillés, des échanges et des signes de progrès. La consultation, l’impression et le téléchargement d’un modèle laissent le carnet intact.
 
 Les fiches à remplir ne contiennent ni brouillons ni notes personnelles. L’export du carnet réunit en revanche toutes les notes enregistrées, y compris les traces des exercices sur papier. Le navigateur prépare le document localement. Les fichiers téléchargés et les feuilles imprimées restent à protéger, même après l’effacement des données dans l’application.
+
+## Les outils à emporter
+
+Le cahier des outils rassemble quatorze modèles illustrés. Les exemples sont fictifs. La personne peut recopier une fiche, la télécharger ou l’imprimer sans répondre dans l’application. Les cartes et les plans existent aussi pour chacun des quinze schémas de pensées. Ces propositions de situations et de gestes sont des adaptations pédagogiques à relire avec les lecteurs et un professionnel.
+
+- Pour la carte-mémo, le recto associe une situation à la pensée qui revient. Le verso réunit le besoin, un geste possible et une phrase qui aide. La personne peut découper le contour et plier les deux faces dos à dos.
+- La pause reprend les trois temps sur une bande pliée en accordéon. L’exemple décrit une remarque devant l’équipe. Le rythme de la respiration reste libre. En cas de gêne, la personne reprend sa respiration habituelle.
+- Le plan associe un seul geste à un moment précis. On peut cocher les jours d’essai, sans créer de score. La fiche de bilan sert à décider ce que l’on garde ou change. Une trace sur papier reste distincte du bilan détaillé dans le carnet.
+- La fiche de situation reprend les six rubriques du carnet. Les trois conversations reprennent les situations de « Dire ce qui ne va pas ». L’exemple de retour illustre aussi la possibilité d’avoir préféré attendre. La préparation ou la lecture d’une fiche ne compte jamais comme une conversation.
+- Les contacts de confiance, les observations à évoquer avec un professionnel et les questions pour une séance ont des fiches séparées. Aucun item du questionnaire de Young n’y figure.
+- Pour les deux exercices guidés, les feuilles servent au retour sur l’expérience, une fois revenu au présent. Elles ne demandent ni de revivre ni de décrire un souvenir. Dans le parcours, on y accède à la fin, après les précautions et les étapes de retour au calme. Ces deux fiches du cahier peuvent aussi être utilisées avec un professionnel.
+
+Le menu « Les versions à imprimer » permet de télécharger ou d’imprimer toutes les fiches en une fois. « Tous les outils » regroupe les 14 modèles (pages 1 à 14), les 15 cartes-mémo (15 à 29) et les 15 plans (30 à 44). « Outils et exercices » ajoute l’exemple de Luma et les 75 exercices (45 à 120). La numérotation continue permet de choisir une plage de pages dans la fenêtre d’impression.
+
+Le PDF vierge contient uniquement les consignes et les exemples du guide. Les commandes de la carte remplie, du plan rempli, du bilan, des phrases préparées et du rendez-vous exportent les réponses du document concerné. Dans le carnet, utiliser la commande associée au rendez-vous pour isoler cette note du reste du carnet. Le navigateur produit ces fichiers localement. Une réponse trop longue pour une carte pliée est conservée en entier sur une ou plusieurs pages.

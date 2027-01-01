@@ -15,7 +15,8 @@ export interface PaperModel {
   section: string;
   slug?: string;
   mode?: DirectoryMode;
-  drawing: "book" | "watch" | "calendar" | "cards" | "lens" | "plant";
+  tool?: string;
+  drawing: "book" | "watch" | "calendar" | "cards" | "lens" | "plant" | "memo" | "breath" | "contact" | "chairs" | "landscape";
   material: string;
   lead: string;
   safety?: string;
@@ -87,7 +88,7 @@ const selections: Record<string, Record<string, number>> = {
   "progres/sacrifice-de-soi": { choix: 1 },
   "progres/manque-d-autocontrole": { choix: 1 },
 };
-const objects: Record<string, PaperModel["drawing"]> = {
+const objects: Record<string, keyof typeof tools> = {
   "moment/carence-affective": "cards", "moment/mefiance-abus": "cards",
   "moment/echec": "cards", "moment/droits-exageres": "cards",
   "moment/relation-fusionnelle": "calendar", "moment/imperfection-honte": "book",
@@ -140,12 +141,13 @@ export const isPaper = (row: CarnetRow) => row.exercice === paperDone;
 // Un repère par exercice et par jour. Ni réponse inventée ni effet sur le brouillon numérique.
 export function markPaper(model: PaperModel, date: string) {
   if (!validDay(date)) return;
-  const { slug, title, mode } = model;
-  const situation = slug ? model.section + " · " + title : title;
+  const { slug, title } = model;
+  const situation = model.tool?.startsWith("dire-") ? "Préparer une discussion · " + title
+    : slug ? model.section + " · " + title : title;
   carnet.set((rows) => rows.some((r) => r.date === date && r.situation === situation && isPaper(r))
     ? rows : [...rows, {
       id: String(Date.now()), date, situation, exercice: paperDone,
-      suivi: slug && mode ? { slug, lundi: monday(date), bilan: false, type: "papier", valeurs: {} } : undefined,
+      suivi: slug ? { slug, lundi: monday(date), bilan: false, type: "papier", valeurs: {} } : undefined,
       emotion: "", base: "", fait: "", adulte: "", voix: "",
     }]);
 }

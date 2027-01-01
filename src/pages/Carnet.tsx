@@ -1,10 +1,13 @@
+import { ToolFields } from "../components/ToolFields";
+import { PaperButton } from "../components/PaperModel";
+import { paperTools } from "../data/paperTools";
 import { isPaper } from "../lib/paper";
 import { AppointmentPrint } from "../components/Appointment";
 import { FOLLOWUP } from "../data/autres";
 import { forgetPractice, practiceFor, scopeFor } from "../lib/gestes";
 import { Suivi, FollowLink, MarkerLink } from "../components/Suivi";
 import { schemaBySlug } from "../data/schemas";
-import { isMarker, today, monday, noteType } from "../lib/semaines";
+import { isMarker, today, monday, noteType, validDay } from "../lib/semaines";
 import { PaperActions } from "../components/PaperActions";
 import { useState } from "react";
 import { Page, Section, Callout, Invite, Pro, Button, Card } from "../components/ui";
@@ -42,7 +45,7 @@ export default function CarnetPage() {
   const canSave = f.situation.trim().length > 0;
 
   const save = () => {
-    if (!canSave) return;
+    if (!canSave || !validDay(f.date)) return;
     const name = f.emotionName.trim();
     const emotion = f.touched ? (name ? `${name} : ${f.level}` : `${f.level}/10`) : name;
     const row: CarnetRow = { id: String(Date.now()), date: f.date || today(), situation: f.situation.trim(), emotion, voix: f.voix.trim(), base: f.base, fait: f.fait.trim(), adulte: f.adulte.trim() };
@@ -98,38 +101,48 @@ export default function CarnetPage() {
 
       <Section className="alt" eyebrow={situations.length ? `${situations.length} situation${situations.length > 1 ? "s" : ""} notée${situations.length > 1 ? "s" : ""}${thisWeek ? ` · ${thisWeek} cette semaine` : ""}` : "Aujourd’hui"} title="Noter une situation">
         {!open ? (
-          <Button icon="plus" onClick={() => setOpen(true)}>Noter une situation</Button>
+          <div className="row">
+            <Button icon="plus" onClick={() => setOpen(true)}>Noter une situation</Button>
+            <PaperButton model={paperTools.carnet} />
+          </div>
         ) : (
           <form className="plan carnet-form" onSubmit={(e) => { e.preventDefault(); save(); }}>
-            <div className="field"><label htmlFor="cn-date">Jour</label><input className="lx-champ" id="cn-date" type="date" value={f.date} max={today()} onChange={(e) => set("date", e.target.value)} /></div>
-            <div className="field">
-              <label htmlFor="cn-sit">{C.colonnes[0]}</label>
-              <textarea className="lx-champ" id="cn-sit" rows={2} value={f.situation} onChange={(e) => set("situation", e.target.value)} placeholder="Ce qui s’est passé, en une ou deux phrases" required />
-            </div>
-            <div className="field">
-              <label htmlFor="cn-emo">Émotion ressentie</label>
-              <input className="lx-champ" id="cn-emo" type="text" value={f.emotionName} onChange={(e) => set("emotionName", e.target.value)} placeholder="Le mot : tristesse, colère, honte…" autoComplete="off" />
-            </div>
-            <div className="field">
-              <label htmlFor="cn-lvl">Intensité, de 0 à 10 : <b className="pz-n">{f.touched ? f.level : "…"}</b></label>
-              <input id="cn-lvl" type="range" min={0} max={10} step={1} value={f.level} className="age-range" aria-valuetext={f.touched ? `${f.level} sur 10` : "pas encore choisie"} onChange={(e) => { set("level", Number(e.target.value)); set("touched", true); }} />
-              <div className="age-scale" aria-hidden="true"><span>0 · aucune</span><span>10 · maximale</span></div>
-              <p className="hint">Facultatif : je peux juste nommer l’émotion.</p>
-            </div>
-            <div className="field"><label htmlFor="cn-voix">{C.colonnes[2]}</label><textarea className="lx-champ" id="cn-voix" rows={2} value={f.voix} onChange={(e) => set("voix", e.target.value)} placeholder="« Je compte peu pour lui. »" /></div>
-            <div className="field">
-              <label htmlFor="cn-base">{C.colonnes[3]}</label>
-              <select className="lx-champ" id="cn-base" value={f.base} onChange={(e) => set("base", e.target.value)}>
-                <option value="">Je ne sais pas encore</option>
-                {BASES.map((b) => <option key={b.id} value={String(b.id)}>{b.id} · {b.name}</option>)}
-              </select>
-            </div>
-            <div className="field"><label htmlFor="cn-fait">{C.colonnes[4]}</label><textarea className="lx-champ" id="cn-fait" rows={2} value={f.fait} onChange={(e) => set("fait", e.target.value)} /></div>
-            <div className="field"><label htmlFor="cn-ad">{C.colonnes[5]} <span className="muted">(facultatif)</span></label><textarea className="lx-champ" id="cn-ad" rows={2} value={f.adulte} onChange={(e) => set("adulte", e.target.value)} placeholder="Peut rester vide au début" /></div>
-            <div className="row">
-              <Button type="submit" icon="save" disabled={!canSave}>Ajouter à mon carnet</Button>
-              {rows.length > 0 && <Button variant="ghost" onClick={() => { setOpen(false); setF(blank()); }}>Annuler</Button>}
-            </div>
+            <ToolFields model={paperTools.carnet}
+              blocked={(i) => (i === 0 && !validDay(f.date)) || (i === 1 && !canSave)}
+              action={
+                <Button variant="soft" type="submit" disabled={!canSave || !validDay(f.date)}>Noter</Button>
+              }>
+              <div className="field">
+                <label htmlFor="cn-date">Jour</label>
+                <input className="lx-champ" id="cn-date" type="date" value={f.date} max={today()} onChange={(e) => set("date", e.target.value)} />
+                {!validDay(f.date) && <span role="alert">Je choisis aujourd’hui ou un jour passé.</span>}
+              </div>
+              <div className="field">
+                <label htmlFor="cn-sit">{C.colonnes[0]}</label>
+                <textarea className="lx-champ" id="cn-sit" rows={2} value={f.situation} onChange={(e) => set("situation", e.target.value)} placeholder="Ce qui s’est passé, en une ou deux phrases" required />
+              </div>
+              <div className="field">
+                <label htmlFor="cn-emo">Émotion ressentie</label>
+                <input className="lx-champ" id="cn-emo" type="text" value={f.emotionName} onChange={(e) => set("emotionName", e.target.value)} placeholder="Le mot : tristesse, colère, honte…" autoComplete="off" />
+              </div>
+              <div className="field">
+                <label htmlFor="cn-lvl">Intensité, de 0 à 10 : <b className="pz-n">{f.touched ? f.level : "…"}</b></label>
+                <input id="cn-lvl" type="range" min={0} max={10} step={1} value={f.level} className="age-range" aria-valuetext={f.touched ? `${f.level} sur 10` : "pas encore choisie"} onChange={(e) => { set("level", Number(e.target.value)); set("touched", true); }} />
+                <div className="age-scale" aria-hidden="true"><span>0 · aucune</span><span>10 · maximale</span></div>
+              </div>
+              <div className="field"><label htmlFor="cn-voix">{C.colonnes[2]}</label><textarea className="lx-champ" id="cn-voix" rows={2} value={f.voix} onChange={(e) => set("voix", e.target.value)} placeholder="« Je compte peu pour lui. »" /></div>
+              <div className="field">
+                <label htmlFor="cn-base">{C.colonnes[3]}</label>
+                <select className="lx-champ" id="cn-base" value={f.base} onChange={(e) => set("base", e.target.value)}>
+                  <option value="">Je ne sais pas encore</option>
+                  {BASES.map((b) => <option key={b.id} value={String(b.id)}>{b.id} · {b.name}</option>)}
+                </select>
+              </div>
+              <div className="field"><label htmlFor="cn-fait">{C.colonnes[4]}</label><textarea className="lx-champ" id="cn-fait" rows={2} value={f.fait} onChange={(e) => set("fait", e.target.value)} /></div>
+              <div className="field"><label htmlFor="cn-ad">{C.colonnes[5]} <span className="muted">(facultatif)</span></label><textarea className="lx-champ" id="cn-ad" rows={2} value={f.adulte} onChange={(e) => set("adulte", e.target.value)} placeholder="Peut rester vide au début" /></div>
+            </ToolFields>
+            <p className="hint">Une situation suffit. Les autres réponses sont facultatives.</p>
+            {rows.length > 0 && <Button variant="ghost" onClick={() => { setOpen(false); setF(blank()); }}>Annuler</Button>}
           </form>
         )}
         <p className="small muted mt" role="status" aria-live="polite">{msg}</p>
@@ -143,7 +156,7 @@ export default function CarnetPage() {
         <Section id="carnet-liste" eyebrow="Mon carnet" title="Toutes mes notes, de la plus récente à la plus ancienne">
           <div className="row noprint carnet-files">
             <button type="button" className="paper-csv" onClick={csv}><Icon name="download" size={18} />Exporter (.csv)</button>
-            <PaperActions name="mon-carnet" source={() => ({ rows: sorted })} />
+            <PaperActions personal name="mon-carnet" source={() => ({ rows: sorted })} />
           </div>
           <div className="small muted noprint" role="status">
             {exported && <p className="mt">Fichier téléchargé. Je peux l’ouvrir dans un tableur ou l’apporter en séance.</p>}

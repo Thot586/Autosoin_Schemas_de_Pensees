@@ -1,3 +1,5 @@
+import { PaperButton } from "../components/PaperModel";
+import { paperTools } from "../data/paperTools";
 import { useMemo, useState } from "react";
 import { LessonPlayer } from "../learn/LessonPlayer";
 import { EXERCICES } from "../learn/content/exercices";
@@ -26,5 +28,5 @@ export default function Exercice({ kind }: { kind: "imagerie" | "chaises" }) {
       ],
     }),
   ], [ex, kind]);
-  return <LessonPlayer storeKey={ex.id} path={`/outils/${kind}`} title={ex.title} kicker="Exercice guidé, une dizaine de minutes" cards={cards} exitTo="/outils" />;
+  return <LessonPlayer endExtra={<PaperButton model={paperTools[kind]} />} storeKey={ex.id} path={`/outils/${kind}`} title={ex.title} kicker="Exercice guidé, une dizaine de minutes" cards={cards} exitTo="/outils" />;
 }

@@ -1,4 +1,6 @@
-import { printPage } from "../lib/print";
+import { ToolFields } from "../components/ToolFields";
+import { schemaSheet } from "../data/paperTools";
+import { PaperActions } from "../components/PaperActions";
 import { useEffect, useMemo, useState } from "react";
 import { Page, Section, Reveal, Callout, Invite, NextUp, Pro, Button } from "../components/ui";
 import { ToolHead } from "../components/ToolBits";
@@ -18,18 +20,29 @@ export default function CarteMemo() {
   const first = [qs, focus, ...kept, ...Object.keys(saved), SCHEMAS[0].slug].find((x) => x && schemaBySlug(x)) as string;
   const [slug, setSlug] = useState(first);
   const s = schemaBySlug(slug)!;
-  const [draft, setDraft] = useState<Carte>(() => saved[slug] || defaultCarte(s));
+  // Un changement de schéma garde les saisies en mémoire jusqu’au départ de la page.
+  const [drafts, setDrafts] = useState<Record<string, Carte>>({});
+  const draft = useMemo(() => drafts[slug] ?? saved[slug] ?? defaultCarte(s), [drafts, saved, slug, s]);
   const [flash, setFlash] = useState("");
-  useEffect(() => { setDraft(saved[slug] || defaultCarte(schemaBySlug(slug)!)); setFlash(""); /* eslint-disable-next-line */ }, [slug]);
+  useEffect(() => { setFlash(""); }, [slug]);
   useEffect(() => { if (qs && schemaBySlug(qs)) setSlug(qs); }, [qs]);
 
   const count = Object.keys(saved).length;
   const isSaved = !!saved[slug];
   const limit = !isSaved && count >= 3;
   const dirty = useMemo(() => JSON.stringify(draft) !== JSON.stringify(saved[slug] || null), [draft, saved, slug]);
-  const set = (k: keyof Carte, v: string) => { setDraft((d) => ({ ...d, [k]: v })); setFlash(""); };
+  const set = (k: keyof Carte, v: string) => { setDrafts((all) => ({ ...all, [slug]: { ...draft, [k]: v } })); setFlash(""); };
   const save = () => { cartes.set((x) => ({ ...x, [slug]: draft })); setFlash("Carte gardée sur cet appareil."); };
-  const remove = () => { cartes.set((x) => { const { [slug]: _gone, ...rest } = x; void _gone; return rest; }); setFlash("Carte supprimée."); };
+  const remove = () => {
+    const without = (all: Record<string, Carte>) => {
+      const remaining = { ...all };
+      delete remaining[slug];
+      return remaining;
+    };
+    cartes.set(without);
+    setDrafts(without);
+    setFlash("Carte supprimée.");
+  };
   const text = [draft.schema, ...FIELDS.map((f) => `${C.champs[f.k]} : ${draft[f.k]}`)].join("\n");
   const copy = async () => { try { await navigator.clipboard.writeText(text); setFlash("Texte copié."); } catch { setFlash("Copie impossible : je sélectionne le texte de la carte à la main."); } };
 
@@ -53,23 +66,32 @@ export default function CarteMemo() {
       <Section className="alt" eyebrow="À moi" title="Je fais ma carte" lead="Je pars des mots du support, puis je les réécris avec les miens. Une carte par schéma, trois au maximum.">
         <div className="cm">
           <form className="cm-form" onSubmit={(e) => { e.preventDefault(); if (!limit) save(); }}>
-            <div className="field">
-              <label htmlFor="cm-schema">Mon schéma</label>
-              <select className="lx-champ" id="cm-schema" value={slug} onChange={(e) => setSlug(e.target.value)}>
-                {SCHEMAS.map((x) => <option key={x.slug} value={x.slug}>{x.name}{saved[x.slug] ? " ✓" : ""}{kept.includes(x.slug) ? " (gardé)" : ""}</option>)}
-              </select>
-              <p className="hint">{count} carte{count > 1 ? "s" : ""} gardée{count > 1 ? "s" : ""} sur 3.</p>
-            </div>
-            {FIELDS.map((f) => (
-              <div className="field" key={f.k}>
-                <label htmlFor={`cm-${f.k}`}>{C.champs[f.k]}</label>
-                <textarea className="lx-champ" id={`cm-${f.k}`} rows={f.rows} value={draft[f.k]} onChange={(e) => set(f.k, e.target.value)} />
+            <ToolFields model={schemaSheet("memo", s)} action={
+              <Button type="submit" variant="soft" disabled={limit || (!dirty && isSaved)}>
+                {isSaved && !dirty ? "Gardée" : "Garder"}
+              </Button>
+            }>
+              <div className="field">
+                <label htmlFor="cm-schema">Mon schéma</label>
+                <select className="lx-champ" id="cm-schema" value={slug} onChange={(e) => setSlug(e.target.value)}>
+                  {SCHEMAS.map((x) => <option key={x.slug} value={x.slug}>{x.name}{saved[x.slug] ? " ✓" : ""}{kept.includes(x.slug) ? " (gardé)" : ""}</option>)}
+                </select>
               </div>
-            ))}
+              {FIELDS.map((f) => (
+                <div className="field" key={f.k}>
+                  <label htmlFor={`cm-${f.k}`}>{C.champs[f.k]}</label>
+                  <textarea className="lx-champ" id={`cm-${f.k}`} rows={f.rows} value={draft[f.k]} onChange={(e) => set(f.k, e.target.value)} />
+                </div>
+              ))}
+            </ToolFields>
+            <p className="hint">{count} carte{count > 1 ? "s" : ""} gardée{count > 1 ? "s" : ""} sur 3.</p>
             {limit && <Callout tone="care" title="Trois cartes au maximum">Pour en faire une nouvelle, je supprime d’abord une carte déjà gardée (je la choisis dans la liste ci-dessus).</Callout>}
             <div className="row">
-              <Button type="submit" icon="save" disabled={limit || (!dirty && isSaved)}>{isSaved ? (dirty ? "Mettre à jour" : "Carte gardée") : "Enregistrer ma carte"}</Button>
-              <Button variant="soft" icon="print" onClick={() => printPage("carte-print")}>Imprimer</Button>
+              <b>Ma carte remplie</b>
+              <PaperActions personal name="ma-carte-memo" source={() => ({ personal: {
+                title: "Ma carte-mémo", drawing: "memo", format: "memo",
+                fields: [[C.champs.schema, draft.schema], ...FIELDS.map(({ k }): [string, string] => [C.champs[k], draft[k]])],
+              } })} />
               <Button variant="ghost" icon="copy" onClick={copy}>Copier le texte</Button>
               {isSaved && <Button variant="ghost" icon="trash" onClick={remove}>Supprimer</Button>}
             </div>
@@ -77,7 +99,7 @@ export default function CarteMemo() {
           </form>
           <div className="cm-preview">
             <p className="eyebrow">Aperçu</p>
-            <CarteFlip c={draft} tone={`b${s.base}`} />
+            <CarteFlip key={slug} c={draft} tone={`b${s.base}`} />
             {/* la carte complète, pour l'impression seulement (le recto et le verso sur une même feuille) */}
             <div className="cm-print-only"><CarteView c={draft} tone={`b${s.base}`} id="carte-print" /></div>
           </div>

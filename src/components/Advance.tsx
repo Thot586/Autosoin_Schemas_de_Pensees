@@ -6,7 +6,7 @@ import { useReducedMotion } from "../lib/state";
 import { Icon } from "./Icon";
 
 /** L'accueil, l'aide urgente et les listes de consultation gardent le défilement natif. */
-const WITHOUT = new Set(["/", "/aide", "/glossaire", "/references"]);
+const WITHOUT = new Set(["/", "/aide", "/glossaire", "/references", "/outils/rendez-vous"]);
 const typing = (t: Element | null) => !!t?.closest("input, textarea, select, [contenteditable], [role='tab'], [role='radio'], .player, video");
 
 /**
@@ -21,7 +21,7 @@ export function Advance() {
   const [s, setS] = useState({ fits: true, inWeek: false, top: true, end: false, next: "", pleine: false });
   const bar = useRef<HTMLElement>(null);
   // Un exercice possède déjà ses propres touches de progression.
-  const on = !WITHOUT.has(path) && !path.startsWith("/outils/gestes/") && !path.startsWith("/outils/semaines/");
+  const on = !WITHOUT.has(path) && !/^\/outils\/(gestes|semaines|avec-les-autres)(\/|$)/.test(path);
 
   useEffect(() => {
     if (!on) return;

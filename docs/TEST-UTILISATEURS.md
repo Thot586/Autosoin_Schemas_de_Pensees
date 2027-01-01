@@ -22,6 +22,19 @@ But : voir où l'on se perd. Le site est testé, pas la personne.
 | « Vous voulez savoir quels schémas sont les vôtres. » | Elle trouve « Faire le point avec un professionnel » | 2 appuis |
 | « Trouvez un numéro d'aide. » | Elle ouvre la page d'aide | 1 appui, depuis toute page |
 
+## Tester « Avec les autres » et la préparation d’une séance
+
+Utiliser une situation inventée. Ne demander ni nom ni confidence. La personne peut choisir de s’arrêter à chaque étape. Garder la même fenêtre pendant tout l’essai. Fermer l’aperçu d’impression sans enregistrer le document.
+
+| Situation à proposer | Ce qu’il faut observer |
+| --- | --- |
+| « Un proche veut vous aider pour un déménagement. Vous aimeriez surtout qu’il vous écoute. Comment préparer cette demande ? » | La personne trouve une entrée par son besoin, même si elle ignore le nom du schéma. Elle distingue une phrase proposée de ses propres mots. |
+| « Vous décidez finalement d’attendre. Comment garder une trace de ce choix ? » | La personne retrouve sa préparation. Elle peut consigner son choix et comprend pourquoi le carnet ne compte aucun échange. |
+| « Vous avez un rendez-vous. Vous voulez seulement demander comment trouver du soutien en attendant la prochaine séance. » | La personne prépare sa question. Elle identifie ce qui figurera sur la feuille et vérifie que la note sur le déménagement reste privée. |
+| « Une autre personne utilise ce téléphone. Que pourrait-elle lire ? » | La personne reconnaît que les notes restent accessibles dans ce navigateur et trouve comment les effacer. |
+
+Vérifier sur téléphone que la question et ses commandes restent visibles en portrait et en paysage. Faire aussi un essai avec le texte agrandi et le clavier ouvert. Relever les commandes masquées et les déplacements involontaires, sans prendre de capture contenant des données personnelles.
+
 ## Noter, par personne et par tâche
 
 Réussie seul, réussie avec aide ou échouée. Le premier endroit touché. Les mots de la personne quand elle hésite.

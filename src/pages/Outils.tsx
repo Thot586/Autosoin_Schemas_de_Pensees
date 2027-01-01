@@ -15,12 +15,17 @@ const WEEK: Tool[] = [
   { to: "/outils/semaines", icon: "calendar", title: "Au fil des semaines", when: "Essayez un geste et suivez vos essais dans le carnet." },
   { to: "/outils/carte-memo", icon: "copy", title: "Ma carte-mémo", when: "L’essentiel d’un schéma, sur une carte." },
   { to: "/outils/plan", icon: "calendar", title: "Mon plan de la semaine", when: "Un schéma, un geste, un moment." },
-  { to: "/outils/carnet", icon: "pencil", title: "Mon carnet", when: "Une situation par jour, en quelques mots." },
+  { to: "/outils/carnet", icon: "pencil", title: "Mon carnet", when: "Relisez vos notes et complétez votre bilan." },
+  { to: "/mon-espace", icon: "user", title: "Mon espace", when: "Retrouvez vos brouillons et vos sauvegardes." },
+];
+const TALK: Tool[] = [
+  { to: "/outils/avec-les-autres", icon: "users", title: "Avec les autres", when: "Préparez vos mots, puis notez ce qui s’est passé." },
   { to: "/outils/dire", icon: "chat", title: "Dire ce qui ne va pas", when: "Vous préparez une conversation difficile." },
 ];
 const PRO: Tool[] = [
   { to: "/faire-le-point", icon: "users", title: "Faire le point", when: "Vous cherchez vos schémas avec un professionnel." },
-  { to: "/mon-espace", icon: "user", title: "Mon espace", when: "Toutes vos notes, à relire ou à imprimer." },
+  { to: "/outils/rendez-vous", icon: "pencil", title: "Préparer mon rendez-vous", when: "Choisissez ce que vous voulez aborder en consultation." },
+  { to: "/soutien", icon: "heart", title: "Où trouver un soutien", when: "Vous cherchez une aide en attendant un rendez-vous." },
 ];
 const EXERCICES: Tool[] = [
   { to: "/outils/imagerie", icon: "eye", title: "Imaginer autrement", when: "Une scène récente et légère, en 10 minutes." },
@@ -58,7 +63,8 @@ export default function Outils() {
       <div className="wrap page-pad">
         <h1>Mes outils</h1>
         <Group id="o-now" title="Maintenant" tools={NOW} />
-        <Group id="o-week" title="Cette semaine" tools={WEEK} />
+        <Group id="o-talk" title="Parler à quelqu’un" tools={TALK} />
+        <Group id="o-week" title="Suivre mes essais" tools={WEEK} />
         <Group id="o-pro" title="Avec un professionnel" tools={PRO} />
 
         <details className="lx-carte fold">

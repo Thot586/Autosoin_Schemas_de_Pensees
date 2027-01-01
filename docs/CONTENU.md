@@ -401,3 +401,35 @@ Le plan hebdomadaire du support propose de choisir un seul geste. Le carnet du s
 Les étapes sur l’abandon, la méfiance, la vulnérabilité et l’assujettissement donnent accès à l’aide avant de commencer. Une urgence ou un soin ne doit pas attendre. Aucun exercice ne demande de raconter un traumatisme, de confier un secret ou de s’exposer à un danger. Les minuteurs sont facultatifs. Les décomptes et les échelles ne mesurent ni un progrès clinique ni la gravité d’un trouble.
 
 Les réponses restent dans le navigateur. La sauvegarde contient les brouillons, les notes et les bilans. Le CSV ajoute des colonnes de suivi uniquement quand le carnet en contient. La relecture des essais est disponible sous les commandes du calendrier et sous les questions du bilan.
+
+## Avec les autres
+
+Le diaporama du Centre Ressource de Réhabilitation propose un geste « Avec les autres » pour chacun des quinze schémas de pensées. La carte correspondante de la leçon « Au fil des semaines » conserve le texte de la fiche et ouvre l’exercice. La fiche du schéma réunit aussi les trois accès directs. Dans les outils, la personne peut choisir une situation sans connaître le nom de son schéma.
+
+Les questions, les exemples et les choix de réponse de `src/data/autres.ts` sont des adaptations à relire avec des professionnels et les personnes concernées. Chaque exercice peut se limiter à une répétition privée.
+
+| Schéma de pensées | Diapositive | Préparation et suite possible |
+|---|---|---|
+| Carence affective | 44 | Choisir entre une écoute, un conseil et une présence. Préciser sa demande, puis noter la réaction. |
+| Abandon | 47 | Expliquer son inquiétude dans un moment calme. Proposer un prochain contact et écouter la réponse. |
+| Méfiance, abus | 50 | Repenser au respect des refus, aux engagements et à la discrétion. Garder une limite et noter un fait observé. |
+| Isolement social | 53 | Choisir comment répondre à une invitation. Prévoir une aide pour arriver et relever un signe d’accueil. |
+| Imperfection, honte | 56 | Repérer une personne qui écoute. Préparer quelques mots sur sa gêne et décider où s’arrêter. |
+| Échec | 59 | Demander un exemple précis et réfléchir aux mots qu’on adresserait à un ami. Noter le retour reçu. |
+| Dépendance, incompétence | 62 | Demander une démonstration. Distinguer l’aide reçue de ce qu’on a pu essayer ensuite. |
+| Vulnérabilité | 65 | Pour une inquiétude familière, demander un rappel du plan déjà prévu. Noter l’activité reprise. |
+| Relation fusionnelle | 68 | Prévenir qu’on souhaite du temps pour soi. Discuter du rythme des appels ou des visites. |
+| Assujettissement | 71 | Répéter une préférence en privé, avec un proche ou en séance. Prévoir ses mots si la personne insiste. |
+| Sacrifice de soi | 74 | Accepter une attention si elle fait plaisir. Dire merci et observer ce qui se passe sans rendre aussitôt. |
+| Contrôle émotionnel | 77 | Dire qu’on cherche ses mots. Choisir la parole, l’écriture ou un dessin et observer la réaction. |
+| Idéaux exigeants | 80 | Repérer un signe de fatigue et convenir d’un rappel pour faire une pause. Noter ce qu’on a fait ensuite. |
+| Droits exagérés | 83 | Inviter un proche à signaler une insistance. Préparer une réponse qui respecte son refus. |
+| Manque d’autocontrôle | 86 | Proposer un objectif et un moment pour en reparler à deux. Noter la réponse de la personne. |
+
+**Précautions.** L’application ne demande ni identité, ni confidence, ni confrontation. Observer des actes passés ne permet pas de garantir la sécurité d’une relation. Les situations sensibles donnent accès à l’aide avant de commencer. Une inquiétude familière ne dispense jamais de demander un avis médical face à un symptôme nouveau ou aggravé. Un soin urgent ne doit pas attendre. En cas de difficulté à contrôler une conduite, le texte invite à consulter un médecin.
+
+**Suivi.** La préparation porte sa propre date. Depuis cette note, la personne peut choisir « J’en ai parlé », « J’ai observé » ou « J’ai préféré attendre ». Seul le premier choix compte comme un échange déclaré. La suite a sa propre date, même la semaine suivante. Elle peut être corrigée. Une nouvelle préparation permet de suivre un autre essai. Supprimer une préparation retire le brouillon de sa suite et laisse une suite déjà enregistrée dans le carnet.
+
+Le calendrier rassemble les nouveaux exercices du moment, les essais hebdomadaires et les notes sur les échanges. Les compteurs propres aux exercices hebdomadaires restent séparés. Le bilan ne compte jamais comme un essai. Les notes anciennes sans indication du schéma restent disponibles dans le tableau du carnet. La sauvegarde du navigateur conserve les liens entre les notes. Le fichier CSV distingue les types de notes.
+
+**Avant une consultation.** La fiche « Préparer mon rendez-vous » est un ajout à l’application. Elle peut servir avant une première consultation ou entre deux séances. La personne écrit ce qui la préoccupe. Elle peut ajouter les effets dans sa journée, ses essais et une question. Elle peut consulter ses notes sans les copier. « Imprimer ma fiche » limite l’impression aux réponses de cette fiche, y compris depuis le tableau du carnet. Aucun envoi à un tiers n’est déclenché. La sauvegarde complète, le CSV et l’impression du carnet peuvent contenir d’autres informations personnelles.

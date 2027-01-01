@@ -13,6 +13,7 @@ export const TABS: { to: string; label: string; short?: string; icon: IconName; 
 const PARENTS: Record<string, string> = { "/soutien": "/aide", "/therapie": "/soutien", "/faire-le-point": "/schemas", "/mon-espace": "/outils" };
 export function parentOf(path: string): string | null {
   if (path === "/") return null;
+  if (path.startsWith("/outils/avec-les-autres/")) return "/outils/avec-les-autres";
   if (path.startsWith("/outils/gestes/")) return "/outils/gestes";
   if (path.startsWith("/outils/semaines/")) return path.includes("/bilan/") ? path.split("/bilan/")[0] : "/outils/semaines";
   return PARENTS[path] ?? (path.lastIndexOf("/") > 0 ? path.slice(0, path.indexOf("/", 1)) : "/");
@@ -41,6 +42,7 @@ export const MENU_GROUPS: { title: string; links: MenuLink[] }[] = [
     title: "Être accompagné",
     links: [
       { to: "/faire-le-point", label: "Faire le point avec un professionnel", icon: "chat" },
+      { to: "/outils/rendez-vous", label: "Préparer mon rendez-vous", icon: "pencil" },
       { to: "/soutien", label: "Où trouver un soutien", icon: "users" },
     ],
   },

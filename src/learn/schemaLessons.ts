@@ -1,4 +1,6 @@
 import type { Card, Lesson, QuizItem, Tone } from "./types";
+import { AUTRES } from "../data/autres";
+import { socialPath } from "../lib/semaines";
 import { schemaBySlug } from "../data/schemas";
 import { baseById } from "../data/bases";
 import { deepFr } from "../lib/typo";
@@ -84,7 +86,9 @@ export function schemaLesson(slug: string, part: SchemaPartId): Lesson | undefin
     cards = [
       ...w.steps.map((st, i): Card => ({ id: `pas${i}`, kind: "text", tone, icon: "flag", title: st.level, body: [st.text],
         plan: { slug, geste: st.text }, pro: i === 0 ? s.pro.semaines.join(" ") : undefined })),
-      { id: "autres", kind: "text", tone, icon: "users", title: "Avec les autres", body: [w.others] },
+      { id: "autres", kind: "links", tone, icon: "users", title: "Avec les autres",
+        body: [w.others],
+        links: [{ to: socialPath(slug), label: AUTRES[slug].title, icon: "chat" }] },
       { id: "piege", kind: "text", tone: "care", icon: "info", title: "Le piège à éviter", body: [w.trap] },
       { id: "signe", kind: "text", tone, icon: "check", title: "Comment reconnaître un progrès", body: [w.sign] },
       ...(s.autosoin.semaines ? [{ id: "autosoin", kind: "text", tone, icon: "pencil", title: "Ce que je peux essayer seul", body: [s.autosoin.semaines.charAt(0).toUpperCase() + s.autosoin.semaines.slice(1)] } as Card] : []),

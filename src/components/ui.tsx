@@ -9,13 +9,14 @@ import { CiteText } from "./Cite";
 /* ───────── Page ───────── */
 const UTILITY = new Set(["/mon-espace", "/glossaire", "/references", "/a-propos", "/commencer", "/outils/continuer"]);
 export function Page({ title, tone, children, className = "" }: { title: string; tone?: string; children: ReactNode; className?: string }) {
-  const { path } = useLocation();
+  const { path, hash } = useLocation();
+  const resume = path.startsWith("/outils/avec-les-autres/") && /^#suite-\d+$/.test(hash) ? path + hash : path;
   useDocTitle(title);
   useEffect(() => {
     if (UTILITY.has(path) || title === "Page introuvable") return;   // pages d’appui : on ne s’y « arrête » pas
     markVisited(path);
-    last.set({ path, title, at: Date.now() });
-  }, [path, title]);
+    last.set({ path: resume, title, at: Date.now() });
+  }, [path, resume, title]);
   return <div className={`page ${tone ? "tone-" + tone : ""} ${className}`}>{children}</div>;
 }
 
@@ -117,7 +118,7 @@ export function Invite({ id, title = "À faire maintenant", prompt, hint, placeh
           window.clearTimeout(t.current);
           t.current = window.setTimeout(() => setSaved(false), 1600);
         }} />
-      <p className="invite-foot small" aria-live="polite"><Icon name="lock" size={14} /> {saved ? "Gardé sur cet appareil" : "Reste sur cet appareil, personne ne la lit."}</p>
+      <p className="invite-foot small" aria-live="polite"><Icon name="lock" size={14} /> {saved ? "Gardé sur cet appareil" : "Cette note reste dans ce navigateur."}</p>
     </aside>
   );
 }

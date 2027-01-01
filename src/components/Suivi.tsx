@@ -2,14 +2,20 @@ import { useLayoutEffect, useRef } from "react";
 import { Button, Section, Term } from "./ui";
 import { Link, navigate, useLocation } from "../lib/router";
 import { SCHEMAS, schemaBySlug } from "../data/schemas";
+import { SPOKEN } from "../data/autres";
+import { appointmentPath, followPath } from "../lib/gestes";
 import { SEMAINES } from "../data/semaines";
 import { alignTool } from "../lib/anchors";
-import { localDay, monday, reviewPath, shiftDay, today, trackingPath, validWeek, weeklyPath, weekRows } from "../lib/semaines";
+import { localDay, monday, noteType, reviewPath, shiftDay, socialPath, today, trackingPath, validWeek, weeklyPath, weekRows } from "../lib/semaines";
 import type { CarnetRow } from "../lib/state";
 
 const days = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 const total = (n: number, unit: string) => n + " " + unit + (n > 1 ? "s" : "");
 function count(slug: string, entries: CarnetRow[]) {
+  if (entries.some((r) => r.suivi?.type)) {
+    const spoken = entries.filter((r) => r.suivi?.type === "retour" && r.suivi.valeurs.choix === SPOKEN).length;
+    return total(entries.length, "note") + (spoken ? " · " + total(spoken, "échange") : "");
+  }
   if (slug === "manque-d-autocontrole") {
     const n = entries.filter((r) => r.suivi?.valeurs.etat === "Oui").length;
     return total(n, "période") + (n > 1 ? " terminées" : " terminée");
@@ -17,13 +23,28 @@ function count(slug: string, entries: CarnetRow[]) {
   return total(entries.length, slug === "echec" ? "réussite" : slug === "relation-fusionnelle" ? "phrase" : "note");
 }
 
-export function WeekNotes({ entries }: { entries: CarnetRow[] }) {
+export function FollowLink({ row, rows }: { row: CarnetRow; rows: CarnetRow[] }) {
+  const s = row.suivi;
+  if (!s || (s.type !== "autres" && s.type !== "retour")) return null;
+  const source = s.type === "autres" ? row : rows.find((r) => r.id === s.origine && r.suivi?.type === "autres" && r.suivi.slug === s.slug);
+  if (!source) return null;
+  const outcome = rows.find((r) => r.suivi?.type === "retour" && r.suivi.slug === s.slug && r.suivi.origine === source.id);
+  const related = s.type === "autres" ? outcome : source;
+  const date = related && localDay(related.date).toLocaleDateString("fr-FR");
+  const label = s.type === "retour" ? "Revoir avec ma préparation du " + date
+    : outcome ? "Revoir la suite du " + date : "Noter la suite";
+  return <Link className="social-follow noprint" to={followPath(s.slug, source.id)}>{label}</Link>;
+}
+
+export function WeekNotes({ entries, rows }: { entries: CarnetRow[]; rows?: CarnetRow[] }) {
   if (!entries.length) return <p>Aucune note cette semaine. Je peux commencer quand je veux.</p>;
   return (
     <dl className="week-entries">
       {entries.map((r) => <div key={r.id}>
-        <dt>{r.suivi?.bilan ? "Mon bilan" : localDay(r.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</dt>
-        <dd>{r.exercice}</dd>
+        <dt>{r.suivi?.bilan ? "Mon bilan" : localDay(r.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}
+          {r.suivi?.type && " · " + noteType(r.suivi)}
+        </dt>
+        <dd>{r.exercice}{rows && <FollowLink row={r} rows={rows} />}</dd>
       </div>)}
     </dl>
   );
@@ -42,7 +63,10 @@ export function Suivi({ rows }: { rows: CarnetRow[] }) {
   }, [hash, search]);
   if (!schema) return <Section id="suivi" title="Au fil des semaines">
     <p>Pour suivre vos essais, choisissez un exercice. Vos notes apparaîtront ici.</p>
-    <Button to="/outils/semaines" variant="soft">Choisir un exercice</Button>
+    <div className="row">
+      <Button to="/outils/semaines" variant="soft">Au fil des semaines</Button>
+      <Button to="/outils/avec-les-autres" variant="soft">Avec les autres</Button>
+    </div>
   </Section>;
   const { slug, name } = schema;
   const requested = params.get("du") || "";
@@ -53,10 +77,12 @@ export function Suivi({ rows }: { rows: CarnetRow[] }) {
   const selected = weekRows(rows, slug, week);
   const bilan = selected.find((r) => r.suivi?.bilan);
   const entries = selected.filter((r) => !r.suivi?.bilan).reverse();
+  const weekly = entries.filter((r) => !r.suivi?.type);
+  const mixed = entries.length !== weekly.length;
   const change = (s: string, du: string) => navigate(trackingPath(s, du), { replace: true });
   return (
     <Section title="Au fil des semaines" className="week-history pause-practice">
-      <p><Term id={`s-${slug}`}>{name}</Term> · {SEMAINES[slug].title}</p>
+      <p><Term id={`s-${slug}`}>{name}</Term> · {mixed ? "Mes notes de la semaine" : SEMAINES[slug].title}</p>
       <div id="suivi" ref={box} className={`lx-carte pz week-card tone-b${schema.base}`}>
         <div className="week-panel">
           <div className="week-fields">
@@ -81,14 +107,17 @@ export function Suivi({ rows }: { rows: CarnetRow[] }) {
             <b>{count(slug, entries)}</b>
           </div>
           <div className="pz-nav">
-            <Button to={weeklyPath(slug) + (week === current ? "" : "?jour=" + week)}>Noter</Button>
+            <Button to={weeklyPath(slug) + (week === current ? "" : "?jour=" + week)}>{mixed ? "Exercice" : "Noter"}</Button>
             <Button variant="soft" to={reviewPath(slug, week)}>{bilan ? "Revoir le bilan" : "Faire le bilan"}</Button>
           </div>
         </div>
       </div>
       <div className="practice-review">
-        <WeekNotes entries={bilan ? [bilan, ...entries] : entries} />
+        {mixed && weekly.length > 0 && <p>{SEMAINES[slug].title} · {count(slug, weekly)}</p>}
+        <WeekNotes rows={rows} entries={bilan ? [bilan, ...entries] : entries} />
       </div>
+      <p><Link to={socialPath(slug)}>Avec les autres · Préparer un échange</Link></p>
+      <p><Link to={appointmentPath}>Préparer mon rendez-vous</Link></p>
       <p><Link to={`/outils/plan?schema=${slug}`}>Préparer ma semaine</Link></p>
       <p><Link to="/outils/semaines">Les 15 exercices de la semaine</Link></p>
     </Section>

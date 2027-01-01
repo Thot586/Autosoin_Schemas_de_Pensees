@@ -144,3 +144,16 @@
 @container (min-width: 405px) and (max-width: 670px) {
   html:not([data-space="normal"]) :is(#lx, .luxe) .week-fields select.lx-champ { font-size: clamp(16px, 3cqi, var(--t-chrome)); }
 }
+
+/* Le lien reste hors du texte personnel, pour pouvoir l’imprimer séparément. */
+.social-follow { display: flex; align-items: center; min-height: 44px; margin-top: .35rem; font-weight: 700; }
+.appointment-reader { margin-block: 1.25em; }
+.appointment-reader select { width: 100%; min-width: 0; }
+.appointment-reader[open] > :not(summary) { margin: .65em 0; }
+.appointment-reader[open] { padding: 0 1rem .7rem; }
+#appointment-sheet { display: none; }
+@media print {
+  #appointment-sheet[data-print-target] { display: block; }
+  #appointment-sheet p { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .appointment-reader, .social-follow { display: none !important; }
+}

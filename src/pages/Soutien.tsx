@@ -36,6 +36,7 @@ export default function Soutien() {
           })}
         </ul>
 
+        <p><Link to="/outils/rendez-vous" className="lx-touche btn btn-soft"><Icon name="pencil" size={20} /><span>Préparer mon rendez-vous</span></Link></p>
         <p><Link to="/therapie" className="lx-touche btn btn-ghost"><Icon name="book" size={20} /><span>La thérapie des schémas, en détail</span></Link></p>
 
         <h2 className="h-sec" id="lectures">Pour aller plus loin</h2>

@@ -2,53 +2,101 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { SchemaEmblem } from "../components/Emblem";
 import { Icon } from "../components/Icon";
 import { Button, Page, Term } from "../components/ui";
-import { WeekNotes } from "../components/Suivi";
-import { BILAN, SEMAINES } from "../data/semaines";
-import { monday, reviewPath, today, trackingPath, validDay, validWeek, weeklyPath, weekLabel, weekRows } from "../lib/semaines";
+import { FollowLink, WeekNotes } from "../components/Suivi";
+import { AppointmentPrint, NoteReader } from "../components/Appointment";
+import { AUTRES, SPOKEN, WAITED } from "../data/autres";
+import { localDay, monday, reviewPath, today, trackingPath, validDay, validWeek, weekLabel, weekRows } from "../lib/semaines";
 import { BASES } from "../data/bases";
-import { GESTES, type Step } from "../data/gestes";
+import { type Step } from "../data/gestes";
 import { schemaBySlug, schemasOfBase } from "../data/schemas";
-import type { SchemaData } from "../data/types";
+import type { BaseId, SchemaData } from "../data/types";
 import { Terms } from "../learn/Rich";
 import { alignTool, fitTool } from "../lib/anchors";
-import { answerKey, cursors, forgetPractice, keepPractice, practicePath, scopeFor, type Clock } from "../lib/gestes";
+import { answerKey, appointmentPath, cursors, directories, followPath, forgetPractice, keepPractice, practiceFor, scopeFor, type Clock, type DirectoryMode, type Mode } from "../lib/gestes";
 import { Link, useLocation } from "../lib/router";
-import { carnet, notes, useReducedMotion } from "../lib/state";
+import { carnet, notes, useReducedMotion, type CarnetRow } from "../lib/state";
 import NotFound from "./NotFound";
 
-export default function Gestes({ slug, weekly = false, du }: { slug?: string; weekly?: boolean; du?: string }) {
-  if (!slug) return <Directory weekly={weekly} />;
-  const schema = schemaBySlug(slug);
-  if (!schema || (du && !validWeek(du))) return <NotFound />;
-  return <Activity key={scopeFor(slug, weekly, du)} schema={schema} weekly={weekly} du={du} />;
+export default function Gestes({ slug, mode = "moment", du }: { slug?: string; mode?: Exclude<Mode, "retour">; du?: string }) {
+  const { hash } = useLocation();
+  const rows = carnet.use();
+  if (mode === "rdv") return <Activity mode="rdv" />;
+  if (!slug && mode !== "bilan") return <Directory mode={mode} />;
+  const schema = schemaBySlug(slug || "");
+  if (!schema || (mode === "bilan" && !validWeek(du || ""))) return <NotFound />;
+  if (mode === "autres" && hash.startsWith("#suite-")) {
+    const source = rows.find((r) => r.id === hash.slice(7) && r.suivi?.type === "autres" && r.suivi.slug === slug);
+    if (!source) return <Page title="Retrouver ma préparation">
+      <div className="wrap-narrow page-pad">
+        <h1>Retrouver ma préparation</h1>
+        <p>Cette note ne figure plus dans ce navigateur.</p>
+        <Button to="/outils/carnet">Ouvrir mon carnet</Button>
+      </div>
+    </Page>;
+    return <Activity key={hash} schema={schema} mode="retour" source={source} />;
+  }
+  return <Activity key={scopeFor(mode, schema.slug, du)} schema={schema} mode={mode} du={du} />;
 }
 
-function Directory({ weekly }: { weekly: boolean }) {
-  const title = weekly ? "Au fil des semaines" : "Un exercice par schéma";
-  const list = weekly ? SEMAINES : GESTES;
+const needs: Record<BaseId, string> = {
+  1: "Trouver du soutien et me sentir en sécurité",
+  2: "Demander de l’aide et garder mes choix",
+  3: "Dire ce que je préfère ou accepter un geste",
+  4: "Exprimer une émotion ou demander une pause",
+  5: "Respecter un refus ou tenir un engagement",
+};
+
+// Les préparations peuvent dater d'une autre semaine que le dernier exercice.
+// La liste reste fermée et ne montre jamais les réponses personnelles.
+function Preparations() {
+  const rows = carnet.use();
+  const saved = rows.filter((r) => r.suivi?.type === "autres")
+    .sort((a, b) => b.date.localeCompare(a.date) || b.id.localeCompare(a.id));
+  if (!saved.length) return <p>Vous pourrez retrouver vos préparations dans le <Link to="/outils/carnet#suivi">carnet</Link>.</p>;
+  return (
+    <details className="lx-carte fold appointment-reader preparations">
+      <summary>Retrouver mes préparations</summary>
+      <ul>
+        {saved.map((r) => <li key={r.id}>
+          {localDay(r.date).toLocaleDateString("fr-FR")} · {r.situation}
+          <FollowLink row={r} rows={rows} />
+        </li>)}
+      </ul>
+      <Link to="/outils/carnet#suivi">Ouvrir mon carnet</Link>
+    </details>
+  );
+}
+
+function Directory({ mode }: { mode: DirectoryMode }) {
+  const { title, list, path } = directories[mode];
+  const weekly = mode === "semaine";
+  const social = mode === "autres";
   const draft = notes.use();
   const [open, setOpen] = useState<number>();
   return (
     <Page title={title}>
       <div className="wrap-narrow page-pad practice-directory">
         <h1>{title}</h1>
-        {weekly ? <>
+        {social ? <>
+          <p>Choisissez ce que vous voulez essayer avec une autre personne. Vous pouvez aussi vous entraîner en privé.</p>
+          <Preparations />
+        </> : weekly ? <>
           <p>Choisissez un geste pour la semaine. Chaque essai peut rejoindre votre carnet.</p>
           <p><Link to="/outils/carnet#suivi">Retrouver mes notes et mes bilans</Link></p>
         </> : <p>Choisissez une situation du quotidien. Vous pouvez vous arrêter à chaque étape.</p>}
         {BASES.map((base) => (
           <details key={base.id} open={open === base.id} className={`lx-carte fold tone-b${base.id}`}>
             <summary onClick={(e) => { e.preventDefault(); setOpen(open === base.id ? undefined : base.id); }}>
-              <span>{base.name}<small>{schemasOfBase(base.id).map((s) => s.name).join(" · ")}</small></span><Icon name="chevronRight" size={22} />
+              <span>{social ? needs[base.id] : base.name}<small>{schemasOfBase(base.id).map((s) => s.name).join(" · ")}</small></span><Icon name="chevronRight" size={22} />
             </summary>
             <ul className="tools">
               {schemasOfBase(base.id).map(({ slug, name }) => (
                 <li key={slug}>
-                  <Link to={weekly ? weeklyPath(slug) : practicePath(slug)} className="lx-carte lx-carte--touche act-card">
+                  <Link to={path(slug)} className="lx-carte lx-carte--touche act-card">
                     <span className="act-ic"><SchemaEmblem slug={slug} size={36} /></span>
                     <span className="act-t">
                       <b>{list[slug].title}</b><span>{name}</span>
-                      {list[slug].steps.some((s) => draft[answerKey(scopeFor(slug, weekly), s.id)]?.trim()) && <small>Brouillon en cours</small>}
+                      {list[slug].steps.some((s) => draft[answerKey(scopeFor(mode, slug), s.id)]?.trim()) && <small>Brouillon en cours</small>}
                     </span>
                     <Icon name="arrowRight" size={22} className="act-go" />
                   </Link>
@@ -57,6 +105,12 @@ function Directory({ weekly }: { weekly: boolean }) {
             </ul>
           </details>
         ))}
+        {social && <section className="practice-more">
+          <h2>Si parler vous semble difficile</h2>
+          <p>Vous pouvez attendre ou en parler à un professionnel.</p>
+          <p><Link to={appointmentPath}>Préparer mon rendez-vous</Link></p>
+          <p><Link to="/soutien">Où trouver un soutien</Link></p>
+        </section>}
       </div>
     </Page>
   );
@@ -135,29 +189,44 @@ function Prompt({ slug, step, first, value, set }: {
   );
 }
 
-function Activity({ schema, weekly, du }: { schema: SchemaData; weekly: boolean; du?: string }) {
-  const { slug, base, name } = schema;
-  const { title, lead, steps, safety, after } = du ? BILAN : weekly ? SEMAINES[slug] : GESTES[slug];
-  const scope = scopeFor(slug, weekly, du);
-  const { search } = useLocation();
-  const requested = new URLSearchParams(search).get("jour") || "";
-  const [day, setDay] = useState(() => weekly && validDay(requested) ? requested : today());
-  const week = du || (validDay(day) ? monday(day) : monday());
+function Activity({ schema, mode, du, source }: {
+  schema?: SchemaData; mode: Mode; du?: string; source?: CarnetRow;
+}) {
+  const { slug, base, name } = schema ?? { slug: "", base: undefined, name: "" };
+  const { title, lead, steps, safety, after } = practiceFor(mode, slug);
+  const scope = scopeFor(mode, slug, du || source?.id);
+  const social = mode === "autres";
+  const follow = mode === "retour";
+  const appointment = mode === "rdv";
+  const dated = mode === "semaine" || social || follow;
   const rows = carnet.use();
   const entries = du ? weekRows(rows, slug, du) : [];
-  const previous = entries.find((r) => r.suivi?.bilan)?.suivi;
+  const previous = source
+    ? rows.find((r) => r.suivi?.type === "retour" && r.suivi.origine === source.id && r.suivi.slug === slug)
+    : entries.find((r) => r.suivi?.bilan);
+  const { search } = useLocation();
+  const requested = new URLSearchParams(search).get("jour") || "";
+  const [day, setDay] = useState(() => previous?.date ?? (dated && validDay(requested) ? requested : today()));
+  const week = du || (validDay(day) ? monday(day) : monday());
+  const correctDay = validDay(day) && (!source || day >= source.date);
   const draft = notes.use();
   const cursor = cursors.use()[scope];
-  const answer = (id: string) => draft[answerKey(scope, id)] ?? previous?.valeurs[id] ?? "";
+  const answer = (id: string) => draft[answerKey(scope, id)] ?? previous?.suivi?.valeurs[id] ?? "";
   const first = answer(steps[0].id);
   const missing = steps.findIndex((s) => s.kind !== "timer" && !s.optional && !answer(s.id).trim());
   const current = steps.findIndex((s) => s.id === cursor?.step);
   const index = current >= 0 && (missing < 0 || current <= missing) ? current : 0;
-  const step = steps[index];
+  let step = steps[index];
+  if (follow && step.id === "faits" && step.kind === "write") {
+    const { observe, example } = AUTRES[slug];
+    if (first === SPOKEN) step = { ...step, question: observe, example };
+    else if (first === WAITED) step = { ...step, question: "Qu’est-ce qui m’a fait préférer attendre ?", example: "Je voulais un moment calme." };
+    else step = { ...step, example: "La personne a changé de sujet." };
+  }
   const value = answer(step.id);
   const [safe, setSafe] = useState(!safety);
   const [review, setReview] = useState(false);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState("");
   const [confirm, setConfirm] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const calm = useReducedMotion();
@@ -196,40 +265,45 @@ function Activity({ schema, weekly, du }: { schema: SchemaData; weekly: boolean;
     setDay(today());
     setConfirm(false);
     setReview(false);
-    setSaved(false);
+    setSaved("");
     setSafe(!safety);
     focusStep();
   };
-  const canSave = missing === -1 && answers.length > 0 && (!weekly || !!du || validDay(day));
+  const canSave = missing === -1 && answers.length > 0 && (!dated || correctDay);
   const save = () => {
     if (!canSave) return;
-    if (weekly) {
-      const valeurs: Record<string, string> = {};
-      for (const s of steps) if (s.kind !== "timer" && answer(s.id).trim()) valeurs[s.id] = answer(s.id).trim();
-      const label = du ? "Bilan du " + weekLabel(du) : title;
-      keepPractice(name + " · " + label, answers, du ? today() : day, { slug, lundi: week, bilan: !!du, valeurs });
-    } else keepPractice(title, answers);
+    const valeurs: Record<string, string> = {};
+    for (const s of steps) if (s.kind !== "timer" && answer(s.id).trim()) valeurs[s.id] = answer(s.id).trim();
+    const label = du ? "Bilan du " + weekLabel(du) : social ? "Préparation · " + title
+      : follow ? "Suite · " + AUTRES[slug].title : title;
+    const situation = dated || du ? name + " · " + label : title;
+    const id = keepPractice(situation, answers, dated ? day : today(), appointment ? "rdv" : {
+      slug, lundi: week, bilan: !!du, valeurs, origine: source?.id,
+      type: mode === "moment" || social || follow ? mode : undefined,
+    });
     forgetPractice(scope, steps);
-    setSaved(true);
+    setSaved(previous?.id || id);
     setReview(false);
     setConfirm(false);
     focusStep();
   };
-  const comparing = weekly ? slug === "abandon" && !du : slug === "manque-d-autocontrole";
-  const feeling = weekly ? "Mon inquiétude" : "Mon envie";
-  const savedLabel = du ? "Bilan gardé au carnet" : weekly ? "Note gardée au carnet" : "Exercice gardé au carnet";
+  const comparing = (mode === "semaine" && slug === "abandon") || (mode === "moment" && slug === "manque-d-autocontrole");
+  const feeling = mode === "semaine" ? "Mon inquiétude" : "Mon envie";
+  const savedLabel = du ? "Bilan gardé au carnet" : social ? "Préparation gardée" : appointment ? "Fiche gardée au carnet"
+    : dated ? "Note gardée au carnet" : "Exercice gardé au carnet";
+  const tracked = dated || !!du;
   const question = !safe ? "Avant de commencer" : saved ? savedLabel : review ? (du ? "Mon bilan" : "Mes réponses")
     : slug === "abandon" && step.kind === "timer" ? first + " pendant que j’attends." : step.question;
   return (
-    <Page title={title} tone={`b${base}`}>
+    <Page title={title} tone={base ? `b${base}` : undefined}>
       <div className="wrap-narrow page-pad pause-practice practice-page">
         <header className="practice-title">
-          <span className="act-ic"><SchemaEmblem slug={slug} size={38} /></span>
+          <span className="act-ic">{schema ? <SchemaEmblem slug={slug} size={38} /> : <Icon name="pencil" size={28} />}</span>
           <h1>{title}</h1>
         </header>
         {du && <p><Term id={`s-${slug}`}>{name}</Term> · Du {weekLabel(du)}</p>}
         <Terms><p className="practice-lead">{lead}</p></Terms>
-        <div ref={box} className="lx-carte pz practice" data-kind={!safe ? "guard" : saved ? "saved" : review ? "review" : step.kind}>
+        <div ref={box} id={source ? "suite-" + source.id : undefined} className="lx-carte pz practice" data-kind={!safe ? "guard" : saved ? "saved" : review ? "review" : step.kind}>
           <div className="practice-panel">
             <div className="practice-info">
               {safe && !saved && !review &&
@@ -251,16 +325,18 @@ function Activity({ schema, weekly, du }: { schema: SchemaData; weekly: boolean;
               </>
             ) : saved ? (
               <div className="pz-nav">
-                {du ? <Button variant="soft" to={`/outils/plan?schema=${slug}`}>Mon plan</Button>
-                  : <Button variant="soft" onClick={clear}>{weekly ? "Autre note" : "Refaire"}</Button>}
-                <Button to={weekly ? trackingPath(slug, week) : "/outils/carnet#carnet-liste"}>{weekly ? "Mon suivi" : "Mon carnet"}</Button>
+                {social ? <Button variant="soft" to={followPath(slug, saved)}>Noter la suite</Button>
+                  : follow ? <Button variant="soft" to={appointmentPath}>Mon rendez-vous</Button>
+                  : du ? <Button variant="soft" to={`/outils/plan?schema=${slug}`}>Mon plan</Button>
+                  : <Button variant="soft" onClick={clear}>{mode === "semaine" ? "Autre note" : "Refaire"}</Button>}
+                <Button to={tracked ? trackingPath(slug, week) : "/outils/carnet#carnet-liste"}>{tracked ? "Mon suivi" : "Mon carnet"}</Button>
               </div>
             ) : review ? (
               <>
-                {weekly && !du ? (
+                {dated ? (
                   <label className="week-date">Jour de la note
-                    <input type="date" className="lx-champ" max={today()} value={day} onChange={(e) => setDay(e.target.value)} />
-                    {!validDay(day) && <small role="alert">Choisir aujourd’hui ou un jour passé.</small>}
+                    <input type="date" className="lx-champ" min={source?.date} max={today()} value={day} onChange={(e) => setDay(e.target.value)} />
+                    {!correctDay && <small role="alert">{source ? "Entre la préparation et aujourd’hui." : "Choisir aujourd’hui ou un jour passé."}</small>}
                   </label>
                 ) : du ? <p>Du {weekLabel(du)}</p> : <p>Je peux relire mes réponses ci-dessous avant de les garder.</p>}
                 <div className="pz-nav">
@@ -290,6 +366,7 @@ function Activity({ schema, weekly, du }: { schema: SchemaData; weekly: boolean;
                   ? `${feeling} reste à ${answer("apres")}/10.`
                   : `${feeling} passe de ${answer("avant")}/10 à ${answer("apres")}/10.`}</b></p>}
                 <dl>{answers.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+                {appointment && <AppointmentPrint text={answers.map((a) => a.label + " · " + a.value).join("\n")} />}
                 <Terms><p>{after}</p></Terms>
               </section>
             ) : (
@@ -300,27 +377,42 @@ function Activity({ schema, weekly, du }: { schema: SchemaData; weekly: boolean;
                 <Terms><p>{after}</p></Terms>
               </div>
             )}
-            <p className="small muted">Mon brouillon reste dans ce navigateur.</p>
+            {social && <p>Je peux répéter ces mots en privé. Je décide ensuite si je veux parler.</p>}
+            {appointment && !review && <NoteReader rows={rows} />}
+            <p className="small muted">Mon brouillon reste dans ce navigateur. Sur un appareil partagé, quelqu’un pourrait le lire. Je peux éviter les noms.</p>
             {(steps.some((s) => draft[answerKey(scope, s.id)] !== undefined) || cursor) && (confirm
               ? <div className="row"><Button variant="danger" onClick={clear}>Oui, effacer le brouillon</Button>
                   <Button variant="ghost" onClick={() => setConfirm(false)}>Annuler</Button></div>
               : <Button variant="ghost" onClick={() => setConfirm(true)}>Effacer le brouillon</Button>)}
           </>
         )}
+        {source && !saved && <section className="practice-review">
+          <h2>Ma préparation</h2>
+          <WeekNotes entries={[source]} />
+        </section>}
+        {appointment && saved && <div className="mt"><AppointmentPrint text={rows.find((r) => r.id === saved)?.exercice || ""} /></div>}
+        {social && saved && <p className="mt">Je peux noter la suite plus tard, depuis mon carnet.</p>}
         {du && !saved && <section className="practice-review">
           <h2>Mes notes du {weekLabel(du)}</h2>
           <WeekNotes entries={entries.filter((r) => !r.suivi?.bilan).reverse()} />
         </section>}
         <section className="practice-more">
-          {weekly && <>
+          {schema && <>
+            <p>Schéma de pensées · <Term id={`s-${slug}`}>{name}</Term></p>
             <p><Link to={trackingPath(slug, week)}>Mon suivi du {weekLabel(week)}</Link></p>
-            {!du && <p><Link to={reviewPath(slug, week)}>Mon bilan de la semaine</Link></p>}
-            <p><Link to={`/outils/plan?schema=${slug}`}>Préparer ma semaine</Link></p>
+            {tracked && !du && <p><Link to={reviewPath(slug, week)}>Mon bilan de la semaine</Link></p>}
+            {(du || mode === "semaine") && <p><Link to={`/outils/plan?schema=${slug}`}>Préparer ma semaine</Link></p>}
+            <p><Link to={`/schemas/${slug}`}>Revenir à la fiche</Link></p>
+            {mode === "moment" ? <p><Link to="/outils/gestes">Un exercice par schéma</Link></p>
+              : social || follow ? <p><Link to="/outils/avec-les-autres">Avec les autres</Link></p>
+              : <p><Link to="/outils/semaines">Au fil des semaines</Link></p>}
           </>}
-          <p>Schéma de pensées · <Term id={`s-${slug}`}>{name}</Term></p>
-          <p><Link to={`/schemas/${slug}`}>Revenir à la fiche</Link></p>
-          {weekly ? <p><Link to="/outils/semaines">Au fil des semaines</Link></p>
-            : <p><Link to="/outils/gestes">Un exercice par schéma</Link></p>}
+          {(social || follow || appointment) && <>
+            <p>Je peux faire une pause à tout moment. Ces exercices ne remplacent pas une consultation.</p>
+            <p><Link to="/outils/pause">Faire une pause</Link></p>
+            <p><Link to="/soutien">Où trouver un soutien</Link></p>
+            <p><Link to="/aide">Besoin d’aide maintenant</Link></p>
+          </>}
         </section>
       </div>
     </Page>

@@ -161,6 +161,8 @@ task("une leçon en entier", async (check) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
   await page.goto(origin + "/apprendre/schema", { waitUntil: "networkidle" });
+  // La leçon est chargée à la demande. Contrôler ses barres dès sa première carte.
+  await page.locator(".lcard").waitFor();
   check(await page.locator(".header").isHidden(), "leçon : mode concentration (en-tête masqué)");
   check(plain(await page.locator(".lesson-kicker").innerText()).toLowerCase() === "leçon 1 sur 6", "leçon : « Leçon 1 sur 6 »");
   let asked = 0;
@@ -952,7 +954,8 @@ task("son de la respiration (rendu hors ligne)", async (check) => {
 });
 
 // Les exercices courts se lisent par étape. Les réponses et le temps sont indépendants.
-for (const weekly of [false, true]) task(weekly ? "au fil des semaines sur un écran" : "exercices des schémas sur un écran", async (check) => {
+for (const path of ["gestes", "semaines", "avec-les-autres"]) task(
+  path === "semaines" ? "au fil des semaines sur un écran" : path === "gestes" ? "exercices des schémas sur un écran" : "avec les autres sur un écran", async (check) => {
   const schemas = JSON.parse(readFileSync(new URL("../src/data/schemas.generated.json", import.meta.url), "utf8"));
   const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, reducedMotion: "reduce" });
   await withTextSize(ctx, 1.4);
@@ -963,7 +966,6 @@ for (const weekly of [false, true]) task(weekly ? "au fil des semaines sur un é
   let count = 0;
   for (const { slug } of schemas) {
     await page.goto(origin + "/schemas/" + slug);
-    const path = weekly ? "semaines" : "gestes";
     await page.locator(`.practice-link[href="/outils/${path}/${slug}"]`).tap();
     await box.waitFor();
     for (let i = 0; i < 9; i++) {
@@ -1002,7 +1004,16 @@ for (const weekly of [false, true]) task(weekly ? "au fil des semaines sur un é
     }
   }
   check(schemas.length === 15 && !misses.length, `15 exercices à 140 %, ${count} affichages en alternant les orientations. Problèmes : ${JSON.stringify(misses.slice(0, 4))}`);
-  if (weekly) {
+  if (path === "avec-les-autres") {
+    const saved = await rows();
+    check(saved.length === 15 && new Set(saved.map((r) => r.suivi.slug)).size === 15 &&
+      saved.every((r) => r.suivi.type === "autres" && !r.suite), "quinze préparations distinctes sans discussion inventée");
+    check(guards.join() === "mefiance-abus,imperfection-honte,vulnerabilite,relation-fusionnelle,assujettissement",
+      "précautions avant les situations sensibles");
+    await ctx.close();
+    return;
+  }
+  if (path === "semaines") {
     check(guards.join() === "abandon,mefiance-abus,vulnerabilite,assujettissement", "les précautions restent accessibles avant les essais");
     check(timers.join() === "15:00,30:00,25:00,05:00", "inquiétude, temps pour soi, travail et pause ont chacun leur durée");
     const saved = await rows();
@@ -1023,6 +1034,97 @@ for (const weekly of [false, true]) task(weekly ? "au fil des semaines sur un é
   check(saved.length === 15 && new Set(saved.map((r) => r.situation)).size === 15 &&
     saved.every((r) => r.exercice && !r.fait && !r.suite) && saved.at(-1).exercice.includes("0/10"),
     "un enregistrement par exercice, sans action inventée, même pour une intensité nulle");
+  await ctx.close();
+});
+
+task("avec les autres, préparer puis revenir", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 740 }, hasTouch: true, isMobile: true, reducedMotion: "reduce", acceptDownloads: true });
+  const page = await ctx.newPage();
+  const box = page.locator(".practice");
+  const rows = () => page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:carnet") || "[]"));
+  const next = () => box.locator(".practice-next").click();
+  const write = async (value) => { await box.locator("textarea").fill(value); await next(); };
+  await page.goto(origin + "/outils");
+  await page.locator('a[href="/outils/avec-les-autres"]').tap();
+  await page.locator(".practice-directory").waitFor();
+  check(await page.locator(".practice-directory .tools a").count() === 15, "quinze exercices relationnels depuis les outils");
+  await page.locator(".practice-directory summary").first().tap();
+  await page.locator('.tools a[href$="/carence-affective"]').tap();
+  await box.locator("[aria-pressed]").first().tap();
+  await next();
+  check(!await box.locator("textarea").inputValue() && await box.locator(".use-example").isVisible(), "la demande reste personnelle");
+  await write("Je voudrais discuter un moment.");
+  await next();
+  await box.locator("input").fill("2024-12-29");
+  await box.locator(".practice-save").tap();
+  const [prep] = await rows();
+  check(prep.suivi.type === "autres" && !prep.suite && !prep.fait, "une préparation ne vaut pas une conversation");
+  await box.locator('a[href*="carnet"]').tap();
+  await page.locator(".week-entries .social-follow").tap();
+  await box.locator("[aria-pressed]").last().tap();
+  await next();
+  await box.locator("textarea").fill("Je voulais un moment calme.");
+  await page.reload({ waitUntil: "networkidle" });
+  check(await box.locator("textarea").inputValue() === "Je voulais un moment calme.", "la suite en cours retrouve sa propre préparation");
+  await next(); await next(); await next();
+  await box.locator("input").fill("2024-12-28");
+  check(await box.locator(".practice-save").isDisabled(), "la suite ne peut pas précéder la préparation");
+  await box.locator("input").fill("2024-12-30");
+  await box.locator(".practice-save").tap();
+  await box.locator('a[href*="carnet"]').tap();
+  await page.locator(".week-entries").waitFor();
+  const data = await rows();
+  check(data.length === 2 && data[1].suivi.origine === prep.id && data[1].suivi.lundi === "2024-12-30" &&
+    data[0].suivi.lundi === "2024-12-23" && !/échange/.test(await page.locator(".week-count").innerText()),
+    "les dates traversent la semaine, attendre ne compte pas comme un échange");
+  await page.locator(".week-entries .social-follow").tap();
+  await box.locator("[aria-pressed]").first().tap();
+  await next();
+  check((await box.locator("h2").innerText()).includes("accueilli ma demande"), "la question correspond au geste choisi");
+  await write("Mon amie a proposé de me rappeler.");
+  await next(); await next();
+  await box.locator(".practice-save").tap();
+  await box.locator('a[href*="carnet"]').tap();
+  await page.locator(".week-entries").waitFor();
+  check((await rows()).length === 2 && (await page.locator(".week-count").innerText()).includes("1 échange"),
+    "la correction modifie la suite existante et le compteur");
+  const [csv] = await Promise.all([page.waitForEvent("download"), page.click("text=Exporter (.csv)")]);
+  const exported = readFileSync(await csv.path(), "utf8");
+  check(exported.includes('"Préparation"') && exported.includes('"Suite"') && exported.includes("Mon amie a proposé"), "le CSV distingue la préparation et la suite");
+  await page.locator('.week-history a[href$="/rendez-vous"]').tap();
+  await page.locator(".appointment-reader summary").tap();
+  await page.locator(".appointment-reader select").selectOption(prep.id);
+  check((await page.locator(".appointment-reader").innerText()).includes("discuter un moment") && !await box.locator("textarea").inputValue(),
+    "consulter une note ne la recopie pas sur la fiche");
+  await write("Ma question pour la séance.");
+  await next(); await next(); await next();
+  await page.evaluate(() => { window.print = () => { document.documentElement.dataset.impression = "oui"; }; });
+  await page.locator(".appointment-print").tap();
+  await page.waitForSelector('html[data-impression="oui"]');
+  await page.emulateMedia({ media: "print" });
+  const paper = await page.locator("body").innerText();
+  check(paper.includes("Ma question pour la séance.") && !paper.includes("discuter un moment") && !paper.includes("Mon amie a proposé") && !paper.includes("Exemple"),
+    "seuls les mots choisis apparaissent à l’impression");
+  await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+  await page.emulateMedia({ media: "screen" });
+  await box.locator(".practice-save").tap();
+  await page.goto(origin + "/mon-espace");
+  const [backup] = await Promise.all([page.waitForEvent("download"), page.click("text=Télécharger ma sauvegarde")]);
+  await page.click("text=Effacer mes données"); await page.click("text=Oui, tout effacer");
+  await page.setInputFiles("#me-file", { name: "ma-copie.json", mimeType: "application/json", buffer: readFileSync(await backup.path()) });
+  await page.click("text=Oui, reprendre ce fichier");
+  const restored = await rows();
+  check(restored.length === 3 && restored[1].suivi.origine === restored[0].id && restored[2].rendezVous && restored[2].exercice.includes("Ma question"),
+    "copie et restauration du lien entre les deux notes et de la fiche");
+  await page.goto(origin + "/outils/avec-les-autres");
+  await page.locator(".preparations summary").tap();
+  const list = await page.locator(".preparations").innerText();
+  check(list.includes("29/12/2024") && list.includes("30/12/2024") && !list.includes("discuter un moment"),
+    "la liste affiche les dates liées sans dévoiler mes réponses");
+  await page.locator(".preparations .social-follow").tap();
+  await box.waitFor();
+  check((await page.locator(".week-entries").innerText()).includes("discuter un moment") &&
+    await box.locator('[aria-pressed="true"]').innerText() === "J’en ai parlé", "retour direct à la bonne préparation après restauration");
   await ctx.close();
 });
 

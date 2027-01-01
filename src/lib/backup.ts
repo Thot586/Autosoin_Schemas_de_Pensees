@@ -1,7 +1,6 @@
 import { ressources, type Ressource, ticks, retained, focusSchema, situations, visited, notes, stepsDone, onboarded, last, cartes, plan, emptyPlan, carnet, copieInfo, type Carte, type CarnetRow, type Plan, type Tick } from "./state";
-import { SEMAINES, BILAN } from "../data/semaines";
 import { monday, validWeek, validDay, type Suivi } from "./semaines";
-import { cursors } from "./gestes";
+import { cursors, practiceFor } from "./gestes";
 import { SCHEMAS, schemaBySlug } from "../data/schemas";
 import { exoRatings, lessonState, quizState, type LessonState, type QState } from "../learn/progress";
 
@@ -24,8 +23,12 @@ function readSuivi(data: unknown, date: string): Suivi | undefined {
   const slug = str(data.slug), lundi = str(data.lundi), bilan = data.bilan;
   if (!SLUGS.has(slug) || !validWeek(lundi) || !validDay(date)) return;
   if (bilan ? date < lundi : monday(date) !== lundi) return;
+  const type = data.type;
+  if (type !== undefined && (bilan || (type !== "autres" && type !== "retour" && type !== "moment"))) return;
+  const origine = type === "retour" ? str(data.origine) : undefined;
+  if (type === "retour" && !/^\d{1,20}$/.test(origine || "")) return;
   const valeurs: Record<string, string> = {};
-  for (const step of (bilan ? BILAN : SEMAINES[slug]).steps) {
+  for (const step of practiceFor(bilan ? "bilan" : type ?? "semaine", slug).steps) {
     if (step.kind === "timer") continue;
     const value = str(data.valeurs[step.id]).trim().slice(0, 240);
     if (!value && step.optional) continue;
@@ -33,7 +36,7 @@ function readSuivi(data: unknown, date: string): Suivi | undefined {
     if (step.kind === "level" && !/^(10|[0-9])$/.test(value)) return;
     valeurs[step.id] = value;
   }
-  return { slug, lundi, bilan, valeurs };
+  return { slug, lundi, bilan, valeurs, type, origine };
 }
 
 /** Tout ce qui part dans une copie (et en revient). */
@@ -98,7 +101,7 @@ export function parseBackup(text: string): ParseResult {
       ? { slug: str(d.plan.slug), geste: str(d.plan.geste), quand: str(d.plan.quand), obstacle: str(d.plan.obstacle), soutien: str(d.plan.soutien), recompense: str(d.plan.recompense), bilanQu: str(d.plan.bilanQu), bilanGarde: str(d.plan.bilanGarde), weekOf: str(d.plan.weekOf) }
       : { ...emptyPlan },
     carnet: Array.isArray(d.carnet)
-      ? d.carnet.filter(isObj).slice(0, 2000).map((r, i) => ({ id: str(r.id) || String(Date.now() + i), date: str(r.date).slice(0, 10), situation: str(r.situation), emotion: str(r.emotion), voix: str(r.voix), base: str(r.base).slice(0, 1), fait: str(r.fait), adulte: str(r.adulte), suite: str(r.suite) || undefined, exercice: str(r.exercice) || undefined, suivi: readSuivi(r.suivi, str(r.date)) }))
+      ? d.carnet.filter(isObj).slice(0, 2000).map((r, i) => ({ id: str(r.id) || String(Date.now() + i), date: str(r.date).slice(0, 10), situation: str(r.situation), emotion: str(r.emotion), voix: str(r.voix), base: str(r.base).slice(0, 1), fait: str(r.fait), adulte: str(r.adulte), suite: str(r.suite) || undefined, exercice: str(r.exercice) || undefined, rendezVous: r.rendezVous === true || undefined, suivi: readSuivi(r.suivi, str(r.date)) }))
       : [],
     lecons: recordOf<LessonState>(d.lecons, (v) => (isObj(v) ? { pos: Math.max(0, Math.min(200, num(v.pos) ?? 0)), y: num(v.y), details: Array.isArray(v.details) ? v.details.filter((n) => Number.isInteger(n) && n >= 0 && n < 20).slice(0, 20) : undefined, done: num(v.done), at: num(v.at) } : null)),
     rappels: recordOf<QState>(d.rappels, (v) => (isObj(v) && num(v.box) !== undefined && num(v.due) !== undefined

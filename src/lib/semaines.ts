@@ -5,7 +5,18 @@ export interface Suivi {
   slug: string;
   lundi: string;
   bilan: boolean;
+  // Sans type, il s’agit d’un essai hebdomadaire ou de son bilan.
+  type?: "moment" | "autres" | "retour";
+  origine?: string;
   valeurs: Record<string, string>;
+}
+
+export function noteType(s: Suivi) {
+  if (s.bilan) return "Bilan";
+  if (s.type === "moment") return "Dans le moment";
+  if (s.type === "autres") return "Préparation";
+  if (s.type === "retour") return "Suite";
+  return "Essai";
 }
 
 // Midi local garde le jour choisi même aux changements d'heure.
@@ -30,6 +41,7 @@ export function weekLabel(day: string) {
   return short(start, start.getFullYear() !== end.getFullYear()) + " au " + short(end, true);
 }
 
+export const socialPath = (slug: string) => "/outils/avec-les-autres/" + slug;
 export const weeklyPath = (slug: string) => "/outils/semaines/" + slug;
 export const reviewPath = (slug: string, week: string) => weeklyPath(slug) + "/bilan/" + week;
 export const trackingPath = (slug: string, week: string) => "/outils/carnet?schema=" + slug + "&du=" + week + "#suivi";

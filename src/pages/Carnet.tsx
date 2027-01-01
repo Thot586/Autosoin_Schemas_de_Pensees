@@ -1,6 +1,9 @@
-import { Suivi } from "../components/Suivi";
+import { AppointmentPrint } from "../components/Appointment";
+import { FOLLOWUP } from "../data/autres";
+import { forgetPractice, scopeFor } from "../lib/gestes";
+import { Suivi, FollowLink } from "../components/Suivi";
 import { schemaBySlug } from "../data/schemas";
-import { today, monday } from "../lib/semaines";
+import { today, monday, noteType } from "../lib/semaines";
 import { printPage } from "../lib/print";
 import { useState } from "react";
 import { Page, Section, Callout, Invite, Pro, Button, Card } from "../components/ui";
@@ -53,11 +56,17 @@ export default function CarnetPage() {
     const head = ["Date", ...C.colonnes, ...(withExercise ? ["Mes réponses à l’exercice"] : []), ...(withOutcome ? ["Ce qui s’est passé ensuite"] : []),
       ...(weekly ? ["Schéma de pensées", "Semaine du", "Type de note"] : [])];
     const lines = [head, ...sorted.map((r) => [r.date, r.situation, r.emotion, r.voix, baseLabel(r.base), r.fait, r.adulte, ...(withExercise ? [r.exercice || ""] : []), ...(withOutcome ? [r.suite || ""] : []),
-      ...(weekly ? [schemaBySlug(r.suivi?.slug || "")?.name || "", r.suivi?.lundi || "", r.suivi ? (r.suivi.bilan ? "Bilan" : "Essai") : ""] : [])])].map((l) => l.map(csvCell).join(";"));
+      ...(weekly ? [schemaBySlug(r.suivi?.slug || "")?.name || "", r.suivi?.lundi || "", r.suivi ? noteType(r.suivi) : ""] : [])])].map((l) => l.map(csvCell).join(";"));
     downloadText("mon-carnet-de-schemas.csv", "text/csv;charset=utf-8", "﻿" + lines.join("\r\n"));
     setMsg("Fichier téléchargé : il s’ouvre dans un tableur ou peut être apporté en séance.");
   };
-  const remove = (id: string) => { carnet.set((x) => x.filter((r) => r.id !== id)); setDel(""); setMsg("Ligne supprimée."); };
+  const remove = (id: string) => {
+    const s = rows.find((r) => r.id === id)?.suivi;
+    if (s?.type === "autres") forgetPractice(scopeFor("retour", s.slug, id), FOLLOWUP.steps);
+    carnet.set((x) => x.filter((r) => r.id !== id));
+    setDel("");
+    setMsg("Ligne supprimée.");
+  };
   const edit = (id: string, k: keyof CarnetRow, v: string) => carnet.set((x) => x.map((r) => (r.id === id ? { ...r, [k]: v } : r)));
   const ex = C.exemple;
 
@@ -140,6 +149,8 @@ export default function CarnetPage() {
                     <td data-label="Jour">{fmtDate(r.date)}</td>
                     <td data-label={C.colonnes[0]}>{r.situation}
                       {r.exercice && <div className="practice-entry">{r.exercice}</div>}
+                      <FollowLink row={r} rows={rows} />
+                      {r.rendezVous && r.exercice && <AppointmentPrint text={r.exercice} />}
                       {r.suite && <div className="mt"><b>Et ensuite ?</b> {r.suite}</div>}
                     </td>
                     <td data-label={C.colonnes[1]}>{r.emotion || "–"}</td>
@@ -152,7 +163,8 @@ export default function CarnetPage() {
                     </td>
                     <td className="carnet-act noprint">
                       {del === r.id
-                        ? <><Button variant="danger" onClick={() => remove(r.id)}>Oui, supprimer</Button><Button variant="ghost" onClick={() => setDel("")}>Non</Button></>
+                        ? <>{r.suivi?.type === "autres" && <p>Le brouillon de la suite sera aussi effacé. Une suite déjà enregistrée restera dans le carnet.</p>}
+                          <Button variant="danger" onClick={() => remove(r.id)}>Oui, supprimer</Button><Button variant="ghost" onClick={() => setDel("")}>Non</Button></>
                         : <Button variant="ghost" icon="trash" aria-label={`Supprimer la ligne du ${fmtDate(r.date)}`} onClick={() => setDel(r.id)}>Supprimer</Button>}
                     </td>
                   </tr>

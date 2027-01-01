@@ -13,8 +13,9 @@ import { LessonPlayer } from "../learn/LessonPlayer";
 import type { Card } from "../learn/types";
 import NotFound from "./NotFound";
 import { SEMAINES } from "../data/semaines";
-import { weeklyPath } from "../lib/semaines";
+import { socialPath, weeklyPath } from "../lib/semaines";
 import { GESTES } from "../data/gestes";
+import { AUTRES } from "../data/autres";
 import { practicePath } from "../lib/gestes";
 import { Terms } from "../learn/Rich";
 
@@ -73,9 +74,20 @@ function SchemaHub({ slug }: { slug: string }) {
         </div>
         {full && <p className="muted">Votre liste a déjà 3 schémas. <Link to="/schemas">Retirez un schéma de votre liste</Link>.</p>}
 
+        <h2 className="h-sec">Quel geste essayer ?</h2>
         <Link to={practicePath(slug)} className="lx-carte lx-carte--touche act-card practice-link">
           <span className="act-ic"><Icon name="play" size={22} /></span>
-          <span className="act-t"><b>{GESTES[slug].title}</b><span>Essayer l’exercice</span></span>
+          <span className="act-t"><b>{GESTES[slug].title}</b><span>Dans le moment</span></span>
+          <Icon name="arrowRight" size={22} className="act-go" />
+        </Link>
+        <Link to={weeklyPath(slug)} className="lx-carte lx-carte--touche act-card practice-link">
+          <span className="act-ic"><Icon name="calendar" size={22} /></span>
+          <span className="act-t"><b>{SEMAINES[slug].title}</b><span>Au fil des semaines</span></span>
+          <Icon name="arrowRight" size={22} className="act-go" />
+        </Link>
+        <Link to={socialPath(slug)} className="lx-carte lx-carte--touche act-card practice-link">
+          <span className="act-ic"><Icon name="chat" size={22} /></span>
+          <span className="act-t"><b>{AUTRES[slug].title}</b><span>Avec les autres</span></span>
           <Icon name="arrowRight" size={22} className="act-go" />
         </Link>
         {(slug === "abandon" || slug === "echec") && (
@@ -97,12 +109,6 @@ function SchemaHub({ slug }: { slug: string }) {
             );
           })}
         </ol>
-        <Link to={weeklyPath(slug)} className="lx-carte lx-carte--touche act-card practice-link">
-          <span className="act-ic"><Icon name="calendar" size={22} /></span>
-          <span className="act-t"><b>{SEMAINES[slug].title}</b><span>Au fil des semaines · Suivre mes essais</span></span>
-          <Icon name="arrowRight" size={22} className="act-go" />
-        </Link>
-
         <p className="mt"><Link to={`/outils/carte-memo?schema=${slug}`} className="lx-touche btn btn-ghost"><Icon name="copy" size={20} /><span>Ma carte-mémo pour ce schéma</span></Link></p>
 
         {inList ? (

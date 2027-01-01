@@ -68,7 +68,7 @@ export default function MonEspace() {
       <header className="page-head">
         <div className="wrap">
           <h1>Mon espace</h1>
-          <p className="lead">Ce que j’ai fait et noté. Tout reste sur cet appareil, dans ce navigateur : personne d’autre ne le voit.</p>
+          <p className="lead">Mes notes restent dans ce navigateur. Si je partage cet appareil, une autre personne pourrait les lire.</p>
         </div>
       </header>
 

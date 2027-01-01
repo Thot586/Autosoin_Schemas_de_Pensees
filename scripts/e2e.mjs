@@ -1647,7 +1647,7 @@ task("modèles sur papier et carnet PDF", async (check) => {
   check(await download(".carnet-files") === 1, "les notes personnelles ont leur propre PDF");
   await page.goto(origin + "/outils");
   await page.locator("#documents summary").tap();
-  check(await download(".paper-book") === 76, "un cahier de 75 fiches et l’exemple de Luma");
+  check(await download(".paper-book") === 78, "couverture, sommaire, exemple de Luma et 75 exercices");
   await page.locator(".paper-book select").selectOption("abandon");
   check(await download(".paper-book") === 5, "un seul schéma donne cinq fiches");
   await ctx.close();
@@ -1664,6 +1664,7 @@ task("outils et fiches à emporter", async (check) => {
       const sheets = [...document.querySelectorAll("[data-print-target] .paper-page svg")];
       window.bookPages = sheets.map((sheet, i) => ({
         numbered: sheet.lastElementChild && [...sheet.querySelectorAll("text")].at(-1)?.textContent === (i + 1) + " / " + sheets.length,
+        labels: [...sheet.querySelectorAll("a")].map((link) => link.getAttribute("aria-label")),
         links: [...sheet.querySelectorAll("a")].map((link) => {
           const id = link.getAttribute("href").slice(1);
           return document.getElementById(id) ? Number(id.split("-").at(-1)) : 0;
@@ -1680,20 +1681,26 @@ task("outils et fiches à emporter", async (check) => {
   };
   const book = page.locator(".tool-book select");
   await page.goto(origin + "/outils#documents");
-  for (const [choice, count] of [["", 14], ["outils-complets", 46], ["outils-et-exercices", 124], ["memos", 15], ["plans", 15], ["pause", 1]]) {
-    await book.selectOption(choice);
-    const [file] = await Promise.all([page.waitForEvent("download"), page.locator(".tool-book .paper-pdf").tap()]);
+  const collections = [
+    ["", 16, "Les 14 modèles de base"], ["memos", 17, "Mes cartes-mémo"], ["plans", 17, "Mes plans de la semaine"],
+    ["cahier", 78, "Mon cahier d’exercices"], ["outils-complets", 46, "Tous les outils"],
+    ["outils-et-exercices", 124, "Outils et exercices"], ["pause", 1],
+  ];
+  for (const [choice, count, title] of collections) {
+    const target = choice === "cahier" ? ".paper-book" : ".tool-book";
+    await page.locator(target + " select").selectOption(choice === "cahier" ? "" : choice);
+    const [file] = await Promise.all([page.waitForEvent("download"), page.locator(target + " .paper-pdf").tap()]);
     const pdf = await PDFDocument.load(readFileSync(await file.path()));
     check(pdf.getPageCount() === count && pdf.getPages().every((p) => p.getHeight() === 842 && p.getWidth() === 595),
       "fiches A4 · " + (choice || "modèles de base") + " · " + count);
-    if (count === 46 || count === 124) {
-      const printed = await print(".tool-book");
+    if (title) {
+      const printed = await print(target);
       const sheets = await page.evaluate(() => window.bookPages);
-      const opening = count === 46 ? 2 : 4;
-      check(sheets.length === count && sheets.every((s) => s.numbered) && printed.includes("La pause en trois temps") &&
-        printed.includes("Ma carte-mémo") && printed.includes("Mon plan de la semaine") && printed.includes("Luma") === (count === 124) &&
-        (await page.locator(".tool-book .book-choice label").innerText()).includes(count + " pages"),
-        "impression groupée et numérotation continue · " + count + " pages");
+      const opening = count === 124 ? 4 : 2;
+      check(sheets.length === count && sheets.every((s) => s.numbered) && pdf.getTitle() === title &&
+        printed.includes(title) && printed.includes("SOMMAIRE") && printed.includes("Luma") === (count === 124 || count === 78) &&
+        (await page.locator(target + " .book-choice label").innerText()).includes(count + " pages"),
+        title + " · impression groupée et numérotation continue · " + count + " pages");
       const refs = pdf.getPages().map((p) => p.ref.toString());
       const links = pdf.getPages().map((p) => {
         const list = p.node.lookup(PDFName.of("Annots"), PDFArray);
@@ -1708,7 +1715,14 @@ task("outils et fiches à emporter", async (check) => {
       check(reached.length === count - opening && links.slice(opening).every((targets, i) => {
         const toc = opening === 2 || i < 14 ? 2 : i < 44 ? 3 : 4;
         return targets.length === 1 && targets[0] === toc && links[toc - 1].includes(i + opening + 1);
-      }), "chaque fiche accessible depuis le sommaire, avec retour à la bonne rubrique · " + count);
+      }), "chaque fiche accessible depuis le sommaire, avec retour à la bonne rubrique · " + title);
+      if (count === 17) {
+        const lines = await page.evaluate(() => window.bookPages[1].labels);
+        check(lines.length === 15 && new Set(lines).size === 15 && lines.every((name) => name && printed.includes(name)) &&
+          printed.includes(choice === "memos" ? "Exemple de pensée" : "Exemple de geste"), title + " · les quinze exemples du sommaire");
+      }
+    } else {
+      check(!pdf.catalog.has(PDFName.of("Outlines")), "la fiche isolée garde son format sans couverture");
     }
   }
   const missed = [];

@@ -500,7 +500,18 @@ Le cahier des outils rassemble quatorze modèles illustrés. Les exemples sont f
 
 ### Retrouver une fiche dans les recueils
 
-Dans « Les versions à imprimer », deux recueils ont une couverture illustrée et un sommaire cliquable. Les numéros comptent la couverture comme page 1. Ils correspondent aux pages du lecteur PDF et de la fenêtre d’impression.
+Dans « Les versions à imprimer », les six recueils ont une couverture illustrée et un sommaire cliquable. Les numéros comptent la couverture comme page 1. Ils correspondent aux pages du lecteur PDF et de la fenêtre d’impression.
+
+Pour chaque série séparée, le sommaire tient sur la page 2. On peut retrouver une carte par un exemple de pensée et un plan par un exemple de geste. Dans le cahier, le tableau donne les cinq numéros de page pour chaque schéma. Les numéros et les exemples sont tirés des fiches du recueil.
+
+| Série | Total | Pages à imprimer pour les fiches seules |
+|---|---:|---:|
+| Les 14 modèles de base | 16 | 3 à 16 |
+| Les 15 cartes-mémo | 17 | 3 à 17 |
+| Les 15 plans de la semaine | 17 | 3 à 17 |
+| Le cahier d’exercices | 78 | 3 pour Luma, puis 4 à 78 pour les exercices |
+
+Les deux recueils qui réunissent plusieurs séries ont leur propre numérotation.
 
 | Contenu | Tous les outils | Outils et exercices |
 |---|---:|---:|
@@ -513,6 +524,6 @@ Dans « Les versions à imprimer », deux recueils ont une couverture illustrée
 
 Dans les tableaux du sommaire, chaque numéro renvoie à la fiche indiquée. Le lien en bas de la fiche ramène à sa rubrique. Le PDF téléchargé contient aussi un signet pour chaque page. En imprimant, on peut sélectionner une seule page ou une série. Pour découper une carte ou la bande de la pause, imprimer en recto simple.
 
-La couverture et le sommaire sont propres aux deux recueils. Les fiches séparées restent sur une page A4. Les textes suivent un interligne de 1,5 et les questions gardent de la place pour écrire. Les exemples, les précautions et les zones à découper restent sur la même feuille.
+Les fiches individuelles et les lots de cinq fiches pour un schéma gardent leur format sans couverture ni sommaire. Chaque fiche tient sur une page A4. Les textes suivent un interligne de 1,5 et les questions gardent de la place pour écrire. Les exemples, les précautions et les zones à découper restent sur la même feuille.
 
 Le PDF vierge contient uniquement les consignes et les exemples du guide. Les commandes de la carte remplie, du plan rempli, du bilan, des phrases préparées et du rendez-vous exportent les réponses du document concerné. Dans le carnet, utiliser la commande associée au rendez-vous pour isoler cette note du reste du carnet. Le navigateur produit ces fichiers localement. Une réponse trop longue pour une carte pliée est conservée en entier sur une ou plusieurs pages.

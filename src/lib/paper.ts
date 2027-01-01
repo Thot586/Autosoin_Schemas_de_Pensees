@@ -16,6 +16,7 @@ export interface PaperModel {
   slug?: string;
   mode?: DirectoryMode;
   tool?: string;
+  indexExample?: string;
   drawing: "book" | "watch" | "calendar" | "cards" | "lens" | "plant" | "memo" | "breath" | "contact" | "chairs" | "landscape";
   material: string;
   lead: string;

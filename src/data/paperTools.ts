@@ -31,7 +31,7 @@ export function schemaSheet(tool: "memo" | "plan", schema?: SchemaData): PaperMo
   const slug = schema?.slug;
   const [when, thought, need, action, words, time, fallback] = examples[slug ?? "isolement-social"];
   const name = schema?.name ?? CONTENT.p6.carte.exemple.schema;
-  const common = { slug, tool, section: schema?.name ?? "Mes outils" };
+  const common = { slug, tool, indexExample: tool === "memo" ? thought : action, section: schema?.name ?? "Mes outils" };
   if (tool === "memo") return {
     ...common, title: "Ma carte-mémo", drawing: "memo",
     lead: "Au recto, je repère la pensée qui revient. Au verso, je prépare ma réponse.",

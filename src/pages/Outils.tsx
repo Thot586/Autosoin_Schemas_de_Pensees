@@ -5,7 +5,7 @@ import { alignTool } from "../lib/anchors";
 import { useReducedMotion } from "../lib/state";
 import { SCHEMAS } from "../data/schemas";
 import { PaperActions } from "../components/PaperActions";
-import { openingPages } from "../lib/paperBook";
+import { openingPages, type Book } from "../lib/paperBook";
 import { workbook } from "../lib/paper";
 import { Page } from "../components/ui";
 import { Icon, type IconName } from "../components/Icon";
@@ -111,19 +111,27 @@ function BookChoice({ value, change, count, editions, individual, children }: {
   </div>;
 }
 
+function collection(book: Book, title: string, sheets: number) {
+  return { id: book === "modeles" || book === "cahier" ? "" : book, book, title, pages: sheets + openingPages(book) };
+}
+
+const exerciseCount = 1 + 5 * SCHEMAS.length;
+const allExercises = collection("cahier", "Tout le cahier", exerciseCount);
+const basicCount = toolsBook().length;
+const toolCount = basicCount + 2 * SCHEMAS.length;
 const editions = [
-  { id: "", title: "Les 14 modèles de base" },
-  { id: "outils-complets", title: "Tous les outils", pages: 44 + openingPages("outils-complets") },
-  { id: "outils-et-exercices", title: "Outils et exercices", pages: 120 + openingPages("outils-et-exercices") },
-  { id: "memos", title: "Les 15 cartes-mémo" },
-  { id: "plans", title: "Les 15 plans de la semaine" },
+  collection("modeles", "Les 14 modèles de base", basicCount),
+  collection("outils-complets", "Tous les outils", toolCount),
+  collection("outils-et-exercices", "Outils et exercices", toolCount + exerciseCount),
+  collection("memos", "Les 15 cartes-mémo", SCHEMAS.length),
+  collection("plans", "Les 15 plans de la semaine", SCHEMAS.length),
 ];
 
 function OtherSheets() {
   const [choice, setChoice] = useState("");
   const models = toolsBook();
   const selected = sheetsFor(choice, models);
-  const book = choice === "outils-complets" || choice === "outils-et-exercices" ? choice : undefined;
+  const book = editions.find((e) => e.id === choice)?.book;
   const count = selected.length + (book ? openingPages(book) : 0);
   return <div className="tool-book">
     <b>Mes outils sur papier</b>
@@ -133,8 +141,7 @@ function OtherSheets() {
       <PaperActions name={choice || "mes-outils"} source={() => ({ models: selected, book })} />
       {selected.length === 1 && <PaperButton model={selected[0]} />}
     </BookChoice>
-    {book === "outils-complets" && <p>44 fiches, une couverture et un sommaire cliquable. Les fiches commencent page 3.</p>}
-    {book === "outils-et-exercices" && <p>120 fiches, une couverture et trois pages de sommaire cliquable. Les fiches commencent page 5.</p>}
+    {book && <p>{selected.length} fiches, une couverture et un sommaire cliquable. Les fiches commencent page {openingPages(book) + 1}.</p>}
   </div>;
 }
 
@@ -172,10 +179,11 @@ export default function Outils() {
           <div className="paper-book">
             <b>Mon cahier d’exercices</b>
             <p>Le cahier contient l’exemple de Luma et cinq fiches par schéma. Mes notes personnelles restent à part. Je peux aussi imprimer une seule fiche depuis son exercice.</p>
-            <BookChoice value={book} change={setBook} count={book ? 5 : 76}
-              editions={[{ id: "", title: "Tout le cahier" }, ...SCHEMAS.map((s) => ({ id: s.slug, title: s.name }))]}>
-              <PaperActions name={book ? "fiches-" + book : "cahier-des-15-schemas"} source={() => ({ models: workbook(book) })} />
+            <BookChoice value={book} change={setBook} count={book ? 5 : allExercises.pages}
+              editions={[allExercises, ...SCHEMAS.map((s) => ({ id: s.slug, title: s.name }))]}>
+              <PaperActions name={book ? "fiches-" + book : "cahier-des-15-schemas"} source={() => ({ models: workbook(book), book: book ? undefined : allExercises.book })} />
             </BookChoice>
+            {!book && <p>{exerciseCount} fiches, une couverture et un sommaire cliquable. Les fiches commencent page 3.</p>}
           </div>
           <ul className="docs">
             {DOCS.map((d) => (

@@ -154,7 +154,9 @@ export function Routes({ routes, notFound }: { routes: RouteDef[]; notFound: Rea
     } else if (loc.hash) {
       return scrollToHash(loc.hash);
     } else {
-      window.scrollTo(0, 0);
+      // Ne pas animer la remontée depuis la page précédente pendant que
+      // le nouvel exercice mesure la place entre les deux barres.
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       const main = document.getElementById("contenu");
       if (main) main.focus({ preventScroll: true });
     }

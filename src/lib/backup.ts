@@ -1,4 +1,5 @@
 import { ressources, type Ressource, ticks, retained, focusSchema, situations, visited, notes, stepsDone, onboarded, last, cartes, plan, emptyPlan, carnet, copieInfo, type Carte, type CarnetRow, type Plan, type Tick } from "./state";
+import { cursors } from "./gestes";
 import { SCHEMAS, schemaBySlug } from "../data/schemas";
 import { exoRatings, lessonState, quizState, type LessonState, type QState } from "../learn/progress";
 
@@ -77,7 +78,7 @@ export function parseBackup(text: string): ParseResult {
       ? { slug: str(d.plan.slug), geste: str(d.plan.geste), quand: str(d.plan.quand), obstacle: str(d.plan.obstacle), soutien: str(d.plan.soutien), recompense: str(d.plan.recompense), bilanQu: str(d.plan.bilanQu), bilanGarde: str(d.plan.bilanGarde), weekOf: str(d.plan.weekOf) }
       : { ...emptyPlan },
     carnet: Array.isArray(d.carnet)
-      ? d.carnet.filter(isObj).slice(0, 2000).map((r, i) => ({ id: str(r.id) || String(Date.now() + i), date: str(r.date).slice(0, 10), situation: str(r.situation), emotion: str(r.emotion), voix: str(r.voix), base: str(r.base).slice(0, 1), fait: str(r.fait), adulte: str(r.adulte), suite: str(r.suite) || undefined }))
+      ? d.carnet.filter(isObj).slice(0, 2000).map((r, i) => ({ id: str(r.id) || String(Date.now() + i), date: str(r.date).slice(0, 10), situation: str(r.situation), emotion: str(r.emotion), voix: str(r.voix), base: str(r.base).slice(0, 1), fait: str(r.fait), adulte: str(r.adulte), suite: str(r.suite) || undefined, exercice: str(r.exercice) || undefined }))
       : [],
     lecons: recordOf<LessonState>(d.lecons, (v) => (isObj(v) ? { pos: Math.max(0, Math.min(200, num(v.pos) ?? 0)), y: num(v.y), details: Array.isArray(v.details) ? v.details.filter((n) => Number.isInteger(n) && n >= 0 && n < 20).slice(0, 20) : undefined, done: num(v.done), at: num(v.at) } : null)),
     rappels: recordOf<QState>(d.rappels, (v) => (isObj(v) && num(v.box) !== undefined && num(v.due) !== undefined
@@ -91,6 +92,7 @@ export function parseBackup(text: string): ParseResult {
 
 /** Remplace les données de cet appareil par celles d'une copie déjà vérifiée. */
 export function applyBackup(data: BackupData, exportedAt: number | null = null) {
+  cursors.reset();
   ticks.set(data.ticks); retained.set(data.retained); focusSchema.set(data.focus); situations.set(data.situations); visited.set(data.visited); notes.set(data.notes);
   stepsDone.set(data.steps); onboarded.set(data.onboarded); last.set(data.last); cartes.set(data.cartes); plan.set(data.plan); carnet.set(data.carnet);
   lessonState.set(data.lecons); quizState.set(data.rappels); ressources.set(data.ressources); exoRatings.set(data.exercices);

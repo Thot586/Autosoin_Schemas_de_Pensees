@@ -1,3 +1,4 @@
+import { practiceNote } from "../lib/gestes";
 import { printPage } from "../lib/print";
 import { useState } from "react";
 import { Page, Section, Callout, Button, Card, Pill } from "../components/ui";
@@ -20,6 +21,7 @@ const LESSON_NOTES: Record<string, NoteMeta> = Object.fromEntries(
   LESSONS.flatMap((l) => l.cards.filter((c) => c.kind === "reflect").map((c) => [(c as { noteId: string }).noteId, { label: l.title, to: `/apprendre/${l.id}` }])),
 );
 function noteMeta(key: string): NoteMeta | null {
+  if (key.startsWith("geste/")) return practiceNote(key);
   if (LESSON_NOTES[key]) return LESSON_NOTES[key];
   if (key.startsWith("dire-suite-")) return { label: "Après la discussion", to: `/outils/dire?avec=${key.slice("dire-suite-".length)}` };
   if (key.startsWith("dire-")) return { label: "Dire ce qui ne va pas, avec mes mots", to: "/outils/dire" };
@@ -156,7 +158,7 @@ export default function MonEspace() {
           <>
             <p>{car.length} situation{car.length > 1 ? "s" : ""} notée{car.length > 1 ? "s" : ""}. Les trois dernières :</p>
             <ul className="me-carnet">
-              {[...car].sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).slice(0, 3).map((r) => <li key={r.id}><b>{r.date.split("-").reverse().join("/")}</b> · {r.situation}{r.emotion ? ` (${r.emotion})` : ""}{r.suite && <div><b>Et ensuite ?</b> {r.suite}</div>}</li>)}
+              {[...car].sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).slice(0, 3).map((r) => <li key={r.id}><b>{r.date.split("-").reverse().join("/")}</b> · {r.situation}{r.emotion ? ` (${r.emotion})` : ""}{r.exercice && <div className="practice-entry">{r.exercice}</div>}{r.suite && <div><b>Et ensuite ?</b> {r.suite}</div>}</li>)}
             </ul>
             <div className="row noprint"><Button to="/outils/carnet" variant="soft" icon="pencil">Ouvrir mon carnet</Button></div>
           </>

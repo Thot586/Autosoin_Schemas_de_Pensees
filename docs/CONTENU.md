@@ -345,3 +345,31 @@ Le diaporama du Centre Ressource de Réhabilitation propose deux gestes dans les
 La fiche « Dire ce qui ne va pas, sans attaquer » propose de reporter la suite de la discussion dans le carnet. Une zone distincte recueille ce que la personne a observé. Les phrases préparées restent dans le brouillon. La consigne de sécurité précède la préparation.
 
 À relire avec les auteurs et avec des personnes concernées, en particulier le passage de la pensée initiale au résultat observé et la possibilité de revenir plus tard.
+
+## Un exercice par schéma
+
+Les activités reprennent les rubriques « Dans le moment » et « En autosoin » du diaporama du Centre Ressource de Réhabilitation. Les exemples ci-dessous décrivent les adaptations à relire avec les auteurs, un professionnel et des lecteurs concernés. Les entrées de l’application se trouvent dans `src/data/gestes.ts`.
+
+| Schéma de pensées | Geste proposé par le support | Ce que la personne peut faire dans l’application |
+|---|---|---|
+| Carence affective | Nommer le besoin, demander, prévoir une autre solution | Choisir le soutien souhaité. Adapter une phrase et prévoir une autre possibilité. |
+| Abandon | Différer la relance et préparer un message calme | Choisir une occupation et lancer vingt minutes si nécessaire. Laisser le message vide ou le préparer. |
+| Méfiance, abus | Poser une limite | Choisir ce que l’on souhaite préserver. Préparer une réponse et un recours si la personne insiste. |
+| Isolement social | Trouver un point commun avec une personne | Choisir un sujet, essayer une question et prévoir une occasion de la poser. |
+| Imperfection, honte | Accepter un compliment et le garder en mémoire | Noter les mots reçus. Dire merci et faire une pause de trois secondes. Se parler comme à un ami. |
+| Échec | Relever trois réussites de la semaine | Noter un premier exemple et, si possible, deux autres. |
+| Dépendance, incompétence | Découper un appel en trois étapes | Préparer la démarche, les mots et la dernière étape. Préciser une aide si nécessaire. |
+| Vulnérabilité | Imaginer plusieurs suites et préparer une solution | Écrire la crainte, la suite probable, la meilleure possibilité et une solution. Aucune estimation chiffrée du risque. |
+| Relation fusionnelle | Chercher son propre avis avant de demander celui d’un proche | Noter son choix, réserver un moment et revenir sur son ressenti. |
+| Assujettissement | Dire sa préférence dans une situation sans enjeu | Préparer une phrase. Après un essai, noter la réaction observée si on le souhaite. |
+| Sacrifice de soi | Tenir compte de sa fatigue avant de répondre | Situer sa fatigue, préciser son besoin et préparer une réponse avec une limite. |
+| Contrôle émotionnel | Repérer et dire l’émotion | Décrire une sensation, nommer l’émotion, indiquer son intensité et écrire une phrase. |
+| Idéaux exigeants | Décider d’un critère de fin et limiter les retouches | Écrire ce qui suffit. Utiliser jusqu’à trente minutes et évaluer l’intérêt de continuer. |
+| Droits exagérés | Envisager le point de vue de l’autre | Imaginer son ressenti, formuler une demande et prévoir une réponse à un refus. |
+| Manque d’autocontrôle | Éloigner une distraction et différer l’envie | Choisir un geste. Comparer l’intensité de l’envie avant et après un délai facultatif de dix minutes. |
+
+Les situations sont ordinaires et sans danger. L’exercice sur la méfiance ne demande aucune confidence. Ceux sur l’abandon, la méfiance, la vulnérabilité, l’assujettissement et le sacrifice de soi commencent par un avertissement avec un accès direct à l’aide. Le délai proposé ne doit jamais retarder des soins ou une mise en sécurité.
+
+La personne peut arrêter ou passer chaque minuteur. Les échelles vont de 0 à 10 sans valeur présélectionnée et ne produisent aucun score clinique. Le temps écoulé ne permet pas de déduire ce que la personne a fait. Les exemples de phrases sont distincts des réponses. L’application n’envoie aucun message.
+
+Les réponses en cours restent dans les notes du navigateur. Les sauvegardes incluent les textes, les choix et les réponses gardées dans le carnet. La position et le décompte restent propres à l’appareil. Après relecture, « Garder au carnet » enregistre une ligne datée, puis retire le brouillon de cet exercice. La réponse préparée reste distincte d’une action réalisée ou d’un résultat observé.

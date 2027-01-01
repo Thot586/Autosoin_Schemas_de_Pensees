@@ -12,6 +12,8 @@ import { SCHEMA_PARTS, schemaLesson, type SchemaPartId } from "../learn/schemaLe
 import { LessonPlayer } from "../learn/LessonPlayer";
 import type { Card } from "../learn/types";
 import NotFound from "./NotFound";
+import { GESTES } from "../data/gestes";
+import { practicePath } from "../lib/gestes";
 import { Terms } from "../learn/Rich";
 
 /** Une mise en garde écrite pour le premier geste (« En autosoin ») : elle le suit sur la page du schéma, mot pour mot. */
@@ -69,6 +71,11 @@ function SchemaHub({ slug }: { slug: string }) {
         </div>
         {full && <p className="muted">Votre liste a déjà 3 schémas. <Link to="/schemas">Retirez un schéma de votre liste</Link>.</p>}
 
+        <Link to={practicePath(slug)} className="lx-carte lx-carte--touche act-card practice-link">
+          <span className="act-ic"><Icon name="play" size={22} /></span>
+          <span className="act-t"><b>{GESTES[slug].title}</b><span>Essayer l’exercice</span></span>
+          <Icon name="arrowRight" size={22} className="act-go" />
+        </Link>
         {(slug === "abandon" || slug === "echec") && (
           <p><Link to="/outils/faits">{slug === "abandon" ? "Distinguer ce que je sais de ce que j’imagine" : "Comparer ce que je crains à ce qui se passe"}</Link></p>
         )}
@@ -127,7 +134,7 @@ function SchemaPart({ slug, part }: { slug: string; part: SchemaPartId }) {
       ? { id: "fin", kind: "end", title: `${meta.label} : c’est lu`,
           body: [`Prochain temps : « ${nextPart.label} ».`, "Je peux aussi m’arrêter là : je reprendrai quand je veux."],
           primary: { to: `/schemas/${slug}/${nextPart.id}`, label: `Continuer : ${nextPart.label}`, icon: "arrowRight" },
-          links: [liste, stop] }
+          links: part === "moment" ? [{ to: practicePath(slug), label: GESTES[slug].title, icon: "play" }, liste, stop] : [liste, stop] }
       // fin du troisième temps : deux voies, de même poids
       : { id: "fin", kind: "end", title: "Les trois temps sont lus",
           body: [`J’ai lu les trois temps de « ${s.name} ». Deux voies s’offrent à moi :`,
@@ -137,7 +144,7 @@ function SchemaPart({ slug, part }: { slug: string; part: SchemaPartId }) {
           primary2: { to: `/outils/plan?schema=${slug}`, label: "Travailler celui-ci cette semaine", icon: "calendar" },
           links: nextMineS ? [liste, stop] : [stop], save: true };
     return [...lesson.cards, { id: "retenir", kind: "retain", title: "À retenir", items: lesson.retain }, fin];
-  }, [lesson, meta, nextPart, slug, s.name, inList, nextMineS]);
+  }, [lesson, meta, nextPart, part, slug, s.name, inList, nextMineS]);
   const aside = {
     label: "Ma liste",
     dit: "Ici, je vois mes trois temps et mes autres schémas.",

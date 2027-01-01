@@ -13,6 +13,7 @@ export const TABS: { to: string; label: string; short?: string; icon: IconName; 
 const PARENTS: Record<string, string> = { "/soutien": "/aide", "/therapie": "/soutien", "/faire-le-point": "/schemas", "/mon-espace": "/outils" };
 export function parentOf(path: string): string | null {
   if (path === "/") return null;
+  if (path.startsWith("/outils/gestes/")) return "/outils/gestes";
   return PARENTS[path] ?? (path.lastIndexOf("/") > 0 ? path.slice(0, path.indexOf("/", 1)) : "/");
 }
 

@@ -951,6 +951,124 @@ task("son de la respiration (rendu hors ligne)", async (check) => {
   await ctx.close();
 });
 
+// Les exercices courts se lisent par étape. Les réponses et le temps sont indépendants.
+task("exercices des schémas sur un écran", async (check) => {
+  const schemas = JSON.parse(readFileSync(new URL("../src/data/schemas.generated.json", import.meta.url), "utf8"));
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, reducedMotion: "reduce" });
+  await withTextSize(ctx, 1.4);
+  const page = await ctx.newPage();
+  const box = page.locator(".practice");
+  const rows = () => page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:carnet") || "[]"));
+  const misses = [], timers = [], guards = [];
+  let count = 0;
+  for (const { slug } of schemas) {
+    await page.goto(origin + "/schemas/" + slug);
+    await page.locator('.practice-link[href="/outils/gestes/' + slug + '"]').tap();
+    await box.waitFor();
+    for (let i = 0; i < 9; i++) {
+      const kind = await box.getAttribute("data-kind");
+      const landscape = i % 2 === 1;
+      await page.setViewportSize(landscape ? { width: 568, height: 320 } : { width: 320, height: 568 });
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok))));
+      });
+      const covered = await box.evaluate((el) => [...el.querySelectorAll("button, a, textarea")].some((b) => {
+        const r = b.getBoundingClientRect();
+        return !b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }));
+      if (covered || !(await insideScreen(page, ".practice"))) misses.push([slug, i, kind]);
+      count++;
+      if (kind === "saved") break;
+      if (kind === "guard") {
+        guards.push(slug);
+        if (!await box.locator('a[href="/aide"]').count()) misses.push([slug, "aide"]);
+        await box.locator("button").tap();
+      } else if (kind === "review") {
+        await box.locator(".practice-save").tap();
+      } else {
+        const next = box.locator(".practice-next");
+        if (kind === "timer") {
+          timers.push(await box.locator('[role="timer"]').innerText());
+        } else if (kind === "write") {
+          await box.locator("textarea").fill("Mon essai " + i);
+        } else {
+          if (!(await next.isDisabled())) misses.push([slug, "réponse imposée"]);
+          await box.locator("[aria-pressed]").first().tap();
+        }
+        await next.tap();
+      }
+    }
+  }
+  check(schemas.length === 15 && !misses.length, `15 exercices à 140 %, ${count} affichages en alternant les orientations. Problèmes : ${JSON.stringify(misses.slice(0, 4))}`);
+  check(guards.join() === "abandon,mefiance-abus,vulnerabilite,assujettissement,sacrifice-de-soi", "l’aide précède les situations qui demandent de la prudence");
+  check(timers.join() === "20:00,00:03,30:00,10:00", "les quatre minuteurs sont facultatifs et durent le temps annoncé");
+  const saved = await rows();
+  check(saved.length === 15 && new Set(saved.map((r) => r.situation)).size === 15 &&
+    saved.every((r) => r.exercice && !r.fait && !r.suite) && saved.at(-1).exercice.includes("0/10"),
+    "un enregistrement par exercice, sans action inventée, même pour une intensité nulle");
+  await ctx.close();
+});
+
+task("exercices des schémas, brouillon et minuteur", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 640 }, reducedMotion: "reduce", acceptDownloads: true });
+  const page = await ctx.newPage();
+  await page.clock.install();
+  const open = (slug) => page.goto(origin + "/outils/gestes/" + slug, { waitUntil: "networkidle" });
+  const next = page.locator(".practice-next");
+  await page.goto(origin + "/outils");
+  await page.locator('a[href="/outils/gestes"]').click();
+  await page.locator(".practice-directory summary").first().click();
+  await page.locator('a[href$="/gestes/carence-affective"]').click();
+  await page.locator(".practice-options button").last().click();
+  await next.click();
+  const input = page.locator(".practice textarea");
+  check(!(await input.inputValue()) && /marcher/.test(await input.getAttribute("placeholder")) && await next.isDisabled(), "l’exemple suit le besoin choisi, sans remplir la réponse");
+  await page.locator(".use-example").click();
+  await input.fill("Veux-tu faire un tour avec moi ?");
+  await open("abandon");
+  await page.locator(".practice button").click();
+  await page.locator(".practice-options button").first().click();
+  await next.click();
+  await page.locator(".timer-switch").click();
+  await page.clock.fastForward(62000);
+  await page.locator(".timer-switch").click();
+  const timer = page.locator('[role="timer"]');
+  const held = await timer.innerText();
+  await page.clock.fastForward(60000);
+  check(held.startsWith("18:") && (await timer.innerText()) === held, "le minuteur s’arrête pendant la pause");
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator(".practice button").click();
+  check((await timer.innerText()) === held, "le décompte en pause survit au rechargement");
+  await page.locator(".timer-switch").click();
+  await page.clock.fastForward(20 * 60000);
+  check((await timer.innerText()) === "00:00", "le temps écoulé n’impose aucune action");
+  await page.locator(".timer-reset").click();
+  check((await timer.innerText()) === "20:00", "remise à zéro du minuteur");
+  await page.getByText("Effacer le brouillon", { exact: true }).click();
+  await page.getByText("Oui, effacer le brouillon", { exact: true }).click();
+  await open("carence-affective");
+  check((await input.inputValue()) === "Veux-tu faire un tour avec moi ?", "un autre exercice a gardé ses mots et son étape");
+  await next.click();
+  await input.fill("Téléphoner à un ami.");
+  await next.click();
+  check((await page.locator(".practice-review").innerText()).includes("Téléphoner à un ami.") &&
+    !await page.evaluate(() => localStorage.getItem("autosoin:v1:carnet")), "la relecture seule ne remplit pas le carnet");
+  await page.locator(".practice-save").click();
+  await page.locator('.practice a[href*="carnet"]').click();
+  await page.locator("#carnet-liste").waitFor();
+  const [csv] = await Promise.all([page.waitForEvent("download"), page.click("text=Exporter (.csv)")]);
+  const exported = readFileSync(await csv.path(), "utf8");
+  check(exported.includes("Mes réponses à l’exercice") && exported.includes("Téléphoner à un ami."), "le CSV garde les réponses dans une colonne distincte");
+  await page.goto(origin + "/mon-espace");
+  const [backup] = await Promise.all([page.waitForEvent("download"), page.click("text=Télécharger ma sauvegarde")]);
+  await page.click("text=Effacer mes données"); await page.click("text=Oui, tout effacer");
+  await page.setInputFiles("#me-file", { name: "ancienne-copie.json", mimeType: "application/json", buffer: readFileSync(await backup.path()) });
+  await page.click("text=Oui, reprendre ce fichier");
+  check((await page.locator(".me-carnet .practice-entry").innerText()).includes("Téléphoner à un ami."), "une sauvegarde restaure les réponses à l’exercice");
+  await ctx.close();
+});
+
 task("faits, pensées et suite de la discussion", async (check) => {
   const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, reducedMotion: "reduce", acceptDownloads: true });
   await withTextSize(ctx, 1.4);

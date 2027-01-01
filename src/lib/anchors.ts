@@ -37,6 +37,13 @@ export function alignTool(el: Element | null, calm: boolean) {
   if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: calm ? "instant" : "smooth" });
 }
 
+/** Au premier affichage, garder le titre si l’étape est déjà entièrement lisible. */
+export function fitTool(el: Element | null) {
+  if (!el || scrollY > 2 || editing() || (window.visualViewport?.scale ?? 1) !== 1) return;
+  const box = area();
+  if (el.getBoundingClientRect().bottom > box.top + box.space) alignTool(el, true);
+}
+
 /** Uniquement après un geste de défilement. Les ancres, le clavier et la reprise de lecture restent autonomes. */
 export function useReadingAnchors(path: string, calm: boolean) {
   useLayoutEffect(() => {
@@ -60,6 +67,7 @@ export function useReadingAnchors(path: string, calm: boolean) {
       const targets = Array.from(main.querySelectorAll(tools));
       // Ne suivre la rotation que si l'outil était déjà calé à l'écran.
       if (resized && pinned?.isConnected && start === null && !editing() && (view?.scale ?? 1) === 1) alignTool(pinned, true);
+      if (resized && !pinned && start === null) fitTool(main.querySelector(".practice"));
       resized = false;
       if (targets.length) {
         const box = area();

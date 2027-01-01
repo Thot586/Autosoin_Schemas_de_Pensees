@@ -41,11 +41,12 @@ Application web de psychoéducation et d’autosoin autour des **15 schémas de 
 - **Animations** : dix au total. Les sept du diaporama ont été ajustées. Trois sont nouvelles : le parapluie, les trois réactions et le chemin d’une thérapie. Elles se lancent avec « Lire », avancent pas à pas et ont une transcription ; elles sont désactivées si les animations sont réduites.
 - **Outils** :
   - la pause en trois temps. Trois respirations guidées durent 30 secondes. Un cercle se remplit à l’inspiration (4 s) et se vide à l’expiration (6 s). Le navigateur peut produire un son (« Souffle » ou « Musique douce ») et le téléphone peut vibrer. Les deux options sont désactivées par défaut.
+  - **[Un exercice par schéma](https://thot586.github.io/Autosoin_Schemas_de_Pensees/outils/gestes)**. Les 15 activités reprennent des gestes du diaporama. Chacune est accessible depuis la fiche du schéma et à la fin de « Dans le moment ». Chaque étape garde la question et ses commandes sur un écran. Les minuteurs sont facultatifs.
   - **Les faits et mes pensées** (`/outils/faits`). Avant, je distingue ce que je sais de ce que j’imagine. Après, je compare ma pensée à ce qui s’est passé. Je peux garder la comparaison dans mon carnet.
   - la carte-mémo ;
   - **Dire ce qui ne va pas** (méthode DESC). Je prépare la discussion. Après, je peux noter son résultat dans mon carnet.
   - le plan de la semaine, avec un rappel d’agenda `.ics` ;
-  - le carnet, avec export CSV. Quand une suite a été notée, une colonne « Ce qui s’est passé ensuite » apparaît à la fin du fichier. Les anciens carnets restent lisibles.
+  - le carnet, avec export CSV. Les colonnes « Mes réponses à l’exercice » et « Ce qui s’est passé ensuite » apparaissent uniquement si elles contiennent des données. Les anciens carnets restent lisibles.
   - deux **exercices guidés** à faire seul(e) : « Imaginer autrement » (imagerie) et « Deux places, deux voix » (chaises). Ils commencent par une carte d’entrée à cocher, expliquent « Pourquoi cette étape ? » et notent l’émotion de 0 à 10, avant et après ;
   - des versions à imprimer (PDF, Word).
 - **Aide** : numéros à un geste (3114, 15, 112, 114, 3919) et « Mes personnes ressources ».

@@ -14,6 +14,7 @@ const FaireLePoint = lazy(() => import("./pages/FaireLePoint"));
 const Outils = lazy(() => import("./pages/Outils"));
 const CarteMemo = lazy(() => import("./pages/CarteMemo"));
 const Pause = lazy(() => import("./pages/Pause"));
+const Gestes = lazy(() => import("./pages/Gestes"));
 const Faits = lazy(() => import("./pages/Faits"));
 const Dire = lazy(() => import("./pages/Dire"));
 const Plan = lazy(() => import("./pages/Plan"));
@@ -52,6 +53,7 @@ const routes: RouteDef[] = [
   { path: "/outils", element: () => <Outils /> },
   { path: "/outils/carte-memo", element: () => <CarteMemo /> },
   { path: "/outils/pause", element: () => <Pause /> },
+  { path: "/outils/gestes/:slug?", element: (p) => <Gestes slug={p.slug} /> },
   { path: "/outils/faits", element: () => <Faits /> },
   { path: "/outils/dire", element: () => <Dire /> },
   { path: "/outils/plan", element: () => <Plan /> },

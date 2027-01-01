@@ -20,7 +20,8 @@ export function Advance() {
   useReadingAnchors(path, calm);
   const [s, setS] = useState({ fits: true, top: true, end: false, next: "", pleine: false });
   const bar = useRef<HTMLElement>(null);
-  const on = !WITHOUT.has(path);
+  // Un exercice possède déjà ses propres touches de progression.
+  const on = !WITHOUT.has(path) && !path.startsWith("/outils/gestes/");
 
   useEffect(() => {
     if (!on) return;

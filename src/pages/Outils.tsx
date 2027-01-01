@@ -8,6 +8,7 @@ interface Tool { to: string; icon: IconName; title: string; when: string }
 /** Les outils, rangés par moment : la question de la personne est « de quoi ai-je besoin, là ? ». */
 const NOW: Tool[] = [
   { to: "/outils/pause", icon: "wind", title: "La pause en trois temps", when: "Une émotion monte. Vous prenez le temps de choisir votre réponse." },
+  { to: "/outils/gestes", icon: "layers", title: "Un exercice par schéma", when: "Vous choisissez ce que vous voulez essayer aujourd’hui." },
   { to: "/outils/faits", icon: "search", title: "Les faits et mes pensées", when: "Vous distinguez ce que vous savez de ce que vous imaginez." },
 ];
 const WEEK: Tool[] = [

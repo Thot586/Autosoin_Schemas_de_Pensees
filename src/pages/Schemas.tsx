@@ -24,9 +24,9 @@ export default function Schemas() {
   const week = pl.slug ? schemaBySlug(pl.slug) : undefined;
 
   return (
-    <Page title="Mes schémas">
+    <Page title="Mes schémas de pensées">
       <div className="wrap page-pad">
-        <h1>Mes schémas</h1>
+        <h1>Mes schémas de pensées</h1>
 
         {order.length > 0 && (
           <section className="ml" aria-labelledby="ml-h">

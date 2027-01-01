@@ -10,13 +10,13 @@ const LEV_ICONS = { comprendre: "eye", ressentir: "heart", agir: "flag", lien: "
 export const AIDE: Lesson[] = [
   {
     id: "adulte-sain", chapter: "aide", minutes: 4, icon: "user",
-    ouverture: { situation: "La petite voix me parle durement après une erreur.", objectif: "Je formule une réponse qui tient compte de mon besoin." },
+    ouverture: { situation: "Après une erreur, je pense que je rate tout.", objectif: "Je formule une réponse qui tient compte de mon besoin." },
     title: "L’adulte sain",
-    short: "La part de moi qui voit le besoin et y répond.",
+    short: "Comment me parler après une erreur sans me rabaisser.",
     cards: [
       { id: "a1", kind: "anim", anim: "adulte", title: "Deux parts de moi", pro: P4.adulte.pro },
       { id: "a2", kind: "text", icon: "heart", title: "Bienveillance et fermeté",
-        body: ["L’adulte sain voit le besoin de l’enfant et y répond."],
+        body: ["L’adulte sain désigne ma capacité à prendre soin de moi. Après une erreur, je peux me dire « J’ai honte. Je peux demander de l’aide pour corriger cette erreur. »"],
         quote: "« Je comprends que tu aies peur. Et je fais quand même le pas. »" },
       { id: "a3", kind: "text", icon: "info", title: "L’adulte sain, ce n’est pas…", list: P4.adulte.pas,
         after: [P4.adulte.muscle, "En thérapie, on dit que l’adulte sain est un [[mode|mode]] : un état dans lequel je peux me trouver, et que je peux renforcer."] },
@@ -25,27 +25,27 @@ export const AIDE: Lesson[] = [
         hint: "Exemple : « Je peux y aller, et repartir quand je veux. » Je pourrai la recopier sur ma carte-mémo, ma fiche personnelle." },
       { id: "aq1", kind: "quiz", title: "Une question", quiz: {
         id: "adulte-quoi", q: "L’adulte sain, c’est…",
-        options: ["La part de moi qui voit le besoin et y répond", "Une voix qui me pousse, avec sévérité", "Une voix qui voit tout en positif"], answer: 0,
+        options: ["Ma capacité à reconnaître mes besoins et à y répondre", "Une voix qui me pousse, avec sévérité", "Une voix qui voit tout en positif"], answer: 0,
         explain: "Ni sévère, ni « positif à tout prix » : il voit le besoin de l’enfant et y répond, avec bienveillance et fermeté." } },
       { id: "aq2", kind: "quiz", title: "Une question", quiz: {
         id: "adulte-muscle", q: "L’adulte sain se renforce…",
         options: ["Avec l’entraînement, comme un muscle", "En comprenant d’où viennent mes schémas", "Avec le temps, sans rien faire de spécial"], answer: 0,
-        explain: "Comprendre aide, mais ne suffit pas. Chaque petit geste choisi l’entraîne un peu plus." } },
+        explain: "Je peux m’exercer à répondre à ma peur. Par exemple, j’accepte une invitation et je décide quand rentrer." } },
     ],
     retain: [
-      "L’adulte sain n’est ni parfait ni sévère : il voit le besoin de l’enfant et y répond.",
-      "Bienveillance et fermeté : « Je comprends que tu aies peur. Et je fais quand même le pas. »",
-      "Il se renforce avec l’entraînement, comme un muscle.",
+      "Je peux reconnaître ma peur et chercher ce qui me rassurerait.",
+      "Je peux accepter une invitation et décider de rentrer tôt.",
+      "Je peux préparer ma réponse avant la prochaine invitation.",
     ],
   },
   {
     id: "leviers", chapter: "aide", minutes: 4, icon: "flag",
-    ouverture: { situation: "Je connais mon schéma et je réagis encore comme avant.", objectif: "Je distingue les quatre façons de travailler ce schéma." },
+    ouverture: { situation: "Je connais mon schéma et je réagis encore comme avant.", objectif: "Je repère quatre façons de changer ma réponse à cette pensée." },
     title: "Ce qui aide à s’en sortir",
-    short: "Quatre leviers qui se combinent.",
+    short: "Ce que je peux essayer seul ou avec un thérapeute.",
     cards: [
-      { id: "v0", kind: "text", icon: "sparkles", title: "Quatre leviers",
-        body: ["Comprendre seul ne suffit pas : le schéma se ressent avant de se penser.", "Quatre leviers se combinent."], pro: P4.leviers.pro },
+      { id: "v0", kind: "text", icon: "sparkles", title: "Comment réagir quand j’ai peur ?",
+        body: ["Je sais que mes amis m’apprécient. Pourtant, j’ai encore peur de les rejoindre.", "Je peux travailler sur mes pensées, mes émotions, mes actions et mes relations."], pro: P4.leviers.pro },
       ...P4.leviers.items.map((l) => ({
         id: `v-${l.id}`, kind: "text" as const, icon: LEV_ICONS[l.id as keyof typeof LEV_ICONS], title: l.titre,
         body: [l.texte, `**De mon côté :** ${l.seul.charAt(0).toLowerCase()}${l.seul.slice(1)}`,
@@ -53,20 +53,20 @@ export const AIDE: Lesson[] = [
       })),
       { id: "v5", kind: "text", icon: "user", title: "Le but", body: [P4.leviers.but] },
       { id: "v6", kind: "links", icon: "eye", title: "Ressentir : deux techniques de séance",
-        body: ["L’imagerie et le dialogue des chaises servent à « ressentir » : revenir aux émotions, pas seulement en parler.", "Deux leçons les expliquent, avec une version à faire seul(e)."],
+        body: ["En séance, je peux imaginer une scène ou changer de chaise pour exprimer ce que je ressens. Ces techniques s’appellent l’imagerie et le dialogue des chaises.", "Deux leçons les expliquent, avec une version à faire seul(e)."],
         links: [{ to: "/apprendre/imagerie", label: "L’imagerie", icon: "eye" }, { to: "/apprendre/chaises", label: "Le dialogue des chaises", icon: "users" }] },
       { id: "vq1", kind: "quiz", title: "Une question", quiz: {
-        id: "leviers-seance", q: "Quel levier se travaille surtout en séance, avec un professionnel ?",
+        id: "leviers-seance", q: "Quel exercice demande surtout l’aide d’un professionnel ?",
         options: ["Ressentir : revenir aux émotions d’origine", "Comprendre : repérer mes schémas", "Agir autrement : un geste par semaine"], answer: 0,
         explain: "Revenir aux émotions anciennes se fait surtout en séance, dans un cadre sécurisant. Comprendre et agir autrement se travaillent aussi de mon côté." } },
       { id: "vq2", kind: "quiz", title: "Une question", quiz: {
         id: "leviers-agir", q: "« Agir autrement », c’est…",
         options: ["Remplacer la réaction automatique par un nouveau geste", "Comprendre pourquoi je réagis ainsi", "Éviter les situations qui réveillent le schéma"], answer: 0,
-        explain: "Un geste par semaine, à petits pas, noté dans le carnet. Comprendre, c’est un autre levier ; éviter soulage, mais entretient le schéma." } },
+        explain: "Par exemple, cette semaine, j’accepte une invitation au lieu de la refuser par peur. Je note ensuite comment la rencontre s’est passée." } },
     ],
     retain: [
-      "Comprendre, ressentir, agir autrement, être en lien : quatre leviers.",
-      "Le but : renforcer l’adulte sain.",
+      "Je vérifie mes pensées, je nomme ma peur et j’essaie une autre réponse. Je peux aussi demander du soutien.",
+      "J’apprends ainsi à prendre soin de moi quand je me sens en difficulté.",
       "Un souvenir très douloureux se travaille avec un professionnel.",
     ],
   },
@@ -97,7 +97,7 @@ export const AIDE: Lesson[] = [
     ],
     retain: [
       "Pensées de me faire du mal, ou danger : 3114, 15 ou 112, sans attendre.",
-      "Mon médecin traitant est souvent la première porte d’entrée.",
+      "Je peux demander à mon médecin quel professionnel consulter.",
       "Un annuaire permet de trouver un thérapeute formé aux schémas.",
     ],
   },

@@ -281,7 +281,7 @@ select:focus { outline: 3px solid color-mix(in oklab, var(--brand) 35%, transpar
 .gl-search label { display: inline-flex; gap: 8px; align-items: center; }
 .gl-list { margin: .8rem 0 2rem; display: grid; gap: .7rem; max-width: 820px; }
 .gl-item { background: var(--surface); border: 1px solid var(--edge); border-left: 6px solid var(--brand); border-radius: var(--radius); padding: .9rem 1.2rem; }
-.gl-item:target, .gl-item:focus { outline: 3px solid color-mix(in oklab, var(--brand) 40%, transparent); outline-offset: 2px; }
+.gl-item[aria-current], .gl-item:target, .gl-item:focus { outline: 3px solid color-mix(in oklab, var(--brand) 40%, transparent); outline-offset: 2px; }
 .gl-list dt { font: 700 var(--t)/1.25 var(--font-title); margin-bottom: .25rem; }
 .gl-list dd { margin: 0; } .gl-list dd p { margin: 0 0 .4rem; } .gl-list dd p:last-child { margin: 0; }
 .gl-short { font-size: var(--t); }

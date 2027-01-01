@@ -144,6 +144,13 @@ export function Routes({ routes, notFound }: { routes: RouteDef[]; notFound: Rea
     if (lastNav === "pop") {
       const y = (history.state && typeof history.state.y === "number") ? history.state.y : 0;
       window.scrollTo(0, y);
+      const index = history.state?.termIndex;
+      if (typeof index === "number") {
+        const frame = requestAnimationFrame(() => {
+          document.querySelectorAll<HTMLElement>("a.term")[index]?.focus({ preventScroll: true });
+        });
+        return () => cancelAnimationFrame(frame);
+      }
     } else if (loc.hash) {
       return scrollToHash(loc.hash);
     } else {

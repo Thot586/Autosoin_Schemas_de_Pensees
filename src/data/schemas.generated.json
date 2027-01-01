@@ -62,8 +62,8 @@
      "text": "« J’ai eu une journée dure, j’aimerais en parler avec toi. Tu aurais cinq minutes, maintenant ou plus tard ? » Je dis mon besoin, sans reproche, et l’autre choisit le moment."
     },
     {
-     "title": "Prévoir un plan B de chaleur",
-     "text": "Si l’autre n’est pas disponible, me tourner vers quelqu’un d’autre : message à une amie, appel, boisson chaude, musique."
+     "title": "Chercher du réconfort autrement",
+     "text": "Si mon proche est occupé, je peux appeler une amie. Je peux aussi écouter de la musique ou prendre une boisson chaude."
     }
    ],
    "phrase": "« J’ai le droit d’avoir besoin de chaleur, et de la demander. »",
@@ -86,7 +86,7 @@
    ],
    "others": "Dire comment être aidé(e) : « Je ne cherche pas de solution, j’ai juste besoin que tu m’écoutes. » Les proches devinent rarement, mais beaucoup savent faire quand on leur dit.",
    "trap": "Attendre que l’autre devine, puis lui en vouloir. Ou choisir toujours des personnes peu disponibles : cela confirme le schéma.",
-   "sign": "Je demande plus vite, et je remarque davantage ce que je reçois : un message, une attention, un sourire."
+   "sign": "Je demande du soutien plus tôt. Je remarque aussi les attentions que je reçois."
   },
   "pro": {
    "comprendre": [
@@ -160,12 +160,12 @@
    "reaction": "Je l’appelle plusieurs fois, je demande s’il m’aime encore. Ou je prends mes distances avant qu’il ne le fasse.",
    "steps": [
     {
-     "title": "Séparer les faits du scénario",
+     "title": "Séparer les faits de mes craintes",
      "text": "Deux colonnes : « Ce que je sais » (il part mardi, rentre jeudi) et « Ce que j’imagine » (il ne reviendra pas). Relire la première."
     },
     {
-     "title": "Retarder le geste",
-     "text": "Attendre vingt minutes avant d’appeler ou d’écrire, en m’occupant: ranger, marcher, cuisiner. L’angoisse monte, puis redescend le plus souvent."
+     "title": "Attendre avant d’appeler",
+     "text": "Je peux marcher ou cuisiner vingt minutes avant d’appeler ou d’écrire. L’angoisse monte, puis redescend le plus souvent."
     },
     {
      "title": "Un seul message, calme",
@@ -192,7 +192,7 @@
    ],
    "others": "Hors des moments tendus, expliquer : « Quand je n’ai pas de nouvelles, mon inquiétude monte. Savoir quand tu rentres m’aide. » Demander un repère, pas des preuves.",
    "trap": "Tester l’autre (« tu m’aimes vraiment ? »), le surveiller, ou rompre en premier pour ne pas être quitté(e). On fabrique ce qu’on redoute.",
-   "sign": "L’attente est plus longue sans me submerger, et je garde mes activités pendant l’absence."
+   "sign": "Je peux poursuivre mes activités pendant une absence, même si l’attente dure."
   },
   "pro": {
    "comprendre": [
@@ -270,7 +270,7 @@
      "text": "Qu’a fait cette personne, concrètement ? Ai-je des faits (promesse non tenue, secret trahi) ou seulement un air de déjà-vu ?"
     },
     {
-     "title": "Tester à petite mise",
+     "title": "Parler d’un sujet peu personnel",
      "text": "Confier une information sans risque (un goût, un petit souci) et observer : respecte-t-il ma confidence ? Noter ce qui se passe vraiment."
     },
     {
@@ -298,7 +298,7 @@
    ],
    "others": "Repérer les personnes sûres : elles respectent mes « non », tiennent parole et restent discrètes. La confiance se gagne par des actes.",
    "trap": "Faire confiance à tout le monde d’un coup, ou à personne : la confiance se dose. Si je suis en danger ou sous emprise aujourd’hui, je demande de l’aide. En danger immédiat : 17 ou 112.",
-   "sign": "Je distingue mieux les personnes sûres de celles qui ne le sont pas, et je me confie sans m’en vouloir ensuite."
+   "sign": "Je choisis mieux à qui me confier. Après en avoir parlé, je m’en veux moins."
   },
   "pro": {
    "comprendre": [
@@ -404,7 +404,7 @@
    ],
    "others": "Dire oui à une invitation qui me tente un peu, même si je doute : le plaisir vient souvent après. Dire à quelqu’un de sûr : « J’ai du mal à m’intégrer, j’aimerais y arriver. »",
    "trap": "Attendre d’être choisi(e), ou lire le moindre silence comme un rejet. Beaucoup de gens attendent aussi qu’on vienne vers eux.",
-   "sign": "Je connais plusieurs prénoms, on me salue, et il m’arrive de revenir à un groupe sans me forcer."
+   "sign": "Je connais plusieurs prénoms. Je retourne parfois dans le groupe avec plaisir."
   },
   "pro": {
    "comprendre": [
@@ -482,8 +482,8 @@
      "text": "Répondre « Merci, ça me fait plaisir » puis me taire trois secondes. Pas d’explication, pas de « mais ». Le compliment peut rester."
     },
     {
-     "title": "Garder la trace",
-     "text": "Le soir, noter le compliment dans un carnet des preuves : date, mots exacts, personne. Le schéma oublie, le carnet garde."
+     "title": "Noter le compliment",
+     "text": "Le soir, noter le compliment dans un carnet des preuves : date, mots exacts, personne. Si je doute de moi, je peux relire ces mots."
     },
     {
      "title": "Me parler comme à un(e) ami(e)",
@@ -510,7 +510,7 @@
    ],
    "others": "Choisir des personnes qui écoutent sans juger. Parler de ma honte à quelqu’un de confiance peut me soulager.",
    "trap": "Attendre d’être irréprochable pour me montrer, ou chercher à paraître parfait(e) : la honte reste intacte et on s’éloigne des autres.",
-   "sign": "La honte dure moins longtemps, je me confie sans ruminer pendant des heures, et j’accepte plus facilement un compliment."
+   "sign": "La honte passe plus vite. J’accepte plus facilement un compliment."
   },
   "pro": {
    "comprendre": [
@@ -584,12 +584,12 @@
    "reaction": "Je remets à plus tard ou je refuse la responsabilité. Ou je travaille tard et je revérifie dix fois.",
    "steps": [
     {
-     "title": "Commencer dix minutes",
+     "title": "Essayer pendant dix minutes",
      "text": "Me donner dix minutes pour la toute première étape, minuteur en main. Ensuite, je choisis de continuer ou de m’arrêter."
     },
     {
-     "title": "Écrire ma prédiction",
-     "text": "Avant : « Je pense que ça va rater à 80 %. » Après : noter ce qui s’est vraiment passé, et comparer. Le schéma exagère souvent."
+     "title": "Noter ce que je crains avant d’essayer",
+     "text": "Avant : « Je pense que ça va rater à 80 %. » Après : noter ce qui s’est vraiment passé, et comparer. Mon inquiétude correspondait-elle au résultat ?"
     },
     {
      "title": "Compter les réussites",
@@ -616,7 +616,7 @@
    ],
    "others": "Choisir un(e) proche ou un(e) collègue qui sait faire des retours concrets. Me demander : si un(e) ami(e) avait fait la même erreur, que lui dirais-je ?",
    "trap": "Croire que mes réussites viennent de la chance, et que mes erreurs prouvent que je suis incapable : je ne compte que ce qui confirme le schéma.",
-   "sign": "Je commence plus vite, je me remets plus vite d’un faux pas, et je cite spontanément des réussites."
+   "sign": "Je commence plus vite. Après une erreur, je peux reprendre la tâche."
   },
   "pro": {
    "comprendre": [
@@ -699,7 +699,7 @@
     },
     {
      "title": "Décider une petite chose seul(e)",
-     "text": "Menu, trajet, tenue : décider sans demander d’avis, puis noter ce qui se passe. Presque toujours, rien de grave."
+     "text": "Menu, trajet, tenue : décider sans demander d’avis, puis noter ce qui se passe. Quelle a été la conséquence de mon choix ?"
     }
    ],
    "phrase": "« Je peux ne pas savoir, apprendre, et demander une aide ciblée. »",
@@ -722,7 +722,7 @@
    ],
    "others": "Demander à mes proches de me laisser faire avec leur aide : « Pourrais-tu me montrer une fois ? Ensuite, je le refais seul(e). » Dire merci, puis reprendre la main.",
    "trap": "Laisser les proches tout faire par gentillesse : le schéma se renforce à chaque fois. Tout refuser par défi fatigue aussi.",
-   "sign": "Je décide plus de choses sans consulter, je demande de l’aide pour une étape et non pour tout, et ma liste des « je l’ai fait » s’allonge."
+   "sign": "Je décide plus souvent seul. Si une étape me bloque, je demande de l’aide pour cette étape."
   },
   "pro": {
    "comprendre": [
@@ -800,7 +800,7 @@
      "text": "Le pire, le plus probable, le meilleur, avec une probabilité pour chacun. Le plus probable est souvent banal : batterie vide, bus raté."
     },
     {
-     "title": "Préparer un plan B",
+     "title": "Prévoir quand agir et qui appeler",
      "text": "Écrire ce que je ferais : à partir de quand agir, qui appeler, quoi faire. Savoir quoi faire calme plus qu’un « tout ira bien »."
     },
     {
@@ -808,7 +808,7 @@
      "text": "Un appel ou un message, puis je suis mon plan B. Les vérifications répétées apaisent un court moment et entretiennent la peur."
     }
    ],
-   "phrase": "« Le risque existe, il n’est pas imminent. J’ai un plan. »",
+   "phrase": "« Je ne sais pas encore pourquoi mon enfant est en retard. Je peux vérifier la situation et demander de l’aide si nécessaire. »",
    "force": "« Je ne m’inquiète jamais. Rien de grave ne peut arriver. »"
   },
   "semaines": {
@@ -828,7 +828,7 @@
    ],
    "others": "Dire aux proches : « Une réponse rassurante m’aide ; si je redemande, tu peux me rappeler mon plan. » Pour une douleur ou un signe nouveau : voir un médecin et suivre son avis. Y retourner si le signe change ou s’aggrave. Si c’est brutal ou intense : appeler le 15.",
    "trap": "Se rassurer sans cesse (appels, recherches, examens à répétition) : cela soulage vite, mais l’alerte revient plus fort.",
-   "sign": "Mes inquiétudes durent moins longtemps, je traverse des situations sans vérifier, et je me déplace plus librement."
+   "sign": "Mes inquiétudes durent moins longtemps. Je peux sortir sans multiplier les vérifications."
   },
   "pro": {
    "comprendre": [
@@ -902,7 +902,7 @@
    "reaction": "Je lui demande son avis sur tout et je renonce à mes envies. Ou je le rejette pour prouver que je n’ai besoin de personne.",
    "steps": [
     {
-     "title": "Me demander d’abord : et moi ?",
+     "title": "Choisir ce que je voudrais faire ce soir",
      "text": "Avant de demander l’avis de l’autre, écrire une phrase : « Moi, je pense… », « j’aimerais… ». Même petite. Puis en parler si je veux."
     },
     {
@@ -934,7 +934,7 @@
    ],
    "others": "Prévenir avant : « J’ai besoin de temps pour moi. Ce n’est pas contre toi. » Convenir ensemble d’un rythme d’appels ou de visites, surtout avec un parent.",
    "trap": "Passer de la fusion à la rupture : claquer la porte pour prouver mon indépendance. Il s’agit d’être deux, pas de couper le lien.",
-   "sign": "Je dis « je ne suis pas d’accord » sans panique, je supporte deux heures seul(e), et j’ai des envies qui ne dépendent de personne."
+   "sign": "Je peux exprimer un désaccord et passer du temps seul sans paniquer."
   },
   "pro": {
    "comprendre": [
@@ -1008,8 +1008,8 @@
    "reaction": "Je cède, je laisse choisir, puis je rumine. Ou je garde tout jusqu’à exploser pour une broutille.",
    "steps": [
     {
-     "title": "Dire une préférence parmi deux",
-     "text": "« Plutôt thaï que pizza. » Une phrase, sans justification. Je commence par des enjeux minuscules."
+     "title": "Dire lequel des deux plats je préfère",
+     "text": "« Plutôt thaï que pizza. » Une phrase, sans justification. Je commence par un choix simple, comme le repas de ce soir."
     },
     {
      "title": "M’accorder un délai",
@@ -1040,7 +1040,7 @@
    ],
    "others": "M’entraîner à voix haute (miroir, séance, jeu de rôle avec un proche) avant la vraie situation. Dire une colère tôt, c’est éviter l’explosion.",
    "trap": "Attendre de ne plus en pouvoir pour parler : cela sort en colère, et le schéma conclut « tu vois, s’exprimer est dangereux ».",
-   "sign": "Je choisis plus souvent, je supporte un petit mécontentement sans m’effondrer, et ma colère accumulée diminue."
+   "sign": "Je dis plus souvent ce que je préfère. Je supporte mieux que quelqu’un soit déçu."
   },
   "pro": {
    "comprendre": [
@@ -1122,7 +1122,7 @@
      "text": "De 0 à 10, où en est ma fatigue ? De quoi ai-je besoin ce soir ? Mon besoin compte autant que celui de l’autre."
     },
     {
-     "title": "Donner avec une limite",
+     "title": "Dire combien de temps je peux écouter",
      "text": "« Je peux t’écouter vingt minutes, ensuite je dois dormir. » Aider en disant ce que je peux, et ce que je ne peux pas."
     }
    ],
@@ -1146,7 +1146,7 @@
    ],
    "others": "Recevoir sans rendre tout de suite : un cadeau, un service, un compliment. Un simple « merci, ça me fait du bien » suffit.",
    "trap": "Aider pour être aimé(e) ou pour éviter la culpabilité. Donner par choix fait du bien ; donner par peur épuise.",
-   "sign": "Je garde du temps pour moi sans trop de culpabilité, je demande de l’aide plus facilement, et je suis moins épuisé(e) ou amer(e)."
+   "sign": "Je garde du temps pour moi avec moins de culpabilité. Je demande de l’aide plus facilement."
   },
   "pro": {
    "comprendre": [
@@ -1239,7 +1239,7 @@
    "steps": [
     {
      "level": "Pas 1 · pour commencer",
-     "text": "Chaque soir, noter un mot pour ma journée intérieure : « fatigué », « content », « tendu ». Une météo, sans analyse."
+     "text": "Chaque soir, je note ce que j’ai ressenti dans la journée. Un mot suffit, comme « joie », « fatigue » ou « inquiétude »."
     },
     {
      "level": "Pas 2 · un cran plus loin",
@@ -1252,7 +1252,7 @@
    ],
    "others": "Prévenir un proche : « Je ne suis pas à l’aise pour dire ce que je ressens, mais je m’entraîne. » Écrire, dessiner ou jouer de la musique aide aussi.",
    "trap": "Attendre d’être certain(e) de ne pas être gêné(e), ou tout lâcher d’un coup puis refermer la porte. Je peux en parler un peu à la fois.",
-   "sign": "Je reconnais plus vite ce que je ressens, mes proches disent mieux me comprendre, et je me sens moins sous pression."
+   "sign": "Je reconnais plus vite mes émotions. Mes proches me disent qu’ils me comprennent mieux."
   },
   "pro": {
    "comprendre": [
@@ -1326,8 +1326,8 @@
    "reaction": "Je continue, je me critique, je ne m’accorde aucun repos. Ou je repousse la tâche tant que je ne suis pas sûr(e) de la faire parfaitement.",
    "steps": [
     {
-     "title": "Fixer l’« assez bien » avant",
-     "text": "Décider au départ : « À 80 %, c’est prêt. » Écrire le critère de fin : il protège de la boucle sans fin."
+     "title": "Décider quand le repas sera prêt",
+     "text": "Je décide à l’avance quand arrêter les retouches. Une fois les plats cuits et assaisonnés, je peux servir."
     },
     {
      "title": "Mettre un minuteur",
@@ -1358,7 +1358,7 @@
    ],
    "others": "Demander à un proche : « Si tu vois que j’en fais trop, ça m’aiderait que tu me le dises. » Me donner la même indulgence qu’à un ami : lui demanderait-on de se priver de repos ?",
    "trap": "Transformer le repos en nouvelle tâche à réussir (« je dois bien me détendre »). Le but n’est pas de bien se reposer, mais de se reposer.",
-   "sign": "Je termine plus tôt, je tolère une imperfection mineure sans la corriger, et je ressens un peu de plaisir sans culpabilité."
+   "sign": "Je peux terminer une tâche en laissant un détail imparfait. Je profite davantage de mon temps libre."
   },
   "pro": {
    "comprendre": [
@@ -1440,7 +1440,7 @@
      "text": "Que ressent la personne en face ? Que me coûte d’attendre ou d’accepter ? Que coûte mon exigence aux autres, et à moi plus tard ?"
     },
     {
-     "title": "Demander, pas exiger",
+     "title": "Faire une demande et accepter un refus",
      "text": "Formuler une demande : « Serait-il possible… ? » Si la réponse est non, tenir dix minutes sans protester."
     }
    ],
@@ -1464,7 +1464,7 @@
    ],
    "others": "Demander à un proche de me dire calmement quand je passe en force. Rester curieux de ce qui se cache sous l’exigence : besoin de reconnaissance, de sécurité ?",
    "trap": "Passer de « tout m’est dû » à « je suis égoïste, je suis nul » : ce n’est pas une question de valeur, mais d’apprentissage de la frustration.",
-   "sign": "Je supporte mieux un refus, je négocie plus souvent, et mes relations sont plus détendues."
+   "sign": "J’accepte mieux les refus. Je discute plus souvent des solutions possibles."
   },
   "pro": {
    "comprendre": [
@@ -1542,7 +1542,7 @@
      "text": "Je commence dix minutes, minuteur en main. Ensuite je choisis librement de continuer. Souvent, le plus dur est déjà passé."
     },
     {
-     "title": "Retarder l’envie",
+     "title": "Attendre avant de prendre mon téléphone",
      "text": "Attendre dix minutes avant de céder : l’envie monte, atteint un pic, puis redescend le plus souvent. Observer comment elle évolue sans agir tout de suite."
     },
     {
@@ -1570,7 +1570,7 @@
    ],
    "others": "Annoncer mon objectif à une personne et fixer un rendez-vous de bilan. Si une conduite devient difficile à contrôler (alcool, jeu, achats), en parler à mon médecin.",
    "trap": "Le « tout ou rien » : « J’ai craqué, donc tout est perdu. » Un écart n’efface rien : reprendre dès la minute suivante.",
-   "sign": "Je tiens plus longtemps, je reprends après un écart sans me dévaloriser, et je finis des tâches que je repoussais."
+   "sign": "Je reprends la tâche après une interruption sans me rabaisser. Je termine des tâches que je repoussais."
   },
   "pro": {
    "comprendre": [

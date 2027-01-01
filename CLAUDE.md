@@ -1,6 +1,6 @@
 # Règles du dépôt
 
-« Comprendre ses schémas » : psychoéducation et autosoin autour des 15 schémas de Young.
+« Comprendre ses schémas de pensées » : psychoéducation et autosoin autour des 15 schémas de Young.
 Public : des personnes qui ont du mal à se concentrer, seules ou avec un professionnel. Téléphone d'abord.
 React 19, TypeScript, esbuild. Un envoi sur `main` publie le site.
 
@@ -16,7 +16,14 @@ Méthode générale : skills du compte `conception-site-web`, `ecriture-sans-for
 - Chaque carte de leçon est une étape de l'historique : la touche Retour recule d'une carte (`src/lib/router.tsx`).
 - Page longue : le bouton « Avancer » descend d'un écran, sans sauter une ligne (`src/lib/paging.ts`, `src/components/Advance.tsx`).
   En bas, il mène au lien marqué `data-next`. L’accueil, l’aide urgente, les références et le glossaire
-  se parcourent en défilement natif.
+  se parcourent sans ce bouton.
+- Une étape interactive tient entre les barres visibles. Garder ensemble le dessin, les champs et les commandes.
+  Placer les explications avant ou après, sans enfermer le texte dans un second défilement.
+  Mesurer l’espace après rotation et tester en paysage, en portrait et avec le texte à 140 %.
+- Après un geste tactile ou un tour de molette, rapprocher doucement le début de section ou l’outil voisin.
+  Un petit mouvement doit permettre de repartir. Laisser la main au clavier, aux champs de saisie et au zoom.
+  Désactiver cet ajustement avec la réduction de mouvement et sur la page d’aide urgente.
+  Voir `src/lib/anchors.ts`, `src/styles/tools.css` et les tests « outils sur un écran » et « ancrages doux ».
 - Dans une leçon, « Lire la suite » montre le bloc suivant de la carte. « Suivant », « Passer » ou « Terminer »
   apparaît quand le bas de la carte est lisible. « Remonter » revient dans la carte avant de proposer « Précédent ».
   Les touches de lecture ont la même fonction. Un quiz peut être passé avec le bouton « Passer ».

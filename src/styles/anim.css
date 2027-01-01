@@ -1,9 +1,11 @@
 /* ───────── Constellation de l'accueil ───────── */
 
 /* ───────── Lecteur d'animation par étapes ───────── */
-.player { margin: 0; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius-l); box-shadow: var(--lx-ombre-choix); overflow: hidden; max-width: 760px; }
-.stage { position: relative; background: linear-gradient(180deg, var(--accent-soft), color-mix(in oklab, var(--accent-soft) 40%, var(--surface))); padding: clamp(10px, 3vw, 22px); container-type: inline-size; display: grid; align-items: center; }
+.player { margin: 0; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius-l); box-shadow: var(--lx-ombre-choix); max-width: 760px; }
+.stage { border-radius: var(--radius-l) var(--radius-l) 0 0; overflow: hidden; position: relative; background: linear-gradient(180deg, var(--accent-soft), color-mix(in oklab, var(--accent-soft) 40%, var(--surface))); padding: clamp(10px, 3vw, 22px); container-type: inline-size; display: grid; align-items: center; }
 .stage > svg, .stage > div { width: 100%; height: 100%; max-height: 100%; }
+.stage:has(> svg) { grid-template-rows: minmax(0, 1fr); }
+.stage > svg { min-height: 0; overflow: hidden; }
 .player figcaption { padding: 14px clamp(14px, 3vw, 22px) 16px; }
 .player-caption { margin: 0 0 12px; min-height: 4.4em; font-size: var(--t); line-height: 1.5; animation: cap-in .5s var(--ease); }
 @keyframes cap-in { from { opacity: 0; transform: translateY(4px); } }
@@ -79,20 +81,14 @@
 .lens-svg { width: 100%; height: auto; display: block; }
 .lens-words { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .lw { display: inline-flex; flex-direction: column; align-items: center; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--edge-strong); font-weight: 700; font-size: var(--t-chrome); line-height: 1.2; transition: background .6s var(--ease), color .6s, opacity .6s, transform .6s var(--ease), border-color .6s; animation: lw-in .6s var(--ease) both; animation-delay: calc(var(--i) * 70ms); }
-.lw small { font-size: var(--t-chrome); font-weight: 800; letter-spacing: .02em; opacity: 0; transition: opacity .6s; margin-top: 1px; }
 @keyframes lw-in { from { opacity: 0; transform: translateY(8px) scale(.94); } }
 .lens[data-step="1"] .lw { background: color-mix(in oklab, var(--accent) 16%, var(--surface)); border-color: color-mix(in oklab, var(--accent) 45%, var(--edge-strong)); }
 .lens:is([data-step="2"], [data-step="3"]) .lw-c { background: var(--accent); border-color: var(--accent); color: var(--on-brand); transform: scale(1.06); }
-.lens:is([data-step="2"], [data-step="3"]) .lw-c small { opacity: .95; }
-.lens:is([data-step="2"], [data-step="3"]) :is(.lw-n, .lw-x) { opacity: .6; background: color-mix(in oklab, var(--accent) 10%, var(--surface)); }
+.lens:is([data-step="2"], [data-step="3"]) .lw-x { opacity: .6; background: color-mix(in oklab, var(--accent) 10%, var(--surface)); }
 .lens[data-step="3"] .lw-x { opacity: .42; border-style: dashed; }
 .lens[data-step="4"] .lw-c { opacity: .5; }
 .lens[data-step="4"] .lw-x { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); transform: scale(1.06); }
 :root[data-theme="dark"] .lens[data-step="4"] .lw-x { color: var(--ink); }
-.scene-quote { margin: 4px auto 0; text-align: center; min-height: 3em; transition: opacity .8s var(--ease), transform .8s var(--ease); }
-.scene-quote .quote { font-family: var(--font-title); font-size: var(--t); line-height: 1.4; color: var(--accent-ink); }
-.lens .scene-quote, .jour .scene-quote { opacity: 0; transform: translateY(6px); }
-.lens[data-step="4"] .scene-quote, .jour[data-step="4"] .scene-quote { opacity: 1; transform: none; }
 
 /* ───────── 3. Verre ───────── */
 .glass-line { fill: color-mix(in oklab, var(--surface) 55%, transparent); stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; paint-order: stroke; }
@@ -139,7 +135,7 @@
 .breath-fill::before { content: ""; position: absolute; left: -15%; right: -15%; top: -12px; height: 24px; border-radius: 50%; background: color-mix(in oklab, var(--brand) 45%, var(--surface)); }
 .breath.is-in .breath-fill { transform: translateY(0); transition: transform 4s cubic-bezier(.45, 0, .55, 1); }
 .breath.is-out .breath-fill { transform: translateY(calc(100% + 14px)); transition: transform 6s cubic-bezier(.45, 0, .55, 1); }
-.breath.is-in .breath-orb { box-shadow: 0 0 0 16px color-mix(in oklab, var(--brand) 14%, transparent); transition: box-shadow 4s cubic-bezier(.45, 0, .55, 1); }
+.breath.is-in .breath-orb { box-shadow: 0 0 0 var(--halo, 16px) color-mix(in oklab, var(--brand) 14%, transparent); transition: box-shadow 4s cubic-bezier(.45, 0, .55, 1); }
 .breath.is-out .breath-orb { box-shadow: 0 0 0 0 color-mix(in oklab, var(--brand) 14%, transparent); transition: box-shadow 6s cubic-bezier(.45, 0, .55, 1); }
 .breath.is-done .breath-fill { transform: translateY(40%); background: linear-gradient(180deg, color-mix(in oklab, var(--ok) 45%, var(--surface)), var(--ok)); transition: transform 1s var(--ease); }
 .breath.is-done .breath-fill::before { background: color-mix(in oklab, var(--ok) 45%, var(--surface)); }

@@ -5,18 +5,12 @@ import type { AnimId } from "../data/types";
 import { deepFr } from "../lib/typo";
 
 /* ═════════ 1. Lunettes teintées (base 1) ═════════ */
-const WORDS: { t: string; k: "n" | "c" | "x"; s?: string }[] = [
-  { t: "Réunion", k: "n" }, { t: "Sans réponse", k: "c", s: "Abandon" }, { t: "Invitation", k: "n" }, { t: "Mail", k: "n" },
-  { t: "Câlin", k: "x" }, { t: "Message bref", k: "c", s: "Carence affective" }, { t: "Merci", k: "x" }, { t: "Appel d’un ami", k: "x" },
-  { t: "Annulé", k: "c", s: "Abandon" }, { t: "Groupe soudé", k: "c", s: "Isolement social" }, { t: "Rendez-vous", k: "n" },
-  { t: "Critique", k: "c", s: "Imperfection, honte" }, { t: "Gentillesse", k: "c", s: "Méfiance, abus" },
-];
 const LENS_CAPS = deepFr([
-  "Chaque jour, des événements variés et souvent ambigus : un message bref, un silence, une invitation.",
-  "Quand la sécurité a manqué, le schéma devient une paire de lunettes teintées.",
-  "Avec ces lunettes, ce qui confirme le schéma saute aux yeux : « Sans réponse », « Annulé », « Critique »…",
-  "Pourtant, ce qui le contredit était là aussi : un câlin, un merci, l’appel d’un ami… On ne le voit tout simplement plus.",
-  "Les lunettes ne changent pas la réalité, seulement ce qu’on en retient. Pour voir autrement, on repère ses lunettes, puis on cherche aussi ce qui les contredit.",
+  "Un ami annule notre rendez-vous. Un autre m’appelle dans la soirée.",
+  "J’ai souvent peur de perdre mes amis. Cette peur agit comme des lunettes teintées.",
+  "Je retiens surtout le rendez-vous annulé. Je me dis que personne ne tient à moi.",
+  "J’oublie presque l’ami qui m’a appelé pour prendre de mes nouvelles.",
+  "Mon schéma de pensées influence ce que je remarque. Qui a pris le temps de m’écouter cette semaine ?",
 ]);
 
 function Glasses() {
@@ -36,24 +30,20 @@ function Lunettes({ step }: { step: number }) {
     <div className="lens" data-step={step}>
       <div className="lens-glasses"><Glasses /></div>
       <ul className="lens-words">
-        {WORDS.map((w, i) => (
-          <li key={w.t} className={`lw lw-${w.k}`} style={{ "--i": i } as CSSProperties}>
-            <span>{w.t}</span>{w.s && <small>{w.s}</small>}
-          </li>
-        ))}
+        <li className="lw lw-c">Un ami annule notre rendez-vous.</li>
+        <li className="lw lw-x">Un autre ami m’appelle.</li>
       </ul>
-      <p className="scene-quote" aria-hidden={step < 4}><span className="quote">Les lunettes ne changent pas la réalité : elles changent ce qu’on en retient.</span></p>
     </div>
   );
 }
 
 /* ═════════ 3. Le verre qui déborde (base 3) ═════════ */
 const VERRE_CAPS = deepFr([
-  "Chaque besoin, chaque émotion qu’on tait reste en nous, comme de l’eau dans un verre.",
-  "On se tait, encore et encore : le niveau monte.",
-  "Un jour, ça déborde : « J’en ai assez ! » Et l’on en conclut : « Tu vois, s’exprimer est dangereux. »",
-  "Même semaine, mais on dit les petites choses quand elles arrivent : le verre reste à un niveau supportable. « Ce soir, je ne peux pas. »",
-  "Je peux dire ce dont j’ai besoin avant de me fâcher. « Ce soir, j’ai besoin de repos. »",
+  "Ce soir, je voudrais me reposer. J’accepte pourtant de rendre un service. L’eau dans le verre représente mon agacement.",
+  "Chaque soir, je dis oui sans parler de ma fatigue. Mon agacement grandit.",
+  "Je finis par crier « J’en ai assez ! » Je crains ensuite de provoquer une dispute en parlant.",
+  "Je pourrais répondre dès la première demande. « Ce soir, je ne peux pas. »",
+  "Je peux dire ce dont j’ai besoin avant de me fâcher. « Ce soir, j’ai besoin de repos. »",
 ]);
 const GLASS = "M34 62 L126 62 L112 250 L48 250 Z";
 function Verre({ step }: { step: number }) {
@@ -72,27 +62,27 @@ function Verre({ step }: { step: number }) {
         {full && <ellipse cx="80" cy="60" rx="47" ry="7" className="water-bulge" />}
         {full && <path d="M121 64 C130 98 124 142 128 196" className="drip" />}
         {step === 1 && [0, 1, 2].map((i) => <circle key={i} cx={62 + i * 18} cy="14" r="4.5" className="drop" style={{ animationDelay: `${i * 0.5}s` }} />)}
-        {!w && <text x="80" y="276" textAnchor="middle" className="sv-cap">EN SE TAISANT</text>}
+        {!w && <text x="80" y="276" textAnchor="middle" className="sv-cap">JE ME TAIS</text>}
       </g>
       {!w && step === 2 && (
         <g className="sv-pop">
           <g className="sv-bubble-dark"><rect x="150" y="70" width="124" height="34" rx="17" /><path d="M158 100 l-16 14 l24 -6z" /><text x="212" y="92" textAnchor="middle">J’en ai assez !</text></g>
-          <text x="150" y="146" className="sv-italic">« Tu vois, s’exprimer</text>
-          <text x="150" y="165" className="sv-italic">est dangereux. »</text>
+          <text x="150" y="146" className="sv-italic">« Et si on se</text>
+          <text x="150" y="165" className="sv-italic">disputait ? »</text>
         </g>
       )}
       {step >= 3 && (
         <g className="glass-right" transform="translate(190 0)">
           <g clipPath={`url(#${cid})`}><rect x="30" y="0" width="100" height="300" className="water water-ok" style={{ transform: `translateY(${rightY}px)` }} /></g>
           <path d={GLASS} className="glass-line" />
-          {!w && <text x="80" y="276" textAnchor="middle" className="sv-cap">EN DISANT TÔT, EN PETIT</text>}
+          {!w && <text x="80" y="276" textAnchor="middle" className="sv-cap">JE RÉPONDS TÔT</text>}
         </g>
       )}
       {!w && step === 3 && (
         <g className="sv-bubble sv-pop"><rect x="168" y="14" width="168" height="32" rx="16" /><path d="M250 46 l-6 10 l14 -10z" /><text x="252" y="35" textAnchor="middle" className="sv-italic">Ce soir, je ne peux pas.</text></g>
       )}
       {!w && step === 4 && (
-        <g className="sv-pop"><text x="270" y="40" textAnchor="middle" className="sv-label">Un besoin dit à temps</text><text x="270" y="58" textAnchor="middle" className="sv-label">reste un besoin.</text></g>
+        <g className="sv-pop"><text x="270" y="40" textAnchor="middle" className="sv-label">Ce soir, j’ai besoin</text><text x="270" y="58" textAnchor="middle" className="sv-label">de repos.</text></g>
       )}
     </svg>
   );
@@ -100,15 +90,15 @@ function Verre({ step }: { step: number }) {
   return (
     <div className="scn">
       <Hors step={step} n={VERRE_CAPS.length} className="sv-haut">{(s) => (<>
-        {s === 2 && <><p className="sv-bulle sv-sombre">{deepFr("J’en ai assez !")}</p><p className="sv-mot sv-it">{deepFr("« Tu vois, s’exprimer est dangereux. »")}</p></>}
+        {s === 2 && <><p className="sv-bulle sv-sombre">{deepFr("J’en ai assez !")}</p><p className="sv-mot sv-it">{deepFr("« Et si on se disputait ? »")}</p></>}
         {s === 3 && <p className="sv-bulle">Ce soir, je ne peux pas.</p>}
-        {s === 4 && <p className="sv-mot sv-accent">Un besoin dit à temps reste un besoin.</p>}
+        {s === 4 && <p className="sv-mot sv-accent">Ce soir, j’ai besoin de repos.</p>}
       </>)}</Hors>
       {dessin}
-      <Hors step={step} n={VERRE_CAPS.length}>{(s) => s <= 1 ? <p className="sv-capt">EN SE TAISANT</p> : (
+      <Hors step={step} n={VERRE_CAPS.length}>{(s) => s <= 1 ? <p className="sv-capt">JE ME TAIS</p> : (
         <Cols>
-          <p className="sv-capt">EN SE TAISANT</p>
-          {s >= 3 && <p className="sv-capt">EN DISANT TÔT, EN PETIT</p>}
+          <p className="sv-capt">JE ME TAIS</p>
+          {s >= 3 && <p className="sv-capt">JE RÉPONDS TÔT</p>}
         </Cols>
       )}</Hors>
     </div>
@@ -117,13 +107,13 @@ function Verre({ step }: { step: number }) {
 
 /* ═════════ 4. Une même journée (base 4) ═════════ */
 // [avant, après] : les cases qui changent sont remplacées en place
-const CHIPS: [string, string][] = [["Tout vérifier", "Tout vérifier"], ["Relire encore", "Relire encore"], ["Visage neutre", "Visage neutre"], ["Finir la liste", "Finir la liste"], ["Ne pas se plaindre", "Se plaindre"], ["Préparer demain", "Jeu sans but"]];
+const CHIPS: [string, string][] = [["Tout vérifier", "Tout vérifier"], ["Tout relire", "Tout relire"], ["Cacher ma fatigue", "Parler à un ami"], ["Préparer demain", "Jouer aux cartes"]];
 const JOURNEE_CAPS = deepFr([
-  "Une journée habituelle : tout vérifier, relire encore, garder un visage neutre, ne pas se plaindre.",
-  "Contrôler ses émotions et viser la perfection use l’énergie, et la tension monte.",
-  "Même journée, avec un temps pour le jeu et le droit de se plaindre : l’énergie tient mieux.",
-  "Se plaindre, c’est décharger la tension émotionnelle : dire que ça pèse, à quelqu’un de sûr.",
-  "Le jeu et la spontanéité sont des besoins, pas des récompenses à mériter. Même un petit moment compte, et dire que ça pèse aussi.",
+  "Je relis chaque message plusieurs fois. Je cache ma fatigue.",
+  "Je veux éviter la moindre erreur. Le soir, je me sens tendu et sans énergie.",
+  "J’imagine la même journée avec une pause pour jouer aux cartes.",
+  "Je dis à un ami ce qui me pèse. « J’ai peur de décevoir mes collègues. »",
+  "Jouer et parler de ma journée peuvent m’aider à me détendre. Je peux jouer même s’il reste du travail.",
 ]);
 function Bar({ label, v, ghost, kind }: { label: string; v: number; ghost?: number; kind: "e" | "t" }) {
   return (
@@ -139,30 +129,29 @@ function Journee({ step }: { step: number }) {
   return (
     <div className="jour" data-step={step}>
       <section className={`jblock ${after ? "is-after" : ""}`}>
-        <h4 key={after ? "b" : "a"}>{after ? "La même journée, avec du jeu et le droit de se plaindre" : "Une journée habituelle"}</h4>
+        <h4 key={after ? "b" : "a"}>{after ? "Avec une pause" : "Une journée habituelle"}</h4>
         <ul className="jchips">
           {CHIPS.map(([a, b], i) => {
             const label = after ? b : a;
             const isNew = after && a !== b;
-            return <li key={label} className={isNew ? "jc-new" : ""} data-hot={step === 3 && label === "Se plaindre"} style={{ "--i": i } as CSSProperties}>{label}</li>;
+            return <li key={label} className={isNew ? "jc-new" : ""} data-hot={step === 3 && label === "Parler à un ami"} style={{ "--i": i } as CSSProperties}>{label}</li>;
           })}
         </ul>
         <Bar kind="e" label="Énergie" v={after ? e1 : e0} ghost={after ? e0 : undefined} />
-        <Bar kind="t" label="Tension émotionnelle" v={after ? t1 : t0} ghost={after ? t0 : undefined} />
-        <p className="jlegend" style={{ opacity: after ? 1 : 0 }}><u className="jb-ghost" /> repère : la journée habituelle</p>
+        <Bar kind="t" label="Tension" v={after ? t1 : t0} ghost={after ? t0 : undefined} />
+        <p className="jlegend" style={{ opacity: after ? 1 : 0 }}><u className="jb-ghost" /> Journée habituelle</p>
       </section>
-      <p className="scene-quote" aria-hidden={step < 4}><span className="quote">Le jeu et la spontanéité sont des besoins, pas des récompenses à mériter.</span></p>
     </div>
   );
 }
 
 /* ═════════ 5. La vague de l'envie (base 5) ═════════ */
 const VAGUE_CAPS = deepFr([
-  "Une envie monte comme une vague, de plus en plus fort.",
-  "Céder coupe la vague en route : soulagement immédiat, mais on ne saura jamais si elle serait passée.",
-  "Si j’attends : « Je respire. J’attends. » La vague continue de monter…",
-  "…elle atteint un pic, puis redescend le plus souvent d’elle-même.",
-  "L’envie est une vague : elle monte, culmine, redescend. On n’a pas à lui obéir pendant qu’elle passe.",
+  "Mon amie tarde à répondre. J’ai de plus en plus envie de lui écrire encore.",
+  "Renvoyer un message me soulage aussitôt. Que deviendrait mon envie si j’attendais ?",
+  "Je pose mon téléphone et je respire. Au début, mon envie peut encore grandir.",
+  "Après quelques minutes, mon envie peut diminuer toute seule.",
+  "Dans cet exemple, l’envie monte et redescend comme une vague. Je peux attendre avant de décider si je réécris.",
 ]);
 export const WX0 = 44, WX1 = 360, WY0 = 214, WY1 = 52, TMAX = 14;
 const wf = (t: number) => Math.exp(-Math.pow((t - 4.3) / 2.7, 2)) * (t < 0 ? 0 : 1);
@@ -189,7 +178,7 @@ function Vague({ step }: { step: number }) {
           <circle cx={wx(2.4)} cy={wy(2.4)} r="7" className="wave-dot" />
           {!w && <>
             <text x={wx(2.4) + 12} y={WY0 - 14} className="sv-label">Soulagement</text>
-            <text x={wx(7)} y={wy(7) - 10} textAnchor="middle" className="sv-ghost-t">on ne saura jamais…</text>
+            <text x={wx(7)} y={wy(7) - 10} textAnchor="middle" className="sv-ghost-t">Et si j’attends ?</text>
           </>}
         </g>
       )}
@@ -203,7 +192,7 @@ function Vague({ step }: { step: number }) {
       <p className="sv-capt">INTENSITÉ DE L’ENVIE</p>
       {dessin}
       <Hors step={step} n={VAGUE_CAPS.length}>{(s) => (<>
-        {s === 1 && <><p className="sv-mot sv-accent">Soulagement</p><p className="sv-mot sv-it">on ne saura jamais…</p></>}
+        {s === 1 && <><p className="sv-mot sv-accent">Soulagement</p><p className="sv-mot sv-it">Et si j’attends ?</p></>}
         {s === 2 && <p className="sv-bulle">{deepFr("Je respire. J’attends.")}</p>}
         {s >= 3 && <p className="sv-mot sv-accent">Elle redescend</p>}
       </>)}</Hors>

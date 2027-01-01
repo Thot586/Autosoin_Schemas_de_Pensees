@@ -1,6 +1,6 @@
 import { Page } from "../components/ui";
 import { Icon } from "../components/Icon";
-import { Essentiel, PremierEcran } from "../components/Essentiel";
+import { Essentiel, Introduction, PremierEcran } from "../components/Essentiel";
 import { Link, href } from "../lib/router";
 import { AUTRES, dueToday, ESSENTIELLES, isEssential, LESSONS, nextToDo } from "../learn/lessons";
 import { lessonStarted, lessonState, quizState } from "../learn/progress";
@@ -51,8 +51,7 @@ export default function Home() {
         <header className="home-hero">
           <img className="home-art" src={href("/img/lina-buste.webp")} width={312} height={312} alt="" decoding="async" />
           <div>
-            <h1>Comprendre ses schémas</h1>
-            <p className="lead">Un schéma est une façon de réagir, apprise tôt dans la vie.</p>
+            <Introduction />
           </div>
         </header>
 
@@ -79,7 +78,7 @@ export default function Home() {
               <section className="lx-carte lx-carte--grande next-lesson" aria-labelledby="nl-h">
                 <p className="next-kicker">L’essentiel est lu</p>
                 <h2 id="nl-h">{order.length ? "Mes schémas" : "Choisir un schéma"}</h2>
-                <p>{order.length ? order.map((x) => schemaBySlug(x)!.name).join(", ") : "15 schémas, rangés par besoin."}</p>
+                <p>{order.length ? order.map((x) => schemaBySlug(x)!.name).join(", ") : "15 schémas de pensées, classés par besoin."}</p>
                 <Link to="/schemas" className="lx-touche lx-touche--pleine btn btn-primary btn-lg"><span>{order.length ? "Voir mes schémas" : "Choisir mon schéma"}</span><Icon name="arrowRight" size={22} /></Link>
               </section>
             ) : (
@@ -93,7 +92,7 @@ export default function Home() {
           </div>
 
           <div className="home-side">
-            {cont || versSchemas ? (
+            {due.length === 0 && (cont || versSchemas ? (
               next && (
                 <Link to="/apprendre" className="lx-carte lx-carte--touche act-card">
                   <span className="act-ic"><Icon name="route" size={26} /></span>
@@ -104,10 +103,10 @@ export default function Home() {
             ) : next && (
               <Link to="/schemas" className="lx-carte lx-carte--touche act-card">
                 <span className="act-ic"><Icon name="layers" size={26} /></span>
-                <span className="act-t"><b>{order.length ? "Mes schémas" : "Choisir un schéma"}</b><span>{order.length ? order.map((x) => schemaBySlug(x)!.name).join(", ") : "15 schémas, rangés par besoin."}</span></span>
+                <span className="act-t"><b>{order.length ? "Mes schémas" : "Choisir un schéma"}</b><span>{order.length ? order.map((x) => schemaBySlug(x)!.name).join(", ") : "15 schémas de pensées, classés par besoin."}</span></span>
                 <Icon name="arrowRight" size={24} className="act-go" />
               </Link>
-            )}
+            ))}
 
             {due.length > 0 && (
               <Link to="/rappel" className="lx-carte lx-carte--touche act-card">

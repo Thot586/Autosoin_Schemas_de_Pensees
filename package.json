@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Comprendre ses schémas : application web de psychoéducation et d’autosoin (thérapie des schémas de J. Young), en leçons courtes, une idée par écran.",
+  "description": "Comprendre ses schémas de pensées : application web de psychoéducation et d’autosoin (thérapie des schémas de J. Young), en leçons courtes, une idée par écran.",
   "license": "UNLICENSED",
   "engines": {
     "node": ">=20"
@@ -14,7 +14,7 @@
     "preview": "node scripts/serve.mjs dist",
     "typecheck": "tsc --noEmit",
     "test:e2e": "node scripts/e2e.mjs",
-    "check:text": "node scripts/check-text.mjs src/pages/Home.tsx src/pages/Outils.tsx src/pages/Schemas.tsx src/pages/FaireLePoint.tsx src/nav.ts",
+    "check:text": "node scripts/check-text.mjs src/components/Essentiel.tsx src/learn/content src/learn/lessons.ts src/learn/schemaLessons.ts src/data/content.ts src/data/bases.ts src/data/glossaire.ts src/scenes src/pages/Home.tsx src/pages/APropos.tsx src/pages/Outils.tsx src/pages/Schemas.tsx src/pages/FaireLePoint.tsx src/nav.ts",
     "docs:questions": "node scripts/export-questions.mjs"
   },
   "dependencies": {

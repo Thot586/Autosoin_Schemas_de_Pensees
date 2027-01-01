@@ -93,6 +93,11 @@ let longues = 0;
 for (const f of liste) {
   const src = readFileSync(f, 'utf8');
   const libre = opts.libre.some((l) => f.endsWith(l));
+  // Cette formule figurait en texte JSX. Le contrôle des seules apostrophes ne la voyait pas.
+  if (!libre && /une\s+façon\s+de\s+réagir,?\s+apprise\s+tôt\s+dans\s+la\s+vie/iu.test(src)) {
+    console.log(`✗ ${f} : définition vague. Nommer la notion et donner un exemple de pensée qui revient.`);
+    problemes++;
+  }
   const chaines = [...src.matchAll(/'((?:[^'\\\n]|\\.){12,})'/g)].map((m) => m[1]);
   for (const s of chaines) {
     // Ne garder que les chaînes qui ressemblent à du texte.

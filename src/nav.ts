@@ -31,7 +31,7 @@ export const MENU_GROUPS: { title: string; links: MenuLink[] }[] = [
     title: "Comprendre",
     links: [
       { to: "/therapie", label: "La thérapie des schémas", icon: "book" },
-      { to: "/glossaire", label: "Les mots du support", icon: "text" },
+      { to: "/glossaire", label: "Glossaire", icon: "text" },
       { to: "/references", label: "Les références (sources)", icon: "external" },
     ],
   },

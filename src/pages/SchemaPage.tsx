@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Page } from "../components/ui";
+import { Page, Term } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { SchemaEmblem } from "../components/Emblem";
 import { Link } from "../lib/router";
@@ -54,10 +54,10 @@ function SchemaHub({ slug }: { slug: string }) {
     <Page title={s.name} tone={`b${s.base}`}>
       <div className="wrap-narrow page-pad sp">
         <p className="base-tag"><span className="w-bases-n">{b.id}</span> {b.name}</p>
-        <div className="sp-title"><span className="emb-disc emb-lg"><SchemaEmblem slug={slug} size={44} /></span><h1>{s.name}</h1></div>
-        <blockquote className="lc-quote lc-quote-xl sp-voix"><span className="lc-quote-l">Sa petite voix</span><p>{s.phrase}</p></blockquote>
+        <div className="sp-title"><span className="emb-disc emb-lg"><SchemaEmblem slug={slug} size={44} /></span><h1><Term id={`s-${slug}`}>{s.name}</Term></h1></div>
+        <blockquote className="lc-quote lc-quote-xl sp-voix"><span className="lc-quote-l">Ce que je me dis</span><p>{s.phrase}</p></blockquote>
         <section className="lx-carte geste" aria-labelledby="geste-h">
-          <h2 id="geste-h">Un geste à essayer quand elle parle</h2>
+          <h2 id="geste-h">Que faire quand cette pensée revient ?</h2>
           <Terms><p><b className="geste-t">{geste.title}</b>{SEUL[slug] ?? geste.text}</p></Terms>
           {garde && <p className="geste-garde"><Icon name="info" size={18} />{garde}</p>}
         </section>
@@ -69,7 +69,7 @@ function SchemaHub({ slug }: { slug: string }) {
         </div>
         {full && <p className="muted">Votre liste a déjà 3 schémas. <Link to="/schemas">Retirez un schéma de votre liste</Link>.</p>}
 
-        <Terms><p className="lead">Le besoin derrière : {s.besoin}</p></Terms>
+        <Terms><p className="lead">Ce dont j’ai besoin : {s.besoin}</p></Terms>
         <h2 className="h-sec">En trois temps</h2>
         <ol className="parts">
           {SCHEMA_PARTS.map((p, i) => {

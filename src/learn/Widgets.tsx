@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { TMAX, WAVE, WX0, WX1, WY0, wx, wy } from "../scenes/BaseScenes";
-import { Choice } from "../components/ui";
+import { Terms } from "./Rich";
+import { Choice, Term } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { BaseEmblem } from "../components/Emblem";
 import { Breathing } from "../components/Breathing";
@@ -9,29 +10,38 @@ import { BASES } from "../data/bases";
 import { schemasOfBase } from "../data/schemas";
 import type { WidgetKey } from "./types";
 import { exoRatings } from "./progress";
-import { Link } from "../lib/router";
+import { Link, historyCardAnswer, rememberCardAnswer } from "../lib/router";
 
 /** Le même message « ok », lu à travers quatre paires de lunettes. */
 function LunettesDemo() {
   const d = CONTENT.p1.quoi.lunettesExemple;
-  const [v, setV] = useState<string>("aucune");
+  const [v, setV] = useState(() => {
+    const saved = historyCardAnswer("schema");
+    return saved?.id === "lunettes-demo" ? d.lectures[saved.picked]?.id ?? "aucune" : "aucune";
+  });
+  const choose = (id: string) => {
+    setV(id);
+    rememberCardAnswer("schema", { id: "lunettes-demo", picked: d.lectures.findIndex((l) => l.id === id) });
+  };
   const cur = d.lectures.find((l) => l.id === v)!;
   return (
     <div className="w-lens">
-      <p className="w-lens-msg"><Icon name="chat" size={22} /> {d.message}</p>
-      <Choice label="Avec quelles lunettes je lis ce message ?" value={v} onChange={setV} options={d.lectures.map((l) => ({ id: l.id, label: l.label }))} className="choice-col" />
-      <div className={`w-lens-out ${v === "aucune" ? "is-clear" : "is-tint"}`} aria-live="polite">
-        {/* les mêmes lunettes que l'animation de la base 1 : verres clairs, ou teintés dès qu'un schéma les colore */}
-        <svg viewBox="0 0 220 90" className="w-lens-glasses" aria-hidden="true">
-          <path d="M8 34 L2 26 M212 34 L218 26" className="w-lens-frame" />
-          <rect x="10" y="22" width="88" height="58" rx="26" className="w-lens-glass" />
-          <rect x="122" y="22" width="88" height="58" rx="26" className="w-lens-glass" />
-          <path d="M98 44 Q110 36 122 44" className="w-lens-frame" />
-        </svg>
-        <span className="w-lens-lab">Ce que je me dis</span>
-        <p key={v} className="w-lens-q">{cur.texte}</p>
+      <div className="w-lens-body">
+        <p className="w-lens-msg"><Icon name="chat" size={22} /> {d.message}</p>
+        <Choice label="Quelle idée me vient en lisant ce message ?" value={v} onChange={choose} options={d.lectures.map((l) => ({ id: l.id, label: l.label }))} className="choice-col" />
+        <div className={`w-lens-out ${v === "aucune" ? "is-clear" : "is-tint"}`} aria-live="polite">
+          {/* les mêmes lunettes que l'animation de la base 1 : verres clairs, ou teintés dès qu'un schéma les colore */}
+          <svg viewBox="0 0 220 90" className="w-lens-glasses" aria-hidden="true">
+            <path d="M8 34 L2 26 M212 34 L218 26" className="w-lens-frame" />
+            <rect x="10" y="22" width="88" height="58" rx="26" className="w-lens-glass" />
+            <rect x="122" y="22" width="88" height="58" rx="26" className="w-lens-glass" />
+            <path d="M98 44 Q110 36 122 44" className="w-lens-frame" />
+          </svg>
+          <span className="w-lens-lab">Ce que je me dis</span>
+          <p key={v} className="w-lens-q">{cur.texte}</p>
+        </div>
       </div>
-      <p className="w-foot">{d.conclusion}</p>
+      <p className="w-foot"><Terms>{d.conclusion}</Terms></p>
     </div>
   );
 }
@@ -49,7 +59,7 @@ function AgeSlider() {
         aria-valuetext={age === null ? "pas encore choisi" : `${age} ans`} className="range" />
       <div className="range-scale" aria-hidden="true"><span>enfant</span><span>adulte d’aujourd’hui</span></div>
       <p className="w-age-out" aria-live="polite">
-        {age === null ? <>Je bouge le curseur, sans réfléchir longtemps. {s.age.aide}</> : child ? s.age.enfant : s.age.adulte}
+        {age === null ? <>Je déplace le curseur. {s.age.aide}</> : child ? s.age.enfant : s.age.adulte}
       </p>
     </div>
   );
@@ -85,7 +95,7 @@ function Bases() {
       {BASES.map((b) => (
         <li key={b.id} className={`tone-b${b.id}`}>
           <span className="w-bases-n">{b.id}</span>
-          <span className="w-bases-t"><b>{b.name}</b><small>{b.besoins[0]}</small></span>
+          <span className="w-bases-t"><b><Term id={`b-${b.slug}`}>{b.name}</Term></b><small>{b.besoins[0]}</small></span>
           <BaseEmblem id={b.id} size={34} className="w-bases-e" />
         </li>
       ))}
@@ -98,8 +108,8 @@ function Quinze() {
     <div className="w-quinze">
       {BASES.map((b) => (
         <section key={b.id} className={`tone-b${b.id}`}>
-          <h3><span className="w-bases-n">{b.id}</span>{b.name}</h3>
-          <ul>{schemasOfBase(b.id).map((s) => <li key={s.slug}>{s.name}</li>)}</ul>
+          <h3><span className="w-bases-n">{b.id}</span><Term id={`b-${b.slug}`}>{b.name}</Term></h3>
+          <ul>{schemasOfBase(b.id).map((s) => <li key={s.slug}><Term id={`s-${s.slug}`}>{s.name}</Term></li>)}</ul>
         </section>
       ))}
     </div>
@@ -145,10 +155,10 @@ function Bilan({ prefix }: { prefix: string }) {
 
 /** Le verre, à mon tour : me taire fait monter le niveau ; dire une petite chose le fait baisser. Plein, il déborde. */
 const VERRE_MSG = {
-  debut: "Le verre est presque vide.",
-  tais: "Je garde ça pour moi : le niveau monte.",
-  deborde: "Ça déborde : tout sort d’un coup, plus fort que prévu.",
-  dis: "Je le dis tôt, en une phrase : le niveau redescend.",
+  debut: "Le niveau de l’eau représente mon agacement.",
+  tais: "Je me tais. Mon agacement grandit.",
+  deborde: "Je finis par crier « J’en ai assez ! »",
+  dis: "Je dis ce qui me gêne. Mon agacement diminue.",
 };
 // Verre vu de trois quarts : bord en ellipse, parois qui se resserrent, pied épais.
 // Demi-largeur intérieure à la hauteur y (bord y=62, fond y=246).
@@ -215,7 +225,7 @@ function VerreJeu() {
             <button type="button" className="lx-touche btn btn-soft" onClick={reset}><Icon name="replay" size={20} /><span>Revenir au début</span></button>
           ) : <>
             <button type="button" className="lx-touche btn btn-ghost" onClick={tais}><span>Je me tais</span></button>
-            <button type="button" className="lx-touche btn btn-soft" onClick={dis} disabled={lv <= 0.1}><Icon name="chat" size={20} /><span>Je dis une petite chose</span></button>
+            <button type="button" className="lx-touche btn btn-soft" onClick={dis} disabled={lv <= 0.1}><Icon name="chat" size={20} /><span>Je dis ce qui me gêne</span></button>
           </>}
         </div>
       </div>

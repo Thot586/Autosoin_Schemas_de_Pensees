@@ -57,8 +57,8 @@ Demandés après des retours d’utilisateurs qui se perdaient.
 - Les 15 schémas gardent leurs trois temps : comprendre, dans le moment, au fil des semaines. Ils sont découpés en cartes.
 - **Mots expliqués** : les termes techniques et les notions difficiles sont surlignés dans le texte.
   - Au survol de la souris (ou au clavier), une phrase simple s’affiche.
-  - Au clic ou au toucher, le détail s’ouvre dans un volet, sans quitter la page ; « Revenir à ma lecture » le referme.
-  - La page « Les mots du support » les regroupe (55 mots). « Retour », en haut, ramène à la même carte de la leçon.
+  - Au clic ou au toucher, la définition complète s’ouvre directement dans le glossaire.
+  - La page « Glossaire » les regroupe. « Retour », en haut, ramène à la même carte de la leçon.
   - Un mot n’est surligné qu’une fois par carte. La page « Besoin d’aide ? » n’en a aucun, pour ne pas distraire.
   - Les questions des quiz n’ont pas de mot surligné, car l’infobulle pourrait souffler la réponse. L’explication qui suit la réponse en a.
   - Ce système remplace les « phrases-ponts » (une phrase de plus dans le texte pour préparer un mot entendu en séance) : le mot reste dans le texte, et seuls ceux qui le veulent ouvrent l’explication. Exemple : « mode », dans la leçon sur l’adulte sain.
@@ -322,3 +322,18 @@ Les références sont passées par PubMed, Crossref et Europe PMC, avec DOI, tit
 - **Logo du CRR** (pied de page, À propos) : à confirmer avant la diffusion.
 - **Fiches à imprimer** : deux PDF et deux documents Word de `Other_data` sont publiés dans « Mes outils », rubrique « Versions à imprimer ». Le diaporama, lui, n’est pas publié. Oui ou non ?
 - **Licence** : `UNLICENSED` pour l’instant (`package.json`). Or le dépôt GitHub est déjà **public** : il faut donc choisir une licence, par exemple CC BY-NC-ND pour les textes et MIT pour le code.
+
+## Relecture des six chapitres et des parcours personnels
+
+Les deux accueils partent du silence d’une amie de Lina. Le terme courant « schéma de pensées » décrit une habitude d’interprétation. Les leçons et le glossaire précisent le rôle des souvenirs, des émotions et des sensations. Le nom de la thérapie des schémas reste inchangé.
+
+Les ajouts pédagogiques à relire avec un professionnel et des lecteurs concernés sont les suivants.
+
+- Repères et limites. Distinguer une pensée familière d’un diagnostic et rappeler le rôle du professionnel.
+- Comprendre. Distinguer le message « OK », l’intention supposée et la peur ressentie.
+- Besoins. Donner un exemple quotidien pour chacun des cinq besoins. Dans l’animation des lunettes, un ami annule un rendez-vous et un autre appelle. Les deux événements restent visibles pendant que l’attention se porte sur l’un ou sur l’autre.
+- Réactions. Montrer comment des relances répétées peuvent renforcer la peur du rejet sans prouver l’intention de l’autre. L’exercice sur l’âge ressenti propose des réponses courtes.
+- Soutien. Expliquer « adulte sain », imagerie et dialogue des chaises avec des situations concrètes.
+- Action. Préparer une réponse à un message et une demande après une critique. Le décompte reste à quatre secondes d’inspiration et six d’expiration. Les trois respirations prennent donc trente secondes. La consigne en cas de gêne reste accessible sous les commandes.
+
+Les trois temps de chacun des quinze parcours utilisent la scène, le besoin et la réponse de la fiche. Les exemples et les signes de progrès reformulés sont des illustrations, sans valeur de test. Les deux exercices guidés gardent leurs conditions d’arrêt. Les définitions ajoutées au glossaire expliquent le vocabulaire du guide et des études. Aucun résultat de recherche supplémentaire n’est revendiqué.

@@ -18,7 +18,7 @@ export default function APropos() {
   const install = async () => { if (!ev) return; await ev.prompt(); const r = await ev.userChoice; setEv(null); setMsg(r.outcome === "accepted" ? "Installé : je le retrouve sur mon écran d’accueil." : ""); };
   const share = async () => {
     const url = location.origin + location.pathname.replace(/a-propos\/?$/, "");
-    const data = { title: META.nom, text: "Un support pour comprendre ses schémas, à son rythme.", url };
+    const data = { title: META.nom, text: "Des exemples pour comprendre ses schémas de pensées.", url };
     try {
       if (navigator.share) { await navigator.share(data); return; }
       await navigator.clipboard.writeText(url); setMsg("Lien copié.");
@@ -33,21 +33,22 @@ export default function APropos() {
       <header className="page-head">
         <div className="wrap">
           <h1>À propos de ce site</h1>
-          <p className="lead">Ce que c’est, ses limites, et ce que deviennent mes données.</p>
+          <p className="lead">À quoi sert ce guide ? Où sont conservées mes notes ?</p>
           {META.statut && <p><span className="lx-plaque status-tag">{META.statut}</span></p>}
         </div>
       </header>
 
-      <Section eyebrow="Ce que c’est" title="Un support d’autosoin">
+      <Section eyebrow="Le guide" title="Les pensées qui reviennent souvent">
         <Terms><div className="prose">
-          <p><b>{META.nom}</b> aide à repérer des thèmes de vie appris tôt (les « schémas »), à comprendre comment ils s’entretiennent et à essayer de petits gestes, à son rythme. Il s’inspire de la thérapie des schémas de Jeffrey Young. Il prépare à une thérapie ou la complète : il ne la remplace pas.</p>
-          <p>On y trouve des leçons animées, des définitions, des outils à remplir, un carnet et un plan de la semaine.</p>
+          <p>Une amie tarde à répondre. Un proche annule un rendez-vous. Chaque fois, je pense que la personne veut me quitter. J’interprète ces deux situations comme un abandon. Cette habitude est un <b>schéma de pensées</b>.</p>
+          <p>Je peux noter dans mon carnet ce qui s’est passé. Je peux ensuite écrire ce que j’ai pensé et ressenti. Je peux aussi prévoir une autre réponse pour la prochaine fois.</p>
+          <p>Ces exercices d’autosoin s’inspirent de la thérapie des schémas de Jeffrey Young. Ils peuvent préparer ou compléter une thérapie. Ils ne la remplacent pas.</p>
         </div></Terms>
       </Section>
 
       <Section className="alt" title="Ses limites" id="limites">
         <Terms><ul className="a-list">
-          <li><Icon name="shield" size={20} /><span><b>Ce n’est pas un diagnostic.</b> Se reconnaître dans une phrase aide à réfléchir ; cela ne dit pas ce qu’on « a ». Pour un repérage fiable des schémas, un questionnaire (le YSQ) se passe et s’interprète avec un professionnel formé : <Link to="/faire-le-point">faire le point</Link>.</span></li>
+          <li><Icon name="shield" size={20} /><span><b>Ce n’est pas un diagnostic.</b> Je peux me reconnaître dans une phrase sans avoir de trouble. Un professionnel formé peut m’aider à <Link to="/faire-le-point">faire le point</Link>. Je peux remplir le questionnaire abrégé de Young avec lui. Il m’aide ensuite à comprendre mes réponses.</span></li>
           <li><Icon name="heart" size={20} /><span><b>Ce n’est pas un soin.</b> Ni un dispositif médical, ni un suivi, ni un traitement. Je ne change pas mon traitement sans en parler à mon médecin.</span></li>
           <li><Icon name="phone" size={20} /><span><b>Ce n’est pas un service d’urgence.</b> Quand je vais très mal, je demande de l’aide d’abord : <Link to="/aide">numéros d’aide</Link> (3114, 15, 112).</span></li>
           <li><Icon name="eye" size={20} /><span><b>Il peut réveiller des souvenirs.</b> Si c’est trop lourd, je m’arrête et j’en parle à un soignant. Un souvenir très douloureux se travaille avec un professionnel.</span></li>

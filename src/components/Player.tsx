@@ -1,4 +1,5 @@
 import { Children, createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Terms } from "../learn/Rich";
 import { Icon } from "./Icon";
 import { useInView } from "../lib/hooks";
 import { useReducedMotion } from "../lib/state";
@@ -55,7 +56,13 @@ export function Player({ label, captions, render, transcript, delays, className 
   className?: string; autoplay?: boolean; aspect?: string;
 }) {
   const reduced = useReducedMotion();
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState<number>(() => {
+    const saved = history.state?.caption;
+    return saved?.label === label && Number.isInteger(saved.step) && saved.step < captions.length ? saved.step : 0;
+  });
+  const rememberCaption = () => {
+    try { history.replaceState({ ...history.state, caption: { label, step } }, ""); } catch { /* historique indisponible */ }
+  };
   const [playing, setPlaying] = useState(false);
   const [ref, seen] = useInView<HTMLDivElement>({ once: true, threshold: 0.5 });
   const started = useRef(false);
@@ -89,7 +96,7 @@ export function Player({ label, captions, render, transcript, delays, className 
         <Etroit.Provider value={etroit}>{render(step, playing)}</Etroit.Provider>
       </div>
       <figcaption>
-        <p className="player-caption" aria-live={playing ? "off" : "polite"} key={step}>{captions[step]}</p>
+        <p className="player-caption" onClickCapture={rememberCaption} onFocus={() => setPlaying(false)} aria-live={playing ? "off" : "polite"} key={step}><Terms>{captions[step]}</Terms></p>
         <div className="player-controls">
           <button type="button" className="lx-touche lx-touche--petite pc-btn" onClick={() => go(step - 1)} disabled={step === 0} aria-label="Étape précédente"><Icon name="arrowLeft" size={20} /></button>
           <button type="button" className="lx-touche lx-touche--petite pc-btn pc-main" onClick={toggle} aria-label={playing ? "Mettre en pause" : atEnd ? "Revoir depuis le début" : "Lire l’animation"}>

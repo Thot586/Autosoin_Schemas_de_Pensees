@@ -20,40 +20,40 @@ const C = {
   // ───────── Partie 1 : Comprendre un schéma (diapos 4 et 5)
   p1: {
     quoi: {
-      titre: "Un schéma, c’est quoi ?",
-      chapeau: "Un thème de vie appris tôt : des souvenirs, des émotions, des sensations et des croyances sur soi et sur les autres.",
+      titre: "Qu’est-ce qu’un schéma de pensées ?",
+      chapeau: "Un schéma de pensées est une habitude d’interpréter ce qui m’arrive. Des souvenirs, des émotions et des sensations peuvent accompagner cette pensée.",
       temps: [
-        { titre: "Il se forme tôt", texte: "Dans l’enfance ou l’adolescence, quand un besoin important n’a pas été comblé." },
-        { titre: "Il se réveille plus tard", texte: "Une situation qui ressemble à l’ancienne le rallume, souvent sans qu’on le remarque." },
-        { titre: "Il se ressent avant de se penser", texte: "D’abord une émotion forte, puis une évidence : « c’est comme ça »." },
+        { titre: "Comment j’ai appris à craindre un reproche", texte: "Enfant, j’entendais des réponses sèches avant les reproches. J’ai appris à m’inquiéter dès qu’un adulte répondait brièvement." },
+        { titre: "Ce qui me rappelle cette époque", texte: "Aujourd’hui, le « OK » de mon ami me rappelle ces réponses. Je m’attends à un reproche, même si mon ami est simplement pressé." },
+        { titre: "Ce que je ressens dans mon corps", texte: "Mon ventre se serre. J’ai peur avant même de comprendre ce qui m’inquiète. Cette peur peut me donner l’impression que mon ami est vraiment fâché." },
       ],
-      lunettes: "Un schéma ne se discute pas comme une idée : il se vit comme une vérité. C’est comme des lunettes teintées : on ne les voit pas, mais elles colorent tout.",
+      lunettes: "Je sais que mon ami a écrit « OK ». Il ne dit pas pourquoi sa réponse est courte. Je peux lui demander si tout va bien entre nous.",
       // AJOUT WEB : exemple interactif « lunettes », à relire
       lunettesExemple: {
-        message: "Un ami répond seulement : « ok ».",
+        message: "Mon ami écrit « OK ».",
         lectures: [
-          { id: "aucune", label: "Sans lunettes", texte: "« Il est occupé, il répondra plus tard. »" },
-          { id: "abandon", label: "Schéma d’abandon", texte: "« Il se détache de moi. »" },
-          { id: "imperfection", label: "Schéma d’imperfection", texte: "« J’ai dit une bêtise. »" },
-          { id: "mefiance", label: "Schéma de méfiance", texte: "« Il me cache quelque chose. »" },
+          { id: "aucune", label: "Je ne sais pas", texte: "« Je sais seulement qu’il a répondu. »" },
+          { id: "abandon", label: "Peur du rejet", texte: "« Il ne veut plus me voir. »" },
+          { id: "imperfection", label: "Culpabilité", texte: "« J’ai dit une bêtise. »" },
+          { id: "mefiance", label: "Méfiance", texte: "« Il me cache quelque chose. »" },
         ],
-        conclusion: "Le même message, quatre lectures. Avec un schéma, on ne voit pas la lunette : on croit voir la réalité.",
+        conclusion: "Le message reste le même. Mon interprétation peut changer. Je peux demander à mon ami ce qu’il voulait dire.",
       },
       question: "Avez-vous déjà réagi beaucoup plus fort que la situation ne le justifiait ?",
       invite: "Se poser la question par écrit, puis noter un exemple récent, sans le commenter.",
       pro: "Insister sur le « ressenti » : un schéma ne se discute pas comme une idée, il se vit comme une vérité. Les lunettes teintées : on ne les voit pas, mais elles colorent tout. Question au groupe : « Avez-vous déjà réagi beaucoup plus fort que la situation ne le justifiait ? »",
     },
     recues: [ // AJOUT WEB : idées reçues, reformulées à partir des notes du diaporama
-      { idee: "Un schéma, c’est un diagnostic.", faux: "Non.", reponse: "Un schéma n’est ni un diagnostic ni un défaut de caractère. C’est une façon apprise de se voir, de voir les autres et le monde." },
-      { idee: "Un schéma se discute comme une idée.", faux: "Pas vraiment.", reponse: "Il se ressent avant de se penser : on le vit comme une vérité. C’est pourquoi comprendre seul ne suffit pas toujours." },
+      { idee: "Un schéma, c’est un diagnostic.", faux: "Non.", reponse: "Un schéma de pensées est une habitude que j’ai apprise. Le reconnaître ne suffit pas pour poser un diagnostic." },
+      { idee: "Un schéma se discute comme une idée.", faux: "Pas vraiment.", reponse: "Je peux sentir mon ventre se serrer avant de comprendre ma peur. Mon impression paraît alors très convaincante." },
       { idee: "Si j’ai un schéma, il y a un coupable.", faux: "Non.", reponse: "Ni l’enfant ni l’adulte ne sont « coupables » du schéma. Il s’est construit pour s’adapter à l’environnement d’alors. Quel besoin est resté sans réponse ?" },
-      { idee: "Il suffit de le comprendre pour qu’il disparaisse.", faux: "Pas d’un coup.", reponse: "On ne l’efface pas d’un coup : on apprend à le reconnaître et à y répondre autrement." },
+      { idee: "Il suffit de le comprendre pour qu’il disparaisse.", faux: "Pas d’un coup.", reponse: "Avec la pratique, je peux reconnaître cette pensée et vérifier les faits." },
     ],
     origines: {
       titre: "D’où viennent les schémas ?",
-      chapeau: "Au départ, toujours un besoin de base resté sans réponse, chez un enfant au tempérament donné. Quatre types d’expériences y mènent :",
+      chapeau: "Un schéma de pensées peut se former quand un besoin reste longtemps insatisfait. Le tempérament de l’enfant compte aussi.",
       types: [
-        { id: "manque", titre: "Le manque", texte: "Trop peu de sécurité, d’affection, d’écoute ou de guidance." },
+        { id: "manque", titre: "Le manque", texte: "Personne ne rassure l’enfant ni ne lui montre comment faire." },
         { id: "blessures", titre: "Les blessures", texte: "Maltraitance, humiliation, harcèlement, événements traumatiques." },
         { id: "trop", titre: "Le trop", texte: "Surprotection ou absence de limites : on n’apprend ni l’autonomie ni le « non »." },
         { id: "imitation", titre: "L’imitation", texte: "On reprend les façons de penser et de faire d’un parent." },
@@ -73,14 +73,14 @@ const C = {
   p2: {
     chapeau: "Quand l’une de ces bases manque durablement, un groupe de schémas peut se former.",
 
-    complet: "Les trois schémas du modèle complet absents du questionnaire abrégé : recherche d’approbation, négativité, punition [@isst-schema; @mauchand2011].",
+    complet: "Le modèle complet ajoute trois habitudes de pensée. Je peux vouloir plaire à tout prix, prévoir le pire ou croire que chaque erreur mérite une punition [@isst-schema; @mauchand2011].",
     pro: "Notion centrale du parcours : à chaque besoin de l’enfant (la base) correspond un domaine de schémas, qui se développe quand ce besoin manque. Les besoins sont universels et légitimes : on ne « guérit » pas d’un besoin, on apprend à y répondre. La sécurité de l’attachement est la base des autres : c’est souvent là que se trouvent les schémas les plus profonds.",
     invite: "Repérer la base dont les phrases sonnent le plus vrai ; elle sert de point de départ, sans chercher à tout traiter.",
     // AJOUT WEB : mécanisme en trois temps, à relire
     flux: [
       { titre: "Un besoin de l’enfant", texte: "Être en sécurité, pouvoir essayer, dire ce qu’on ressent, jouer, avoir des limites." },
-      { titre: "Il manque, durablement", texte: "Pas une fois : de façon répétée, sur une longue période." },
-      { titre: "Un groupe de schémas peut se former", texte: "Une façon apprise de voir, de ressentir et de réagir." },
+      { titre: "Un besoin reste longtemps sans réponse", texte: "Par exemple, personne ne réconforte l’enfant quand il a peur." },
+      { titre: "Un groupe de schémas peut se former", texte: "L’enfant peut finir par penser que personne ne l’aidera." },
     ],
     flux_note: "Les besoins sont légitimes, chez tout le monde : on ne s’en débarrasse pas, on apprend à y répondre. Et on peut se reconnaître dans plusieurs schémas, de plusieurs bases.",
     // Reprend la diapo 8 du diaporama (« Les 15 schémas, d’un coup d’œil »)
@@ -90,7 +90,7 @@ const C = {
       chapeau: "Quinze schémas, regroupés selon la base dont ils naissent.",
       savoir: [
         "Je ne me reconnais pas dans tous, et c’est normal.",
-        "Plusieurs schémas peuvent coexister ; ils se réveillent selon les situations.",
+        "Je peux craindre un abandon en couple et un échec au travail.",
         "Un schéma n’est ni un diagnostic ni une étiquette.",
       ],
       vers_trouver: "Retrouver les miens (partie 5)",
@@ -105,9 +105,9 @@ const C = {
       titre: "Comment un schéma s’entretient",
       etapes: [
         { titre: "Une situation", texte: "qui ressemble à une blessure ancienne" },
-        { titre: "Le schéma s’allume", texte: "une émotion forte, plus intense que la situation" },
+        { titre: "La pensée revient", texte: "je crains qu’on m’abandonne" },
         { titre: "Une réaction automatique", texte: "capituler, éviter ou surcompenser" },
-        { titre: "Le schéma se confirme", texte: "« Tu vois, c’est toujours pareil. »" },
+        { titre: "Ma peur semble justifiée", texte: "« Tu vois, c’est toujours pareil. »" },
       ],
       boucle: "Puis le cercle recommence : à chaque tour, le schéma se renforce.",
       exemple: "Exemple (abandon) : un message reste sans réponse, l’angoisse monte, on relance avec insistance, l’autre s’agace… « je le savais ».",
@@ -125,11 +125,11 @@ const C = {
       titre: "Trois façons de réagir, un même effet",
       chapeau: "Exemple avec le schéma d’imperfection : « si on me connaissait vraiment, on ne m’aimerait pas ».",
       cartes: [
-        { id: "capituler", titre: "Capituler", phrase: "« Je fais comme si c’était vrai. »", exemple: "Se dévaloriser, choisir des proches critiques.", reflexe: "se figer" },
-        { id: "eviter", titre: "Éviter", phrase: "« Je fuis ce qui le réveille. »", exemple: "Ne pas se confier, fuir l’intimité.", reflexe: "fuir" },
-        { id: "surcompenser", titre: "Surcompenser", phrase: "« Je fais l’inverse, en excès. »", exemple: "Critiquer les autres, vouloir paraître parfait(e).", reflexe: "combattre" },
+        { id: "capituler", titre: "Capituler", phrase: "« Je crois que je suis incapable et je me rabaisse. »", exemple: "Se dévaloriser, choisir des proches critiques.", reflexe: "se figer" },
+        { id: "eviter", titre: "Éviter", phrase: "« Je garde mes difficultés pour moi, par peur des critiques. »", exemple: "Ne pas se confier, fuir l’intimité.", reflexe: "fuir" },
+        { id: "surcompenser", titre: "Surcompenser", phrase: "« Je veux paraître irréprochable et je critique les autres. »", exemple: "Critiquer les autres, vouloir paraître parfait(e).", reflexe: "combattre" },
       ],
-      conclusion: "Les trois soulagent sur le moment… et les trois entretiennent le schéma.",
+      conclusion: "Ces réactions peuvent me soulager un instant. Mais je ne découvre jamais comment mes proches accueilleraient mes difficultés.",
       pro: "Ces trois réactions correspondent aux réflexes de survie : se figer (capituler), fuir (éviter), combattre (surcompenser). Chacun utilise les trois selon les situations, avec souvent une préférence. La surcompensation peut ressembler à de la confiance en soi : la différence, c’est qu’elle est rigide et excessive. Demander : « Laquelle reconnaissez-vous le plus chez vous ? »",
     },
     signes: {
@@ -142,7 +142,7 @@ const C = {
       ],
       question: "Quel âge ai-je l’impression d’avoir, là, maintenant ?",
       // AJOUT WEB : micro-textes de l’interaction « âge ressenti », à relire
-      age: { enfant: "Si c’est l’âge de l’enfant, l’adulte d’aujourd’hui peut prendre le relais : je fais la pause en trois temps.", adulte: "Je me sens à l’âge d’aujourd’hui. Je garde la pause en trois temps en tête, au cas où.", aide: "Il n’y a pas de bonne réponse : c’est une façon de se repérer." },
+      age: { enfant: "J’ai l’impression d’être à nouveau un enfant. Je peux faire la pause en trois temps.", adulte: "Je me sens adulte. Je peux prendre le temps de choisir ma réponse.", aide: "Il n’y a pas de bonne ou de mauvaise réponse." },
       pro: "Ces signes ne prouvent pas qu’un schéma est en jeu, mais ils invitent à ralentir. La question de l’âge ressenti aide à distinguer la réaction de l’enfant d’autrefois et celle de l’adulte d’aujourd’hui. Proposer de noter un exemple de la semaine écoulée.",
     },
   },
@@ -150,32 +150,32 @@ const C = {
   // ───────── Partie 4 : Ce qui aide à s’en sortir (diapos 23 et 24)
   p4: {
     // AJOUT WEB : « pour retenir » des parties 3 et 4, à relire
-    retenir3: ["Une situation, une émotion, une réaction, une confirmation : le cercle se répète.", "Les réactions automatiques soulagent sur le moment, mais entretiennent le schéma.", "On peut agir à chaque étape : repérer, nommer, choisir."],
+    retenir3: ["Un silence me fait peur. J’envoie plusieurs messages pour me rassurer.", "Si mon amie s’agace, je peux croire qu’elle voulait déjà m’éviter.", "Je peux attendre sa réponse avant de conclure qu’elle me rejette."],
     retenir4: ["L’adulte sain n’est ni parfait ni sévère : il voit le besoin de l’enfant et y répond.", "Il se renforce avec l’entraînement, comme un muscle.", "Comprendre seul ne suffit pas : on ressent, on agit, on se relie."],
     adulte: {
       titre: "L’adulte sain, c’est quoi ?",
       chapeau: "Deux parts d’une même personne : l’enfant d’autrefois et l’adulte d’aujourd’hui.",
       etapes: [
-        { id: "besoin", titre: "Le besoin de l’enfant", texte: "Petit(e), il m’a manqué quelque chose d’important. Ici : faire partie d’un groupe. Cette part de moi le ressent encore." },
-        { id: "voix", titre: "La petite voix", texte: "Une invitation à un anniversaire arrive : le schéma s’allume. Sa petite voix répète une phrase, comme si c’était un fait.", citation: "« Je ne suis pas comme eux. »" },
+        { id: "besoin", titre: "Le besoin de l’enfant", texte: "Enfant, je restais souvent à l’écart du groupe. Aujourd’hui encore, je voudrais me sentir à ma place." },
+        { id: "voix", titre: "La petite voix", texte: "Je reçois une invitation à un anniversaire. Je me demande aussitôt si les autres veulent vraiment me voir.", citation: "« Je ne suis pas comme eux. »" },
         { id: "reaction", titre: "La réaction automatique", texte: "Pour me protéger, je réagis sans réfléchir : j’évite, je capitule ou je surcompense. Ici, je ne réponds pas. Le besoin reste sans réponse." },
-        { id: "adulte", titre: "L’adulte sain", texte: "C’est la part de moi qui a l’âge d’aujourd’hui. Elle voit le besoin de l’enfant et y répond, avec bienveillance et fermeté.", bienveillance: "« Je comprends que tu aies peur. »", fermete: "« Et je fais quand même le pas. »" },
-        { id: "retrouver", titre: "Pour la retrouver", texte: "Je me demande : « Quel âge ai-je l’impression d’avoir, là, maintenant ? » Si c’est l’âge de l’enfant, l’adulte prend le relais." },
+        { id: "adulte", titre: "L’adulte sain", texte: "Je reconnais ma peur et mon envie de faire partie du groupe. Je peux accepter l’invitation et prévoir de rentrer tôt.", bienveillance: "« Je comprends que tu aies peur. »", fermete: "« Et je fais quand même le pas. »" },
+        { id: "retrouver", titre: "Pour la retrouver", texte: "Je me demande : « Quel âge ai-je l’impression d’avoir, là, maintenant ? » Si je me sens aussi démuni qu’un enfant, je peux faire une pause et choisir ma réponse." },
         { id: "phrase", titre: "Ma phrase d’adulte sain", texte: "L’adulte sain dit à l’enfant ce dont il a besoin. Je l’écris sur ma carte-mémo : c’est ma phrase d’adulte sain.", citation: "« Je peux y aller, et repartir quand je veux. »" },
       ],
       pas: ["un adulte parfait", "une voix qui gronde", "penser positif à tout prix"],
-      muscle: "C’est une part de moi qui se renforce avec l’entraînement, comme un muscle.",
+      muscle: "Je peux m’entraîner à me parler avec respect après une erreur.",
       pro: "L’adulte sain est défini ici avant de servir dans la suite (« Ce qui aide à en sortir », carte-mémo, pages « dans le moment »). Un seul exemple sert de fil conducteur : l’isolement social, avec une invitation à un anniversaire. Faire le lien avec la question de la leçon « Reconnaître un schéma allumé ». L’adulte sain n’est ni parfait ni sévère : c’est la part de soi qui reconnaît le besoin et pose des limites quand il le faut ; il se renforce par l’entraînement. Notion issue du modèle des modes de la thérapie des schémas (Young, Klosko, Weishaar).",
     },
     leviers: {
       titre: "Ce qui aide à en sortir",
       items: [
-        { id: "comprendre", titre: "Comprendre", texte: "Repérer ses schémas, peser les preuves, garder une carte-mémo.", seul: "C’est ce que fait ce support." },
+        { id: "comprendre", titre: "Comprendre", texte: "Je note ce que je crois, puis les faits qui confirment ou contredisent ma pensée.", seul: "Je garde cet exemple sur ma carte-mémo." },
         { id: "ressentir", titre: "Ressentir", texte: "En séance, revenir aux émotions d’origine : imagerie, dialogue des chaises.", seul: "En attendant ou en complément d’un suivi : écrire ce que je ressens, mot par mot, sans l’analyser. Un souvenir très douloureux se travaille avec un professionnel." },
         { id: "agir", titre: "Agir autrement", texte: "Remplacer la réaction automatique par un nouveau geste, à petits pas.", seul: "Un geste par semaine, noté dans le carnet." },
         { id: "lien", titre: "Être en lien", texte: "Trouver en séance un lien fiable avec le thérapeute, puis en construire d’autres avec des proches sûrs.", seul: "En attendant ou en complément d’un suivi : m’appuyer sur un proche sûr, un groupe d’entraide, un atelier ou un club." },
       ],
-      but: "Le but : renforcer l’adulte sain, la part de soi qui repère le besoin et y répond, avec bienveillance et fermeté.",
+      but: "Je peux reconnaître ma peur sans me juger. Ensuite, je peux demander une aide précise ou dire ce que je refuse.",
       pro: "Les quatre leviers se combinent : comprendre seul ne suffit pas, car le schéma se ressent avant de se penser. Le travail émotionnel se fait d’abord en séance, dans un cadre sécurisant. L’adulte sain n’est pas un adulte « parfait » : c’est la part de soi qui sait reconnaître le besoin de l’enfant et poser des limites quand il le faut. « Être en lien » renvoie au reparentage limité : le thérapeute répond en partie aux besoins, dans les limites d’une relation professionnelle [@young2003] ; le préciser aide la personne à ne pas attendre de lui ce que donnerait un proche. Écrire ce que l’on ressent : l’effet mesuré est petit [@frattaroli2006], et la détresse augmente juste après l’écriture [@smyth1998] ; d’où la phrase de cadre sur les souvenirs très douloureux.",
       autosoin: "« Ressentir » et « Être en lien » ne dépendent pas que du thérapeute. En attendant ou en complément : écrire ce que je ressens, s’appuyer sur un proche sûr ou un groupe d’entraide. Un souvenir très douloureux se travaille avec un professionnel.",
     },
@@ -188,11 +188,11 @@ const C = {
       chapeau: "Six concepts à repérer pour chaque schéma. Exemple : lire un groupe de messagerie sans jamais y écrire.",
       concepts: [
         { id: "besoin", titre: "Le besoin", def: "Ce dont tout enfant a besoin : sécurité, autonomie, expression, jeu, limites. Il est légitime.", exemple: "Me sentir proche de quelques personnes." },
-        { id: "voix", titre: "La petite voix", def: "La phrase que le schéma répète dans ma tête, comme si c’était un fait.", exemple: "« Personne n’attend ce que j’ai à dire. »" },
-        { id: "reaction", titre: "La réaction automatique", def: "Capituler, éviter ou surcompenser : elle protège sur le moment, mais entretient le schéma.", exemple: "Lire les messages sans jamais écrire." },
-        { id: "adulte", titre: "L’adulte sain", def: "La part de moi, adulte d’aujourd’hui, qui voit le besoin et y répond, avec bienveillance et fermeté.", exemple: "Sa phrase : « Ce que j’ai à dire compte, même court. »" },
-        { id: "geste", titre: "Le geste", def: "Un petit pas concret, choisi à l’avance, qui remplace la réaction automatique. Un seul à la fois.", exemple: "Réagir par un mot à un message." },
-        { id: "carte", titre: "La carte-mémo", def: "Ma fiche personnelle : le schéma, la petite voix, le besoin, le geste et ma phrase d’adulte sain.", exemple: "Une carte par schéma, sur moi." },
+        { id: "voix", titre: "La petite voix", def: "La petite voix désigne une pensée qui me vient toute seule. Je peux la croire sans l’avoir vérifiée.", exemple: "« Personne n’attend ce que j’ai à dire. »" },
+        { id: "reaction", titre: "La réaction automatique", def: "Une réaction automatique est ce que je fais sans réfléchir pour me protéger. Ici, je me tais par peur du rejet.", exemple: "Lire les messages sans jamais écrire." },
+        { id: "adulte", titre: "L’adulte sain", def: "L’adulte sain désigne ma capacité à prendre soin de moi et à respecter mes limites.", exemple: "Sa phrase : « Ce que j’ai à dire compte, même court. »" },
+        { id: "geste", titre: "Le geste", def: "Le geste est une action précise que je prépare. Je peux l’essayer la prochaine fois que j’hésite à écrire.", exemple: "Réagir par un mot à un message." },
+        { id: "carte", titre: "La carte-mémo", def: "Ma carte-mémo me rappelle ce que je pense, ce dont j’ai besoin et ce que je veux essayer.", exemple: "Une carte par schéma, sur moi." },
       ],
       pro: "Page de référence, à laisser affichée ou à retrouver en cas de doute sur un mot. Les six mots sont illustrés par un même exemple : l’isolement social, vécu ici dans un groupe de messagerie où l’on lit sans jamais écrire. Le schéma est le même ; la situation change d’une personne à l’autre. Chaque définition se complète en séance, avec les mots de la personne.",
       invite: "Relire cette page avant de remplir une carte-mémo ; un seul exemple personnel suffit pour commencer.",
@@ -202,7 +202,7 @@ const C = {
       chapeau: "Trois étapes, à mon rythme. Un professionnel peut proposer un questionnaire pour mieux repérer mes schémas.",
       etapes: [
         { titre: "Choisir un schéma", texte: "J’ouvre la famille de schémas où je me reconnais le plus, je lis les phrases, et je garde celle qui me parle. Je la vérifie sur une situation récente." },
-        { titre: "Repérer ce que ça fait sur moi", texte: "Quand il s’allume : ce que je ressens, ce que je me dis, ce que je fais ensuite. Je le note dans mon carnet." },
+        { titre: "Repérer ma réaction", texte: "Je note ce que je ressens, ce que je pense et ce que je fais ensuite." },
         { titre: "Un seul pas à la fois", texte: "Je choisis un geste, je le tente pendant une semaine, puis je note ce qui s’est vraiment passé." },
       ],
       pro: "Présenter la structure : chaque schéma a trois temps. « Comprendre » explique d’où il vient ; « Dans le moment » répond à « que faire quand ça se déclenche ? » ; « Au fil des semaines » à « comment avancer sur plusieurs semaines ? ». Insister sur le fait qu’un seul geste à la fois suffit, et qu’on peut commencer par le moins difficile. Les exemples sont des pistes, pas des prescriptions.",
@@ -215,11 +215,11 @@ const C = {
       titre: "La carte-mémo, mode d’emploi",
       etapes: [
         { titre: "L’écrire à la main", texte: "Sur une carte de la taille d’une carte bancaire, ou dans les notes du téléphone." },
-        { titre: "La relire le matin", texte: "Et la sortir quand je sens le schéma s’allumer, pas après coup." },
+        { titre: "La relire le matin", texte: "Je la relis aussi dès que cette pensée revient." },
         { titre: "Une carte par schéma", texte: "Au maximum trois cartes. Je commence par le schéma qui me gêne le plus." },
       ],
       exemple: { schema: "Isolement social", quand: "Un groupe où tout le monde se connaît déjà.", voix: "« Je ne suis pas comme eux. »", besoin: "Me sentir à ma place parmi les autres.", geste: "M’asseoir près des autres, pas au bord.", phrase: "« J’ai le droit d’être là, tel(le) que je suis. »" },
-      champs: { schema: "Mon schéma", quand: "Quand il s’allume", voix: "La petite voix", besoin: "Ce dont j’ai besoin", geste: "Mon geste", phrase: "Ma phrase d’adulte sain" },
+      champs: { schema: "Mon schéma de pensées", quand: "Quand cette pensée revient", voix: "La petite voix", besoin: "Ce dont j’ai besoin", geste: "Mon geste", phrase: "Ma phrase d’adulte sain" },
       resume: "La carte réunit tout ce qui précède : le schéma, la petite voix, le besoin, et un seul geste.",
       pro: "La carte-mémo est l’outil le plus court : six lignes, dont un seul geste. Faire remplir une carte en séance ou en groupe, à partir d’une situation vécue récemment. L’exemple montré (isolement social) est une illustration : chacun écrit avec ses mots.",
       invite: "Remplir une carte à partir d’une situation récente, au calme. Une carte par schéma, trois au maximum.",
@@ -227,14 +227,14 @@ const C = {
     pause: {
       titre: "La pause en trois temps",
       etapes: [
-        { mot: "Stop", texte: "Je m’arrête vingt secondes. Pieds au sol, trois respirations lentes : j’expire plus longtemps que j’inspire." },
-        { mot: "Nommer", texte: "Je me dis : « Mon schéma s’est allumé. » Je note l’émotion de 0 à 10 et ce que dit la petite voix." },
-        { mot: "Choisir", texte: "Je sors ma carte-mémo et je fais le plus petit geste de la liste. Un seul." },
+        { mot: "Stop", texte: "Je pose les pieds au sol. J’inspire pendant 4 secondes et j’expire pendant 6 secondes." },
+        { mot: "Nommer", texte: "Je nomme mon émotion, par exemple la peur. Quelle est sa force, de 0 à 10 ?" },
+        { mot: "Choisir", texte: "Je relis ma carte-mémo. Je choisis une action, par exemple attendre avant de répondre." },
       ],
-      resume: "La pause ne règle rien : elle me laisse le choix, au lieu de la réaction automatique.",
+      resume: "Une pause me donne le temps de choisir ma réponse.",
       exemple: "Exemple : mon chef critique mon dossier devant l’équipe, la honte monte. Stop : trois respirations. Nommer : « C’est mon schéma d’imperfection, 7 sur 10. » Choisir : « Je prends note. Pouvons-nous en reparler après la réunion ? » Plus tard, j’en parle à mon chef en tête-à-tête.",
-      pro: "Le son de la respiration est coupé par défaut ; avec une personne gênée par les bruits, ou qui entend des voix, préférer l’exercice sans son. La pause en trois temps se pratique d’abord à froid, en séance ou à la maison, puis dans la vraie vie. Vingt secondes suffisent. Le but n’est pas de se calmer à tout prix, mais de retrouver un peu de choix entre le déclenchement du schéma et la réaction.",
-      invite: "S’exercer d’abord à froid, deux ou trois fois, avant d’en avoir besoin. Si une émotion déborde et ne redescend pas, voir « Quand demander de l’aide ».",
+      pro: "Le son de la respiration est coupé par défaut ; avec une personne gênée par les bruits, ou qui entend des voix, préférer l’exercice sans son. La pause en trois temps se pratique d’abord à froid, en séance ou à la maison, puis dans la vraie vie. Les trois respirations guidées durent 30 secondes. Le but n’est pas de se calmer à tout prix, mais de retrouver un peu de choix entre le déclenchement du schéma et la réaction.",
+      invite: "Je peux noter ce qui m’a aidé ou gêné.",
     },
     dire: {
       titre: "Dire ce qui ne va pas, sans attaquer",
@@ -330,7 +330,7 @@ const C = {
       items: [
         "Un schéma n’est pas un défaut : c’est une adaptation apprise tôt.",
         "Derrière chaque schéma, il y a un besoin légitime.",
-        "On ne l’efface pas d’un coup : on apprend à le reconnaître et à y répondre autrement.",
+        "Avec la pratique, je peux reconnaître cette pensée et vérifier les faits.",
         "Je peux avancer seul(e), un geste à la fois, et demander de l’aide quand il le faut.",
       ],
       pro: "Laisser un temps de silence après cette page. Inviter chacun à dire, s’il le souhaite, quelle base lui semble la plus concernée, sans entrer dans les détails personnels en groupe.",

@@ -7,7 +7,6 @@ import { MENU_END, MENU_GROUPS, TABS, parentOf, type MenuLink } from "../nav";
 import { Gestes } from "./Gestes";
 import { prefs } from "../lib/state";
 import { Advance } from "./Advance";
-import { GlossaryProvider } from "./Glossary";
 import { META } from "../data/meta";
 
 function MenuItem({ m, path }: { m: MenuLink; path: string }) {
@@ -45,7 +44,7 @@ function Header() {
         <Gestes path={path} parent={parentOf(path)} />
         <p className="brand">
           <BrandMark size={30} />
-          <span className="brand-t">Comprendre ses schémas</span>
+          <span className="brand-t">Schémas de pensées</span>
         </p>
         <nav className="nav" aria-label="Navigation principale">
           {/* l'accueil est déjà la maison, en tête de barre */}
@@ -103,7 +102,7 @@ function Footer() {
           <li><Link to="/aide">Besoin d’aide ?</Link></li>
           <li><Link to="/therapie">La thérapie des schémas</Link></li>
           <li><Link to="/mon-espace">Mon espace</Link></li>
-          <li><Link to="/glossaire">Les mots du support</Link></li>
+          <li><Link to="/glossaire">Glossaire</Link></li>
           <li><Link to="/references">Les références</Link></li>
           <li><Link to="/a-propos">À propos, limites et données</Link></li>
         </ul>
@@ -115,13 +114,13 @@ function Footer() {
 export function Shell({ children }: { children: ReactNode }) {
   prefs.use();
   return (
-    <GlossaryProvider>
+    <>
       <a href="#contenu" className="skip-link" onClick={(e) => { e.preventDefault(); const m = document.getElementById("contenu"); m?.focus(); m?.scrollIntoView(); }}>Aller au contenu</a>
       <Header />
       <main id="contenu" tabIndex={-1}>{children}</main>
       <Footer />
       <Advance />
       <TabBar />
-    </GlossaryProvider>
+    </>
   );
 }

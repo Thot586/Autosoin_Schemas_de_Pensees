@@ -4,7 +4,7 @@ Fichier produit automatiquement par `npm run docs:questions` : ne pas le modifie
 
 Les questions portent sur les idées du support, jamais sur la personne. Après chaque réponse, l’explication s’affiche ; une idée à revoir revient le lendemain dans « Mon rappel du jour ». ✔ = bonne réponse.
 
-## Avant de commencer
+## Repères et limites
 
 ### Bienvenue (`bienvenue`)
 
@@ -52,31 +52,31 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. Lire ce support pour me calmer
 
 > Quand je vais très mal, ce n’est pas le moment de lire ce support : l’aide d’une personne passe avant. Les numéros sont derrière le bouton « Aide ».
-## Comprendre un schéma
+## Comprendre un schéma de pensées
 
-### Un schéma, c’est quoi ? (`schema`)
+### Qu’est-ce qu’un schéma de pensées ? (`schema`)
 
-**Un schéma, c’est…**
+**Comment reconnaître un schéma de pensées ?**
 
-- A. Une maladie, qui se diagnostique
-- B. Un défaut de caractère
-- C. Une façon de voir, apprise tôt ✔
+- A. Je reçois un diagnostic médical
+- B. Je découvre un défaut de caractère
+- C. Je donne le même sens à des situations différentes ✔
 
-> Un schéma n’est ni un diagnostic ni un défaut de caractère. C’est une façon apprise de se voir, de voir les autres et le monde.
-**Un schéma se réveille surtout…**
+> Un schéma de pensées est une habitude que j’ai apprise. Le reconnaître ne suffit pas pour poser un diagnostic.
+**Quand une ancienne façon de penser peut-elle revenir ?**
 
-- A. Dans une situation qui rappelle une ancienne ✔
+- A. Quand une situation rappelle une expérience passée ✔
 - B. Quand je repense à mon enfance
 - C. Seulement lors d’un événement grave
 
-> Une situation d’aujourd’hui, même petite, qui rappelle l’ancienne le rallume, souvent sans qu’on le remarque.
+> Je lis « OK » et je pense que mon ami m’en veut. Le message est un fait. L’idée que mon ami m’en veut vient de ma lecture. La situation peut en rappeler une ancienne, sans que je m’en rende compte.
 **Une fois que j’ai compris mon schéma…**
 
 - A. Il disparaît de lui-même
-- B. Il peut encore s’allumer : j’apprends à y répondre ✔
+- B. La pensée peut revenir. Je peux choisir ma réponse ✔
 - C. Je peux le faire taire en raisonnant
 
-> On ne l’efface pas d’un coup : on apprend à le reconnaître et à y répondre autrement. Il se ressent avant de se penser : raisonner ne suffit pas toujours.
+> Avec la pratique, je peux reconnaître cette pensée et vérifier les faits. Je peux encore avoir peur après avoir compris ma réaction.
 ### D’où viennent les schémas ? (`origines`)
 
 **À l’époque, le schéma…**
@@ -85,7 +85,7 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. Montrait un défaut de caractère
 - C. Aidait l’enfant à tenir ✔
 
-> Le schéma était une adaptation : il aidait à tenir dans l’environnement d’alors.
+> Me taire m’aidait à éviter les moqueries. Cette protection a pu devenir une habitude.
 **Je n’ai aucun souvenir précis d’une enfance difficile. Avoir un schéma…**
 
 - A. Reste possible ✔
@@ -115,24 +115,24 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. Manque une seule fois
 - C. Est trop fort chez l’enfant
 
-> Le plus souvent, pas une fois : de façon répétée, sur une longue période. Et un besoin n’est jamais « trop fort » : il est légitime.
-### Les 15 schémas, d’un coup d’œil (`quinze`)
+> Le plus souvent, la situation se répète pendant longtemps. Et un besoin n’est jamais « trop fort » : il est légitime.
+### Les 15 schémas de pensées (`quinze`)
 
 **Me reconnaître dans plusieurs schémas, c’est…**
 
 - A. Rare : en général, on n’en a qu’un
-- B. Fréquent : ils se réveillent selon les situations ✔
+- B. Fréquent. Des situations différentes peuvent faire revenir des pensées différentes ✔
 - C. Le signe d’un trouble grave
 
-> Plusieurs schémas peuvent coexister ; ils se réveillent selon les situations. Et je ne me reconnais pas dans tous : c’est normal aussi.
+> Je peux craindre un échec au travail et un abandon en couple. Je peux aussi ne reconnaître qu’une de ces pensées.
 **Les quinze schémas sont rangés en cinq familles, selon…**
 
 - A. Leur fréquence
 - B. Leur gravité
 - C. Le besoin dont ils naissent ✔
 
-> Chaque famille correspond à une base, c’est-à-dire à un besoin d’enfant : le classement suit le besoin, pas la gravité.
-### Choisir un schéma, puis un pas à la fois (`methode`)
+> Chaque famille correspond à une base, c’est-à-dire à un besoin d’enfant : le classement dépend du besoin. Il n’indique pas la gravité.
+### Quelle pensée revient le plus souvent ? (`methode`)
 
 **Combien de schémas je travaille à la fois ?**
 
@@ -140,7 +140,7 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. Trois, pour aller plus vite
 - C. Tous ceux qui me parlent
 
-> Je garde un à trois schémas, et je commence par un seul : à égalité, celui qui me coûte le plus. Les autres attendent.
+> Je peux garder jusqu’à trois schémas dans ma liste. Je commence par la pensée qui me gêne le plus.
 **Combien de temps je tente un même geste ?**
 
 - A. Un jour
@@ -152,85 +152,85 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 
 ### 1. Sécurité et attachement (`base-securite-attachement`)
 
-**Quand le schéma « Méfiance, abus » s’allume, que me souffle-t-il ?**
+**Quelle pensée correspond au schéma « Méfiance, abus » ?**
 
 - A. « Si on me connaissait vraiment, on ne m’aimerait pas. »
 - B. « Les personnes que j’aime finiront par partir. »
 - C. « On va me blesser, me tromper ou profiter de moi. » ✔
 
-> C’est ce que répète le schéma « Méfiance, abus » : « On va me blesser, me tromper ou profiter de moi. » Cela sonne comme un fait, mais ce n’en est pas un.
+> Voici une pensée possible avec le schéma « Méfiance, abus ». « On va me blesser, me tromper ou profiter de moi. » Je peux vérifier si les faits confirment cette impression.
 **Un parent est tantôt très tendre, tantôt froid, sans qu’on sache pourquoi. Quel besoin de l’enfant reste sans réponse ?**
 
-- A. Une affection stable et prévisible ✔
-- B. Être encouragé(e) à essayer seul(e)
-- C. Des limites claires et bienveillantes
+- A. Recevoir de l’affection de façon régulière ✔
+- B. Recevoir des encouragements pour essayer seul
+- C. Connaître les règles et les comprendre
 
-> Il manque ceci : une affection stable et prévisible. C’est un besoin de la base « sécurité et attachement » : être en sécurité, protégé(e) ; une affection stable et prévisible ; être écouté(e) et accepté(e) tel(le) qu’il est.
+> L’enfant ignore comment son parent va l’accueillir. Il a besoin de pouvoir compter sur son affection.
 ### 2. Autonomie et compétence (`base-autonomie-competence`)
 
-**Quand le schéma « Relation fusionnelle » s’allume, que me souffle-t-il ?**
+**Quelle pensée correspond au schéma « Relation fusionnelle » ?**
 
 - A. « Je suis moins capable que les autres ; je vais échouer. »
 - B. « Je n’existe pas vraiment sans mon parent ou mon partenaire. » ✔
 - C. « Une catastrophe peut arriver à tout moment : maladie, accident, ruine. »
 
-> C’est ce que répète le schéma « Relation fusionnelle » : « Je n’existe pas vraiment sans mon parent ou mon partenaire. » Cela sonne comme un fait, mais ce n’en est pas un.
+> Voici une pensée possible avec le schéma « Relation fusionnelle ». « Je n’existe pas vraiment sans mon parent ou mon partenaire. » Je peux vérifier si les faits confirment cette impression.
 **Un parent fait tout à la place de l’enfant, même ce qu’il sait déjà faire. Quel besoin de l’enfant reste sans réponse ?**
 
-- A. Jouer, rire, être spontané(e)
-- B. Une affection stable et prévisible
-- C. Être encouragé(e) à essayer seul(e) ✔
+- A. Jouer, rire et agir selon ses envies
+- B. Recevoir de l’affection de façon régulière
+- C. Recevoir des encouragements pour essayer seul ✔
 
-> Il manque ceci : être encouragé(e) à essayer seul(e). C’est un besoin de la base « autonomie et compétence » : être encouragé(e) à essayer seul(e) ; avoir confiance en ses capacités ; devenir soi, distinct(e) de ses parents.
+> L’enfant a besoin d’essayer lui-même. Son parent peut rester près de lui et l’encourager.
 ### 3. Exprimer besoins et émotions (`base-exprimer-besoins-emotions`)
 
-**Quand le schéma « Assujettissement » s’allume, que me souffle-t-il ?**
+**Quelle pensée correspond au schéma « Assujettissement » ?**
 
 - A. « Si je dis ce que je veux, on va se fâcher ou me rejeter. » ✔
 - B. « Les besoins des autres passent avant les miens. »
 - C. « Ce n’est jamais assez bien ; je dois faire mieux. »
 
-> C’est ce que répète le schéma « Assujettissement » : « Si je dis ce que je veux, on va se fâcher ou me rejeter. » Cela sonne comme un fait, mais ce n’en est pas un.
+> Voici une pensée possible avec le schéma « Assujettissement ». « Si je dis ce que je veux, on va se fâcher ou me rejeter. » Je peux vérifier si les faits confirment cette impression.
 **Un enfant console souvent son parent, et garde ses propres soucis pour lui. Quel besoin de l’enfant reste sans réponse ?**
 
-- A. Être encouragé(e) à essayer seul(e)
-- B. Ne pas avoir à porter les adultes ✔
+- A. Recevoir des encouragements pour essayer seul
+- B. Pouvoir confier ses soucis sans devoir consoler ses parents ✔
 - C. Avoir droit à l’erreur
 
-> Il manque ceci : ne pas avoir à porter les adultes. C’est un besoin de la base « exprimer besoins et émotions » : pouvoir dire ce qu’il ressent et ce qu’il veut ; que ses besoins comptent autant que ceux des autres ; ne pas avoir à porter les adultes.
+> L’enfant se tait pour protéger son parent. Il a aussi besoin qu’un adulte l’écoute et le console.
 ### 4. Spontanéité et jeu (`base-spontaneite-jeu`)
 
-**Quand le schéma « Idéaux exigeants » s’allume, que me souffle-t-il ?**
+**Quelle pensée correspond au schéma « Idéaux exigeants » ?**
 
 - A. « Montrer mes émotions est gênant ou dangereux. »
 - B. « Les règles ne devraient pas s’appliquer à moi. »
 - C. « Ce n’est jamais assez bien ; je dois faire mieux. » ✔
 
-> C’est ce que répète le schéma « Idéaux exigeants » : « Ce n’est jamais assez bien ; je dois faire mieux. » Cela sonne comme un fait, mais ce n’en est pas un.
+> Voici une pensée possible avec le schéma « Idéaux exigeants ». « Ce n’est jamais assez bien ; je dois faire mieux. » Je peux vérifier si les faits confirment cette impression.
 **À la maison, chaque erreur est relevée, et il reste peu de temps pour jouer. Quel besoin de l’enfant reste sans réponse ?**
 
 - A. Avoir droit à l’erreur ✔
 - B. Tenir compte des autres
-- C. Être encouragé(e) à essayer seul(e)
+- C. Recevoir des encouragements pour essayer seul
 
-> Il manque ceci : avoir droit à l’erreur. C’est un besoin de la base « spontanéité et jeu » : jouer, rire, être spontané(e) ; avoir droit à l’erreur ; un climat détendu, pas seulement exigeant.
+> L’enfant a besoin de pouvoir se tromper sans craindre les reproches.
 ### 5. Limites et maîtrise de soi (`base-limites-maitrise-de-soi`)
 
-**Quand le schéma « Droits exagérés » s’allume, que me souffle-t-il ?**
+**Quelle pensée correspond au schéma « Droits exagérés » ?**
 
 - A. « Si on me connaissait vraiment, on ne m’aimerait pas. »
 - B. « Les règles ne devraient pas s’appliquer à moi. » ✔
 - C. « Je ne supporte ni l’effort ni la frustration. »
 
-> C’est ce que répète le schéma « Droits exagérés » : « Les règles ne devraient pas s’appliquer à moi. » Cela sonne comme un fait, mais ce n’en est pas un.
+> Voici une pensée possible avec le schéma « Droits exagérés ». « Les règles ne devraient pas s’appliquer à moi. » Je peux vérifier si les faits confirment cette impression.
 **Un enfant obtient tout, tout de suite, et n’entend jamais « non ». Quel besoin de l’enfant reste sans réponse ?**
 
 - A. Avoir droit à l’erreur
-- B. Une affection stable et prévisible
-- C. Apprendre à tolérer la frustration ✔
+- B. Recevoir de l’affection de façon régulière
+- C. Apprendre à attendre ou à accepter un refus ✔
 
-> Il manque ceci : apprendre à tolérer la frustration. C’est un besoin de la base « limites et maîtrise de soi » : des limites claires et bienveillantes ; apprendre à tolérer la frustration ; tenir compte des autres.
-## Comment un schéma agit
+> L’enfant peut apprendre à attendre si l’adulte pose une limite. Par exemple, chacun joue à son tour.
+## Comment mes pensées influencent mes réactions
 
 ### Le cercle qui entretient un schéma (`cercle`)
 
@@ -240,7 +240,7 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. La situation, à elle seule
 - C. Ce que les autres pensent de moi
 
-> La réaction automatique provoque souvent ce qu’on redoutait. Par exemple : par peur d’être rejeté(e), je ne propose jamais rien… et personne ne m’invite. « Tu vois, c’est toujours pareil. »
+> Par peur du rejet, je décline chaque invitation. Mes amis peuvent croire que je préfère rester seul. S’ils cessent de m’inviter, ma peur peut grandir.
 **Où peut-on interrompre le cercle ?**
 
 - A. Avant la situation, en l’évitant
@@ -273,7 +273,7 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 > Surcompenser, c’est faire l’inverse, en excès. Cela peut ressembler à de la confiance en soi, mais c’est rigide. Comme les deux autres réactions, cela soulage sur le moment et entretient le schéma.
 ### Reconnaître un schéma allumé (`signes`)
 
-**Lequel est un signe qu’un schéma s’est allumé ?**
+**Quel signe peut indiquer qu’une pensée familière revient ?**
 
 - A. Une émotion à la mesure de la situation
 - B. Une émotion qui retombe vite
@@ -294,7 +294,7 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 **L’adulte sain, c’est…**
 
 - A. Une voix qui me pousse, avec sévérité
-- B. La part de moi qui voit le besoin et y répond ✔
+- B. Ma capacité à reconnaître mes besoins et à y répondre ✔
 - C. Une voix qui voit tout en positif
 
 > Ni sévère, ni « positif à tout prix » : il voit le besoin de l’enfant et y répond, avec bienveillance et fermeté.
@@ -304,10 +304,10 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. En comprenant d’où viennent mes schémas
 - C. Avec l’entraînement, comme un muscle ✔
 
-> Comprendre aide, mais ne suffit pas. Chaque petit geste choisi l’entraîne un peu plus.
+> Je peux m’exercer à répondre à ma peur. Par exemple, j’accepte une invitation et je décide quand rentrer.
 ### Ce qui aide à s’en sortir (`leviers`)
 
-**Quel levier se travaille surtout en séance, avec un professionnel ?**
+**Quel exercice demande surtout l’aide d’un professionnel ?**
 
 - A. Ressentir : revenir aux émotions d’origine ✔
 - B. Comprendre : repérer mes schémas
@@ -320,7 +320,7 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. Remplacer la réaction automatique par un nouveau geste ✔
 - C. Éviter les situations qui réveillent le schéma
 
-> Un geste par semaine, à petits pas, noté dans le carnet. Comprendre, c’est un autre levier ; éviter soulage, mais entretient le schéma.
+> Par exemple, cette semaine, j’accepte une invitation au lieu de la refuser par peur. Je note ensuite comment la rencontre s’est passée.
 ### L’imagerie : revoir une scène autrement (`imagerie`)
 
 **Dans la réécriture en imagination, qui entre dans la scène ?**
@@ -406,7 +406,7 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. Choisir un geste
 - C. Nommer le schéma
 
-> Stop, nommer, choisir. Vingt secondes suffisent.
+> Stop, nommer, choisir. Les trois respirations guidées durent 30 secondes.
 **Pendant la pause, je respire…**
 
 - A. En inspirant plus longtemps que j’expire
@@ -436,13 +436,13 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 
 *Comprendre*
 
-**Derrière le schéma « Carence affective », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Carence affective » ?**
 
 - A. Appartenir, me sentir semblable aux autres
 - B. Des liens stables, sur lesquels je peux compter
 - C. Être écouté(e), compris(e) et soutenu(e) ✔
 
-> Derrière « Carence affective », le besoin est : être écouté(e), compris(e) et soutenu(e). Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Carence affective », je peux chercher à satisfaire ce besoin. Être écouté(e), compris(e) et soutenu(e).
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -451,7 +451,7 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « J’ai le droit d’avoir besoin de chaleur, et de la demander. » ✔
 - C. « Je mérite qu’on s’occupe de moi. Ils me doivent bien ça. »
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Je mérite qu’on s’occupe de moi. Ils me doivent bien ça. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « J’ai le droit d’avoir besoin de chaleur, et de la demander. » Je risque aussi de réagir de façon excessive en pensant « Je mérite qu’on s’occupe de moi. Ils me doivent bien ça. » C’est une façon de surcompenser.
 *Au fil des semaines*
 
 **Pour avancer sur plusieurs semaines, je commence par…**
@@ -465,13 +465,13 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 
 *Comprendre*
 
-**Derrière le schéma « Abandon », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Abandon » ?**
 
 - A. Me sentir en sécurité avec les autres
 - B. Être écouté(e), compris(e) et soutenu(e)
 - C. Des liens stables, sur lesquels je peux compter ✔
 
-> Derrière « Abandon », le besoin est : des liens stables, sur lesquels je peux compter. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Abandon », je peux chercher à satisfaire ce besoin. Des liens stables, sur lesquels je peux compter.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -480,20 +480,20 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Il va se rendre compte qu’il est mieux sans moi. »
 - C. « Je n’ai besoin de personne. Qu’il parte, ça m’est égal. »
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Je n’ai besoin de personne. Qu’il parte, ça m’est égal. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Une absence n’est pas un abandon. Je peux supporter l’attente. » Je risque aussi de réagir de façon excessive en pensant « Je n’ai besoin de personne. Qu’il parte, ça m’est égal. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Méfiance, abus
 
 *Comprendre*
 
-**Derrière le schéma « Méfiance, abus », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Méfiance, abus » ?**
 
 - A. Me sentir en sécurité avec les autres ✔
 - B. Être accepté(e) tel(le) que je suis
 - C. Des liens stables, sur lesquels je peux compter
 
-> Derrière « Méfiance, abus », le besoin est : me sentir en sécurité avec les autres. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Méfiance, abus », je peux chercher à satisfaire ce besoin. Me sentir en sécurité avec les autres.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -502,20 +502,20 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Je peux être prudent(e) sans présumer le pire. » ✔
 - C. « Je refuse net. Plus personne ne profitera de moi. »
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Je refuse net. Plus personne ne profitera de moi. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Je peux être prudent(e) sans présumer le pire. » Je risque aussi de réagir de façon excessive en pensant « Je refuse net. Plus personne ne profitera de moi. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Isolement social
 
 *Comprendre*
 
-**Derrière le schéma « Isolement social », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Isolement social » ?**
 
 - A. Appartenir, me sentir semblable aux autres ✔
 - B. Des liens stables, sur lesquels je peux compter
 - C. Me sentir en sécurité avec les autres
 
-> Derrière « Isolement social », le besoin est : appartenir, me sentir semblable aux autres. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Isolement social », je peux chercher à satisfaire ce besoin. Appartenir, me sentir semblable aux autres.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -524,20 +524,20 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Ils sont entre eux. Je n’ai pas ma place. »
 - C. « Je n’ai pas besoin d’être pareil pour avoir ma place. » ✔
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Je n’ai rien à faire avec eux. Je vaux mieux que ce groupe. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Je n’ai pas besoin d’être pareil pour avoir ma place. » Je risque aussi de réagir de façon excessive en pensant « Je n’ai rien à faire avec eux. Je vaux mieux que ce groupe. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Imperfection, honte
 
 *Comprendre*
 
-**Derrière le schéma « Imperfection, honte », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Imperfection, honte » ?**
 
 - A. Appartenir, me sentir semblable aux autres
 - B. Être accepté(e) tel(le) que je suis ✔
 - C. Me sentir en sécurité avec les autres
 
-> Derrière « Imperfection, honte », le besoin est : être accepté(e) tel(le) que je suis. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Imperfection, honte », je peux chercher à satisfaire ce besoin. Être accepté(e) tel(le) que je suis.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -546,20 +546,20 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Mes défauts existent. Ma valeur n’en dépend pas. » ✔
 - C. « S’il savait tous mes défauts, il ne dirait pas ça. »
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Bien sûr. Je fais toujours tout parfaitement. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Mes défauts existent. Ma valeur n’en dépend pas. » Je risque aussi de réagir de façon excessive en pensant « Bien sûr. Je fais toujours tout parfaitement. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Échec
 
 *Comprendre*
 
-**Derrière le schéma « Échec », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Échec » ?**
 
 - A. Être moi-même, avec mes goûts et mes choix
 - B. Me sentir capable et reconnu(e) pour ce que je fais ✔
 - C. Me débrouiller à mon rythme, avec un appui sûr
 
-> Derrière « Échec », le besoin est : me sentir capable et reconnu(e) pour ce que je fais. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Échec », je peux chercher à satisfaire ce besoin. Me sentir capable et reconnu(e) pour ce que je fais.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -568,20 +568,20 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Je n’ai pas droit à l’erreur : je vais tout revérifier dix fois. »
 - C. « Je peux apprendre. Une erreur n’est pas un verdict sur moi. » ✔
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Je n’ai pas droit à l’erreur : je vais tout revérifier dix fois. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Je peux apprendre. Une erreur n’est pas un verdict sur moi. » Je risque aussi de réagir de façon excessive en pensant « Je n’ai pas droit à l’erreur : je vais tout revérifier dix fois. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Dépendance, incompétence
 
 *Comprendre*
 
-**Derrière le schéma « Dépendance, incompétence », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Dépendance, incompétence » ?**
 
 - A. Me sentir capable et reconnu(e) pour ce que je fais
 - B. Me débrouiller à mon rythme, avec un appui sûr ✔
 - C. Me sentir en sécurité dans un monde imprévisible
 
-> Derrière « Dépendance, incompétence », le besoin est : me débrouiller à mon rythme, avec un appui sûr. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Dépendance, incompétence », je peux chercher à satisfaire ce besoin. Me débrouiller à mon rythme, avec un appui sûr.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -590,42 +590,42 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Je vais mal m’y prendre. Quelqu’un devrait le faire à ma place. »
 - C. « Je peux ne pas savoir, apprendre, et demander une aide ciblée. » ✔
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Pas question de demander de l’aide : je vais leur prouver que je me débrouille. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Je peux ne pas savoir, apprendre, et demander une aide ciblée. » Je risque aussi de réagir de façon excessive en pensant « Pas question de demander de l’aide : je vais leur prouver que je me débrouille. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Vulnérabilité
 
 *Comprendre*
 
-**Derrière le schéma « Vulnérabilité », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Vulnérabilité » ?**
 
 - A. Me débrouiller à mon rythme, avec un appui sûr
 - B. Me sentir en sécurité dans un monde imprévisible ✔
 - C. Être moi-même, avec mes goûts et mes choix
 
-> Derrière « Vulnérabilité », le besoin est : me sentir en sécurité dans un monde imprévisible. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Vulnérabilité », je peux chercher à satisfaire ce besoin. Me sentir en sécurité dans un monde imprévisible.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
 
 - A. « Et s’il lui était arrivé quelque chose de grave ? »
-- B. « Le risque existe, il n’est pas imminent. J’ai un plan. » ✔
+- B. « Je ne sais pas encore pourquoi mon enfant est en retard. Je peux vérifier la situation et demander de l’aide si nécessaire. » ✔
 - C. « Je ne m’inquiète jamais. Rien de grave ne peut arriver. »
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Je ne m’inquiète jamais. Rien de grave ne peut arriver. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Je ne sais pas encore pourquoi mon enfant est en retard. Je peux vérifier la situation et demander de l’aide si nécessaire. » Je risque aussi de réagir de façon excessive en pensant « Je ne m’inquiète jamais. Rien de grave ne peut arriver. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Relation fusionnelle
 
 *Comprendre*
 
-**Derrière le schéma « Relation fusionnelle », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Relation fusionnelle » ?**
 
 - A. Me sentir capable et reconnu(e) pour ce que je fais
 - B. Être moi-même, avec mes goûts et mes choix ✔
 - C. Me sentir en sécurité dans un monde imprévisible
 
-> Derrière « Relation fusionnelle », le besoin est : être moi-même, avec mes goûts et mes choix. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Relation fusionnelle », je peux chercher à satisfaire ce besoin. Être moi-même, avec mes goûts et mes choix.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -634,20 +634,20 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Je suis moi, et je reste lié(e) à lui. » ✔
 - C. « Sans lui, je ne sais pas ce que je veux. Que dirait-il ? »
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Je ne dépends de personne. Désormais, je fais tout sans lui. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Je suis moi, et je reste lié(e) à lui. » Je risque aussi de réagir de façon excessive en pensant « Je ne dépends de personne. Désormais, je fais tout sans lui. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Assujettissement
 
 *Comprendre*
 
-**Derrière le schéma « Assujettissement », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Assujettissement » ?**
 
 - A. Donner sans m’oublier : mes besoins comptent aussi
 - B. Dire ce que je veux et ce que je ressens, sans crainte ✔
 - C. Me reposer, jouer et être satisfait(e) de ce que je fais
 
-> Derrière « Assujettissement », le besoin est : dire ce que je veux et ce que je ressens, sans crainte. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Assujettissement », je peux chercher à satisfaire ce besoin. Dire ce que je veux et ce que je ressens, sans crainte.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -656,20 +656,20 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Mon avis compte autant que celui des autres. » ✔
 - C. « Si je choisis, quelqu’un sera mécontent. »
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « C’est moi qui décide, et personne d’autre. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Mon avis compte autant que celui des autres. » Je risque aussi de réagir de façon excessive en pensant « C’est moi qui décide, et personne d’autre. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Sacrifice de soi
 
 *Comprendre*
 
-**Derrière le schéma « Sacrifice de soi », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Sacrifice de soi » ?**
 
 - A. Donner sans m’oublier : mes besoins comptent aussi ✔
 - B. Apprendre à patienter et à persévérer pour ce qui compte
 - C. Dire ce que je veux et ce que je ressens, sans crainte
 
-> Derrière « Sacrifice de soi », le besoin est : donner sans m’oublier : mes besoins comptent aussi. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Sacrifice de soi », je peux chercher à satisfaire ce besoin. Donner sans m’oublier : mes besoins comptent aussi.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -678,20 +678,20 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Je ne peux pas la laisser tomber. Je me reposerai plus tard. »
 - C. « Ça suffit : désormais, je ne rends plus service à personne. »
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Ça suffit : désormais, je ne rends plus service à personne. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Je peux aider sans m’oublier. Mes besoins comptent aussi. » Je risque aussi de réagir de façon excessive en pensant « Ça suffit : désormais, je ne rends plus service à personne. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Contrôle émotionnel
 
 *Comprendre*
 
-**Derrière le schéma « Contrôle émotionnel », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Contrôle émotionnel » ?**
 
 - A. Exprimer ce que je ressens, sans me sentir en danger ✔
 - B. Me débrouiller à mon rythme, avec un appui sûr
 - C. Me reposer, jouer et être satisfait(e) de ce que je fais
 
-> Derrière « Contrôle émotionnel », le besoin est : exprimer ce que je ressens, sans me sentir en danger. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Contrôle émotionnel », je peux chercher à satisfaire ce besoin. Exprimer ce que je ressens, sans me sentir en danger.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -700,20 +700,20 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Ressentir n’est pas dangereux. Je choisis ce que je montre. » ✔
 - C. « Pas d’émotions : restons pratiques, je vais lui trouver une solution. »
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Pas d’émotions : restons pratiques, je vais lui trouver une solution. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Ressentir n’est pas dangereux. Je choisis ce que je montre. » Je risque aussi de réagir de façon excessive en pensant « Pas d’émotions : restons pratiques, je vais lui trouver une solution. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Idéaux exigeants
 
 *Comprendre*
 
-**Derrière le schéma « Idéaux exigeants », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Idéaux exigeants » ?**
 
 - A. Exprimer ce que je ressens, sans me sentir en danger
 - B. Des limites justes et une place parmi les autres
 - C. Me reposer, jouer et être satisfait(e) de ce que je fais ✔
 
-> Derrière « Idéaux exigeants », le besoin est : me reposer, jouer et être satisfait(e) de ce que je fais. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Idéaux exigeants », je peux chercher à satisfaire ce besoin. Me reposer, jouer et être satisfait(e) de ce que je fais.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -722,20 +722,20 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Je vise l’excellence : je recommence jusqu’à ce que ce soit parfait. »
 - C. « Ce n’est pas assez bien. Si je lâche, ce sera nul. »
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Je vise l’excellence : je recommence jusqu’à ce que ce soit parfait. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Assez bien, c’est déjà bien. Le repos fait partie du travail. » Je risque aussi de réagir de façon excessive en pensant « Je vise l’excellence : je recommence jusqu’à ce que ce soit parfait. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Droits exagérés
 
 *Comprendre*
 
-**Derrière le schéma « Droits exagérés », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Droits exagérés » ?**
 
 - A. Être accepté(e) tel(le) que je suis
 - B. Des limites justes et une place parmi les autres ✔
 - C. Apprendre à patienter et à persévérer pour ce qui compte
 
-> Derrière « Droits exagérés », le besoin est : des limites justes et une place parmi les autres. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Droits exagérés », je peux chercher à satisfaire ce besoin. Des limites justes et une place parmi les autres.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -744,20 +744,20 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Je peux supporter un non. Mes besoins comptent, et les règles aussi. » ✔
 - C. « Je sais me faire respecter : j’exige de passer avant. »
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Je sais me faire respecter : j’exige de passer avant. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « Je peux supporter un non. Mes besoins comptent, et les règles aussi. » Je risque aussi de réagir de façon excessive en pensant « Je sais me faire respecter : j’exige de passer avant. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 
 ### Manque d’autocontrôle
 
 *Comprendre*
 
-**Derrière le schéma « Manque d’autocontrôle », quel besoin est resté sans réponse ?**
+**Quel besoin peut être lié au schéma « Manque d’autocontrôle » ?**
 
 - A. Des limites justes et une place parmi les autres
 - B. Apprendre à patienter et à persévérer pour ce qui compte ✔
 - C. Me reposer, jouer et être satisfait(e) de ce que je fais
 
-> Derrière « Manque d’autocontrôle », le besoin est : apprendre à patienter et à persévérer pour ce qui compte. Un besoin n’est jamais un défaut : on apprend à y répondre.
+> Avec le schéma « Manque d’autocontrôle », je peux chercher à satisfaire ce besoin. Apprendre à patienter et à persévérer pour ce qui compte.
 *Dans le moment*
 
 **Laquelle de ces phrases vient de l’adulte sain ?**
@@ -766,6 +766,6 @@ Les questions portent sur les idées du support, jamais sur la personne. Après 
 - B. « Je supprime toutes mes applications. Plus jamais de téléphone. »
 - C. « Pas maintenant. C’est trop pénible. Je le ferai plus tard. »
 
-> L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase « Je supprime toutes mes applications. Plus jamais de téléphone. » a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.
+> L’adulte sain tient compte de mon besoin. Je peux me dire « L’envie va passer. Je peux tenir dix minutes. » Je risque aussi de réagir de façon excessive en pensant « Je supprime toutes mes applications. Plus jamais de téléphone. » C’est une façon de surcompenser.
 *Au fil des semaines : question commune « Pour avancer sur plusieurs semaines, je commence par… » (voir plus haut).*
 

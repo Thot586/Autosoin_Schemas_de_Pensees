@@ -12,12 +12,12 @@ import { SCHEMA_PARTS, schemaQuizzes } from "./schemaLessons";
 import { SCHEMAS } from "../data/schemas";
 
 export const CHAPTERS: Chapter[] = deepFr<Chapter[]>([
-  { id: "avant", title: "Repères et limites", short: "Ce support, la thérapie des schémas, ses limites.", icon: "flag" },
-  { id: "comprendre", title: "Comprendre un schéma", short: "Ce que c’est, d’où ça vient, lequel choisir.", icon: "eye" },
-  { id: "besoins", title: "Les 5 besoins, un par un", short: "Chaque besoin, ses schémas, son animation.", icon: "layers" },
-  { id: "cercle", title: "Comment un schéma agit", short: "Le cercle, les trois réactions, les signes.", icon: "replay" },
-  { id: "aide", title: "Ce qui aide", short: "L’adulte sain, les leviers, l’imagerie, les chaises, l’aide.", icon: "heart" },
-  { id: "action", title: "Passer à l’action", short: "Les mots de la méthode, la pause, dire ce qui ne va pas.", icon: "sparkles" },
+  { id: "avant", title: "Repères et limites", short: "Ce que je peux essayer seul et quand demander de l’aide.", icon: "flag" },
+  { id: "comprendre", title: "Comprendre un schéma de pensées", short: "Pourquoi je donne souvent le même sens à des situations différentes.", icon: "eye" },
+  { id: "besoins", title: "Les 5 besoins, un par un", short: "Ce que j’apprends quand je peux compter sur un adulte.", icon: "layers" },
+  { id: "cercle", title: "Comment mes pensées influencent mes réactions", short: "Comment reconnaître la peur et choisir ma réponse.", icon: "replay" },
+  { id: "aide", title: "Ce qui aide", short: "Comment me rassurer et trouver un soutien.", icon: "heart" },
+  { id: "action", title: "Passer à l’action", short: "Faire une pause et formuler une demande précise.", icon: "sparkles" },
 ]);
 
 /**

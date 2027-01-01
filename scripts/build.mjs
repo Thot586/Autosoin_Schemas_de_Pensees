@@ -35,7 +35,7 @@ export async function writeShell({ outDir, base, dev, js, css, buildId }) {
   await writeFile(path.join(outDir, "index.html"), html);
   await writeFile(path.join(outDir, "404.html"), html); // repli SPA pour GitHub Pages
   const manifest = {
-    name: "Comprendre ses schémas",
+    name: "Comprendre ses schémas de pensées",
     short_name: "Mes schémas",
     description: "Psychoéducation et auto-soin en vue d’une thérapie des schémas.",
     lang: "fr",

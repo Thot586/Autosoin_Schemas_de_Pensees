@@ -14,7 +14,7 @@ export default function Therapie() {
     <Page title="La thérapie des schémas">
       <div className="wrap-narrow page-pad">
         <h1>La thérapie des schémas</h1>
-        <p className="lead">D’où vient cette approche, comment elle se pratique, ce qu’on en sait, et comment trouver un thérapeute formé.</p>
+        <p className="lead">Que fait le thérapeute pendant une séance ? Comment trouver un professionnel formé ?</p>
         <p><Link to="/apprendre/therapie" className="lx-touche lx-touche--pleine btn btn-primary"><Icon name="play" size={18} /><span>La découvrir carte par carte ({l.minutes} minutes)</span></Link></p>
 
         <LessonFull lesson={l} />

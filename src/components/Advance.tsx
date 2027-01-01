@@ -1,3 +1,4 @@
+import { useReadingAnchors } from "../lib/anchors";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { navigate, useLocation } from "../lib/router";
 import { pageDown, pageUp, readState } from "../lib/paging";
@@ -16,6 +17,7 @@ const typing = (t: Element | null) => !!t?.closest("input, textarea, select, [co
 export function Advance() {
   const { path } = useLocation();
   const calm = useReducedMotion();
+  useReadingAnchors(path, calm);
   const [s, setS] = useState({ fits: true, top: true, end: false, next: "", pleine: false });
   const bar = useRef<HTMLElement>(null);
   const on = !WITHOUT.has(path);

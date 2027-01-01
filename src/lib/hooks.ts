@@ -29,6 +29,6 @@ export function useInView<T extends Element>(opts: { once?: boolean; margin?: st
 
 export function useDocTitle(title: string) {
   useEffect(() => {
-    document.title = title ? `${title} · Comprendre ses schémas` : "Comprendre ses schémas";
+    document.title = title ? `${title} · Comprendre ses schémas de pensées` : "Comprendre ses schémas de pensées";
   }, [title]);
 }

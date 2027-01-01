@@ -18,7 +18,7 @@ export default function FaireLePoint() {
     <Page title="Faire le point avec un professionnel">
       <div className="wrap-narrow page-pad point">
         <h1>Faire le point avec un professionnel</h1>
-        <p className="lead">Un professionnel formé peut chercher vos schémas avec vous.</p>
+        <Terms><p className="lead">Un professionnel peut vous aider à reconnaître vos schémas de pensées.</p></Terms>
 
         <section aria-labelledby="pt-q">
           <h2 id="pt-q" className="h-sec">Le questionnaire de Young</h2>
@@ -26,7 +26,7 @@ export default function FaireLePoint() {
             <li>Vous lisez des phrases sur vous et sur votre vie.</li>
             <li>Vous dites si chaque phrase vous ressemble.</li>
             <li>Le professionnel parle des réponses avec vous.</li>
-            <li>Le résultat n’est pas un diagnostic.</li>
+            <li><Terms>Le résultat ne suffit pas pour poser un diagnostic.</Terms></li>
           </ul>
           <p className="point-why"><Icon name="lock" size={22} /><span>Ce questionnaire est protégé par le droit d’auteur. Ce site ne peut donc pas le montrer.</span></p>
           <details className="lc-more">

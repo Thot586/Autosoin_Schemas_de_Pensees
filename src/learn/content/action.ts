@@ -9,12 +9,12 @@ const TRAME_ICONS = { besoin: "heart", voix: "chat", reaction: "bolt", adulte: "
 export const ACTION: Lesson[] = [
   {
     id: "six-mots", chapter: "action", minutes: 3, icon: "book",
-    ouverture: { situation: "Je veux retrouver une phrase utile au bon moment.", objectif: "Je distingue les six mots qui me guident." },
+    ouverture: { situation: "Je lis les messages d’un groupe sans oser répondre.", objectif: "Je choisis une première réponse que je me sens capable d’envoyer." },
     title: "Les six mots de la méthode",
-    short: "Besoin, petite voix, réaction, adulte sain, geste, carte-mémo.",
+    short: "Comment passer de « Je vais déranger » à un premier message.",
     cards: [
       { id: "m0", kind: "text", icon: "chat", title: "Un même exemple pour six mots",
-        body: ["Pour chaque schéma, je repère six choses.", "Exemple : je lis un groupe de messagerie, sans jamais y écrire."], pro: P5.trame.pro },
+        body: ["Je voudrais participer à la conversation. Je crains de déranger.", "Je lis tous les messages sans jamais répondre."], pro: P5.trame.pro },
       ...P5.trame.concepts.map((c) => ({
         id: `m-${c.id}`, kind: "text" as const, icon: TRAME_ICONS[c.id as keyof typeof TRAME_ICONS], title: c.titre,
         body: [c.def], quote: c.exemple, quoteLabel: "Dans l’exemple",
@@ -38,7 +38,7 @@ export const ACTION: Lesson[] = [
     id: "pause", chapter: "action", minutes: 3, icon: "wind",
     ouverture: { situation: "Je suis sur le point d’envoyer une réponse sèche.", objectif: "Je nomme les trois temps de la pause." },
     title: "La pause en trois temps",
-    short: "Stop, nommer, choisir : vingt secondes.",
+    short: "Comment prendre le temps de répondre à une critique.",
     cards: [
       { id: "p1", kind: "steps", title: "Stop, nommer, choisir", pro: P6.pause.pro,
         steps: P6.pause.etapes.map((e) => ({ title: e.mot, text: e.texte })) },
@@ -50,33 +50,33 @@ export const ACTION: Lesson[] = [
           { title: "Choisir", text: "« Je prends note. Pouvons-nous en reparler après la réunion ? »" },
         ],
         foot: "Plus tard, j’en parle à mon chef en tête-à-tête." },
-      { id: "p3", kind: "widget", widget: "respiration", title: "J’essaie maintenant, à froid",
+      { id: "p3", kind: "widget", widget: "respiration", title: "Je m’exerce quand je suis calme",
         body: ["Trois respirations lentes : j’expire plus longtemps que j’inspire."], pro: "Le son de la respiration est coupé par défaut ; avec une personne gênée par les bruits, ou qui entend des voix, préférer l’exercice sans son." },
       { id: "p4", kind: "text", icon: "info", title: "Elle me laisse le choix",
-        body: [P6.pause.resume, "Je m’exerce d’abord à froid, deux ou trois fois, avant d’en avoir besoin."] },
+        body: [P6.pause.resume, "Je peux m’exercer quand je suis calme."] },
       { id: "pq1", kind: "quiz", title: "Une question", quiz: {
         id: "pause-debut", q: "La pause en trois temps commence par…",
         options: ["Stop : je m’arrête et je respire", "Choisir un geste", "Nommer le schéma"], answer: 0,
-        explain: "Stop, nommer, choisir. Vingt secondes suffisent." } },
+        explain: "Stop, nommer, choisir. Les trois respirations guidées durent 30 secondes." } },
       { id: "pq2", kind: "quiz", title: "Une question", quiz: {
         id: "pause-souffle", q: "Pendant la pause, je respire…",
         options: ["En expirant plus longtemps que j’inspire", "En inspirant plus longtemps que j’expire", "En retenant mon souffle"], answer: 0,
         explain: "Pieds au sol, trois respirations lentes : l’expiration plus longue que l’inspiration." } },
     ],
     retain: [
-      "Stop, nommer, choisir : vingt secondes suffisent.",
-      "La pause ne règle rien : elle me laisse le choix.",
-      "Je m’entraîne à froid, avant d’en avoir besoin.",
+      "Je m’arrête, je nomme mon émotion et je choisis ma réponse.",
+      "Je peux attendre de me calmer avant de répondre.",
+      "Je m’exerce d’abord quand je suis calme.",
     ],
   },
   {
     id: "dire", chapter: "action", minutes: 3, icon: "chat",
     ouverture: { situation: "Je voudrais parler d’un désaccord sans répondre à chaud.", objectif: "Je prépare les quatre temps d’une demande." },
     title: "Dire ce qui ne va pas, sans attaquer",
-    short: "Quatre temps, préparés par écrit.",
+    short: "Comment dire ce qui me gêne et demander un changement.",
     cards: [
       { id: "d1", kind: "text", icon: "pencil", title: "Préparer, puis dire",
-        body: ["Je prépare par écrit, puis je le dis en tête-à-tête.", "Pas à chaud : une fois calme."], pro: P6.dire.pro },
+        body: ["J’écris ce qui m’a gêné et ce que je voudrais demander.", "Une fois calme, j’en parle à la personne en privé."], pro: P6.dire.pro },
       ...P6.dire.temps.map((t, i) => ({
         id: `d-t${i}`, kind: "text" as const, icon: (["clock", "eye", "chat", "check"] as const)[i], title: `${i + 1}. ${t.titre}`,
         body: [t.texte], quote: P6.dire.situations[2].phrases[i], quoteLabel: "Avec un ami",
@@ -92,8 +92,8 @@ export const ACTION: Lesson[] = [
         explain: "Un fait précis, sans « toujours » ni « jamais », et sans deviner ce que l’autre pense. Puis ce que je ressens, en disant « je »." } },
     ],
     retain: [
-      "Le bon moment ; le fait et mon ressenti ; ma demande ; conclure ensemble.",
-      "Pas à chaud : je prépare par écrit.",
+      "Je décris les faits et ce que je ressens. Je formule ma demande et nous cherchons un accord.",
+      "Je prépare mes mots par écrit quand je suis calme.",
       "En danger ou sous emprise, je ne le fais pas seul(e).",
     ],
   },

@@ -1,4 +1,4 @@
-# Comprendre ses schémas
+# Comprendre ses schémas de pensées
 
 Application web de psychoéducation et d’autosoin autour des **15 schémas de J. Young** et des **5 besoins fondamentaux** dont ils naissent. Elle reprend le diaporama « Comprendre les schémas » du Centre Ressource de Réhabilitation (CRR) et l’organise pour des personnes qui ont **du mal à se concentrer** : des leçons courtes, une idée par écran.
 
@@ -28,7 +28,8 @@ Application web de psychoéducation et d’autosoin autour des **15 schémas de 
   - « À retenir » la termine ;
   - **« Mon rappel du jour »** pose trois questions, en revenant plus souvent sur ce qui est à revoir (boîtes de Leitner) ;
   - « Ce que j’ai retenu » dans Mon espace.
-- **Mots expliqués** : les termes techniques et les notions difficiles sont surlignés. Au survol (ou au clavier), une phrase simple ; au clic ou au toucher, le détail s’ouvre dans un volet, sans quitter la page. Depuis la page « Les mots du support » (55 mots), « Retour » ramène à la carte. Un mot n’est surligné qu’une fois par carte ; la page « Besoin d’aide ? » n’en a aucun.
+- **Les mots expliqués** sont surlignés une fois par carte. Le survol ou le focus au clavier affiche une définition courte. Un clic, un toucher ou la touche Entrée ouvre la fiche complète du glossaire. « Retour » ramène au passage lu. La page « Besoin d’aide ? » garde les consignes directement accessibles.
+- **Les exercices et les illustrations** s’adaptent à l’espace entre les barres. Les explications peuvent se lire au-dessus ou au-dessous. Après un geste tactile ou un tour de molette, la page s’ajuste si l’outil ou le titre de section est tout proche. On peut continuer à défiler librement. La réduction des mouvements désactive cet ajustement.
 - **Références** : chaque source est citée dans le texte au format APA 7 (adaptation française), par exemple « (Kip et al., 2023) ». Un clic mène à sa fiche dans la page « Références » (56 sources), puis « Retour » ramène à la même carte. Une pastille de couleur dit la fiabilité : preuve solide, modérée, préliminaire ou indirecte, avis d’experts, source officielle (échelle de la HAS ; GRADE seulement quand les auteurs l’ont utilisé). Les corrections publiées (errata) sont signalées.
 - **Mode accompagnant(e)** : coupé par défaut, il affiche les repères pour le professionnel ; il s’active dans les réglages.
 - **Questions** : 84 au total. Elles portent sur les idées, jamais sur la personne. Il n’y a ni note ni rouge, et une explication suit chaque réponse.
@@ -39,7 +40,7 @@ Application web de psychoéducation et d’autosoin autour des **15 schémas de 
   - chaque schéma en trois temps : comprendre, dans le moment, au fil des semaines.
 - **Animations** : dix au total. Les sept du diaporama ont été ajustées. Trois sont nouvelles : le parapluie, les trois réactions et le chemin d’une thérapie. Elles se lancent avec « Lire », avancent pas à pas et ont une transcription ; elles sont désactivées si les animations sont réduites.
 - **Outils** :
-  - la pause en trois temps, avec respiration guidée : un cercle qui se remplit à l’inspiration (4 s) et se vide à l’expiration (6 s), un décompte, et, au choix, un son qui suit le rythme (« Souffle » ou « Musique douce », fabriqués par le navigateur, sans fichier) ou une vibration ; le son est coupé par défaut ;
+  - la pause en trois temps. Trois respirations guidées durent 30 secondes. Un cercle se remplit à l’inspiration (4 s) et se vide à l’expiration (6 s). Le navigateur peut produire un son (« Souffle » ou « Musique douce ») et le téléphone peut vibrer. Les deux options sont désactivées par défaut.
   - la carte-mémo ;
   - dire ce qui ne va pas (méthode DESC) ;
   - le plan de la semaine, avec un rappel d’agenda `.ics` ;

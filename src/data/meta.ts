@@ -1,6 +1,6 @@
 // Informations de présentation : à adapter avant publication.
 export const META = {
-  nom: "Comprendre ses schémas",
+  nom: "Comprendre ses schémas de pensées",
   credit: "T.J. F. FENOHASINA · S. BASSO · A. LONG · J. PEYRACHE · N. FRANCK",
   creditLong: "Dr FENOHASINA T.J. Félicien ; Mme BASSO Sophie ; Mme LONG Aude ; Mme PEYRACHE Joanna ; Prof. FRANCK Nicolas",
   // Mention de statut, affichée seulement si elle est remplie. Vidée le 25 décembre 2026, sur décision de l'auteur.

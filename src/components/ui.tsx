@@ -3,7 +3,6 @@ import { Icon, type IconName } from "./Icon";
 import { Link, useLocation } from "../lib/router";
 import { useDocTitle } from "../lib/hooks";
 import { last, markVisited, notes, prefs } from "../lib/state";
-import { useGlossary } from "./Glossary";
 import { termById } from "../data/glossaire";
 import { CiteText } from "./Cite";
 
@@ -125,7 +124,6 @@ export function Invite({ id, title = "À faire maintenant", prompt, hint, placeh
 
 /* ───────── Terme du glossaire ───────── */
 export function Term({ id, children }: { id: string; children: ReactNode }) {
-  const g = useGlossary();
   const e = termById(id);
   const tipId = useId();
   const wrap = useRef<HTMLSpanElement>(null);
@@ -173,12 +171,19 @@ export function Term({ id, children }: { id: string; children: ReactNode }) {
   };
   const leave = () => { clear(); timer.current = window.setTimeout(() => setHover(false), 120); };
   const keyFocus = (el: HTMLElement) => { try { return el.matches(":focus-visible"); } catch { return true; } };
-  const detail = () => { clear(); setHover(false); setFocus(false); g.open(id); };
+  const detail = (ev: React.MouseEvent<HTMLAnchorElement>) => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey || ev.shiftKey) return;
+    clear(); setHover(false); setFocus(false);
+    // Mémoriser l’occurrence précise, même si plusieurs paragraphes expliquent le même mot.
+    const termIndex = Array.from(document.querySelectorAll("a.term")).indexOf(ev.currentTarget);
+    try { history.replaceState({ ...history.state, termIndex }, ""); } catch { /* historique indisponible */ }
+  };
+  if (!e) return <>{children}</>;
   return (
     <span className={`term-w${open ? " is-open" : ""}${below ? " is-below" : ""}`} ref={wrap} onMouseMove={move} onMouseLeave={leave}>
-      <button type="button" className="term" onClick={detail} onFocus={(ev) => setFocus(keyFocus(ev.currentTarget))} onBlur={() => setFocus(false)}
-        aria-haspopup="dialog" aria-describedby={e ? tipId : undefined}>{children}</button>
-      {e && <span id={tipId} role="tooltip" className="term-tip" onClick={detail}>{e.short}<span className="term-tip-more">Cliquer pour en savoir plus</span></span>}
+      <Link to={`/glossaire#${id}`} className="term" onClick={detail} onFocus={(ev) => setFocus(keyFocus(ev.currentTarget))} onBlur={() => setFocus(false)}
+        aria-describedby={tipId}>{children}</Link>
+      <span id={tipId} role="tooltip" className="term-tip">{e.short}</span>
     </span>
   );
 }

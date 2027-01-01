@@ -112,7 +112,7 @@ for (const [name, w, h, size, scheme] of [["petit téléphone", 320, 640], ["té
       notFound: !!document.querySelector(".notfound"),
       // une citation [@id] doit toujours être rendue (lien APA), jamais affichée telle quelle
       rawCite: /\[n?@[\w-]/.test(document.body.innerText),
-      // un mot expliqué est un bouton : jamais dans un lien, un autre bouton ou une étiquette
+      // un mot expliqué est un lien : jamais dans un lien, un autre bouton ou une étiquette
       nested: document.querySelectorAll("a .term, button .term, label .term, summary .term").length,
       // … ni dans une boîte qui couperait son infobulle (overflow autre que visible)
       clipped: [...document.querySelectorAll(".term")].filter((t) => {
@@ -149,7 +149,7 @@ task("panneaux ouverts", async (check) => {
     await page.keyboard.press("Escape");
     await page.goto(origin + "/soutien", { waitUntil: "networkidle" });
     await page.locator(".term").first().click();
-    await page.waitForSelector("dialog.glossary-sheet[open]");
+    await page.waitForSelector(".gl-item[aria-current] details[open] p");
     await probe("détail d’un mot");
     await ctx.close();
   }
@@ -354,8 +354,10 @@ task("un geste sur les 15 pages", async (check) => {
         bas: go.getBoundingClientRect().bottom, onglets: document.querySelector(".tabbar").getBoundingClientRect().top,
       };
     });
+    const name = page.locator(".sp-title h1 .term");
+    if (await name.getAttribute("href") !== `/glossaire#s-${s.slug}` || !(await page.locator(".sp-title .term-tip").textContent())?.trim()) bad.push({ slug: s.slug, mot: "définition absente" });
     const step = s.moment.steps[0];
-    if (r.h !== "Un geste à essayer quand elle parle" || plain(r.t) !== plain(step.title) || !(SEUL[s.slug] ? r.x.includes(SEUL[s.slug]) : plain(r.x) === plain(step.title + step.text)) || !r.ordre || r.bas > r.onglets) bad.push({ slug: s.slug, ...r });
+    if (r.h !== "Que faire quand cette pensée revient ?" || plain(r.t) !== plain(step.title) || !(SEUL[s.slug] ? r.x.includes(SEUL[s.slug]) : plain(r.x) === plain(step.title + step.text)) || !r.ordre || r.bas > r.onglets) bad.push({ slug: s.slug, ...r });
     if (r.garde) { gardes.push(s.slug); if (!plain(s.autosoin.moment).toLowerCase().includes(plain(r.garde).toLowerCase())) bad.push({ slug: s.slug, garde: r.garde }); }
   }
   check(list.length === 15 && bad.length === 0, `schémas : ${list.length} pages avec leur premier geste, avant le besoin, « Commencer » sans défiler ${bad.length ? JSON.stringify(bad.slice(0, 2)) : ""}`);
@@ -448,7 +450,8 @@ task("lecture dans les cartes de leçon", async (check) => {
   check(await count() !== first && await y() < 5, "leçon : Espace sur Suivant agit une fois et la carte suivante commence en haut");
   if (await count() !== first) {
     await page.goBack();
-    await page.waitForFunction(() => document.querySelector(".lcard-count")?.textContent?.startsWith("1 "));
+    // Le compteur précède le rétablissement du défilement, qui attend les polices et la prochaine image.
+    await page.waitForFunction((y) => document.querySelector(".lcard-count")?.textContent?.startsWith("1 ") && scrollY >= y, mark);
     check(await y() >= mark, "leçon : Retour du navigateur retrouve la fin de la carte quittée");
     await page.goForward();
     await page.waitForFunction(() => document.querySelector(".lcard-count")?.textContent?.startsWith("2 "));
@@ -553,7 +556,7 @@ task("toutes les cartes, téléphone", async (check) => {
 // 3 ter. Les mots posés dans une image peinte ([data-image]) : ni sur Lina, ni sur une marche, ni sur un rond du cercle.
 task("scènes peintes", async (check) => {
   let vus = 0; const touche = [];
-  for (const [name, w, h, size] of [["petit téléphone", 320, 640], ["téléphone bas", 375, 553], ["téléphone", 390, 844], ["téléphone, texte agrandi", 390, 844, 1.4], ["ordinateur", 1366, 768]]) {
+  for (const [name, w, h, size] of [["petit téléphone", 320, 640], ["petit téléphone, texte agrandi", 320, 568, 1.4], ["téléphone bas", 375, 553], ["téléphone", 390, 844], ["téléphone, texte agrandi", 390, 844, 1.4], ["ordinateur", 1366, 768]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: "reduce" });
     if (size) await withTextSize(ctx, size);
     const page = await ctx.newPage();
@@ -580,7 +583,7 @@ task("scènes peintes", async (check) => {
     }
     await ctx.close();
   }
-  check(vus >= 5 * 12 && !touche.length, `scènes peintes : ${vus} mots posés dans une image, aucun sur le dessin ${JSON.stringify(touche.slice(0, 6))}`);
+  check(vus >= 6 * 12 && !touche.length, `scènes peintes : ${vus} mots posés dans une image, aucun sur le dessin ${JSON.stringify(touche.slice(0, 6))}`);
 });
 
 // 3 (suite). Les mêmes cartes sur ordinateur, sur petit téléphone et avec le texte agrandi : mise en page seulement.
@@ -637,6 +640,71 @@ task("exercice guidé", async (check) => {
 });
 
 // 3 ter. Mots expliqués : survol = une phrase simple ; clic = le détail ; retour facile à la lecture.
+task("glossaire dans les activités", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  for (const [lesson, widget, count] of [["schema", ".w-lens", 1], ["besoins", ".w-bases", 5], ["quinze", ".w-quinze", 20]]) {
+    await page.goto(origin + "/apprendre/" + lesson, { waitUntil: "networkidle" });
+    for (let k = 0; k < 12 && !(await page.locator(widget).count()); k++) await nextCard(page);
+    const links = page.locator(widget + " a.term");
+    const ids = await links.evaluateAll((els) => els.map((el) => el.hash.slice(1)));
+    check(ids.length === count && new Set(ids).size === count, `${lesson} : ${count} lien(s) distinct(s) vers le glossaire`);
+    const choice = page.locator('.w-lens [role="radio"]').nth(1);
+    if (lesson === "schema") await choice.click();
+    await links.last().click();
+    await page.locator(".gl-item[aria-current] details[open]").waitFor();
+    check(await page.locator(".gl-item[aria-current]").getAttribute("id") === ids.at(-1), `${lesson} : la fiche correspond au mot choisi`);
+    await page.goBack();
+    await page.locator(widget).waitFor();
+    if (lesson === "schema") check(await choice.getAttribute("aria-checked") === "true", "Retour : la pensée choisie pour le message reste sélectionnée");
+  }
+  await ctx.close();
+});
+
+task("survol dans une fenêtre étroite", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  for (const route of ["/", "/apprendre/schema", "/schemas/dependance-incompetence"]) {
+    await page.goto(origin + route, { waitUntil: "networkidle" });
+    const term = page.locator("main .term").first();
+    await term.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const before = await term.boundingBox();
+    await term.hover();
+    const tip = page.locator("main .term-tip").first();
+    await tip.waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
+    // Laisser passer le repositionnement et le délai de fermeture après une sortie du pointeur.
+    await page.waitForTimeout(600);
+    const after = await term.boundingBox(), bubble = await tip.boundingBox();
+    check(before && after && Math.abs(before.x - after.x) < 1 && Math.abs(before.y - after.y) < 1 &&
+      bubble && bubble.x >= 0 && bubble.x + bubble.width <= 360 && await tip.isVisible(),
+      `${route} : le mot reste sous la souris et la définition reste visible`);
+  }
+  await ctx.close();
+});
+
+task("accueil et glossaire au toucher", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, hasTouch: true, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  for (const returning of [false, true]) {
+    await page.goto(origin + "/", { waitUntil: "networkidle" });
+    if (returning) {
+      await page.evaluate(() => localStorage.setItem("autosoin:v1:lecons", JSON.stringify({ bienvenue: { pos: 5, done: 1, at: 1 } })));
+      await page.reload({ waitUntil: "networkidle" });
+    }
+    const header = page.locator(returning ? ".home-hero" : ".pe-t");
+    check(await header.locator("h1").innerText() === "Comprendre ses schémas de pensées" &&
+      (await header.innerText()).includes("Lina"), "accueil : nom complet et exemple de Lina");
+    await header.locator(".term").tap();
+    await page.waitForURL(/\/glossaire#schema$/);
+    const def = page.locator("#schema details[open] p");
+    await def.first().waitFor();
+    check(await def.count() >= 2 && (await def.first().innerText()).includes("rendez-vous"), "accueil : un toucher ouvre l’exemple du glossaire");
+    await page.goBack();
+    await header.waitFor();
+  }
+  await ctx.close();
+});
+
 task("mots expliqués et glossaire", async (check) => {
   const ctx = await browser.newContext({ viewport: { width: 1366, height: 900 } });
   const page = await ctx.newPage();
@@ -650,13 +718,18 @@ task("mots expliqués et glossaire", async (check) => {
   await tip.waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
   const tb = await tip.boundingBox();
   check(await tip.isVisible() && !!tb && tb.x >= 0 && tb.x + tb.width <= 1366, "mots expliqués : au survol, une phrase simple, dans l’écran");
+  const tipText = await tip.innerText();
   await term.click();
-  const dlg = page.locator("dialog.glossary-sheet[open]");
-  check(await dlg.isVisible() && (await dlg.locator(".glossary-short").innerText()).length > 10, "mots expliqués : au clic, le détail s’ouvre sur la page");
+  const entry = page.locator(".gl-item[aria-current]");
+  await entry.locator("details[open] p").first().waitFor();
+  check(new URL(page.url()).hash === "#" + await entry.getAttribute("id"), "glossaire : la fiche ouverte correspond à l’adresse");
+  check(await entry.locator(".gl-short").innerText() === tipText &&
+    (await entry.locator("details p").first().innerText()).length > 10, "mots expliqués : un clic ouvre la définition complète du même mot");
   await page.keyboard.press("Escape");
-  check(!(await dlg.count()) && (await page.evaluate(() => document.activeElement?.classList.contains("term"))), "mots expliqués : Échap referme, le focus revient sur le mot");
-  await term.click();
-  await dlg.locator("text=Tous les mots").click();
+  await term.waitFor();
+  await page.waitForFunction(() => document.activeElement?.classList.contains("term"), null, { timeout: 3000 }).catch(() => {});
+  check(await term.evaluate((el) => el === document.activeElement), "mots expliqués : Échap ramène au mot choisi");
+  await page.keyboard.press("Enter");
   await page.waitForURL(/\/glossaire#/);
   const id = new URL(page.url()).hash.slice(1);
   await page.waitForFunction((x) => { const el = document.getElementById(x); if (!el) return false; const r = el.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight; }, id, { timeout: 4000 }).catch(() => {});
@@ -752,6 +825,78 @@ task("références et citations", async (check) => {
   await ctx.close();
 });
 
+// Les mesures comprennent la barre du bas et l'en-tête seulement quand il reste fixe.
+const insideScreen = (page, selector) => page.evaluate((selector) => {
+  const header = document.querySelector("html.is-focus .lesson-top, html:not(.is-focus) .header");
+  const bar = document.querySelector("html.is-focus .lesson-nav, html:not(.is-focus) .tabbar").getBoundingClientRect();
+  const top = getComputedStyle(header).position === "sticky" ? header.getBoundingClientRect().bottom : 0;
+  const bottom = bar.height ? Math.min(bar.top, innerHeight) : innerHeight;
+  const rects = Array.from(document.querySelectorAll(selector), (el) => el.getBoundingClientRect());
+  return rects.length > 0 && rects.every((r) => r.height > 0 && r.top >= top - 1 && r.bottom <= bottom + 1 && r.left >= -1 && r.right <= innerWidth + 1);
+}, selector);
+
+task("outils sur un écran", async (check) => {
+  for (const [width, height, size] of [[320, 400], [320, 550], [412, 730], [480, 320], [568, 260], [568, 320], [568, 320, 1.4], [844, 390], [320, 568, 1.4], [390, 844, 1.4], [1366, 625]]) {
+    const ctx = await browser.newContext({ viewport: { width, height }, hasTouch: true, reducedMotion: "reduce" });
+    if (size) await withTextSize(ctx, size);
+    const page = await ctx.newPage();
+    await page.goto(origin + "/outils/pause");
+    await page.waitForSelector(".pz");
+    await page.evaluate(() => document.fonts.ready);
+    const misses = [];
+    for (const step of [0, 1, 2]) {
+      // Ne pas laisser Playwright faire défiler automatiquement la page avant la mesure.
+      await page.locator(".pz-steps button").nth(step).evaluate((b) => b.click());
+      await page.waitForSelector(`.pz[data-step="${step}"]`);
+      await page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok()))));
+      const covered = await page.evaluate(() => [...document.querySelectorAll(".pz button, .pz select, .pz input, .pz label")].some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 20 && r.height > 20 && !el.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+      }));
+      if (covered || !(await insideScreen(page, ".pz"))) misses.push(step + 1);
+    }
+    check(!misses.length, `Pause à ${width} × ${height} (×${size ?? 1}) : trois étapes entières, commandes accessibles. Étapes coupées : ${JSON.stringify(misses)}`);
+    await ctx.close();
+  }
+});
+
+task("ancrages doux", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 412, height: 730 }, reducedMotion: "no-preference" });
+  const page = await ctx.newPage();
+  const wheel = async (delta) => {
+    await page.mouse.move(64, 130);
+    await page.mouse.wheel(0, delta);
+    await page.waitForTimeout(800);
+  };
+  const overshoot = async (route, selector) => {
+    await page.goto(origin + route, { waitUntil: "networkidle" });
+    const delta = await page.locator(selector).first().evaluate((el) => {
+      const header = document.querySelector("html.is-focus .lesson-top, html:not(.is-focus) .header");
+      return Math.round(el.getBoundingClientRect().top - header.getBoundingClientRect().bottom + 25);
+    });
+    await wheel(delta);
+    return delta;
+  };
+  await overshoot("/outils/pause", ".pz");
+  check(await insideScreen(page, ".pz"), "la molette laisse la pause entière entre les barres");
+  await page.setViewportSize({ width: 730, height: 412 });
+  await page.waitForTimeout(300);
+  check(await insideScreen(page, ".pz"), "l’outil déjà aligné reste entier après une rotation");
+  const y = await page.evaluate(() => scrollY);
+  await wheel(33);
+  check(Math.abs(await page.evaluate(() => scrollY) - y - 33) < 3, "un petit mouvement permet de quitter l’outil");
+  await page.setViewportSize({ width: 375, height: 553 });
+  await overshoot("/apprendre/cercle", ".player");
+  check(await insideScreen(page, ".player .stage, .player-controls"), "la scène reste visible avec ses commandes");
+  await overshoot("/outils/dire", ".section-head");
+  const gap = await page.evaluate(() => document.querySelector(".section-head").getBoundingClientRect().top - document.querySelector(".header").getBoundingClientRect().bottom);
+  check(Math.abs(gap - 10) < 3, "le titre de section s’aligne sous la barre");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const delta = await overshoot("/outils/pause", ".pz");
+  check(Math.abs(await page.evaluate(() => scrollY) - delta) < 3, "mouvements réduits : aucun déplacement après la molette");
+  await ctx.close();
+});
+
 // 3 sexies. Respiration guidée : sans son par défaut ; le cercle et le décompte suivent les secondes ;
 //           le son ne démarre que s'il a été choisi, et « Arrêter » le coupe.
 task("respiration guidée", async (check) => {
@@ -774,6 +919,11 @@ task("respiration guidée", async (check) => {
   await page.click('.breath button:has-text("Arrêter")');
   await page.waitForTimeout(900);
   check(await page.evaluate(() => window.__actx[0].state === "closed"), "respiration : « Arrêter » coupe le son");
+  await page.locator(".pz-steps button").nth(2).click();
+  await page.fill("#pz-geste", "Attendre avant de répondre");
+  await page.locator(".pz-nav button").last().click();
+  const entry = await page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:carnet")).at(-1));
+  check(entry.fait === "Attendre avant de répondre" && entry.emotion === "", "carnet : le geste est enregistré sans inventer une intensité");
   await ctx.close();
 });
 

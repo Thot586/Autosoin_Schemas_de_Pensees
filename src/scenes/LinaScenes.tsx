@@ -24,11 +24,11 @@ const texte = (caps: ReactNode[]) => <ol>{caps.map((c, i) => <li key={i}>{c}</li
 
 /* ═════════ D'où vient un schéma : le parapluie ═════════ */
 const PARAPLUIE: ReactNode[] = deepFr([
-  "Tout enfant a des besoins : être en sécurité, être aimé, être écouté.",
-  "Un besoin peut rester sans réponse pendant longtemps.",
-  "Pour se protéger, Lina ouvre son parapluie.",
-  "Lina a grandi. Elle garde le parapluie ouvert, même quand il fait beau. Et il lui cache aussi le soleil.",
-  "Un schéma ressemble à ce parapluie. Petit à petit, on peut apprendre à le refermer quand il n’est plus utile.",
+  "Enfant, Lina a besoin de savoir qui viendra la chercher.",
+  "Elle attend souvent seule, sans savoir quand un adulte reviendra.",
+  "Elle se prépare à rester seule pour éviter une nouvelle déception. Son parapluie représente cette façon de se protéger.",
+  "Adulte, Lina pense encore « Personne ne viendra ». Elle remarque moins les amis qui tiennent leurs promesses.",
+  "Ce schéma de pensées ressemble à un parapluie ouvert au soleil. Lina peut se rappeler qui est venu la dernière fois.",
 ]);
 const PARAPLUIE_IMG = ["parapluie-1", "parapluie-2", "parapluie-3", "parapluie-4", "parapluie-5"];
 
@@ -38,19 +38,19 @@ export function ParapluieAnimation() {
 
 /* ═════════ Le cercle qui entretient un schéma ═════════ */
 const CERCLE: ReactNode[] = deepFr([
-  "Un schéma s’entretient comme un cercle. On peut en comprendre chaque étape… et en sortir.",
-  "Tout commence par une situation qui ressemble à une ancienne blessure. Ici, un message reste sans réponse.",
-  "Le schéma s’allume : l’émotion monte, plus forte que la situation. Ici, c’est l’angoisse.",
-  "Vient la réaction automatique : Lina relance, encore et encore, avec insistance.",
-  "Son amie finit par s’agacer… et le schéma se confirme : « Je le savais. »",
-  "Puis le cercle recommence. À chaque tour, le schéma se renforce un peu plus.",
-  "Mais on peut l’interrompre à chaque étape : repérer la situation, nommer l’émotion, choisir une autre réaction.",
+  "Lina craint que son amie l’abandonne. Comment cette peur peut-elle revenir chaque fois que Lina écrit un message ?",
+  "Son amie tarde à répondre. Cela rappelle à Lina les moments où elle attendait seule, enfant.",
+  "Lina pense « Elle va me laisser ». Elle sent son cœur battre plus vite. Elle a peur.",
+  "Lina envoie dix messages sans attendre de réponse. C’est sa réaction automatique.",
+  "Son amie s’agace de recevoir autant de messages. Lina pense « Je le savais, elle ne veut plus me parler ».",
+  "La prochaine fois que son amie tarde à répondre, Lina risque de craindre encore plus un rejet.",
+  "Lina peut reconnaître sa peur et se dire « J’ignore pourquoi elle tarde. Je vais attendre ce soir ».",
 ]);
 // num : le côté où se pose le numéro ; celui de droite est dehors, pour laisser le centre au mot. Les lignes du mot sont
 // choisies : la plus longue doit tenir entre les 2 ronds sur un petit téléphone.
 const ETAPES = deepFr([
   { x: 180, y: 58, num: -34, mot: "Une\nsituation" },
-  { x: 302, y: 180, num: 34, mot: "Le schéma\ns’allume" },
+  { x: 302, y: 180, num: 34, mot: "La peur\nrevient" },
   { x: 180, y: 302, num: -34, mot: "La\nréaction" },
   { x: 58, y: 180, num: -34, mot: "Le schéma\nse\nconfirme" },
 ]);
@@ -97,11 +97,11 @@ export function CycleAnimation() {
 
 /* ═════════ L'adulte sain : deux parts d'une même personne ═════════ */
 const ADULTE: ReactNode[] = deepFr([
-  "Petit(e), il m’a manqué quelque chose d’important : faire partie d’un groupe. Cette part de moi le ressent encore aujourd’hui.",
-  "Une invitation arrive, et le schéma s’allume. Sa petite voix répète, comme si c’était vrai : « Je ne suis pas comme eux. »",
+  "Enfant, je restais souvent à l’écart du groupe. Aujourd’hui encore, je voudrais me sentir à ma place.",
+  "Je reçois une invitation. Ma première pensée est « Je ne suis pas comme eux ».",
   "Pour me protéger, je réagis sans réfléchir : je ne réponds pas. Et le besoin reste sans réponse.",
-  "L’adulte sain, la part de moi qui a mon âge, répond avec douceur : « Je comprends que tu aies peur. » Puis avec fermeté : « Je fais quand même le pas. »",
-  "Pour le retrouver, je me demande : « Quel âge ai-je l’impression d’avoir, là, maintenant ? » Si c’est l’âge de l’enfant, l’adulte prend le relais.",
+  "Je peux me rassurer et choisir ce que je veux faire. C’est ce que la thérapie appelle l’adulte sain.",
+  "Quand je me sens aussi démuni qu’un enfant, je peux me demander « Que puis-je choisir aujourd’hui ? »",
   "Ce que l’adulte sain dit à l’enfant, je l’écris sur ma carte-mémo, ma fiche personnelle : « Je peux y aller, et repartir quand je veux. »",
 ]);
 const ADULTE_IMG = ["adulte-1", "adulte-2", "adulte-3", "adulte-4", "lina-4", "adulte-6"];
@@ -112,10 +112,10 @@ export function AdulteAnimation() {
 
 /* ═════════ Trois façons de réagir ═════════ */
 const REACTIONS: ReactNode[] = deepFr([
-  "Le schéma s’allume, et sa petite voix murmure : “Si on me connaissait vraiment, on ne m’aimerait pas.”",
-  "Parfois, je la crois et je me fais tout(e) petit(e) : c’est capituler. Le corps se fige.",
-  "Parfois, je m’éloigne de tout ce qui pourrait la réveiller : c’est éviter. Je fuis.",
-  "Et parfois, je fais tout l’inverse, en trop : je me montre très sûr(e) de moi. C’est surcompenser, comme pour combattre.",
+  "Une pensée revient souvent. « Si on me connaissait vraiment, on ne m’aimerait pas. »",
+  "Si je crois cette pensée, je peux me rabaisser. La thérapie appelle cette réaction « capituler ».",
+  "Je peux aussi refuser les invitations par peur du jugement. C’est l’évitement.",
+  "Je peux aussi critiquer les autres pour cacher ma propre peur. C’est une façon de surcompenser.",
   "Sur le moment, chacune soulage un peu. Mais à chaque fois, la petite voix parle plus fort.",
   "Ce sont des réflexes : on les repère, on n’est pas obligé de les suivre. L’adulte sain peut choisir un autre geste.",
 ]);
@@ -151,14 +151,14 @@ export function ReactionsAnimation() {
 
 /* ═════════ La confiance se construit marche après marche (besoin 2) ═════════ */
 export const MARCHES_CAPS: ReactNode[] = deepFr([
-  "« Quand je serai prêt(e)… » En attendant, rien ne bouge : la confiance ne monte pas seule.",
-  "C’est l’inverse : on essaie un petit pas, et la confiance suit. « Et si j’essayais un petit pas ? »",
-  "Un premier pas : choisir mon repas. La confiance monte un peu.",
-  "Chaque petit pas réussi ajoute un peu de confiance.",
-  "Un pas plus difficile, une petite erreur : la confiance baisse un peu.",
-  "Mais elle ne retombe pas à zéro : on réessaie, et elle remonte.",
-  "Marche après marche, la confiance se construit.",
-  "La confiance ne vient pas avant l’essai : elle vient après. Commencer par un tout petit pas suffit.",
+  "Je voudrais choisir sans demander l’avis de mes proches. J’hésite par peur de me tromper.",
+  "Chaque marche représente une décision que je prends moi-même.",
+  "Au restaurant, je choisis mon repas. Cette décision me donne un peu confiance.",
+  "Je rends mon travail après une seule relecture. Je vois que je peux me fier à mon jugement.",
+  "Je me trompe de date en prenant un rendez-vous. Je doute de nouveau de moi.",
+  "Je rappelle pour changer la date. J’ai pu corriger mon erreur.",
+  "Je choisis mon trajet sans demander à un proche de vérifier.",
+  "Je peux commencer par une décision simple, même si j’hésite encore.",
 ]);
 // par étape : la marche où elle se tient, sa figure, le niveau de confiance, le mot écrit à côté d'elle
 const PAS = deepFr([
@@ -234,7 +234,7 @@ export function ImagerieAnimation() {
 
 /* ═════════ Le dialogue des chaises ═════════ */
 const CHAISES: ReactNode[] = deepFr([
-  "Deux chaises se font face. Chacune va donner la parole à une part de moi.",
+  "Sur une chaise, je dis ce que je me reproche. Sur l’autre, je dis ce que je ressens.",
   "Assis(e) sur la première, je laisse parler la petite voix : « Tu vas encore tout rater. »",
   "Je passe sur l’autre chaise. De là, je dis ce que ça me fait : « Ça me fait mal. J’ai peur. »",
   "Puis je me lève. C’est l’adulte sain qui parle, et il dit stop : « Tu me parles trop durement. »",

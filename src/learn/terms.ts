@@ -25,7 +25,6 @@ export function findTerms(text: string, allow?: ReadonlySet<string> | null): Hit
       const before = text.slice(0, s).replace(/\s/g, " ").toLowerCase();
       if (c.notAfter.some((p) => before.endsWith(p))) continue;
       found.push({ start: s, end: e, id: c.id });
-      break;
     }
   }
   found.sort((a, b) => (b.end - b.start) - (a.end - a.start) || a.start - b.start);

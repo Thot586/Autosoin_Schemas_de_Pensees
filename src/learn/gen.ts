@@ -14,7 +14,6 @@ function make(id: string, q: string, good: string, wrong: string[], explain: str
   return { id, q, options: opts, answer: opts.indexOf(good), explain };
 }
 
-const lc = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 /** « être écouté(e), compris(e) et soutenu(e). » → « Être écouté(e), compris(e) et soutenu(e) » */
 const asOption = (s: string) => cap(s.trim().replace(/\.$/, ""));
@@ -44,26 +43,26 @@ const RIVALS: Record<string, [string, string]> = {
 };
 const rivals = (slug: string) => RIVALS[slug].map((r) => schemaBySlug(r)!);
 
-/** Leçons des bases : « Quand le schéma X s'allume, que me souffle-t-il ? » (phrases des schémas voisins). */
+/** Leçons des bases : « Quelle pensée correspond au schéma X ? » (phrases des schémas voisins). */
 export function phraseQuiz(slug: string): QuizItem {
   const s = schemaBySlug(slug)!;
-  return make(`phrase-${slug}`, `Quand le schéma « ${s.name} » s’allume, que me souffle-t-il ?`, s.phrase, rivals(slug).map((o) => o.phrase),
-    `C’est ce que répète le schéma « ${s.name} » : ${s.phrase} Cela sonne comme un fait, mais ce n’en est pas un.`);
+  return make(`phrase-${slug}`, `Quelle pensée correspond au schéma « ${s.name} » ?`, s.phrase, rivals(slug).map((o) => o.phrase),
+    `Voici une pensée possible avec le schéma « ${s.name} ». ${s.phrase} Je peux vérifier si les faits confirment cette impression.`);
 }
 
 /** Page d'un schéma, « Comprendre » : le besoin resté sans réponse derrière ce schéma. */
 export function needQuiz(slug: string): QuizItem {
   const s = schemaBySlug(slug)!;
-  return make(`besoin-${slug}`, `Derrière le schéma « ${s.name} », quel besoin est resté sans réponse ?`,
+  return make(`besoin-${slug}`, `Quel besoin peut être lié au schéma « ${s.name} » ?`,
     asOption(s.besoin), rivals(slug).map((o) => asOption(o.besoin)),
-    `Derrière « ${s.name} », le besoin est : ${lc(s.besoin)} Un besoin n’est jamais un défaut : on apprend à y répondre.`);
+    `Avec le schéma « ${s.name} », je peux chercher à satisfaire ce besoin. ${cap(s.besoin)}`);
 }
 
 /** Page d'un schéma, « Dans le moment » : l'adulte sain, face à la petite voix et à une fausse force (surcompensation). */
 export function adultQuiz(slug: string): QuizItem {
   const s = schemaBySlug(slug)!;
   return make(`adulte-${slug}`, "Laquelle de ces phrases vient de l’adulte sain ?", s.moment.phrase, [s.moment.voice, s.moment.force],
-    `L’adulte sain répond au besoin, avec douceur et fermeté. La petite voix, elle, parle comme si c’était un fait. Et la phrase ${s.moment.force} a l’air forte, mais elle est rigide et excessive : c’est une façon de surcompenser.`);
+    `L’adulte sain tient compte de mon besoin. Je peux me dire ${s.moment.phrase} Je risque aussi de réagir de façon excessive en pensant ${s.moment.force} C’est une façon de surcompenser.`);
 }
 
 /** Même question pour tous les schémas : elle n'apparaît qu'une fois dans les rappels. */
@@ -92,8 +91,14 @@ const need = ([base, i]: [number, number]) => BASES[base - 1].besoins[i];
 export const baseNeedScene = (id: number) => NEED_SCENES[id].scene;
 
 export function baseNeedQuiz(id: number): QuizItem {
-  const b = BASES[id - 1];
+  const raison: Record<number, string> = {
+    1: "L’enfant ignore comment son parent va l’accueillir. Il a besoin de pouvoir compter sur son affection.",
+    2: "L’enfant a besoin d’essayer lui-même. Son parent peut rester près de lui et l’encourager.",
+    3: "L’enfant se tait pour protéger son parent. Il a aussi besoin qu’un adulte l’écoute et le console.",
+    4: "L’enfant a besoin de pouvoir se tromper sans craindre les reproches.",
+    5: "L’enfant peut apprendre à attendre si l’adulte pose une limite. Par exemple, chacun joue à son tour.",
+  };
   const sc = NEED_SCENES[id];
   return make(`base-${id}-besoin`, `${sc.scene} Quel besoin de l’enfant reste sans réponse ?`, need(sc.good), sc.wrong.map(need),
-    `Il manque ceci : ${lc(need(sc.good))}. C’est un besoin de la base « ${lc(b.name)} » : ${b.besoins.map(lc).join(" ; ")}.`);
+    raison[id]);
 }

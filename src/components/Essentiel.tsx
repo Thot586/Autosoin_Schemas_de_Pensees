@@ -1,3 +1,4 @@
+import { Term } from "./ui";
 import { Icon } from "./Icon";
 import { Link, href } from "../lib/router";
 import { deepFr } from "../lib/typo";
@@ -7,15 +8,25 @@ import { ESSENTIELLES, MINUTES_ESSENTIEL } from "../learn/lessons";
    Lina est une personne inventée ; elle revient dans toutes les images du site. */
 
 const TEMPS = deepFr<{ titre: string; texte: string[]; img: string; alt: string }[]>([
-  { titre: "Une petite chose arrive", texte: ["Lina écrit à une amie.", "Pas de réponse."],
+  { titre: "Le message sans réponse", texte: ["Lina écrit à une amie.", "Pas de réponse."],
     img: "lina-0", alt: "Lina, assise, regarde son téléphone d’un air inquiet." },
-  { titre: "Une vieille peur revient", texte: ["« Elle va me laisser. »", "Enfant, Lina attendait seule."],
+  { titre: "Ce que Lina imagine", texte: ["« Elle va me laisser. »", "Enfant, Lina attendait seule."],
     img: "lina-2", alt: "Lina pose une main sur sa poitrine. Derrière elle, un souvenir : enfant, elle attend seule et serre son lapin en tissu." },
-  { titre: "Lina fait comme avant", texte: ["Dix messages partent.", "Son amie s’éloigne. La peur grandit."],
+  { titre: "Ce que Lina fait par peur", texte: ["Lina envoie dix messages de suite.", "Son amie s’éloigne. La peur grandit."],
     img: "lina-3", alt: "Lina, penchée sur son téléphone, envoie une longue file de messages. Plus loin, son amie s’en va." },
-  { titre: "Lina fait autrement", texte: ["Elle s’arrête : « J’ai\u00a0peur. »", "Puis elle choisit un petit geste."],
+  { titre: "Une autre réponse possible", texte: ["Lina se dit « Mon amie travaille peut-être. »", "Elle pose son téléphone et attend ce soir."],
     img: "lina-4", alt: "Le téléphone est posé sur une table. Lina, une main sur la poitrine, regarde avec douceur l’enfant de son souvenir." },
 ]);
+
+export function Introduction() {
+  return (
+    <>
+      <h1>Comprendre ses schémas de pensées</h1>
+      <p className="lead">Une amie tarde à répondre. Lina pense aussitôt « Elle m’abandonne. »</p>
+      <p className="lead">Pour Lina, un silence signifie souvent un rejet. Cette habitude d’interpréter les silences est un <Term id="schema">schéma de pensées</Term>.</p>
+    </>
+  );
+}
 
 export function PremierEcran() {
   const voir = () => {
@@ -26,9 +37,7 @@ export function PremierEcran() {
   return (
     <header className="pe">
       <div className="pe-t">
-        <h1>Comprendre ses schémas</h1>
-        <p className="lead">Un message reste sans réponse. Une vieille peur revient.</p>
-        <p className="lead">C’est peut-être un <b>schéma</b> : une façon de voir et de réagir, apprise tôt.</p>
+        <Introduction />
       </div>
       <img className="pe-img" src={href("/img/lina-1.webp")} width={1800} height={1500} fetchPriority="high"
         alt="Lina, adulte, attend une réponse sur son téléphone, l’air inquiet. Derrière elle, un souvenir : enfant, elle attendait seule près d’une fenêtre, dans la même position." />
@@ -57,12 +66,12 @@ export function Essentiel() {
             </li>
           ))}
         </ol>
-        <p className="es-fin">Un schéma n’est ni un diagnostic, ni un défaut. <b>On peut apprendre à y répondre.</b></p>
+        <p className="es-fin">Lina sait que son amie tarde à répondre. <b>Elle ignore encore pourquoi.</b></p>
       </section>
 
       <section className="es-suite" aria-labelledby="suite-h">
         <h2 id="suite-h">Et vous ?</h2>
-        <Link to="/schemas" className="lx-touche lx-touche--pleine btn btn-primary btn-lg"><span>Trouver la phrase qui me parle</span><Icon name="arrowRight" size={22} /></Link>
+        <Link to="/schemas" className="lx-touche lx-touche--pleine btn btn-primary btn-lg"><span>Trouver une pensée qui me revient souvent</span><Icon name="arrowRight" size={22} /></Link>
         <p><Link to="/apprendre">Suivre plutôt le parcours : {ESSENTIELLES.length} leçons, {MINUTES_ESSENTIEL} minutes</Link></p>
         <p className="es-note">Ce site aide à comprendre. Il ne remplace pas un soignant. Lina est une personne inventée.</p>
       </section>

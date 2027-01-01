@@ -12,6 +12,7 @@ const NOW: Tool[] = [
   { to: "/outils/faits", icon: "search", title: "Les faits et mes pensées", when: "Vous distinguez ce que vous savez de ce que vous imaginez." },
 ];
 const WEEK: Tool[] = [
+  { to: "/outils/semaines", icon: "calendar", title: "Au fil des semaines", when: "Essayez un geste et suivez vos essais dans le carnet." },
   { to: "/outils/carte-memo", icon: "copy", title: "Ma carte-mémo", when: "L’essentiel d’un schéma, sur une carte." },
   { to: "/outils/plan", icon: "calendar", title: "Mon plan de la semaine", when: "Un schéma, un geste, un moment." },
   { to: "/outils/carnet", icon: "pencil", title: "Mon carnet", when: "Une situation par jour, en quelques mots." },

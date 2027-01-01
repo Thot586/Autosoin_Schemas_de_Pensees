@@ -1,3 +1,6 @@
+import { Suivi } from "../components/Suivi";
+import { schemaBySlug } from "../data/schemas";
+import { today, monday } from "../lib/semaines";
 import { printPage } from "../lib/print";
 import { useState } from "react";
 import { Page, Section, Callout, Invite, Pro, Button, Card } from "../components/ui";
@@ -10,7 +13,6 @@ import { carnet, type CarnetRow } from "../lib/state";
 import { downloadText } from "../lib/ics";
 
 const C = CONTENT.p8.carnet;
-const today = () => new Date().toISOString().slice(0, 10);
 const fmtDate = (iso: string) => {
   const [y, m, d] = iso.split("-").map(Number);
   if (!y) return iso;
@@ -18,7 +20,6 @@ const fmtDate = (iso: string) => {
 };
 const baseLabel = (b: string) => { const x = BASES.find((k) => String(k.id) === b); return x ? `${x.id} · ${x.name}` : ""; };
 const csvCell = (v: string) => `"${v.replace(/"/g, '""')}"`;
-const weekStart = () => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.toISOString().slice(0, 10); };
 
 const blank = () => ({ date: today(), situation: "", emotionName: "", level: 5, touched: false, voix: "", base: "", fait: "", adulte: "" });
 
@@ -30,7 +31,9 @@ export default function CarnetPage() {
   const [msg, setMsg] = useState("");
   const set = <K extends keyof ReturnType<typeof blank>>(k: K, v: ReturnType<typeof blank>[K]) => setF((x) => ({ ...x, [k]: v }));
   const sorted = [...rows].sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
-  const thisWeek = rows.filter((r) => r.date >= weekStart()).length;
+  const situations = rows.filter((r) => !r.exercice);
+  const start = monday();
+  const thisWeek = situations.filter((r) => r.date >= start && r.date <= today()).length;
   const canSave = f.situation.trim().length > 0;
 
   const save = () => {
@@ -46,8 +49,11 @@ export default function CarnetPage() {
   const csv = () => {
     const withOutcome = sorted.some((r) => r.suite);
     const withExercise = sorted.some((r) => r.exercice);
-    const head = ["Date", ...C.colonnes, ...(withExercise ? ["Mes réponses à l’exercice"] : []), ...(withOutcome ? ["Ce qui s’est passé ensuite"] : [])];
-    const lines = [head, ...sorted.map((r) => [r.date, r.situation, r.emotion, r.voix, baseLabel(r.base), r.fait, r.adulte, ...(withExercise ? [r.exercice || ""] : []), ...(withOutcome ? [r.suite || ""] : [])])].map((l) => l.map(csvCell).join(";"));
+    const weekly = sorted.some((r) => r.suivi);
+    const head = ["Date", ...C.colonnes, ...(withExercise ? ["Mes réponses à l’exercice"] : []), ...(withOutcome ? ["Ce qui s’est passé ensuite"] : []),
+      ...(weekly ? ["Schéma de pensées", "Semaine du", "Type de note"] : [])];
+    const lines = [head, ...sorted.map((r) => [r.date, r.situation, r.emotion, r.voix, baseLabel(r.base), r.fait, r.adulte, ...(withExercise ? [r.exercice || ""] : []), ...(withOutcome ? [r.suite || ""] : []),
+      ...(weekly ? [schemaBySlug(r.suivi?.slug || "")?.name || "", r.suivi?.lundi || "", r.suivi ? (r.suivi.bilan ? "Bilan" : "Essai") : ""] : [])])].map((l) => l.map(csvCell).join(";"));
     downloadText("mon-carnet-de-schemas.csv", "text/csv;charset=utf-8", "﻿" + lines.join("\r\n"));
     setMsg("Fichier téléchargé : il s’ouvre dans un tableur ou peut être apporté en séance.");
   };
@@ -58,6 +64,8 @@ export default function CarnetPage() {
   return (
     <Page title="Mon carnet de schémas">
       <ToolHead title="Mon carnet de schémas" lead={C.chapeau} />
+
+      <Suivi rows={sorted} />
 
       <Section eyebrow="Un exemple" title="À quoi ressemble une ligne">
         <Card className="crow-ex">
@@ -74,7 +82,7 @@ export default function CarnetPage() {
         <p className="small muted mt">Le carnet sert à repérer, pas à se juger. La dernière colonne peut rester vide au début.</p>
       </Section>
 
-      <Section className="alt" eyebrow={rows.length ? `${rows.length} situation${rows.length > 1 ? "s" : ""} notée${rows.length > 1 ? "s" : ""}${thisWeek ? ` · ${thisWeek} cette semaine` : ""}` : "Aujourd’hui"} title="Noter une situation">
+      <Section className="alt" eyebrow={situations.length ? `${situations.length} situation${situations.length > 1 ? "s" : ""} notée${situations.length > 1 ? "s" : ""}${thisWeek ? ` · ${thisWeek} cette semaine` : ""}` : "Aujourd’hui"} title="Noter une situation">
         {!open ? (
           <Button icon="plus" onClick={() => setOpen(true)}>Noter une situation</Button>
         ) : (
@@ -118,7 +126,7 @@ export default function CarnetPage() {
       </Section>
 
       {rows.length > 0 && (
-        <Section id="carnet-liste" eyebrow="Mon carnet" title="Mes situations, de la plus récente à la plus ancienne">
+        <Section id="carnet-liste" eyebrow="Mon carnet" title="Toutes mes notes, de la plus récente à la plus ancienne">
           <div className="row noprint">
             <Button variant="soft" icon="download" onClick={csv}>Exporter (.csv)</Button>
             <Button variant="soft" icon="print" onClick={() => printPage("carnet-print")}>Imprimer</Button>

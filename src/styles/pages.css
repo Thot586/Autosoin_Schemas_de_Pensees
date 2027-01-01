@@ -258,13 +258,13 @@ select:focus { outline: 3px solid color-mix(in oklab, var(--brand) 35%, transpar
 .crow-dl dt { font-size: var(--t); font-weight: 800; color: var(--ink-3); }
 .crow-dl dd { margin: 0; }
 .carnet-form { max-width: 720px; }
-.carnet-wrap { overflow-x: auto; }
+.carnet-wrap { position: relative; overflow-x: auto; }
 .carnet-t { width: 100%; border-collapse: collapse; font-size: var(--t); }
-.carnet-t th { text-align: left; font-size: var(--t); color: var(--ink-3); padding: .5rem .6rem; border-bottom: 2px solid var(--edge-strong); white-space: nowrap; }
+.carnet-t th { text-align: left; font-size: var(--t); color: var(--ink-3); padding: .5rem .6rem; border-bottom: 2px solid var(--edge-strong); }
 .carnet-t td { padding: .7rem .6rem; border-bottom: 1px solid var(--edge); vertical-align: top; }
 .carnet-t td textarea { width: 100%; min-width: 11rem; border: 1.5px solid var(--edge); border-radius: 10px; background: var(--bg); padding: 8px 10px; resize: vertical; }
 .carnet-act { white-space: nowrap; }
-@media (max-width: 959px) {
+@media (max-width: 1099px) {
   .carnet-t, .carnet-t tbody, .carnet-t tr, .carnet-t td { display: block; }
   .carnet-t thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .carnet-t tr { background: var(--surface); border: 1px solid var(--edge); border-radius: var(--radius); margin-bottom: 1rem; padding: .5rem .9rem .9rem; box-shadow: var(--lx-ombre-choix); }

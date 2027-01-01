@@ -5,7 +5,9 @@ import { Icon } from "../components/Icon";
 import { ToolHead } from "../components/ToolBits";
 import { CONTENT } from "../data/content";
 import { SCHEMAS, schemaBySlug } from "../data/schemas";
-import { plan, emptyPlan, retained, focusSchema, type Plan as PlanT } from "../lib/state";
+import { monday, trackingPath, weeklyPath } from "../lib/semaines";
+import { SEMAINES } from "../data/semaines";
+import { carnet, plan, emptyPlan, retained, focusSchema, type Plan as PlanT } from "../lib/state";
 import { buildIcs, downloadText, nextSunday, toDateInput } from "../lib/ics";
 import { useLocation } from "../lib/router";
 import { SaveBlock } from "../components/SaveBlock";
@@ -21,9 +23,13 @@ export default function PlanPage() {
   const { search } = useLocation();
   const asked = new URLSearchParams(search).get("schema");
   const want = asked && schemaBySlug(asked) ? asked : null;
-  const slug = (want && !p.geste ? want : p.slug) || focus || kept[0] || "";
+  const [picked, setPicked] = useState(false);
+  const slug = (want && !picked && !p.geste ? want : p.slug) || focus || kept[0] || "";
   const s = slug ? schemaBySlug(slug) : undefined;
-  const other = want && p.geste && p.slug && p.slug !== want ? schemaBySlug(want) : undefined;
+  const lastReview = carnet.use().filter((r) => r.suivi?.bilan && r.suivi.slug === slug)
+    .sort((a, b) => b.suivi!.lundi.localeCompare(a.suivi!.lundi))[0]?.suivi;
+  const suggestion = lastReview?.valeurs.suite;
+  const other = want && !picked && p.geste && p.slug && p.slug !== want ? schemaBySlug(want) : undefined;
   const set = (k: keyof PlanT, v: string) => plan.set((x) => ({ ...x, [k]: v, slug: x.geste ? (x.slug || slug) : slug }));
   const sun = nextSunday();
   const [date, setDate] = useState(p.weekOf || toDateInput(sun));
@@ -51,7 +57,10 @@ export default function PlanPage() {
         <div className="plan" id="plan-print">
           <div className="field">
             <label htmlFor="pl-schema">{C.lignes[0].titre}</label>
-            <select className="lx-champ" id="pl-schema" value={slug} onChange={(e) => plan.set((x) => ({ ...x, slug: e.target.value, geste: "" }))}>
+            <select className="lx-champ" id="pl-schema" value={slug} onChange={(e) => {
+              setPicked(true);
+              plan.set((x) => ({ ...x, slug: e.target.value, geste: "" }));
+            }}>
               <option value="">Je choisis…</option>
               {SCHEMAS.map((x) => <option key={x.slug} value={x.slug}>{x.name}{kept.includes(x.slug) ? " (gardé)" : ""}</option>)}
             </select>
@@ -66,6 +75,10 @@ export default function PlanPage() {
                 <p className="hint">{l.aide}</p>
                 {id === "geste" && s && (
                   <div className="plan-sug">
+                    <div className="row noprint">
+                      <Button variant="soft" to={weeklyPath(slug)}>{SEMAINES[slug].title}</Button>
+                      {!p.geste && suggestion && <Button variant="ghost" onClick={() => set("geste", suggestion)}>Reprendre le geste de mon dernier bilan</Button>}
+                    </div>
                     <p className="small muted">Pistes de « {s.name} » (je peux en prendre une, puis la raccourcir) :</p>
                     <div className="plan-chips">{s.semaines.steps.map((st) => <button key={st.level} type="button" className="lx-touche lx-touche--petite choice-o" onClick={() => set("geste", st.text)}>{st.level}</button>)}</div>
                   </div>
@@ -77,6 +90,9 @@ export default function PlanPage() {
       </Section>
 
       <Section className="alt" eyebrow={C.bilan.titre.split(" · ")[0]} title="Mon bilan, cinq minutes">
+        {s && <div className="row noprint">
+          <Button variant="soft" to={trackingPath(slug, monday())}>Relire mes essais et garder un bilan daté</Button>
+        </div>}
         <div className="plan">
           <div className="field">
             <label htmlFor="pl-bq">{C.bilan.questions[0]} {C.bilan.questions[1]}</label>

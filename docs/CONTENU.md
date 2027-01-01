@@ -373,3 +373,31 @@ Les situations sont ordinaires et sans danger. L’exercice sur la méfiance ne 
 La personne peut arrêter ou passer chaque minuteur. Les échelles vont de 0 à 10 sans valeur présélectionnée et ne produisent aucun score clinique. Le temps écoulé ne permet pas de déduire ce que la personne a fait. Les exemples de phrases sont distincts des réponses. L’application n’envoie aucun message.
 
 Les réponses en cours restent dans les notes du navigateur. Les sauvegardes incluent les textes, les choix et les réponses gardées dans le carnet. La position et le décompte restent propres à l’appareil. Après relecture, « Garder au carnet » enregistre une ligne datée, puis retire le brouillon de cet exercice. La réponse préparée reste distincte d’une action réalisée ou d’un résultat observé.
+
+## Au fil des semaines
+
+Les diapositives « Au fil des semaines » du Centre Ressource de Réhabilitation proposent trois pas pour chaque schéma. Les fiches les conservent. Chaque exercice en adapte un ou deux que la personne peut essayer seule et interrompre. Les formulations et les exemples sont à relire avec les auteurs, des professionnels et des lecteurs concernés.
+
+| Schéma de pensées | Diapositive et pas | Ce que la personne peut noter dans son carnet |
+|---|---|---|
+| Carence affective | 44, pas 1 | Les mots pour dire une émotion à une personne de confiance et sa réponse éventuelle. |
+| Abandon | 47, pas 1 et 2 | La durée envisagée, une occupation et l’inquiétude avant et après une attente sans urgence. |
+| Méfiance, abus | 50, pas 1 et 2 | L’écoute, la discrétion et l’usage des mots confiés. « Je ne sais pas » reste possible. |
+| Isolement social | 53, pas 1 | Une rencontre à la fois, sans inscrire les prénoms. Trois personnes à saluer dans la semaine si possible. |
+| Imperfection, honte | 56, pas 1 et 2 | Une petite erreur ou un travail partagé, puis la réaction observée. |
+| Échec | 59, pas 1 | Une réussite et ce que la personne a fait pour y arriver. Elle peut en réunir trois dans la semaine. |
+| Dépendance, incompétence | 62, pas 1 | Une décision prise dans la journée et le choix fait sans aide. |
+| Vulnérabilité | 65, pas 1 | Un horaire régulier, une inquiétude qui peut attendre et une suite possible. Minuteur de 15 minutes. |
+| Relation fusionnelle | 68, pas 1 | Des goûts et des envies en dix phrases personnelles, une par note. |
+| Assujettissement | 71, pas 3 | Une demande reconnue, un refus et une proposition facultative. La réponse peut rester une répétition en privé. |
+| Sacrifice de soi | 74, pas 1 | Un moment réservé, une activité et le vécu du moment. Minuteur de 30 minutes. |
+| Contrôle émotionnel | 77, pas 1 | Un mot le soir pour décrire le ressenti de la journée. |
+| Idéaux exigeants | 80, pas 1 | Une à trois priorités pour la journée, avec la possibilité de s’arrêter à une seule. |
+| Droits exagérés | 83, pas 1 | Une petite contrariété acceptée, la réaction et le besoin éventuel. |
+| Manque d’autocontrôle | 86, pas 1 | Une tâche, 25 minutes de travail et 5 de pause. Seules les périodes déclarées terminées sont comptées. |
+
+Le plan hebdomadaire du support propose de choisir un seul geste. Le carnet du support sépare les notes quotidiennes du bilan du dimanche. Dans l’application, le suivi groupe les notes par schéma du lundi au dimanche, selon la date locale choisie. Plusieurs notes peuvent partager un jour. Une journée vide n’entraîne aucune pénalité. Le bilan reste modifiable et distinct des essais. Son prochain geste peut rejoindre un plan vide à la demande de la personne.
+
+Les étapes sur l’abandon, la méfiance, la vulnérabilité et l’assujettissement donnent accès à l’aide avant de commencer. Une urgence ou un soin ne doit pas attendre. Aucun exercice ne demande de raconter un traumatisme, de confier un secret ou de s’exposer à un danger. Les minuteurs sont facultatifs. Les décomptes et les échelles ne mesurent ni un progrès clinique ni la gravité d’un trouble.
+
+Les réponses restent dans le navigateur. La sauvegarde contient les brouillons, les notes et les bilans. Le CSV ajoute des colonnes de suivi uniquement quand le carnet en contient. La relecture des essais est disponible sous les commandes du calendrier et sous les questions du bilan.

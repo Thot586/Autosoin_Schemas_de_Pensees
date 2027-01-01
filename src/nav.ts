@@ -14,6 +14,7 @@ const PARENTS: Record<string, string> = { "/soutien": "/aide", "/therapie": "/so
 export function parentOf(path: string): string | null {
   if (path === "/") return null;
   if (path.startsWith("/outils/gestes/")) return "/outils/gestes";
+  if (path.startsWith("/outils/semaines/")) return path.includes("/bilan/") ? path.split("/bilan/")[0] : "/outils/semaines";
   return PARENTS[path] ?? (path.lastIndexOf("/") > 0 ? path.slice(0, path.indexOf("/", 1)) : "/");
 }
 

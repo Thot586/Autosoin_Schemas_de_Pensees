@@ -53,6 +53,8 @@ const routes: RouteDef[] = [
   { path: "/outils", element: () => <Outils /> },
   { path: "/outils/carte-memo", element: () => <CarteMemo /> },
   { path: "/outils/pause", element: () => <Pause /> },
+  { path: "/outils/semaines/:slug/bilan/:du", element: (p) => <Gestes weekly slug={p.slug} du={p.du} /> },
+  { path: "/outils/semaines/:slug?", element: (p) => <Gestes weekly slug={p.slug} /> },
   { path: "/outils/gestes/:slug?", element: (p) => <Gestes slug={p.slug} /> },
   { path: "/outils/faits", element: () => <Faits /> },
   { path: "/outils/dire", element: () => <Dire /> },

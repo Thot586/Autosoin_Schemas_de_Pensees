@@ -1,3 +1,4 @@
+import { trackingPath } from "../lib/semaines";
 import { practiceNote } from "../lib/gestes";
 import { printPage } from "../lib/print";
 import { useState } from "react";
@@ -156,9 +157,10 @@ export default function MonEspace() {
           <p>Le carnet est vide. <Link to="/outils/carnet">Je note une première situation</Link> quand une émotion me paraît trop forte.</p>
         ) : (
           <>
-            <p>{car.length} situation{car.length > 1 ? "s" : ""} notée{car.length > 1 ? "s" : ""}. Les trois dernières :</p>
+            <p>{car.length} note{car.length > 1 ? "s" : ""} dans mon carnet. Les plus récentes apparaissent ici.</p>
             <ul className="me-carnet">
-              {[...car].sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).slice(0, 3).map((r) => <li key={r.id}><b>{r.date.split("-").reverse().join("/")}</b> · {r.situation}{r.emotion ? ` (${r.emotion})` : ""}{r.exercice && <div className="practice-entry">{r.exercice}</div>}{r.suite && <div><b>Et ensuite ?</b> {r.suite}</div>}</li>)}
+              {[...car].sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).slice(0, 3).map((r) => <li key={r.id}><b>{r.date.split("-").reverse().join("/")}</b> · {r.situation}{r.emotion ? ` (${r.emotion})` : ""}{r.exercice && <div className="practice-entry">{r.exercice}</div>}{r.suite && <div><b>Et ensuite ?</b> {r.suite}</div>}
+                {r.suivi && <Link className="noprint" to={trackingPath(r.suivi.slug, r.suivi.lundi)}>Relire cette semaine</Link>}</li>)}
             </ul>
             <div className="row noprint"><Button to="/outils/carnet" variant="soft" icon="pencil">Ouvrir mon carnet</Button></div>
           </>

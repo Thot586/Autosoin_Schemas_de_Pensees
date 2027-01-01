@@ -42,6 +42,7 @@ Application web de psychoéducation et d’autosoin autour des **15 schémas de 
 - **Outils** :
   - la pause en trois temps. Trois respirations guidées durent 30 secondes. Un cercle se remplit à l’inspiration (4 s) et se vide à l’expiration (6 s). Le navigateur peut produire un son (« Souffle » ou « Musique douce ») et le téléphone peut vibrer. Les deux options sont désactivées par défaut.
   - **[Un exercice par schéma](https://thot586.github.io/Autosoin_Schemas_de_Pensees/outils/gestes)**. Les 15 activités reprennent des gestes du diaporama. Chacune est accessible depuis la fiche du schéma et à la fin de « Dans le moment ». Chaque étape garde la question et ses commandes sur un écran. Les minuteurs sont facultatifs.
+  - **[Au fil des semaines](https://thot586.github.io/Autosoin_Schemas_de_Pensees/outils/semaines)**. Un exercice par schéma permet de garder plusieurs essais datés. Dans le [carnet](https://thot586.github.io/Autosoin_Schemas_de_Pensees/outils/carnet#suivi), choisissez le schéma et la semaine pour relire vos notes et compléter un bilan. Vous pouvez reprendre le prochain geste dans un plan vide. Les commandes de chaque étape et du calendrier tiennent sur un écran.
   - **Les faits et mes pensées** (`/outils/faits`). Avant, je distingue ce que je sais de ce que j’imagine. Après, je compare ma pensée à ce qui s’est passé. Je peux garder la comparaison dans mon carnet.
   - la carte-mémo ;
   - **Dire ce qui ne va pas** (méthode DESC). Je prépare la discussion. Après, je peux noter son résultat dans mon carnet.

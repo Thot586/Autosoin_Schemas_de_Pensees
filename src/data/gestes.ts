@@ -16,12 +16,12 @@ export interface Practice {
   after: string;
 }
 
-const pick = (id: string, label: string, question: string, options: string[]): Step =>
+export const pick = (id: string, label: string, question: string, options: string[]): Step =>
   ({ kind: "pick", id, label, question, options });
-const write = (id: string, label: string, question: string, example: string | Record<string, string>, optional = false): Step =>
+export const write = (id: string, label: string, question: string, example: string | Record<string, string>, optional = false): Step =>
   ({ kind: "write", id, label, question, example, optional });
-const level = (id: string, label: string, question: string): Step => ({ kind: "level", id, label, question });
-const timer = (question: string, seconds: number): Step => ({ kind: "timer", id: "temps", question, seconds });
+export const level = (id: string, label: string, question: string): Step => ({ kind: "level", id, label, question });
+export const timer = (question: string, seconds: number, id = "temps"): Step => ({ kind: "timer", id, question, seconds });
 
 // D'après les rubriques « Dans le moment » et « En autosoin » du diaporama.
 // Les exemples de phrase changent selon le premier choix, jamais les mots déjà saisis.

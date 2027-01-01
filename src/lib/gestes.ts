@@ -1,7 +1,9 @@
-import { GESTES } from "../data/gestes";
+import { GESTES, type Step } from "../data/gestes";
+import { BILAN, SEMAINES } from "../data/semaines";
 import { schemaBySlug } from "../data/schemas";
-import { carnet, notes } from "./state";
+import { carnet, notes, type CarnetRow } from "./state";
 import { persisted } from "./store";
+import { reviewPath, today, validWeek, weeklyPath, type Suivi } from "./semaines";
 
 // Les réponses rejoignent les notes et la sauvegarde. La position et le minuteur
 // sont propres à ce navigateur. Un compte à rebours ne redémarre pas à l'import.
@@ -9,38 +11,48 @@ export interface Clock { until: number; left: number }
 type Cursor = { step: string; clock?: Clock };
 export const cursors = persisted<Record<string, Cursor>>("gestes", {});
 export const practicePath = (slug: string) => "/outils/gestes/" + slug;
-export const answerKey = (slug: string, id: string) => "geste/" + slug + "/" + id;
+export const scopeFor = (slug: string, weekly: boolean, du?: string) =>
+  du ? "bilan/" + slug + "/" + du : weekly ? "semaine/" + slug : slug;
+export const answerKey = (scope: string, id: string) => "geste/" + scope + "/" + id;
 export function practiceNote(key: string) {
-  const [, slug, id] = key.split("/");
-  const gesture = schemaBySlug(slug) && GESTES[slug];
-  const step = gesture?.steps.find((s) => s.id === id);
-  return gesture && step && step.kind !== "timer"
-    ? { label: gesture.title + " · " + step.label, to: practicePath(slug) }
-    : null;
+  const parts = key.split("/");
+  const weekly = parts[1] === "semaine", bilan = parts[1] === "bilan";
+  const slug = parts[weekly || bilan ? 2 : 1];
+  const schema = schemaBySlug(slug);
+  if (!schema || (bilan && !validWeek(parts[3]))) return null;
+  const gesture = bilan ? BILAN : weekly ? SEMAINES[slug] : GESTES[slug];
+  const step = gesture.steps.find((s) => s.id === parts[parts.length - 1]);
+  const to = bilan ? reviewPath(slug, parts[3]) : weekly ? weeklyPath(slug) : practicePath(slug);
+  const title = bilan ? gesture.title + " · " + schema.name + " · " + parts[3] : gesture.title;
+  return step && step.kind !== "timer" ? { label: title + " · " + step.label, to } : null;
 }
 
-export function forgetPractice(slug: string) {
+export function forgetPractice(scope: string, steps: Step[]) {
   notes.set((n) => {
     const rest = { ...n };
-    for (const step of GESTES[slug].steps) delete rest[answerKey(slug, step.id)];
+    for (const step of steps) delete rest[answerKey(scope, step.id)];
     return rest;
   });
   cursors.set((c) => {
     const rest = { ...c };
-    delete rest[slug];
+    delete rest[scope];
     return rest;
   });
 }
 
-export function keepPractice(slug: string, answers: { label: string; value: string }[]) {
+export function keepPractice(situation: string, answers: { label: string; value: string }[], date = today(), suivi?: Suivi) {
   if (!answers.length) return;
-  const d = new Date();
-  const date = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   // Une phrase préparée n'est ni un acte ni une suite observée.
   const exercice = answers.map(({ label, value }) => label + " · " + value).join("\n");
-  carnet.set((rows) => [...rows, {
-    id: String(d.getTime()), date, situation: GESTES[slug].title, exercice,
-    emotion: "", base: "", fait: "", adulte: "", voix: "",
-  }]);
-  forgetPractice(slug);
+  carnet.set((rows) => {
+    if (suivi?.bilan) {
+      const old = rows.find((r) => r.suivi?.bilan && r.suivi.slug === suivi.slug && r.suivi.lundi === suivi.lundi);
+      if (old) return rows.map((r) => r === old ? { ...r, exercice, suivi } : r);
+    }
+    const row: CarnetRow = {
+      id: String(Date.now()), date, situation, exercice, suivi,
+      emotion: "", base: "", fait: "", adulte: "", voix: "",
+    };
+    return [...rows, row];
+  });
 }

@@ -71,7 +71,14 @@ export function useReadingAnchors(path: string, calm: boolean) {
       resized = false;
       if (targets.length) {
         const box = area();
-        pinned = targets.find((el) => Math.abs(distance(el, box)) < 3);
+        pinned = targets.find((el) => {
+          if (Math.abs(distance(el, box)) < 3) return true;
+          // Une arrivée par #suivi aligne la carte sous l’en-tête avec la
+          // marge du navigateur. La garder à l’écran aussi lors d’une rotation.
+          if (!el.matches(".week-card")) return false;
+          const top = el.getBoundingClientRect().top;
+          return top >= box.top - 10 && top <= box.top + 44;
+        });
       } else pinned = undefined;
       const buttons = document.querySelector<HTMLElement>(".advance");
       if (!buttons) return;

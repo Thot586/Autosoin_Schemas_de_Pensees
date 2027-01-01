@@ -42,7 +42,7 @@ export const copieInfo = persisted<CopieInfo>("copie", { at: null, hash: "", sno
 export const astuces = persisted<Record<string, boolean>>("astuces", {});
 /** Une page où « Reprendre » a un sens : une leçon, un temps de schéma, un outil. */
 export const isResumable = (p: string) =>
-  p.startsWith("/outils/gestes/") || /^\/apprendre\/[^/]+$/.test(p) || /^\/schemas\/[^/]+\/(comprendre|moment|semaines)$/.test(p) || /^\/outils\/[^/]+$/.test(p);
+  p.startsWith("/outils/gestes/") || p.startsWith("/outils/semaines/") || /^\/apprendre\/[^/]+$/.test(p) || /^\/schemas\/[^/]+\/(comprendre|moment|semaines)$/.test(p) || /^\/outils\/[^/]+$/.test(p);
 
 export interface Carte { schema: string; quand: string; voix: string; besoin: string; geste: string; phrase: string }
 export const cartes = persisted<Record<string, Carte>>("cartes", {});
@@ -54,7 +54,7 @@ export interface Plan {
 export const emptyPlan: Plan = { slug: "", geste: "", quand: "", obstacle: "", soutien: "", recompense: "", bilanQu: "", bilanGarde: "", weekOf: "" };
 export const plan = persisted<Plan>("plan", emptyPlan);
 
-export interface CarnetRow { exercice?: string; suite?: string; id: string; date: string; situation: string; emotion: string; voix: string; base: string; fait: string; adulte: string }
+export interface CarnetRow { suivi?: import("./semaines").Suivi; exercice?: string; suite?: string; id: string; date: string; situation: string; emotion: string; voix: string; base: string; fait: string; adulte: string }
 export const carnet = persisted<CarnetRow[]>("carnet", []);
 
 /** La suite observée reste distincte de la pensée et du geste envisagé. */

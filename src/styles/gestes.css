@@ -100,3 +100,47 @@
     html[data-space="short"] .practice-clock-actions { flex-direction: column; }
   }
 }
+
+/* Le calendrier est l’outil. Les notes longues restent lisibles à sa suite. */
+.week-date, .week-fields, .week-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.week-date { font-size: var(--t-chrome); font-weight: 700; }
+:is(#lx, .luxe) :is(.week-date, .week-fields) .lx-champ {
+  width: 100%; min-width: 0; min-height: 46px; font-size: var(--t-chrome); padding-block: 6px;
+}
+.week-panel { gap: clamp(10px, 2svh, 20px); }
+.week-card { margin-inline: auto; }
+.week-count > b { display: block; text-align: center; }
+.week-count { font-size: var(--t-chrome); line-height: 1.15; }
+.week-count ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(2px, 1cqi, 8px); list-style: none; margin: 0 0 10px; padding: 0; }
+.week-count li { margin: 0; display: grid; place-items: center; gap: 5px; background: var(--mist); padding: 8px 0; border-radius: 12px; }
+.week-count li > span:first-child { font-size: clamp(12px, 4.7cqi, 16px); }
+.week-count li[data-filled] { background: var(--brand-ink); color: var(--surface); }
+.week-count li[data-filled] b { text-decoration: underline; text-underline-offset: 3px; }
+.week-count li[aria-current] { outline: 2px solid currentColor; outline-offset: -3px; }
+.week-card .pz-nav { flex-wrap: nowrap; gap: 6px; }
+:is(#lx, .luxe) .week-card .btn { flex: auto; font-size: var(--t-chrome); line-height: 1.15; padding: 5px 8px; min-height: 46px; margin: 0 0 5px; }
+.week-entries dt:first-letter { text-transform: uppercase; }
+.week-entries dd { overflow-wrap: anywhere; }
+@media screen {
+  @media (max-width: 550px) and (max-height: 555px) {
+    body:has(.week-history) { padding-bottom: 0; }
+    body:has(.week-history) .tabbar { position: static; }
+  }
+  html:not([data-space="normal"]) .week-panel { gap: 7px; }
+  html:not([data-space="normal"]) .week-count li { padding: 5px 0; gap: 3px; }
+  html:not([data-space="normal"]) .week-count ol { margin-bottom: 5px; }
+  html:not([data-space="normal"]) :is(#lx, .luxe) .week-date input { padding: 3px; font-size: 16px; }
+  @container (min-width: 405px) {
+    html:not([data-space="normal"]) .week-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: 12px; }
+    html:not([data-space="normal"]) .week-panel .pz-nav { grid-column: 1 / -1; }
+    html:not([data-space="normal"]) .week-count li > span:first-child { font-size: clamp(12px, 2.4cqi, 16px); }
+  }
+}
+.week-history .wrap { max-width: 760px; }
+:is(#lx, .luxe) .week-fields select.lx-champ { padding-inline: 8px; }
+@container (max-width: 325px) {
+  :is(#lx, .luxe) .week-fields select.lx-champ { font-size: clamp(16px, 6cqi, var(--t-chrome)); }
+}
+@container (min-width: 405px) and (max-width: 670px) {
+  html:not([data-space="normal"]) :is(#lx, .luxe) .week-fields select.lx-champ { font-size: clamp(16px, 3cqi, var(--t-chrome)); }
+}

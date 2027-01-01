@@ -12,6 +12,8 @@ import { SCHEMA_PARTS, schemaLesson, type SchemaPartId } from "../learn/schemaLe
 import { LessonPlayer } from "../learn/LessonPlayer";
 import type { Card } from "../learn/types";
 import NotFound from "./NotFound";
+import { SEMAINES } from "../data/semaines";
+import { weeklyPath } from "../lib/semaines";
 import { GESTES } from "../data/gestes";
 import { practicePath } from "../lib/gestes";
 import { Terms } from "../learn/Rich";
@@ -95,6 +97,11 @@ function SchemaHub({ slug }: { slug: string }) {
             );
           })}
         </ol>
+        <Link to={weeklyPath(slug)} className="lx-carte lx-carte--touche act-card practice-link">
+          <span className="act-ic"><Icon name="calendar" size={22} /></span>
+          <span className="act-t"><b>{SEMAINES[slug].title}</b><span>Au fil des semaines · Suivre mes essais</span></span>
+          <Icon name="arrowRight" size={22} className="act-go" />
+        </Link>
 
         <p className="mt"><Link to={`/outils/carte-memo?schema=${slug}`} className="lx-touche btn btn-ghost"><Icon name="copy" size={20} /><span>Ma carte-mémo pour ce schéma</span></Link></p>
 
@@ -142,7 +149,7 @@ function SchemaPart({ slug, part }: { slug: string; part: SchemaPartId }) {
             "ou travailler celui-ci cette semaine : un seul pas, pendant une semaine."],
           primary: nextMineS ? { to: `/schemas/${nextMineS.slug}`, label: `Schéma suivant : ${nextMineS.name}`, icon: "arrowRight" } : liste,
           primary2: { to: `/outils/plan?schema=${slug}`, label: "Travailler celui-ci cette semaine", icon: "calendar" },
-          links: nextMineS ? [liste, stop] : [stop], save: true };
+          links: [{ to: weeklyPath(slug), label: SEMAINES[slug].title, icon: "play" }, ...(nextMineS ? [liste] : []), stop], save: true };
     return [...lesson.cards, { id: "retenir", kind: "retain", title: "À retenir", items: lesson.retain }, fin];
   }, [lesson, meta, nextPart, part, slug, s.name, inList, nextMineS]);
   const aside = {

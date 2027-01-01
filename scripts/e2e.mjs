@@ -952,7 +952,7 @@ task("son de la respiration (rendu hors ligne)", async (check) => {
 });
 
 // Les exercices courts se lisent par étape. Les réponses et le temps sont indépendants.
-task("exercices des schémas sur un écran", async (check) => {
+for (const weekly of [false, true]) task(weekly ? "au fil des semaines sur un écran" : "exercices des schémas sur un écran", async (check) => {
   const schemas = JSON.parse(readFileSync(new URL("../src/data/schemas.generated.json", import.meta.url), "utf8"));
   const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, reducedMotion: "reduce" });
   await withTextSize(ctx, 1.4);
@@ -963,7 +963,8 @@ task("exercices des schémas sur un écran", async (check) => {
   let count = 0;
   for (const { slug } of schemas) {
     await page.goto(origin + "/schemas/" + slug);
-    await page.locator('.practice-link[href="/outils/gestes/' + slug + '"]').tap();
+    const path = weekly ? "semaines" : "gestes";
+    await page.locator(`.practice-link[href="/outils/${path}/${slug}"]`).tap();
     await box.waitFor();
     for (let i = 0; i < 9; i++) {
       const kind = await box.getAttribute("data-kind");
@@ -973,7 +974,7 @@ task("exercices des schémas sur un écran", async (check) => {
         await document.fonts.ready;
         await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(ok))));
       });
-      const covered = await box.evaluate((el) => [...el.querySelectorAll("button, a, textarea")].some((b) => {
+      const covered = await box.evaluate((el) => [...el.querySelectorAll("button, a, input, textarea")].some((b) => {
         const r = b.getBoundingClientRect();
         return !b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
       }));
@@ -1001,12 +1002,113 @@ task("exercices des schémas sur un écran", async (check) => {
     }
   }
   check(schemas.length === 15 && !misses.length, `15 exercices à 140 %, ${count} affichages en alternant les orientations. Problèmes : ${JSON.stringify(misses.slice(0, 4))}`);
+  if (weekly) {
+    check(guards.join() === "abandon,mefiance-abus,vulnerabilite,assujettissement", "les précautions restent accessibles avant les essais");
+    check(timers.join() === "15:00,30:00,25:00,05:00", "inquiétude, temps pour soi, travail et pause ont chacun leur durée");
+    const saved = await rows();
+    check(saved.length === 15 && new Set(saved.map((r) => r.suivi.slug)).size === 15 &&
+      saved.every((r) => !r.suivi.bilan && r.exercice && !r.fait) && saved[1].suivi.valeurs.apres === "0",
+      "le carnet distingue les quinze schémas et garde le zéro choisi");
+    await box.locator('a[href*="carnet"]').tap();
+    await page.locator("#suivi").waitFor();
+    await page.waitForTimeout(200);
+    check(await insideScreen(page, "#suivi") && (await page.locator(".week-count").innerText()).includes("1 période terminée"),
+      "le suivi tient sur un écran et compte la période déclarée");
+    await ctx.close();
+    return;
+  }
   check(guards.join() === "abandon,mefiance-abus,vulnerabilite,assujettissement,sacrifice-de-soi", "l’aide précède les situations qui demandent de la prudence");
   check(timers.join() === "20:00,00:03,30:00,10:00", "les quatre minuteurs sont facultatifs et durent le temps annoncé");
   const saved = await rows();
   check(saved.length === 15 && new Set(saved.map((r) => r.situation)).size === 15 &&
     saved.every((r) => r.exercice && !r.fait && !r.suite) && saved.at(-1).exercice.includes("0/10"),
     "un enregistrement par exercice, sans action inventée, même pour une intensité nulle");
+  await ctx.close();
+});
+
+task("au fil des semaines, historique et bilan", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 740 }, reducedMotion: "reduce",
+    timezoneId: "Europe/Paris", acceptDownloads: true, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  const box = page.locator(".practice");
+  const rows = () => page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:carnet") || "[]"));
+  const next = () => box.locator(".practice-next").click();
+  const write = async (value) => { await box.locator("textarea").fill(value); await next(); };
+  const save = async () => {
+    await box.locator(".practice-save").click();
+    await box.locator('a[href*="carnet"]').click();
+    await page.locator("#suivi").waitFor();
+  };
+  await page.goto(origin + "/outils");
+  await page.locator('a[href="/outils/semaines"]').click();
+  await page.locator(".practice-directory").waitFor();
+  check(await page.locator(".practice-directory .tools a").count() === 15, "quinze exercices depuis la rubrique de la semaine");
+  for (const [d, mot] of [["2024-12-29", "Fierté"], ["2024-12-30", "Joie"], ["2025-01-05", "Calme"], ["2025-01-05", "Surprise"]]) {
+    await page.goto(origin + "/outils/semaines/controle-emotionnel");
+    await write(mot);
+    const date = box.locator("input");
+    await date.fill("2099-12-12");
+    check(await box.locator(".practice-save").isDisabled(), "date future refusée");
+    await date.fill(d);
+    await save();
+  }
+  const issues = await layout(page);
+  check(!issues.bad.length && await insideScreen(page, "#suivi") && !await page.locator(".advance").isVisible(),
+    "la semaine et ses commandes restent visibles avec des notes " + JSON.stringify(issues.bad.slice(0, 3)));
+  for (const [width, height] of [[730, 365], [390, 740]]) {
+    await page.setViewportSize({ width, height });
+    await page.waitForTimeout(300);
+    check(await insideScreen(page, "#suivi"), `après rotation, calendrier entier à ${width} × ${height}`);
+  }
+  const week = page.locator("#suivi select").last();
+  check(await week.inputValue() === "2024-12-30" && await page.locator(".week-count [data-filled]").count() === 2 &&
+    await page.locator(".week-entries dd").count() === 3, "trois notes sur deux jours de la même semaine à cheval sur deux années");
+  await week.selectOption("2024-12-23");
+  check((await page.locator(".week-entries dd").innerText()).includes("Fierté"), "le dimanche reste dans la semaine précédente");
+  await week.selectOption("2024-12-30");
+  const bilan = page.locator('#suivi a[href*="/bilan/"]');
+  await bilan.click();
+  await write("J’ai écrit trois mots.");
+  await page.reload();
+  await next();
+  await next();
+  await write("Écrire mardi soir.");
+  await save();
+  const id = (await rows()).at(-1).id;
+  await bilan.click();
+  check(await box.locator("textarea").inputValue() === "J’ai écrit trois mots.", "le bilan peut être complété");
+  await write("J’ai relu mes trois mots.");
+  await next(); await next(); await next();
+  await save();
+  const data = await rows();
+  check(data.length === 5 && data.at(-1).id === id && data.at(-1).suivi.valeurs.suite === "Écrire mardi soir." &&
+    data.at(-1).exercice.includes("relu") && (await page.locator(".week-count").innerText()).includes("3 notes"),
+    "un seul bilan par semaine, exclu du nombre de notes");
+  await page.locator('.week-history a[href*="plan?"]').click();
+  await page.getByText("Reprendre le geste de mon dernier bilan").click();
+  check(await page.inputValue("#pl-geste") === "Écrire mardi soir.", "reprise volontaire du prochain geste dans le plan");
+  await page.goto(origin + "/outils/semaines/manque-d-autocontrole");
+  await write("Lire un article.");
+  await next();
+  await box.locator(".timer-switch").click();
+  await page.reload();
+  check((await box.locator('[role="timer"]').innerText()).startsWith("0"), "la reprise conserve la pause de cinq minutes");
+  await next();
+  await box.locator("[aria-pressed]").last().click();
+  await next();
+  await save();
+  check((await page.locator(".week-count").innerText()).includes("0 période"), "le minuteur seul ne valide aucune période");
+  const [csv] = await Promise.all([page.waitForEvent("download"), page.click("text=Exporter (.csv)")]);
+  const exported = readFileSync(await csv.path(), "utf8");
+  check(exported.includes("Semaine du") && exported.includes('"2024-12-30";"Bilan"') && exported.includes("Écrire mardi soir."), "le CSV distingue la semaine et le bilan");
+  await page.goto(origin + "/mon-espace");
+  const [backup] = await Promise.all([page.waitForEvent("download"), page.click("text=Télécharger ma sauvegarde")]);
+  await page.click("text=Effacer mes données"); await page.click("text=Oui, tout effacer");
+  await page.setInputFiles("#me-file", { name: "ma-copie.json", mimeType: "application/json", buffer: readFileSync(await backup.path()) });
+  await page.click("text=Oui, reprendre ce fichier");
+  const restored = await rows();
+  check(restored.length === 6 && restored[4].suivi.valeurs.suite === "Écrire mardi soir." && restored[1].suivi.lundi === "2024-12-30",
+    "les semaines et le bilan survivent à la sauvegarde et à la restauration");
   await ctx.close();
 });
 

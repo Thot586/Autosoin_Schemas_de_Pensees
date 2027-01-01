@@ -4,7 +4,7 @@
 /* Il reste en haut quand on descend : règle du propriétaire du 27 décembre 2026, pour tous nos sites.
    Opaque : le texte qui passe dessous ne brouille pas les boutons. Dans une fenêtre basse (téléphone couché, page très
    agrandie), il défile avec la page. */
-.header { padding-bottom: 2px; position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--edge); padding-top: env(safe-area-inset-top); }
+.header { padding-bottom: 2px; position: sticky; top: 0; z-index: 50; background: var(--bg); border-bottom: 1px solid var(--edge); padding-top: var(--header-inset); }
 @media screen and (max-height: 30rem) { :root { --entete-haut: 0px; } .header { position: static; } }
 .header-in { position: relative; height: var(--header-h); display: flex; align-items: center; gap: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; margin: 0; color: var(--ink); font-weight: 800; font-size: var(--t-chrome); line-height: 1.1; min-width: 0; }

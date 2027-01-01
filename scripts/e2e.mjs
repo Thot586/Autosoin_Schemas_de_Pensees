@@ -1473,6 +1473,23 @@ task("faits, pensées et suite de la discussion", async (check) => {
   await ctx.close();
 });
 
+task("en-tête mobile au défilement", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 412, height: 730 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto(origin + "/outils/carnet", { waitUntil: "networkidle" });
+  const marge = () => page.locator(".header .lx-touche:visible").evaluateAll((boutons) =>
+    boutons.length ? Math.min(...boutons.map((b) => b.getBoundingClientRect().top)) : 0);
+  const avant = await marge();
+  await page.mouse.wheel(0, 360);
+  await page.waitForFunction(() => scrollY > 100);
+  const pendant = await marge();
+  // Quand la barre d’adresse se replie, la hauteur disponible augmente.
+  await page.setViewportSize({ width: 412, height: 850 });
+  check(avant >= 8 && pendant === avant && await marge() === avant,
+    "carnet : l’espace au-dessus des boutons reste visible quand on descend");
+  await ctx.close();
+});
+
 // 4. Carnet, sauvegarde, restauration, effacement.
 task("carnet et sauvegarde", async (check) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, acceptDownloads: true });

@@ -64,7 +64,8 @@
   --measure: 31em;
   --gutter: clamp(16px, 4.5vw, 36px);
   --header-h: 60px;
-  --entete-haut: calc(var(--header-h) + env(safe-area-inset-top));   /* ce qui reste collé en haut de l'écran */
+  --header-inset: calc(env(safe-area-inset-top, 0px) + 4px);
+  --entete-haut: calc(var(--header-h) + var(--header-inset));   /* ce qui reste collé en haut de l'écran */
   --tabbar-h: 66px;
   --ease: cubic-bezier(.22, 1, .36, 1);
   --ease-soft: cubic-bezier(.4, 0, .2, 1);
@@ -72,7 +73,12 @@
   --zoom: 1;
   color-scheme: light;
 }
-@media (min-width: 900px) { :root { --header-h: max(60px, 2.7rem); } }
+@media (min-width: 900px) {
+  :root {
+    --header-h: max(60px, 2.7rem);
+    --header-inset: env(safe-area-inset-top, 0px);
+  }
+}
 
 /* ───────── Écrans géants (téléviseur, vidéoprojecteur, écran 4K) ─────────
    Tout grandit d'un bloc (texte, icônes, marges, animations) : la page garde la mise en page

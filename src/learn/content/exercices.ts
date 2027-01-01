@@ -25,7 +25,7 @@ const imagerie: Card[] = [
     body: ["Cet exercice dure une dizaine de minutes. Je coche chaque phrase si elle est vraie pour moi."],
     items: [
       "Je suis au calme, assis(e), et j’ai dix minutes devant moi.",
-      "Je choisis une scène **récente et légère**. Pas un souvenir d’enfance, pas un souvenir qui fait très mal.",
+      "Je choisis une scène **récente et légère**. Je laisse de côté les souvenirs d’enfance et les souvenirs très douloureux.",
       "Je sais comment m’arrêter : j’ouvre les yeux, je pose les pieds au sol, je regarde autour de moi.",
     ],
     after: [SOIN] },
@@ -81,7 +81,7 @@ const chaises: Card[] = [
       "Je choisis une situation **récente et légère**, où la petite voix m’a parlé durement.",
       "Je sais comment m’arrêter, et je termine toujours par l’adulte sain.",
     ],
-    after: ["La petite voix, ici, c’est une pensée que je me dis à moi-même, pas une voix que j’entends.", SOIN] },
+    after: ["La petite voix désigne ici une pensée. Je ne l’entends pas comme une voix extérieure.", SOIN] },
   { id: "avant", kind: "widget", widget: "echelle", param: "chaises-avant", title: "Comment je me sens, avant de commencer",
     body: ["De 0 à 10, comment je me sens, là, maintenant ?"] },
   { id: "places", kind: "text", icon: "users", title: "Je prépare deux places",

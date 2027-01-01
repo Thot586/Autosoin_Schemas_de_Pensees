@@ -31,7 +31,7 @@ export default function Therapie() {
 
         <section className="lx-carte full-card" aria-labelledby="refs-h">
           <h2 className="full-h" id="refs-h"><Icon name="book" size={22} /> Sources</h2>
-          <p>Chaque source est citée dans le texte ; un clic ouvre sa fiche. Toutes les études sur la thérapie des schémas, avec leur fiabilité, sont réunies sur la page des références.</p>
+          <p>La page des références regroupe les études sur la thérapie des schémas. Chaque fiche précise la fiabilité de l’étude.</p>
           <p><Link to="/references#theme-therapie" className="lx-touche btn btn-soft"><Icon name="book" size={20} /><span>Les références</span></Link></p>
         </section>
       </div>

@@ -1,6 +1,6 @@
 import type { Lesson } from "../types";
 
-// Leçons « L'imagerie » et « Le dialogue des chaises » — textes NOUVEAUX, à relire.
+// Leçons « L'imagerie » et « Le dialogue des chaises » · textes NOUVEAUX, à relire.
 // Faits vérifiés le 5 novembre 2026 (PubMed, Crossref, texte intégral quand il existe) : docs/CONTENU.md, § 5.
 // Règle d'écriture : ce qui est démontré est dit comme tel ; ce qui est une hypothèse commence par « On pense que… ».
 
@@ -77,7 +77,7 @@ export const TECHNIQUES: Lesson[] = [
       { id: "c7", kind: "text", icon: "check", title: "Ce qu’on en sait",
         body: ["Les études sont encore peu nombreuses, et souvent petites. Elles montrent moins d’autocritique et plus de douceur envers soi.", "Les chercheurs parlent de résultats prometteurs, pas encore solides."],
         more: { body: ["Un essai sur 34 personnes [@paivio1995], une étude pilote sur 9 personnes [@shahar2012], une méta-analyse de 11 études sur la thérapie centrée sur les émotions et l’autocritique [@wang2026], et une revue de 22 essais randomisés de thérapies qui utilisent les chaises [@ottingerova2026]."] } },
-      { id: "c8", kind: "text", icon: "shield", tone: "care", title: "Une pensée, pas une voix entendue",
+      { id: "c8", kind: "text", icon: "shield", tone: "care", title: "Que signifie « petite voix » ?",
         body: ["La petite voix, ici, c’est une pensée que je me dis à moi-même.", "Si j’entends des voix qui viennent de l’extérieur, ou si je me sens souvent « ailleurs », j’en parle d’abord à un professionnel : mon équipe de soins, mon médecin traitant ou un CMP.", "Et je ne fais jamais parler seul(e), sur une chaise, une personne qui m’a fait du mal."] },
       { id: "c9", kind: "links", icon: "flag", title: "Ce que je peux essayer seul(e)",
         body: ["Il existe une version à faire seul(e), avec deux places, ou deux colonnes sur une feuille. L’adulte sain a toujours le dernier mot.", "Cette version n’a pas été étudiée : c’est une adaptation prudente, que j’arrête si c’est trop."],

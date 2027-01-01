@@ -52,7 +52,7 @@ const BASES_RAW: BaseData[] = [
     manque: "On contrôle ses émotions et ses performances, au détriment du plaisir.",
     extra: "Le modèle complet ajoute la négativité (« ça va mal tourner ») et la punition (« une erreur mérite une sanction »).",
     quotidien: {
-      "controle-emotionnel": "Au quotidien : visage neutre, ton posé, affection montrée par des actes plutôt que par des mots.",
+      "controle-emotionnel": "Le visage reste neutre, le ton posé. L’affection passe surtout par les gestes.",
       "ideaux-exigeants": "Au quotidien : pression constante, peu de repos, autocritique sévère.",
     },
     pro: "Le contrôle émotionnel n’empêche pas de ressentir : il empêche de montrer. Les idéaux exigeants ne sont pas du perfectionnisme « de surface » : la personne se sent sous pression permanente, même quand tout va bien. Question au groupe : « Quand avez-vous joué ou ri sans retenue pour la dernière fois ? »",
@@ -72,7 +72,7 @@ const BASES_RAW: BaseData[] = [
       "droits-exageres": "Au quotidien : supporter mal un refus, contourner les contraintes.",
       "manque-d-autocontrole": "Au quotidien : abandonner les tâches ennuyeuses, céder à l’impulsion.",
     },
-    pro: "Ces schémas naissent souvent du « trop » (enfant à qui tout était permis) ou de l’absence de cadre, mais aussi parfois d’une compensation : quand on a beaucoup manqué ou beaucoup cédé, on peut se rattraper en refusant toute limite. Présenter sans jugement moral : la difficulté porte sur l’apprentissage de la frustration, pas sur la « valeur » de la personne.",
+    pro: "Ces schémas naissent souvent du « trop » (enfant à qui tout était permis) ou de l’absence de cadre, mais aussi parfois d’une compensation : quand on a beaucoup manqué ou beaucoup cédé, on peut se rattraper en refusant toute limite. Décrire la difficulté à supporter la frustration sans juger la personne.",
     autosoin: "retenir l’idée sans la creuser seul(e) ; une piste à explorer avec un professionnel si elle fait écho.",
     anim: {
       id: "vague", titre: "L’envie est une vague",

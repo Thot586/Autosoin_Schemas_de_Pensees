@@ -118,7 +118,7 @@ export function Invite({ id, title = "À faire maintenant", prompt, hint, placeh
           window.clearTimeout(t.current);
           t.current = window.setTimeout(() => setSaved(false), 1600);
         }} />
-      <p className="invite-foot small" aria-live="polite"><Icon name="lock" size={14} /> {saved ? "Enregistré sur cet appareil" : "Reste sur cet appareil, personne ne la lit."}</p>
+      <p className="invite-foot small" aria-live="polite"><Icon name="lock" size={14} /> {saved ? "Gardé sur cet appareil" : "Reste sur cet appareil, personne ne la lit."}</p>
     </aside>
   );
 }

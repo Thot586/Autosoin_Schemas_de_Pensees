@@ -28,7 +28,7 @@ export default function CarteMemo() {
   const limit = !isSaved && count >= 3;
   const dirty = useMemo(() => JSON.stringify(draft) !== JSON.stringify(saved[slug] || null), [draft, saved, slug]);
   const set = (k: keyof Carte, v: string) => { setDraft((d) => ({ ...d, [k]: v })); setFlash(""); };
-  const save = () => { cartes.set((x) => ({ ...x, [slug]: draft })); setFlash("Carte enregistrée sur cet appareil."); };
+  const save = () => { cartes.set((x) => ({ ...x, [slug]: draft })); setFlash("Carte gardée sur cet appareil."); };
   const remove = () => { cartes.set((x) => { const { [slug]: _gone, ...rest } = x; void _gone; return rest; }); setFlash("Carte supprimée."); };
   const text = [draft.schema, ...FIELDS.map((f) => `${C.champs[f.k]} : ${draft[f.k]}`)].join("\n");
   const copy = async () => { try { await navigator.clipboard.writeText(text); setFlash("Texte copié."); } catch { setFlash("Copie impossible : je sélectionne le texte de la carte à la main."); } };
@@ -58,7 +58,7 @@ export default function CarteMemo() {
               <select className="lx-champ" id="cm-schema" value={slug} onChange={(e) => setSlug(e.target.value)}>
                 {SCHEMAS.map((x) => <option key={x.slug} value={x.slug}>{x.name}{saved[x.slug] ? " ✓" : ""}{kept.includes(x.slug) ? " (gardé)" : ""}</option>)}
               </select>
-              <p className="hint">{count} carte{count > 1 ? "s" : ""} enregistrée{count > 1 ? "s" : ""} sur 3.</p>
+              <p className="hint">{count} carte{count > 1 ? "s" : ""} gardée{count > 1 ? "s" : ""} sur 3.</p>
             </div>
             {FIELDS.map((f) => (
               <div className="field" key={f.k}>
@@ -66,9 +66,9 @@ export default function CarteMemo() {
                 <textarea className="lx-champ" id={`cm-${f.k}`} rows={f.rows} value={draft[f.k]} onChange={(e) => set(f.k, e.target.value)} />
               </div>
             ))}
-            {limit && <Callout tone="care" title="Trois cartes au maximum">Pour en faire une nouvelle, je supprime d’abord une carte enregistrée (je la choisis dans la liste ci-dessus).</Callout>}
+            {limit && <Callout tone="care" title="Trois cartes au maximum">Pour en faire une nouvelle, je supprime d’abord une carte déjà gardée (je la choisis dans la liste ci-dessus).</Callout>}
             <div className="row">
-              <Button type="submit" icon="save" disabled={limit || (!dirty && isSaved)}>{isSaved ? (dirty ? "Mettre à jour" : "Carte enregistrée") : "Enregistrer ma carte"}</Button>
+              <Button type="submit" icon="save" disabled={limit || (!dirty && isSaved)}>{isSaved ? (dirty ? "Mettre à jour" : "Carte gardée") : "Enregistrer ma carte"}</Button>
               <Button variant="soft" icon="print" onClick={() => printPage("carte-print")}>Imprimer</Button>
               <Button variant="ghost" icon="copy" onClick={copy}>Copier le texte</Button>
               {isSaved && <Button variant="ghost" icon="trash" onClick={remove}>Supprimer</Button>}

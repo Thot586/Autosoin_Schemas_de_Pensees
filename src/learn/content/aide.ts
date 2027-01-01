@@ -49,7 +49,7 @@ export const AIDE: Lesson[] = [
       ...P4.leviers.items.map((l) => ({
         id: `v-${l.id}`, kind: "text" as const, icon: LEV_ICONS[l.id as keyof typeof LEV_ICONS], title: l.titre,
         body: [l.texte, `**De mon côté :** ${l.seul.charAt(0).toLowerCase()}${l.seul.slice(1)}`,
-          ...(l.id === "ressentir" ? ["J’écris sur une situation d’aujourd’hui, pas sur un souvenir qui fait très mal. Écrire peut faire monter l’émotion sur le moment : si c’est trop, je fais une pause."] : [])],
+          ...(l.id === "ressentir" ? ["J’écris sur une situation d’aujourd’hui. Je laisse de côté les souvenirs très douloureux. Écrire peut faire monter l’émotion sur le moment : si c’est trop, je fais une pause."] : [])],
       })),
       { id: "v5", kind: "text", icon: "user", title: "Le but", body: [P4.leviers.but] },
       { id: "v6", kind: "links", icon: "eye", title: "Ressentir : deux techniques de séance",

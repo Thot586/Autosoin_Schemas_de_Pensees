@@ -25,8 +25,8 @@ const texte = (caps: ReactNode[]) => <ol>{caps.map((c, i) => <li key={i}>{c}</li
 /* ═════════ D'où vient un schéma : le parapluie ═════════ */
 const PARAPLUIE: ReactNode[] = deepFr([
   "Tout enfant a des besoins : être en sécurité, être aimé, être écouté.",
-  "Parfois, un besoin manque, et pas seulement une fois : souvent, pendant longtemps.",
-  "L’enfant fait comme il peut pour se protéger. Il ouvre un parapluie. C’est une adaptation, pas un défaut.",
+  "Un besoin peut rester sans réponse pendant longtemps.",
+  "Pour se protéger, Lina ouvre son parapluie.",
   "Lina a grandi. Elle garde le parapluie ouvert, même quand il fait beau. Et il lui cache aussi le soleil.",
   "Un schéma ressemble à ce parapluie. Petit à petit, on peut apprendre à le refermer quand il n’est plus utile.",
 ]);

@@ -96,7 +96,7 @@
     "Faire lire la scène à voix haute, puis demander : « Quel besoin se cache derrière ? » Le but est de passer de « personne ne s’intéresse à moi » à « j’ai besoin d’écoute ». Les gestes se pratiquent en binôme : l’un formule la demande, l’autre répond « d’accord » ou propose un autre moment."
    ],
    "semaines": [
-    "Ce schéma pousse à ne rien demander : demander est déjà un progrès, quelle que soit la réponse. Si la personne choisit des partenaires distants, en parler en séance plutôt qu’en groupe."
+    "La personne hésite à demander de l’aide. Formuler sa demande est déjà un progrès, quelle que soit la réponse. Si la personne choisit des partenaires distants, en parler en séance individuelle."
    ]
   },
   "autosoin": {
@@ -169,7 +169,7 @@
     },
     {
      "title": "Un seul message, calme",
-     "text": "« Je pense à toi. Si tu as un moment, j’aimerais t’entendre, ce soir ou demain. » Un message plutôt que dix, sans test ni reproche."
+     "text": "« Je pense à toi. Si tu as un moment, j’aimerais t’entendre, ce soir ou demain. » Un seul message, sans test ni reproche."
     }
    ],
    "phrase": "« Une absence n’est pas un abandon. Je peux supporter l’attente. »",
@@ -372,7 +372,7 @@
    "reaction": "Je reste en retrait et je décline l’invitation suivante. Ou je m’adapte tant que plus personne ne me connaît vraiment.",
    "steps": [
     {
-     "title": "Viser une personne, pas le groupe",
+     "title": "Parler à une personne du groupe",
      "text": "Choisir une personne et lui adresser une courte phrase : « As-tu passé un bon week-end ? », « Tu connais ce café ? » Deux minutes suffisent."
     },
     {
@@ -508,7 +508,7 @@
      "text": "Parler de ce dont j’ai honte, d’abord en séance, puis à une personne très proche si je le choisis. Un pas à la fois."
     }
    ],
-   "others": "Choisir des personnes qui accueillent plutôt qu’elles ne jugent. La honte aime le secret : la dire à quelqu’un de sûr l’allège souvent.",
+   "others": "Choisir des personnes qui écoutent sans juger. Parler de ma honte à quelqu’un de confiance peut me soulager.",
    "trap": "Attendre d’être irréprochable pour me montrer, ou chercher à paraître parfait(e) : la honte reste intacte et on s’éloigne des autres.",
    "sign": "La honte dure moins longtemps, je me confie sans ruminer pendant des heures, et j’accepte plus facilement un compliment."
   },
@@ -607,7 +607,7 @@
     },
     {
      "level": "Pas 2 · un cran plus loin",
-     "text": "Demander un retour précis : « Qu’est-ce qui marche ? Qu’est-ce que je peux améliorer ? » plutôt que conclure « c’est nul »."
+     "text": "Demander un retour précis : « Qu’est-ce qui marche ? Qu’est-ce que je peux améliorer ? » Ces questions m’aident à comprendre ce qui reste à travailler."
     },
     {
      "level": "Pas 3 · le plus exigeant",
@@ -720,7 +720,7 @@
      "text": "Mener un petit projet à son terme (trajet nouveau, achat important, réparation), en n’appelant à l’aide que sur les points bloquants."
     }
    ],
-   "others": "Demander à l’entourage d’accompagner plutôt que de faire à ma place : « Pourrais-tu me montrer une fois ? Ensuite, je le refais seul(e). » Dire merci, puis reprendre la main.",
+   "others": "Demander à mes proches de me laisser faire avec leur aide : « Pourrais-tu me montrer une fois ? Ensuite, je le refais seul(e). » Dire merci, puis reprendre la main.",
    "trap": "Laisser les proches tout faire par gentillesse : le schéma se renforce à chaque fois. Tout refuser par défi fatigue aussi.",
    "sign": "Je décide plus de choses sans consulter, je demande de l’aide pour une étape et non pour tout, et ma liste des « je l’ai fait » s’allonge."
   },
@@ -732,7 +732,7 @@
     "Distinguer demander de l’aide (sain) et faire faire à sa place (entretien du schéma). Proposer le script écrit en binôme pour un appel téléphonique : très concret et très utile."
    ],
    "semaines": [
-    "Inviter les proches, avec l’accord de la personne, à accompagner plutôt qu’à faire à la place. Valoriser la liste des « je l’ai fait seul(e) » : elle sert de preuve."
+    "Inviter les proches, avec l’accord de la personne, à laisser la personne agir avec leur aide. Valoriser la liste des « je l’ai fait seul(e) » : elle sert de preuve."
    ]
   },
   "autosoin": {
@@ -1050,7 +1050,7 @@
     "Faire jouer la scène du restaurant en duo : très efficace. Souligner que dire une préférence n’est pas imposer un choix. La colère accumulée est un signal à entendre."
    ],
    "semaines": [
-    "Le refus en trois temps se prépare par écrit. Prévenir que l’autre peut être surpris au début : c’est un ajustement, pas la preuve que le schéma a raison."
+    "Le refus en trois temps se prépare par écrit. Prévenir que l’autre peut être surpris au début : sa surprise ne confirme pas le schéma."
    ]
   },
   "autosoin": {
@@ -1251,7 +1251,7 @@
     }
    ],
    "others": "Prévenir un proche : « Je ne suis pas à l’aise pour dire ce que je ressens, mais je m’entraîne. » Écrire, dessiner ou jouer de la musique aide aussi.",
-   "trap": "Attendre d’être certain(e) de ne pas être gêné(e), ou tout lâcher d’un coup puis refermer la porte. Mieux vaut plusieurs petites doses.",
+   "trap": "Attendre d’être certain(e) de ne pas être gêné(e), ou tout lâcher d’un coup puis refermer la porte. Je peux en parler un peu à la fois.",
    "sign": "Je reconnais plus vite ce que je ressens, mes proches disent mieux me comprendre, et je me sens moins sous pression."
   },
   "pro": {
@@ -1441,7 +1441,7 @@
     },
     {
      "title": "Demander, pas exiger",
-     "text": "« Serait-il possible… ? » plutôt que « Il faut… ». Si la réponse est non, tenir dix minutes sans protester."
+     "text": "Formuler une demande : « Serait-il possible… ? » Si la réponse est non, tenir dix minutes sans protester."
     }
    ],
    "phrase": "« Je peux supporter un non. Mes besoins comptent, et les règles aussi. »",
@@ -1471,7 +1471,7 @@
     "Droits exagérés (« droits personnels exagérés / grandeur » dans le guide) : le guide cite l’absence de discipline familiale ; Young décrit trois voies : l’enfant gâté, la protection excessive, ou une contre-attaque face à un manque ou à un sentiment d’infériorité. Présenter sans jugement : c’est surtout la personne qui en paie le prix (conflits, solitude). Elle consulte rarement pour ce schéma lui-même, plutôt pour ses conséquences."
    ],
    "moment": [
-    "Présenter sans jugement moral : le schéma décrit une difficulté à apprendre la frustration, pas une personne égoïste. Il protège parfois d’un manque vécu ailleurs (voir la leçon « 5. Limites et maîtrise de soi »)."
+    "Présenter sans jugement moral : le schéma décrit une difficulté à supporter la frustration. Cela ne suffit pas pour parler d’égoïsme. Il protège parfois d’un manque vécu ailleurs (voir la leçon « 5. Limites et maîtrise de soi »)."
    ],
    "semaines": [
     "Éviter que la personne bascule vers la honte. Explorer en séance le besoin sous l’exigence : reconnaissance, sécurité, valeur. Négocier est une compétence qui s’apprend."
@@ -1543,7 +1543,7 @@
     },
     {
      "title": "Retarder l’envie",
-     "text": "Attendre dix minutes avant de céder : l’envie monte, atteint un pic, puis redescend le plus souvent. La regarder passer plutôt que lui obéir."
+     "text": "Attendre dix minutes avant de céder : l’envie monte, atteint un pic, puis redescend le plus souvent. Observer comment elle évolue sans agir tout de suite."
     },
     {
      "title": "Éloigner la tentation",
@@ -1577,7 +1577,7 @@
     "Manque d’autocontrôle (« contrôle de soi / autodiscipline insuffisants » dans le guide) : le guide cite un manque de cadre ou de discipline ; Pascal ajoute un parent impulsif, peu apaisant, qui n’a pas posé assez de limites ; Young note que le tempérament compte. À ne pas confondre avec un TDAH, une addiction ou un trouble de l’humeur : si l’impulsivité est importante ou ancienne, en parler à un professionnel. Le schéma ne se résume pas à un manque de volonté."
    ],
    "moment": [
-    "Les dix minutes sont un outil de départ, pas un test de volonté. L’envie qui monte puis redescend peut être illustrée par une vague. Réduire la tentation est plus efficace que la volonté seule."
+    "Les 10 minutes donnent un premier repère. Elles ne mesurent pas la volonté. L’envie qui monte puis redescend peut être illustrée par une vague. Réduire la tentation est plus efficace que la volonté seule."
    ],
    "semaines": [
     "Le « tout ou rien » est la clé : un écart n’efface pas le progrès. Si une conduite devient difficile à contrôler (alcool, jeu, achats, écrans), orienter vers le médecin ou le thérapeute."

@@ -107,7 +107,7 @@ function Reflect({ id, prompt, hint }: { id: string; prompt: string; hint?: stri
           notes.set((n) => ({ ...n, [id]: v }));
           setSaved(true); window.clearTimeout(t.current); t.current = window.setTimeout(() => setSaved(false), 1500);
         }} />
-      <p className="reflect-foot" aria-live="polite"><Icon name="lock" size={15} /> {saved ? "Enregistré sur cet appareil." : "Reste sur cet appareil. Personne d’autre ne le lit."}</p>
+      <p className="reflect-foot" aria-live="polite"><Icon name="lock" size={15} /> {saved ? "Gardé sur cet appareil." : "Reste sur cet appareil. Personne d’autre ne le lit."}</p>
     </div>
   );
 }

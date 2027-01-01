@@ -8,6 +8,6 @@ export const META = {
   // À renseigner avant une diffusion publique : ces lignes n'apparaissent que si elles sont remplies.
   editeur: "",     // ex. « Centre Ressource de Réhabilitation, Le Vinatier, Bron »
   directeur: "",   // directeur de la publication
-  hebergeur: "",   // ex. « GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis »
+  hebergeur: "",   // ex. « GitHub, Inc. · 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis »
   contact: "",     // adresse de contact (retours, accessibilité)
 };

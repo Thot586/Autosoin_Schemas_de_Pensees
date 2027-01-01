@@ -77,7 +77,7 @@ export const COMPRENDRE: Lesson[] = [
     retain: [
       "Un schéma naît d’un besoin d’enfant resté sans réponse.",
       "C’était une adaptation : il aidait à tenir.",
-      "On cherche le besoin, pas un coupable.",
+      "Quel besoin de l’enfant est resté sans réponse ?",
     ],
   },
   {
@@ -101,7 +101,7 @@ export const COMPRENDRE: Lesson[] = [
       { id: "nq2", kind: "quiz", title: "Une question", quiz: {
         id: "besoins-durable", q: "Un groupe de schémas peut se former quand un besoin…",
         options: ["Manque durablement", "Manque une seule fois", "Est trop fort chez l’enfant"], answer: 0,
-        explain: "Le plus souvent, pas une fois : de façon répétée, sur une longue période. Et un besoin n’est jamais « trop fort » : il est légitime." } },
+        explain: "Le plus souvent, la situation se répète pendant longtemps. Et un besoin n’est jamais « trop fort » : il est légitime." } },
     ],
     retain: P2.retenir,
   },
@@ -124,7 +124,7 @@ export const COMPRENDRE: Lesson[] = [
       { id: "qq2", kind: "quiz", title: "Une question", quiz: {
         id: "quinze-familles", q: "Les quinze schémas sont rangés en cinq familles, selon…",
         options: ["Le besoin dont ils naissent", "Leur gravité", "Leur fréquence"], answer: 0,
-        explain: "Chaque famille correspond à une base, c’est-à-dire à un besoin d’enfant : le classement suit le besoin, pas la gravité." } },
+        explain: "Chaque famille correspond à une base, c’est-à-dire à un besoin d’enfant : le classement dépend du besoin. Il n’indique pas la gravité." } },
     ],
     retain: [
       "Quinze schémas, rangés en cinq familles selon le besoin.",

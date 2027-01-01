@@ -19,7 +19,7 @@ export default function Glossaire() {
     <Page title="Les mots du support">
       <div className="wrap-narrow page-pad">
         <h1>Les mots du support</h1>
-        <p className="lead">Les mots de ce support, et ce qu’ils veulent dire. Dans les pages, un mot surligné s’explique au survol ; un clic (ou un toucher) ouvre le détail.</p>
+        <p className="lead">Que signifient les mots de la thérapie des schémas ?</p>
         <div className="gl-search field">
           <label htmlFor="gl-q"><Icon name="search" size={18} /> Chercher un mot</label>
           <input className="lx-champ" id="gl-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Schéma, adulte sain, CMP…" autoComplete="off" />

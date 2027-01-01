@@ -53,7 +53,7 @@ const VERRE_CAPS = deepFr([
   "On se tait, encore et encore : le niveau monte.",
   "Un jour, ça déborde : « J’en ai assez ! » Et l’on en conclut : « Tu vois, s’exprimer est dangereux. »",
   "Même semaine, mais on dit les petites choses quand elles arrivent : le verre reste à un niveau supportable. « Ce soir, je ne peux pas. »",
-  "Dire tôt et petit se reçoit mieux que dire tard et fort. Un besoin dit à temps reste un besoin, pas un reproche.",
+  "Je peux dire ce dont j’ai besoin avant de me fâcher. « Ce soir, j’ai besoin de repos. »",
 ]);
 const GLASS = "M34 62 L126 62 L112 250 L48 250 Z";
 function Verre({ step }: { step: number }) {

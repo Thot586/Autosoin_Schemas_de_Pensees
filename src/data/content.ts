@@ -46,7 +46,7 @@ const C = {
     recues: [ // AJOUT WEB : idées reçues, reformulées à partir des notes du diaporama
       { idee: "Un schéma, c’est un diagnostic.", faux: "Non.", reponse: "Un schéma n’est ni un diagnostic ni un défaut de caractère. C’est une façon apprise de se voir, de voir les autres et le monde." },
       { idee: "Un schéma se discute comme une idée.", faux: "Pas vraiment.", reponse: "Il se ressent avant de se penser : on le vit comme une vérité. C’est pourquoi comprendre seul ne suffit pas toujours." },
-      { idee: "Si j’ai un schéma, il y a un coupable.", faux: "Non.", reponse: "Ni l’enfant ni l’adulte ne sont « coupables » du schéma. Il s’est construit pour s’adapter à l’environnement d’alors. On cherche le besoin qui n’a pas été comblé, pas un responsable." },
+      { idee: "Si j’ai un schéma, il y a un coupable.", faux: "Non.", reponse: "Ni l’enfant ni l’adulte ne sont « coupables » du schéma. Il s’est construit pour s’adapter à l’environnement d’alors. Quel besoin est resté sans réponse ?" },
       { idee: "Il suffit de le comprendre pour qu’il disparaisse.", faux: "Pas d’un coup.", reponse: "On ne l’efface pas d’un coup : on apprend à le reconnaître et à y répondre autrement." },
     ],
     origines: {
@@ -96,7 +96,7 @@ const C = {
       vers_trouver: "Retrouver les miens (partie 5)",
       vers_schemas: "Les lire un par un (partie 7)",
     },
-    retenir: ["Chaque base correspond à un besoin d’enfant ; un groupe de schémas peut se former quand il a manqué.", "Un besoin n’est jamais un défaut : on apprend à y répondre autrement.", "Se reconnaître dans une phrase est un point de départ, pas un diagnostic."],
+    retenir: ["Chaque base correspond à un besoin d’enfant ; un groupe de schémas peut se former quand il a manqué.", "Un besoin n’est jamais un défaut : on apprend à y répondre autrement.", "Se reconnaître dans une phrase ne suffit pas pour poser un diagnostic."],
   },
 
   // ───────── Partie 3 : Comment un schéma s’entretient (diapos 19 à 21)
@@ -252,7 +252,7 @@ const C = {
           "Pourrions-nous nous prévenir plus tôt quand un projet change ?",
           "Donc on se prévient la veille au plus tard. On en reparle dimanche ?",
         ] },
-        { id: "proche", titre: "Avec un ami ou un proche", contexte: "Un ami arrive en retard, encore. Plutôt que de me retirer, je le lui dis.", phrases: [
+        { id: "proche", titre: "Avec un ami ou un proche", contexte: "Un ami arrive en retard, encore. Je lui en parle.", phrases: [
           "Tu aurais un moment cette semaine ? J’aimerais te dire quelque chose, entre nous.",
           "Les deux dernières fois, tu es arrivé(e) très en retard. Je me suis senti(e) de côté.",
           "Ça m’aiderait que tu me préviennes si tu as du retard.",
@@ -282,7 +282,7 @@ const C = {
         { id: "recompense", titre: "Ma récompense", aide: "Un plaisir prévu à l’avance, pour avoir essayé, pas pour avoir réussi." },
       ],
       bilan: { titre: "Bilan le dimanche suivant · cinq minutes", questions: ["Qu’ai-je fait ?", "Qu’est-ce qui s’est vraiment passé ?", "Que je garde, que je change ?"], pied: "Un écart n’efface rien : je reprends dès le geste suivant." },
-      pro: "Ce plan transforme les pages précédentes en engagement concret : un schéma, un geste, un moment. Le « si… alors… » aide à ne pas dépendre de la motivation. La récompense porte sur l’essai, pas sur la réussite. Le bilan du dimanche suivant peut être apporté en séance avec le carnet de schémas. En autosoin : faire le bilan seul(e) le dimanche suivant, cinq minutes, puis réécrire le plan de la semaine.",
+      pro: "Ce plan transforme les pages précédentes en engagement concret : un schéma, un geste, un moment. Le « si… alors… » aide à ne pas dépendre de la motivation. La récompense vient après l’essai, même en cas d’échec. Le bilan du dimanche suivant peut être apporté en séance avec le carnet de schémas. En autosoin : faire le bilan seul(e) le dimanche suivant, cinq minutes, puis réécrire le plan de la semaine.",
     },
   },
 

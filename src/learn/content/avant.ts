@@ -46,7 +46,7 @@ export const AVANT: Lesson[] = [
         after: ["En séance, ces exercices se font avec le thérapeute. Deux leçons, plus loin dans le parcours, les expliquent, avec une version à faire seul(e)."] },
       { id: "t6", kind: "text", icon: "check", title: "Est-ce que ça marche ?",
         body: ["Elle a surtout été étudiée chez des personnes ayant un trouble de la personnalité, en particulier le trouble borderline.", "Dans ces études, elle aide à réduire les difficultés et à mieux vivre au quotidien. Moins de personnes arrêtent en cours de route qu’avec les autres prises en charge étudiées."],
-        more: { body: ["Trois essais randomisés [@giesenbloo2006; @bamelis2014; @arntz2022] et une méta-analyse [@zhang2023]. Un clic sur une source ouvre sa fiche, avec sa fiabilité."] } },
+        more: { body: ["Trois essais randomisés [@giesenbloo2006; @bamelis2014; @arntz2022] et une méta-analyse [@zhang2023]. La fiche de chaque étude précise sa fiabilité."] } },
       { id: "t6b", kind: "text", icon: "info", title: "Ce qu’on ne sait pas encore",
         body: ["Les études sont encore peu nombreuses. Pour la dépression, l’anxiété, les traumatismes ou les troubles alimentaires, les résultats sont encourageants mais encore fragiles.", "C’est une thérapie longue : souvent deux à trois ans dans les grandes études sur le trouble borderline.", "J’en parle avec un professionnel (mon médecin traitant, ou mon équipe de soins si j’en ai une) pour savoir si elle me convient."],
         more: { label: "Sources", body: ["Études encore peu nombreuses : [n@taylor2017] ; [n@peeters2022].", "Durée : 3 ans de traitement dans un essai, 2 ans dans l’autre [@giesenbloo2006; @arntz2022]."] } },
@@ -90,7 +90,7 @@ export const AVANT: Lesson[] = [
         body: ["Parler de l’enfance peut faire remonter des souvenirs pénibles.", "Si c’est trop lourd, je m’arrête, et j’en parle à un soignant."] },
       { id: "l6", kind: "text", icon: "info", title: "Pas encore évalué",
         body: ["Ce support n’a pas été évalué par une étude scientifique."],
-        more: { body: ["Les quinze schémas sont rangés en cinq familles, selon le besoin dont ils naissent : c’est un repère pour apprendre, pas une classification démontrée.", "Les exemples sont des pistes : chacun les adapte avec ses mots."] } },
+        more: { body: ["Les 5 familles regroupent les 15 schémas selon les besoins concernés. Ce classement aide à apprendre. Il reste à confirmer.", "Les exemples sont des pistes : chacun les adapte avec ses mots."] } },
       { id: "l7", kind: "text", icon: "lock", title: "Mes réponses restent ici",
         body: ["Ce que j’écris reste sur cet appareil. Rien n’est envoyé sur internet.", "Si je prête mon téléphone, quelqu’un pourrait le lire. Je peux tout effacer dans « Réglages »."] },
       { id: "lq1", kind: "quiz", title: "Une question", quiz: {

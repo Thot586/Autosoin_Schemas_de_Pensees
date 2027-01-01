@@ -51,7 +51,7 @@ export default function APropos() {
           <li><Icon name="heart" size={20} /><span><b>Ce n’est pas un soin.</b> Ni un dispositif médical, ni un suivi, ni un traitement. Je ne change pas mon traitement sans en parler à mon médecin.</span></li>
           <li><Icon name="phone" size={20} /><span><b>Ce n’est pas un service d’urgence.</b> Quand je vais très mal, je demande de l’aide d’abord : <Link to="/aide">numéros d’aide</Link> (3114, 15, 112).</span></li>
           <li><Icon name="eye" size={20} /><span><b>Il peut réveiller des souvenirs.</b> Si c’est trop lourd, je m’arrête et j’en parle à un soignant. Un souvenir très douloureux se travaille avec un professionnel.</span></li>
-          <li><Icon name="info" size={20} /><span><b>Il n’a pas été évalué.</b> Ce support n’a pas fait l’objet d’une étude scientifique. Le rangement des quinze schémas en cinq familles est un repère pour apprendre, pas une classification démontrée.</span></li>
+          <li><Icon name="info" size={20} /><span><b>Il n’a pas été évalué.</b> Ce support n’a pas fait l’objet d’une étude scientifique. Les 5 familles aident à comprendre les 15 schémas. Cette classification reste à confirmer.</span></li>
           <li><Icon name="lock" size={20} /><span><b>Sur un appareil partagé,</b> quelqu’un d’autre pourrait lire mes notes. Je peux tout effacer depuis <Link to="/mon-espace">Mon espace</Link>.</span></li>
         </ul></Terms>
         <p className="mt"><Link to="/apprendre/limites" className="lx-touche btn btn-soft"><Icon name="play" size={18} /><span>La leçon « Ce que ce support ne fait pas »</span></Link></p>
@@ -59,7 +59,7 @@ export default function APropos() {
 
       <Section eyebrow="Mes données" title="Ce qui reste sur mon appareil">
         <div className="prose">
-          <p>Ce que j’écris (schémas gardés, cartes, plan, carnet, notes) est enregistré <b>uniquement dans mon navigateur</b>, sur cet appareil. Le site n’envoie rien : pas de compte, pas de cookie de suivi, pas de statistiques. Les polices et les images viennent du site lui-même.</p>
+          <p>Mes schémas, mes cartes, mon plan et mes notes restent <b>uniquement dans mon navigateur</b>, sur cet appareil. Le site n’envoie rien : pas de compte, pas de cookie de suivi, pas de statistiques. Les polices et les images viennent du site lui-même.</p>
           <p>Conséquence : si je vide les données de mon navigateur ou si je change d’appareil, je perds mes notes. Je peux les <Link to="/mon-espace">sauvegarder dans un fichier</Link> et les restaurer ailleurs, ou tout effacer depuis <Link to="/mon-espace">Mon espace</Link>.</p>
           <p>Les liens vers d’autres sites (Mon soutien psy, annuaire de thérapeutes) s’ouvrent dans un nouvel onglet, seulement si je clique.</p>
         </div>

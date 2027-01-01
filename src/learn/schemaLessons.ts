@@ -61,7 +61,7 @@ export function schemaLesson(slug: string, part: SchemaPartId): Lesson | undefin
       ...schemaQuizzes(slug, part).map((quiz, i): Card => ({ id: `q${i}`, kind: "quiz", tone, title: "Une question", quiz })),
     ];
     // la phrase du schéma n'est jamais posée seule : c'est sa petite voix, pas une vérité à retenir
-    retain = [`Sa petite voix dit : ${s.phrase} C’est le schéma qui parle, pas un fait.`, `Le besoin derrière : ${s.besoin}`, "Ce qu’il me pousse à faire, je le repère : je n’ai pas à le suivre."];
+    retain = [`Sa petite voix dit : ${s.phrase} Cette pensée vient du schéma. Elle peut être fausse.`, `Le besoin derrière : ${s.besoin}`, "Ce qu’il me pousse à faire, je le repère : je n’ai pas à le suivre."];
   }
 
   if (part === "moment") {

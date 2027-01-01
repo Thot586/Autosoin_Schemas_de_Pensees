@@ -10,7 +10,8 @@ import { CiteText } from "./Cite";
 const UTILITY = new Set(["/mon-espace", "/glossaire", "/references", "/a-propos", "/commencer", "/outils/continuer"]);
 export function Page({ title, tone, children, className = "" }: { title: string; tone?: string; children: ReactNode; className?: string }) {
   const { path, hash } = useLocation();
-  const resume = path.startsWith("/outils/avec-les-autres/") && /^#suite-\d+$/.test(hash) ? path + hash : path;
+  const resume = (path.startsWith("/outils/avec-les-autres/") && /^#suite-\d+$/.test(hash)) ||
+    (/^\/outils\/(pieges|progres)\//.test(path) && /^#note-\d+$/.test(hash)) ? path + hash : path;
   useDocTitle(title);
   useEffect(() => {
     if (UTILITY.has(path) || title === "Page introuvable") return;   // pages d’appui : on ne s’y « arrête » pas

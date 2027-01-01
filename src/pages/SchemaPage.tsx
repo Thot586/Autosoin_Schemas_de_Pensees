@@ -13,7 +13,8 @@ import { LessonPlayer } from "../learn/LessonPlayer";
 import type { Card } from "../learn/types";
 import NotFound from "./NotFound";
 import { SEMAINES } from "../data/semaines";
-import { socialPath, weeklyPath } from "../lib/semaines";
+import { PIEGES, PROGRES } from "../data/reperes";
+import { signPath, socialPath, trapPath, weeklyPath } from "../lib/semaines";
 import { GESTES } from "../data/gestes";
 import { AUTRES } from "../data/autres";
 import { practicePath } from "../lib/gestes";
@@ -109,6 +110,17 @@ function SchemaHub({ slug }: { slug: string }) {
             );
           })}
         </ol>
+        <h2 className="h-sec">Qu’est-ce qui change pour moi ?</h2>
+        <Link to={trapPath(slug)} className="lx-carte lx-carte--touche act-card practice-link">
+          <span className="act-ic"><Icon name="search" size={22} /></span>
+          <span className="act-t"><b>Le piège à éviter</b><span>{PIEGES[slug].title}</span></span>
+          <Icon name="arrowRight" size={22} className="act-go" />
+        </Link>
+        <Link to={signPath(slug)} className="lx-carte lx-carte--touche act-card practice-link">
+          <span className="act-ic"><Icon name="eye" size={22} /></span>
+          <span className="act-t"><b>Les signes de progrès</b><span>{PROGRES[slug].title}</span></span>
+          <Icon name="arrowRight" size={22} className="act-go" />
+        </Link>
         <p className="mt"><Link to={`/outils/carte-memo?schema=${slug}`} className="lx-touche btn btn-ghost"><Icon name="copy" size={20} /><span>Ma carte-mémo pour ce schéma</span></Link></p>
 
         {inList ? (

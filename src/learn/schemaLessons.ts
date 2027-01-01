@@ -1,6 +1,7 @@
 import type { Card, Lesson, QuizItem, Tone } from "./types";
 import { AUTRES } from "../data/autres";
-import { socialPath } from "../lib/semaines";
+import { PIEGES, PROGRES } from "../data/reperes";
+import { signPath, socialPath, trapPath } from "../lib/semaines";
 import { schemaBySlug } from "../data/schemas";
 import { baseById } from "../data/bases";
 import { deepFr } from "../lib/typo";
@@ -15,7 +16,6 @@ export const SCHEMA_PARTS: { id: SchemaPartId; label: string; short: string; ico
   { id: "semaines", label: "Au fil des semaines", short: "Choisir une action à essayer cette semaine.", icon: "calendar", minutes: 2 },
 ];
 
-const lc = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 /** Première phrase, sans couper une citation telle que « tu m’aimes vraiment ? ». */
 const firstSentence = (s: string) => {
   let depth = 0;
@@ -83,18 +83,23 @@ export function schemaLesson(slug: string, part: SchemaPartId): Lesson | undefin
 
   if (part === "semaines") {
     const w = s.semaines;
+    const trap = PIEGES[slug], sign = PROGRES[slug];
     cards = [
       ...w.steps.map((st, i): Card => ({ id: `pas${i}`, kind: "text", tone, icon: "flag", title: st.level, body: [st.text],
         plan: { slug, geste: st.text }, pro: i === 0 ? s.pro.semaines.join(" ") : undefined })),
       { id: "autres", kind: "links", tone, icon: "users", title: "Avec les autres",
         body: [w.others],
         links: [{ to: socialPath(slug), label: AUTRES[slug].title, icon: "chat" }] },
-      { id: "piege", kind: "text", tone: "care", icon: "info", title: "Le piège à éviter", body: [w.trap] },
-      { id: "signe", kind: "text", tone, icon: "check", title: "Comment reconnaître un progrès", body: [w.sign] },
+      { id: "piege", kind: "links", tone: "care", icon: "info", title: "Le piège à éviter",
+        body: [trap.lead, ...(trap.safety ? [trap.safety] : []),
+          ...(slug === "mefiance-abus" ? ["En danger immédiat en France, j’appelle le 17 ou le 112."] : [])],
+        links: [{ to: trapPath(slug), label: "Repérer ce qui me gêne", icon: "search" }] },
+      { id: "signe", kind: "links", tone, icon: "check", title: "Comment reconnaître un progrès", body: [sign.lead],
+        links: [{ to: signPath(slug), label: "Noter ce que je remarque", icon: "pencil" }] },
       ...(s.autosoin.semaines ? [{ id: "autosoin", kind: "text", tone, icon: "pencil", title: "Ce que je peux essayer seul", body: [s.autosoin.semaines.charAt(0).toUpperCase() + s.autosoin.semaines.slice(1)] } as Card] : []),
       ...schemaQuizzes(slug, part).map((quiz, i): Card => ({ id: `q${i}`, kind: "quiz", tone, title: "Une question", quiz })),
     ];
-    retain = ["Pendant une semaine, j’essaie l’action qui me paraît la plus facile.", `Le piège : ${lc(firstSentence(w.trap))}`, `Je remarque mes progrès. ${w.sign}`];
+    retain = ["Pendant une semaine, j’essaie l’action qui me paraît la plus facile.", firstSentence(trap.lead), sign.lead];
   }
 
   const lesson: Lesson = deepFr({

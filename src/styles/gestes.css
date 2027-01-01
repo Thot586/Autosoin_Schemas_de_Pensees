@@ -62,7 +62,7 @@
 @media screen {
   /* En petite hauteur, les onglets restent accessibles à la fin de la page. */
   @media (max-width: 550px) and (max-height: 450px),
-         (max-width: 412px) and (min-height: 481px) and (max-height: 555px) {
+         (max-width: 412px) and (max-height: 555px) {
     body:has(.practice-page) { padding-bottom: 0; }
     body:has(.practice-page) .tabbar { position: static; }
   }
@@ -96,6 +96,10 @@
     }
   }
   @container (max-width: 324px) {
+    /* Garder la hauteur des touches quand les réponses occupent deux lignes. */
+    html[data-space="compact"] :is(#lx, .luxe) .practice-options .btn {
+      font-size: clamp(19px, 9cqi, var(--t)); padding-block: 4px; line-height: 1.1;
+    }
     html[data-space="short"] .practice-options .btn { font-size: var(--t-chrome); }
     html[data-space="short"] .practice-clock-actions { flex-direction: column; }
   }
@@ -156,4 +160,22 @@
   #appointment-sheet[data-print-target] { display: block; }
   #appointment-sheet p { white-space: pre-wrap; overflow-wrap: anywhere; }
   .appointment-reader, .social-follow { display: none !important; }
+}
+
+/* Sur un petit écran presque carré, garder la question, les trois choix et
+   les commandes ensemble. Les explications restent dans le flux de la page. */
+@media screen and (max-height: 395px) and (max-width: 425px) {
+  :is(#lx, .luxe) .practice { padding-block: 6px; }
+  @container (max-width: 324px) {
+    html[data-space] .practice-panel, html[data-space] .practice-info { gap: 4px; }
+    html[data-space] .practice-count { font-size: 16px; }
+    html[data-space] .practice-panel h2 { font-size: clamp(19px, 7.3cqi, var(--t)); line-height: 1.12; }
+    html[data-space] :is(#lx, .luxe) .practice .btn {
+      min-height: 44px; margin-bottom: 5px; padding: 2px 4px;
+      font-size: clamp(19px, 7.2cqi, var(--t)); line-height: 1.05;
+    }
+    html[data-space] :is(#lx, .luxe) .practice-write textarea {
+      height: 23svh; min-height: 66px; font-size: clamp(19px, 7.2cqi, var(--t)); line-height: 1.12;
+    }
+  }
 }

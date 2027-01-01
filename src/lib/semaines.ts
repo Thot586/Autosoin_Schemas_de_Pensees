@@ -1,12 +1,20 @@
+import { NO_SIGN, UNSURE } from "../data/reperes";
 import { toDateInput } from "./ics";
 import type { CarnetRow } from "./state";
+
+export type MarkerMode = "piege" | "progres";
+export const isMarker = (type?: unknown): type is MarkerMode => type === "piege" || type === "progres";
+export const trapPath = (slug: string) => "/outils/pieges/" + slug;
+export const signPath = (slug: string) => "/outils/progres/" + slug;
+export const markerPath = (mode: MarkerMode, slug: string, id?: string) =>
+  (mode === "piege" ? trapPath : signPath)(slug) + (id ? "#note-" + id : "");
 
 export interface Suivi {
   slug: string;
   lundi: string;
   bilan: boolean;
   // Sans type, il s’agit d’un essai hebdomadaire ou de son bilan.
-  type?: "moment" | "autres" | "retour";
+  type?: "moment" | "autres" | "retour" | MarkerMode;
   origine?: string;
   valeurs: Record<string, string>;
 }
@@ -16,6 +24,8 @@ export function noteType(s: Suivi) {
   if (s.type === "moment") return "Dans le moment";
   if (s.type === "autres") return "Préparation";
   if (s.type === "retour") return "Suite";
+  if (s.type === "piege") return s.valeurs.choix === UNSURE ? "Piège à préciser" : "Piège repéré";
+  if (s.type === "progres") return s.valeurs.choix === NO_SIGN ? "Aucun signe clair" : "Signe de progrès";
   return "Essai";
 }
 

@@ -6,7 +6,7 @@ import { SPOKEN } from "../data/autres";
 import { appointmentPath, followPath } from "../lib/gestes";
 import { SEMAINES } from "../data/semaines";
 import { alignTool } from "../lib/anchors";
-import { localDay, monday, noteType, reviewPath, shiftDay, socialPath, today, trackingPath, validWeek, weeklyPath, weekRows } from "../lib/semaines";
+import { isMarker, localDay, markerPath, monday, noteType, reviewPath, signPath, trapPath, shiftDay, socialPath, today, trackingPath, validWeek, weeklyPath, weekRows } from "../lib/semaines";
 import type { CarnetRow } from "../lib/state";
 
 const days = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
@@ -21,6 +21,12 @@ function count(slug: string, entries: CarnetRow[]) {
     return total(n, "période") + (n > 1 ? " terminées" : " terminée");
   }
   return total(entries.length, slug === "echec" ? "réussite" : slug === "relation-fusionnelle" ? "phrase" : "note");
+}
+
+export function MarkerLink({ row }: { row: CarnetRow }) {
+  const s = row.suivi;
+  if (!s || !isMarker(s.type)) return null;
+  return <Link className="social-follow marker-edit noprint" to={markerPath(s.type, s.slug, row.id)}>Modifier ma note</Link>;
 }
 
 export function FollowLink({ row, rows }: { row: CarnetRow; rows: CarnetRow[] }) {
@@ -44,7 +50,7 @@ export function WeekNotes({ entries, rows }: { entries: CarnetRow[]; rows?: Carn
         <dt>{r.suivi?.bilan ? "Mon bilan" : localDay(r.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}
           {r.suivi?.type && " · " + noteType(r.suivi)}
         </dt>
-        <dd>{r.exercice}{rows && <FollowLink row={r} rows={rows} />}</dd>
+        <dd>{r.exercice}{rows && <><FollowLink row={r} rows={rows} /><MarkerLink row={r} /></>}</dd>
       </div>)}
     </dl>
   );
@@ -66,6 +72,8 @@ export function Suivi({ rows }: { rows: CarnetRow[] }) {
     <div className="row">
       <Button to="/outils/semaines" variant="soft">Au fil des semaines</Button>
       <Button to="/outils/avec-les-autres" variant="soft">Avec les autres</Button>
+      <Button to="/outils/pieges" variant="soft">Les pièges à éviter</Button>
+      <Button to="/outils/progres" variant="soft">Les signes de progrès</Button>
     </div>
   </Section>;
   const { slug, name } = schema;
@@ -79,6 +87,7 @@ export function Suivi({ rows }: { rows: CarnetRow[] }) {
   const entries = selected.filter((r) => !r.suivi?.bilan).reverse();
   const weekly = entries.filter((r) => !r.suivi?.type);
   const mixed = entries.length !== weekly.length;
+  const earlier = rows.filter((r) => r.suivi?.slug === slug && isMarker(r.suivi.type) && r.date < week);
   const change = (s: string, du: string) => navigate(trackingPath(s, du), { replace: true });
   return (
     <Section title="Au fil des semaines" className="week-history pause-practice">
@@ -116,6 +125,18 @@ export function Suivi({ rows }: { rows: CarnetRow[] }) {
         {mixed && weekly.length > 0 && <p>{SEMAINES[slug].title} · {count(slug, weekly)}</p>}
         <WeekNotes rows={rows} entries={bilan ? [bilan, ...entries] : entries} />
       </div>
+      {earlier.length > 0 && <details key={slug + week} className="lx-carte fold appointment-reader marker-history noprint">
+        <summary>Comparer avec mes observations précédentes</summary>
+        <p>Je peux relire ce qui a changé ou reste difficile.</p>
+        <div className="practice-review">
+          <dl>{earlier.map((r) => <div key={r.id}>
+            <dt>{localDay(r.date).toLocaleDateString("fr-FR")} · {noteType(r.suivi!)}</dt>
+            <dd>{r.exercice}<Link className="social-follow" to={trackingPath(slug, r.suivi!.lundi)}>Revoir cette semaine</Link></dd>
+          </div>)}</dl>
+        </div>
+      </details>}
+      <p><Link to={trapPath(slug)}>Repérer un piège à éviter</Link></p>
+      <p><Link to={signPath(slug)}>Noter un signe de progrès</Link></p>
       <p><Link to={socialPath(slug)}>Avec les autres · Préparer un échange</Link></p>
       <p><Link to={appointmentPath}>Préparer mon rendez-vous</Link></p>
       <p><Link to={`/outils/plan?schema=${slug}`}>Préparer ma semaine</Link></p>

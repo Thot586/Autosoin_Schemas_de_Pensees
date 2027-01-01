@@ -1,9 +1,9 @@
 import { AppointmentPrint } from "../components/Appointment";
 import { FOLLOWUP } from "../data/autres";
-import { forgetPractice, scopeFor } from "../lib/gestes";
-import { Suivi, FollowLink } from "../components/Suivi";
+import { forgetPractice, practiceFor, scopeFor } from "../lib/gestes";
+import { Suivi, FollowLink, MarkerLink } from "../components/Suivi";
 import { schemaBySlug } from "../data/schemas";
-import { today, monday, noteType } from "../lib/semaines";
+import { isMarker, today, monday, noteType } from "../lib/semaines";
 import { printPage } from "../lib/print";
 import { useState } from "react";
 import { Page, Section, Callout, Invite, Pro, Button, Card } from "../components/ui";
@@ -62,6 +62,7 @@ export default function CarnetPage() {
   };
   const remove = (id: string) => {
     const s = rows.find((r) => r.id === id)?.suivi;
+    if (s && isMarker(s.type)) forgetPractice(scopeFor(s.type, s.slug, id), practiceFor(s.type, s.slug).steps);
     if (s?.type === "autres") forgetPractice(scopeFor("retour", s.slug, id), FOLLOWUP.steps);
     carnet.set((x) => x.filter((r) => r.id !== id));
     setDel("");
@@ -150,6 +151,7 @@ export default function CarnetPage() {
                     <td data-label={C.colonnes[0]}>{r.situation}
                       {r.exercice && <div className="practice-entry">{r.exercice}</div>}
                       <FollowLink row={r} rows={rows} />
+                      <MarkerLink row={r} />
                       {r.rendezVous && r.exercice && <AppointmentPrint text={r.exercice} />}
                       {r.suite && <div className="mt"><b>Et ensuite ?</b> {r.suite}</div>}
                     </td>
@@ -163,7 +165,8 @@ export default function CarnetPage() {
                     </td>
                     <td className="carnet-act noprint">
                       {del === r.id
-                        ? <>{r.suivi?.type === "autres" && <p>Le brouillon de la suite sera aussi effacé. Une suite déjà enregistrée restera dans le carnet.</p>}
+                        ? <>{isMarker(r.suivi?.type) && <p>La correction en cours sera aussi effacée.</p>}
+                          {r.suivi?.type === "autres" && <p>Le brouillon de la suite sera aussi effacé. Une suite déjà enregistrée restera dans le carnet.</p>}
                           <Button variant="danger" onClick={() => remove(r.id)}>Oui, supprimer</Button><Button variant="ghost" onClick={() => setDel("")}>Non</Button></>
                         : <Button variant="ghost" icon="trash" aria-label={`Supprimer la ligne du ${fmtDate(r.date)}`} onClick={() => setDel(r.id)}>Supprimer</Button>}
                     </td>

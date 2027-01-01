@@ -55,6 +55,8 @@ const routes: RouteDef[] = [
   { path: "/outils/pause", element: () => <Pause /> },
   { path: "/outils/semaines/:slug/bilan/:du", element: (p) => <Gestes mode="bilan" slug={p.slug} du={p.du} /> },
   { path: "/outils/semaines/:slug?", element: (p) => <Gestes mode="semaine" slug={p.slug} /> },
+  { path: "/outils/pieges/:slug?", element: (p) => <Gestes mode="piege" slug={p.slug} /> },
+  { path: "/outils/progres/:slug?", element: (p) => <Gestes mode="progres" slug={p.slug} /> },
   { path: "/outils/avec-les-autres/:slug?", element: (p) => <Gestes mode="autres" slug={p.slug} /> },
   { path: "/outils/rendez-vous", element: () => <Gestes mode="rdv" /> },
   { path: "/outils/gestes/:slug?", element: (p) => <Gestes slug={p.slug} /> },

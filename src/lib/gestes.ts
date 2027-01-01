@@ -1,10 +1,11 @@
 import { GESTES, type Practice, type Step } from "../data/gestes";
+import { PIEGES, PROGRES } from "../data/reperes";
 import { BILAN, SEMAINES } from "../data/semaines";
 import { APPOINTMENT, AUTRES, FOLLOWUP } from "../data/autres";
 import { schemaBySlug } from "../data/schemas";
 import { carnet, notes, type CarnetRow } from "./state";
 import { persisted } from "./store";
-import { reviewPath, socialPath, validWeek, weeklyPath, type Suivi } from "./semaines";
+import { isMarker, markerPath, reviewPath, signPath, socialPath, trapPath, validWeek, weeklyPath, type Suivi } from "./semaines";
 
 // Les réponses rejoignent les notes et la sauvegarde. La position et le minuteur
 // sont propres à ce navigateur. Un compte à rebours ne redémarre pas à l'import.
@@ -18,6 +19,8 @@ export const followPath = (slug: string, id: string) => socialPath(slug) + "#sui
 export const directories = {
   moment: { title: "Un exercice par schéma", list: GESTES, path: practicePath },
   semaine: { title: "Au fil des semaines", list: SEMAINES, path: weeklyPath },
+  piege: { title: "Les pièges à éviter", list: PIEGES, path: trapPath },
+  progres: { title: "Les signes de progrès", list: PROGRES, path: signPath },
   autres: { title: "Avec les autres", list: AUTRES, path: socialPath },
 };
 export type DirectoryMode = keyof typeof directories;
@@ -37,19 +40,22 @@ export function scopeFor(mode: Mode, slug: string, ref?: string) {
 }
 export const answerKey = (scope: string, id: string) => "geste/" + scope + "/" + id;
 export function practiceNote(key: string) {
-  const [, group, schemaKey, ref] = key.split("/");
-  const mode = group === "rdv" || group === "semaine" || group === "bilan" || group === "autres" || group === "retour"
+  const parts = key.split("/");
+  const [, group, schemaKey, ref] = parts;
+  const mode = isMarker(group) || group === "rdv" || group === "semaine" || group === "bilan" || group === "autres" || group === "retour"
     ? group : "moment";
   const slug = mode === "moment" ? group : schemaKey;
   const schema = schemaBySlug(slug);
   if (mode !== "rdv" && !schema) return null;
   if (mode === "bilan" && !validWeek(ref)) return null;
   if (mode === "retour" && !/^\d+$/.test(ref)) return null;
+  const editId = isMarker(mode) && parts.length === 5 ? ref : undefined;
+  if (editId && !/^\d+$/.test(editId)) return null;
   const gesture = practiceFor(mode, slug);
-  const step = gesture.steps.find((s) => key === answerKey(scopeFor(mode, slug, mode === "retour" || mode === "bilan" ? ref : undefined), s.id));
+  const step = gesture.steps.find((s) => key === answerKey(scopeFor(mode, slug, mode === "retour" || mode === "bilan" ? ref : editId), s.id));
   if (!step || step.kind === "timer") return null;
   const to = mode === "rdv" ? appointmentPath : mode === "bilan" ? reviewPath(slug, ref)
-    : mode === "retour" ? followPath(slug, ref) : directories[mode].path(slug);
+    : mode === "retour" ? followPath(slug, ref) : isMarker(mode) ? markerPath(mode, slug, editId) : directories[mode].path(slug);
   const suffix = mode === "bilan" ? " · " + schema?.name + " · " + ref : mode === "retour" ? " · " + schema?.name : "";
   return { label: gesture.title + suffix + " · " + step.label, to };
 }
@@ -67,11 +73,15 @@ export function forgetPractice(scope: string, steps: Step[]) {
   });
 }
 
-export function keepPractice(situation: string, answers: { label: string; value: string }[], date: string, detail: Suivi | "rdv") {
+export function keepPractice(situation: string, answers: { label: string; value: string }[], date: string, detail: Suivi | "rdv", editId?: string) {
   const suivi = detail === "rdv" ? undefined : detail;
   const exercice = answers.map(({ label, value }) => label + " · " + value).join("\n");
-  const id = String(Date.now());
+  const id = editId ?? String(Date.now());
   carnet.set((rows) => {
+    if (editId && suivi && isMarker(suivi.type)) {
+      return rows.map((r) => r.id === editId && r.suivi?.slug === suivi.slug && r.suivi.type === suivi.type
+        ? { ...r, date, exercice, situation, suivi } : r);
+    }
     // Une suite par préparation, même si l'échange a eu lieu une autre semaine.
     if (suivi?.bilan || suivi?.type === "retour") {
       const old = rows.find((r) => r.suivi?.slug === suivi.slug && (suivi.bilan

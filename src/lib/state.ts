@@ -42,7 +42,7 @@ export const copieInfo = persisted<CopieInfo>("copie", { at: null, hash: "", sno
 export const astuces = persisted<Record<string, boolean>>("astuces", {});
 /** Une page où « Reprendre » a un sens : une leçon, un temps de schéma, un outil. */
 export const isResumable = (p: string) =>
-  p.startsWith("/outils/avec-les-autres/") || p.startsWith("/outils/gestes/") || p.startsWith("/outils/semaines/") || /^\/apprendre\/[^/]+$/.test(p) || /^\/schemas\/[^/]+\/(comprendre|moment|semaines)$/.test(p) || /^\/outils\/[^/]+$/.test(p);
+  /^\/outils\/(avec-les-autres|gestes|semaines|pieges|progres)\//.test(p) || /^\/apprendre\/[^/]+$/.test(p) || /^\/schemas\/[^/]+\/(comprendre|moment|semaines)$/.test(p) || /^\/outils\/[^/]+$/.test(p);
 
 export interface Carte { schema: string; quand: string; voix: string; besoin: string; geste: string; phrase: string }
 export const cartes = persisted<Record<string, Carte>>("cartes", {});

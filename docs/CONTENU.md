@@ -433,3 +433,33 @@ Les questions, les exemples et les choix de réponse de `src/data/autres.ts` son
 Le calendrier rassemble les nouveaux exercices du moment, les essais hebdomadaires et les notes sur les échanges. Les compteurs propres aux exercices hebdomadaires restent séparés. Le bilan ne compte jamais comme un essai. Les notes anciennes sans indication du schéma restent disponibles dans le tableau du carnet. La sauvegarde du navigateur conserve les liens entre les notes. Le fichier CSV distingue les types de notes.
 
 **Avant une consultation.** La fiche « Préparer mon rendez-vous » est un ajout à l’application. Elle peut servir avant une première consultation ou entre deux séances. La personne écrit ce qui la préoccupe. Elle peut ajouter les effets dans sa journée, ses essais et une question. Elle peut consulter ses notes sans les copier. « Imprimer ma fiche » limite l’impression aux réponses de cette fiche, y compris depuis le tableau du carnet. Aucun envoi à un tiers n’est déclenché. La sauvegarde complète, le CSV et l’impression du carnet peuvent contenir d’autres informations personnelles.
+
+## Les pièges à éviter et les signes de progrès
+
+Chaque paire d’exercices reprend deux passages de la même diapositive du Centre Ressource de Réhabilitation. Les formulations à la première personne, les choix et les exemples dans `src/data/reperes.ts` sont des adaptations à relire avec des professionnels et les personnes concernées. Les leçons et les exercices utilisent les mêmes explications courtes.
+
+| Schéma de pensées | Diapositive | Habitude à repérer | Changement possible |
+|---|---|---|---|
+| Carence affective | 44 | Attendre que le proche devine ou toujours solliciter une personne peu disponible. | Demander plus tôt ou remarquer une attention reçue. |
+| Abandon | 47 | Surveiller un proche ou partir le premier par peur de perdre le lien. | Poursuivre une activité ou attendre avec plus de calme. |
+| Méfiance, abus | 50 | Tout dire d’emblée ou se méfier de chacun. | Choisir à qui parler ou moins s’en vouloir après une confidence. |
+| Isolement social | 53 | Attendre une invitation ou prendre un silence pour un rejet. | Échanger un salut ou avoir envie de revenir dans un groupe. |
+| Imperfection, honte | 56 | S’isoler ou cacher toute erreur. | Voir la honte passer plus vite ou accepter un compliment. |
+| Échec | 59 | Attribuer une réussite à la chance ou généraliser une erreur. | Commencer plus tôt ou reprendre la tâche après une erreur. |
+| Dépendance, incompétence | 62 | Laisser tout faire ou refuser toute aide. | Décider seul ou demander une aide précise. |
+| Vulnérabilité | 65 | Répéter une recherche ou une question pour se rassurer. | Voir une inquiétude familière passer plus vite ou se déplacer plus librement. |
+| Relation fusionnelle | 68 | Croire devoir couper le contact pour décider seul. | Exprimer son avis ou garder du temps pour soi. |
+| Assujettissement | 71 | Taire ses préférences jusqu’à ce que la colère déborde. | Dire son choix ou moins craindre de déplaire. |
+| Sacrifice de soi | 74 | Aider par peur de déplaire ou de se sentir coupable. | Garder du temps pour soi ou demander de l’aide. |
+| Contrôle émotionnel | 77 | Taire ses émotions ou tout dire d’un coup. | Nommer une émotion ou être mieux compris par un proche. |
+| Idéaux exigeants | 80 | Se donner pour mission de réussir son repos. | Laisser un détail sans conséquence ou profiter d’une pause. |
+| Droits exagérés | 83 | Insister face à un refus ou se rabaisser ensuite. | Respecter le refus ou trouver une solution si chacun le souhaite. |
+| Manque d’autocontrôle | 86 | Abandonner ou se critiquer après un écart. | Reprendre sans se rabaisser ou terminer une tâche repoussée. |
+
+**Choix et prudence.** La personne peut faire chaque exercice séparément. La première question propose deux observations et une réponse qui laisse place au doute. Elle peut ensuite écrire une situation et, si elle le souhaite, une autre façon d’agir ou une aide possible. Seul un geste futur peut être repris explicitement depuis un exemple. Le carnet ne déduit aucune action de la lecture de la fiche.
+
+Les questions sur les relations laissent la possibilité de garder ses distances. Aucune confidence, confrontation ou prise de contact n’est nécessaire. Une personne qui subit des violences n’en porte pas la responsabilité. Les exercices sur les inquiétudes familières rappellent de demander un avis médical pour un symptôme nouveau ou aggravé et de ne pas retarder un soin urgent.
+
+**Suivi.** Chaque note garde sa date, son schéma et ses réponses. Le calendrier compte les notes. Les observations ne comptent ni comme des réussites de l’exercice hebdomadaire ni comme des échanges. « Je ne sais pas » et « Pas de signe clair » ont des libellés distincts dans le bilan et le CSV. Le site ne calcule aucun score et ne déduit aucune amélioration clinique.
+
+La comparaison réunit les observations des semaines antérieures du même schéma, avec un lien vers la semaine de chaque note. Les corrections gardent leur propre brouillon et remplacent la note choisie. Supprimer une note retire seulement le brouillon de sa correction. La sauvegarde du navigateur comprend les réponses. Les notes peuvent être relues lors de la préparation du rendez-vous, sans copie automatique sur la fiche imprimée.

@@ -21,7 +21,7 @@ export function Advance() {
   const [s, setS] = useState({ fits: true, inWeek: false, top: true, end: false, next: "", pleine: false });
   const bar = useRef<HTMLElement>(null);
   // Un exercice possède déjà ses propres touches de progression.
-  const on = !WITHOUT.has(path) && !/^\/outils\/(gestes|semaines|avec-les-autres)(\/|$)/.test(path);
+  const on = !WITHOUT.has(path) && !/^\/outils\/(gestes|semaines|avec-les-autres|pieges|progres)(\/|$)/.test(path);
 
   useEffect(() => {
     if (!on) return;

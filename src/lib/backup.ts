@@ -1,5 +1,5 @@
 import { ressources, type Ressource, ticks, retained, focusSchema, situations, visited, notes, stepsDone, onboarded, last, cartes, plan, emptyPlan, carnet, copieInfo, type Carte, type CarnetRow, type Plan, type Tick } from "./state";
-import { monday, validWeek, validDay, type Suivi } from "./semaines";
+import { isMarker, monday, validWeek, validDay, type Suivi } from "./semaines";
 import { cursors, practiceFor } from "./gestes";
 import { SCHEMAS, schemaBySlug } from "../data/schemas";
 import { exoRatings, lessonState, quizState, type LessonState, type QState } from "../learn/progress";
@@ -24,7 +24,7 @@ function readSuivi(data: unknown, date: string): Suivi | undefined {
   if (!SLUGS.has(slug) || !validWeek(lundi) || !validDay(date)) return;
   if (bilan ? date < lundi : monday(date) !== lundi) return;
   const type = data.type;
-  if (type !== undefined && (bilan || (type !== "autres" && type !== "retour" && type !== "moment"))) return;
+  if (type !== undefined && (bilan || (!isMarker(type) && type !== "autres" && type !== "retour" && type !== "moment"))) return;
   const origine = type === "retour" ? str(data.origine) : undefined;
   if (type === "retour" && !/^\d{1,20}$/.test(origine || "")) return;
   const valeurs: Record<string, string> = {};

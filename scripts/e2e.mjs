@@ -954,8 +954,11 @@ task("son de la respiration (rendu hors ligne)", async (check) => {
 });
 
 // Les exercices courts se lisent par étape. Les réponses et le temps sont indépendants.
-for (const path of ["gestes", "semaines", "avec-les-autres"]) task(
-  path === "semaines" ? "au fil des semaines sur un écran" : path === "gestes" ? "exercices des schémas sur un écran" : "avec les autres sur un écran", async (check) => {
+const practiceNames = {
+  gestes: "exercices des schémas", semaines: "au fil des semaines", "avec-les-autres": "avec les autres",
+  pieges: "pièges à éviter", progres: "signes de progrès",
+};
+for (const [path, name] of Object.entries(practiceNames)) task(name + " sur un écran", async (check) => {
   const schemas = JSON.parse(readFileSync(new URL("../src/data/schemas.generated.json", import.meta.url), "utf8"));
   const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, reducedMotion: "reduce" });
   await withTextSize(ctx, 1.4);
@@ -1004,6 +1007,17 @@ for (const path of ["gestes", "semaines", "avec-les-autres"]) task(
     }
   }
   check(schemas.length === 15 && !misses.length, `15 exercices à 140 %, ${count} affichages en alternant les orientations. Problèmes : ${JSON.stringify(misses.slice(0, 4))}`);
+  if (path === "pieges" || path === "progres") {
+    const saved = await rows();
+    const type = path === "pieges" ? "piege" : "progres";
+    check(saved.length === 15 && new Set(saved.map((r) => r.suivi.slug)).size === 15 &&
+      saved.every((r) => r.suivi.type === type && r.suivi.valeurs.choix && !r.suivi.bilan && !r.fait),
+      name + " · quinze notes distinctes dans le carnet");
+    check(guards.join() === (path === "pieges" ? "mefiance-abus,vulnerabilite,relation-fusionnelle,assujettissement"
+      : "mefiance-abus,vulnerabilite,assujettissement"), name + " · aide avant les situations sensibles");
+    await ctx.close();
+    return;
+  }
   if (path === "avec-les-autres") {
     const saved = await rows();
     check(saved.length === 15 && new Set(saved.map((r) => r.suivi.slug)).size === 15 &&
@@ -1125,6 +1139,81 @@ task("avec les autres, préparer puis revenir", async (check) => {
   await box.waitFor();
   check((await page.locator(".week-entries").innerText()).includes("discuter un moment") &&
     await box.locator('[aria-pressed="true"]').innerText() === "J’en ai parlé", "retour direct à la bonne préparation après restauration");
+  await ctx.close();
+});
+
+task("pièges et signes, carnet et corrections", async (check) => {
+  const ctx = await browser.newContext({ viewport: { width: 375, height: 680 }, hasTouch: true, isMobile: true,
+    reducedMotion: "reduce", acceptDownloads: true, timezoneId: "Europe/Paris" });
+  const page = await ctx.newPage();
+  const box = page.locator(".practice");
+  const field = box.locator("textarea");
+  const next = () => box.locator(".practice-next").tap();
+  const choose = async (n) => { await box.locator("[aria-pressed]").nth(n).tap(); await next(); };
+  const rows = () => page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:carnet") || "[]"));
+  const save = async (date) => {
+    await box.locator("input").fill(date);
+    await box.locator(".practice-save").tap();
+    await box.locator('a[href*="carnet"]').tap();
+    await page.locator(".week-entries").waitFor();
+  };
+  for (const name of ["progres", "pieges"]) {
+    await page.goto(origin + "/outils");
+    await page.locator(`a[href="/outils/${name}"]`).tap();
+    await page.locator(".practice-directory").waitFor();
+    check(await page.locator(".practice-directory .tools a").count() === 15, name + " · quinze exercices depuis les outils");
+  }
+  await page.locator(".practice-directory summary").nth(1).tap();
+  await page.locator('.tools a[href$="/pieges/echec"]').tap();
+  await choose(1);
+  await field.fill("Une erreur dans le total.");
+  await page.reload();
+  check(await field.inputValue() === "Une erreur dans le total.", "le brouillon du piège survit au rechargement");
+  await next();
+  check(!await field.inputValue() && await box.locator(".use-example").isVisible(), "la proposition de geste reste facultative");
+  await box.locator(".use-example").tap();
+  const idea = await field.inputValue();
+  await next();
+  await box.locator("input").fill("2099-12-30");
+  check(await box.locator(".practice-save").isDisabled(), "date future refusée");
+  await save("2024-12-29");
+  const [trap] = await rows();
+  check(idea.includes("étape") && trap.suivi.valeurs.essai === idea && !trap.fait, "le geste proposé reste une intention");
+  await page.locator('.week-history a[href="/outils/progres/echec"]').tap();
+  await choose(2);
+  check(!await field.inputValue() && !(await box.locator("h2").innerText()).includes("réussi"), "aucun progrès imposé");
+  await next(); await next();
+  await save("2024-12-30");
+  const entries = page.locator(".week-entries");
+  const [before, unsure] = await rows();
+  check(before.suivi.lundi === "2024-12-23" && unsure.suivi.lundi === "2024-12-30" &&
+    (await entries.innerText()).includes("Aucun signe clair") && !(await page.locator(".week-count").innerText()).includes("réussite"),
+    "un doute ne crée ni signe ni réussite dans le calendrier");
+  await page.locator(".marker-history summary").tap();
+  check((await page.locator(".marker-history").innerText()).includes("Une erreur dans le total."), "le même schéma retrouve les observations des semaines précédentes");
+  await entries.locator(".marker-edit").tap();
+  await choose(1);
+  await field.fill("J’ai repris mon calcul.");
+  await next(); await next();
+  await save("2024-12-31");
+  const corrected = await rows();
+  check(corrected.length === 2 && corrected[1].id === unsure.id && corrected[1].date === "2024-12-31" &&
+    (await entries.innerText()).includes("Signe de progrès") && !JSON.stringify(corrected).includes("Pas de signe clair"),
+    "la correction remplace la bonne observation et garde sa date choisie");
+  const [csv] = await Promise.all([page.waitForEvent("download"), page.click("text=Exporter (.csv)")]);
+  const content = readFileSync(await csv.path(), "utf8");
+  check(content.includes('"Piège repéré"') && content.includes('"Signe de progrès"') && content.includes("J’ai repris mon calcul."), "le CSV distingue les deux types de notes");
+  await page.locator('.week-card a[href*="/bilan/"]').tap();
+  check((await entries.innerText()).includes("J’ai repris mon calcul.") && !(await entries.innerText()).includes("Une erreur dans le total."), "le bilan reprend uniquement la semaine choisie");
+  await page.goto(origin + "/mon-espace");
+  const [backup] = await Promise.all([page.waitForEvent("download"), page.click("text=Télécharger ma sauvegarde")]);
+  await page.click("text=Effacer mes données"); await page.click("text=Oui, tout effacer");
+  await page.setInputFiles("#me-file", { name: "repères.json", mimeType: "application/json", buffer: readFileSync(await backup.path()) });
+  await page.click("text=Oui, reprendre ce fichier");
+  const restored = await rows();
+  check(restored.length === 2 && restored[0].suivi.type === "piege" && restored[0].suivi.valeurs.essai === idea &&
+    restored[1].suivi.type === "progres" && restored[1].suivi.valeurs.fait === "J’ai repris mon calcul.",
+    "restauration du piège, de la proposition et du changement observé");
   await ctx.close();
 });
 

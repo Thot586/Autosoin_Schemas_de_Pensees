@@ -5,7 +5,8 @@ import { Button, Page, Term } from "../components/ui";
 import { FollowLink, WeekNotes } from "../components/Suivi";
 import { AppointmentPrint, NoteReader } from "../components/Appointment";
 import { AUTRES, SPOKEN, WAITED } from "../data/autres";
-import { localDay, monday, reviewPath, today, trackingPath, validDay, validWeek, weekLabel, weekRows } from "../lib/semaines";
+import { NO_SIGN, UNSURE } from "../data/reperes";
+import { isMarker, localDay, markerPath, monday, reviewPath, signPath, trapPath, today, trackingPath, validDay, validWeek, weekLabel, weekRows } from "../lib/semaines";
 import { BASES } from "../data/bases";
 import { type Step } from "../data/gestes";
 import { schemaBySlug, schemasOfBase } from "../data/schemas";
@@ -24,6 +25,17 @@ export default function Gestes({ slug, mode = "moment", du }: { slug?: string; m
   if (!slug && mode !== "bilan") return <Directory mode={mode} />;
   const schema = schemaBySlug(slug || "");
   if (!schema || (mode === "bilan" && !validWeek(du || ""))) return <NotFound />;
+  if (isMarker(mode) && hash.startsWith("#note-")) {
+    const edit = rows.find((r) => r.id === hash.slice(6) && r.suivi?.type === mode && r.suivi.slug === slug);
+    if (!edit) return <Page title="Retrouver ma note">
+      <div className="wrap-narrow page-pad">
+        <h1>Retrouver ma note</h1>
+        <p>Cette note ne figure plus dans ce navigateur.</p>
+        <Button to="/outils/carnet">Ouvrir mon carnet</Button>
+      </div>
+    </Page>;
+    return <Activity key={hash} schema={schema} mode={mode} edit={edit} />;
+  }
   if (mode === "autres" && hash.startsWith("#suite-")) {
     const source = rows.find((r) => r.id === hash.slice(7) && r.suivi?.type === "autres" && r.suivi.slug === slug);
     if (!source) return <Page title="Retrouver ma préparation">
@@ -77,7 +89,13 @@ function Directory({ mode }: { mode: DirectoryMode }) {
     <Page title={title}>
       <div className="wrap-narrow page-pad practice-directory">
         <h1>{title}</h1>
-        {social ? <>
+        {isMarker(mode) ? <>
+          <p>{mode === "piege"
+            ? "Un piège est une habitude qui peut compliquer une situation."
+            : "Un petit changement peut compter, même si certaines journées restent difficiles."}</p>
+          <p>Choisissez une situation. Vous pouvez aussi noter vos doutes.</p>
+          <p><Link to="/outils/carnet#suivi">Relire mes observations</Link></p>
+        </> : social ? <>
           <p>Choisissez ce que vous voulez essayer avec une autre personne. Vous pouvez aussi vous entraîner en privé.</p>
           <Preparations />
         </> : weekly ? <>
@@ -87,7 +105,7 @@ function Directory({ mode }: { mode: DirectoryMode }) {
         {BASES.map((base) => (
           <details key={base.id} open={open === base.id} className={`lx-carte fold tone-b${base.id}`}>
             <summary onClick={(e) => { e.preventDefault(); setOpen(open === base.id ? undefined : base.id); }}>
-              <span>{social ? needs[base.id] : base.name}<small>{schemasOfBase(base.id).map((s) => s.name).join(" · ")}</small></span><Icon name="chevronRight" size={22} />
+              <span>{social || isMarker(mode) ? needs[base.id] : base.name}<small>{schemasOfBase(base.id).map((s) => s.name).join(" · ")}</small></span><Icon name="chevronRight" size={22} />
             </summary>
             <ul className="tools">
               {schemasOfBase(base.id).map(({ slug, name }) => (
@@ -189,21 +207,22 @@ function Prompt({ slug, step, first, value, set }: {
   );
 }
 
-function Activity({ schema, mode, du, source }: {
-  schema?: SchemaData; mode: Mode; du?: string; source?: CarnetRow;
+function Activity({ schema, mode, du, source, edit }: {
+  schema?: SchemaData; mode: Mode; du?: string; source?: CarnetRow; edit?: CarnetRow;
 }) {
   const { slug, base, name } = schema ?? { slug: "", base: undefined, name: "" };
   const { title, lead, steps, safety, after } = practiceFor(mode, slug);
-  const scope = scopeFor(mode, slug, du || source?.id);
+  const scope = scopeFor(mode, slug, du || source?.id || edit?.id);
+  const marker = isMarker(mode);
   const social = mode === "autres";
   const follow = mode === "retour";
   const appointment = mode === "rdv";
-  const dated = mode === "semaine" || social || follow;
+  const dated = mode === "semaine" || social || follow || marker;
   const rows = carnet.use();
   const entries = du ? weekRows(rows, slug, du) : [];
-  const previous = source
+  const previous = edit ?? (source
     ? rows.find((r) => r.suivi?.type === "retour" && r.suivi.origine === source.id && r.suivi.slug === slug)
-    : entries.find((r) => r.suivi?.bilan);
+    : entries.find((r) => r.suivi?.bilan));
   const { search } = useLocation();
   const requested = new URLSearchParams(search).get("jour") || "";
   const [day, setDay] = useState(() => previous?.date ?? (dated && validDay(requested) ? requested : today()));
@@ -223,6 +242,12 @@ function Activity({ schema, mode, du, source }: {
     else if (first === WAITED) step = { ...step, question: "Qu’est-ce qui m’a fait préférer attendre ?", example: "Je voulais un moment calme." };
     else step = { ...step, example: "La personne a changé de sujet." };
   }
+  const unsure = marker && (first === UNSURE || first === NO_SIGN);
+  if (unsure && step.kind === "write") {
+    if (step.id === "fait") step = { ...step, question: "Que s’est-il passé cette fois ?", example: "J’ai eu une journée difficile." };
+    if (step.id === "appui") step = { ...step, question: "De quoi aurais-je besoin ?", example: "Un peu de temps pour moi." };
+    if (step.id === "essai") step = { ...step, question: "Que pourrais-je observer la prochaine fois ?", example: "Ce que je me dis sur le moment." };
+  }
   const value = answer(step.id);
   const [safe, setSafe] = useState(!safety);
   const [review, setReview] = useState(false);
@@ -232,7 +257,10 @@ function Activity({ schema, mode, du, source }: {
   const calm = useReducedMotion();
   const answers = steps.flatMap((s) => {
     const text = answer(s.id).trim();
-    return s.kind !== "timer" && text ? [{ label: s.label, value: s.kind === "level" ? text + "/10" : text }] : [];
+    if (s.kind === "timer" || !text) return [];
+    const label = unsure && s.id === "essai" ? "Ce que je pourrais observer"
+      : unsure && s.id === "appui" ? "Ce dont j’aurais besoin" : s.label;
+    return [{ label, value: s.kind === "level" ? text + "/10" : text }];
   });
   const canGo = step.kind === "timer" || step.optional || !!value.trim();
   const example = step.kind === "write" && (typeof step.example === "string" ? step.example : step.example[first]);
@@ -262,7 +290,7 @@ function Activity({ schema, mode, du, source }: {
   };
   const clear = () => {
     forgetPractice(scope, steps);
-    setDay(today());
+    setDay(previous?.date ?? today());
     setConfirm(false);
     setReview(false);
     setSaved("");
@@ -275,12 +303,13 @@ function Activity({ schema, mode, du, source }: {
     const valeurs: Record<string, string> = {};
     for (const s of steps) if (s.kind !== "timer" && answer(s.id).trim()) valeurs[s.id] = answer(s.id).trim();
     const label = du ? "Bilan du " + weekLabel(du) : social ? "Préparation · " + title
-      : follow ? "Suite · " + AUTRES[slug].title : title;
+      : follow ? "Suite · " + AUTRES[slug].title
+      : marker ? directories[mode].title : title;
     const situation = dated || du ? name + " · " + label : title;
     const id = keepPractice(situation, answers, dated ? day : today(), appointment ? "rdv" : {
       slug, lundi: week, bilan: !!du, valeurs, origine: source?.id,
-      type: mode === "moment" || social || follow ? mode : undefined,
-    });
+      type: mode === "moment" || social || follow || marker ? mode : undefined,
+    }, edit?.id);
     forgetPractice(scope, steps);
     setSaved(previous?.id || id);
     setReview(false);
@@ -301,9 +330,10 @@ function Activity({ schema, mode, du, source }: {
           <span className="act-ic">{schema ? <SchemaEmblem slug={slug} size={38} /> : <Icon name="pencil" size={28} />}</span>
           <h1>{title}</h1>
         </header>
+        {marker && <p className="eyebrow">{directories[mode].title}{edit && " · Modifier ma note"}</p>}
         {du && <p><Term id={`s-${slug}`}>{name}</Term> · Du {weekLabel(du)}</p>}
         <Terms><p className="practice-lead">{lead}</p></Terms>
-        <div ref={box} id={source ? "suite-" + source.id : undefined} className="lx-carte pz practice" data-kind={!safe ? "guard" : saved ? "saved" : review ? "review" : step.kind}>
+        <div ref={box} id={edit ? "note-" + edit.id : source ? "suite-" + source.id : undefined} className="lx-carte pz practice" data-kind={!safe ? "guard" : saved ? "saved" : review ? "review" : step.kind}>
           <div className="practice-panel">
             <div className="practice-info">
               {safe && !saved && !review &&
@@ -325,10 +355,11 @@ function Activity({ schema, mode, du, source }: {
               </>
             ) : saved ? (
               <div className="pz-nav">
-                {social ? <Button variant="soft" to={followPath(slug, saved)}>Noter la suite</Button>
+                {edit && marker ? <Button variant="soft" to={markerPath(mode, slug)}>Autre note</Button>
+                  : social ? <Button variant="soft" to={followPath(slug, saved)}>Noter la suite</Button>
                   : follow ? <Button variant="soft" to={appointmentPath}>Mon rendez-vous</Button>
                   : du ? <Button variant="soft" to={`/outils/plan?schema=${slug}`}>Mon plan</Button>
-                  : <Button variant="soft" onClick={clear}>{mode === "semaine" ? "Autre note" : "Refaire"}</Button>}
+                  : <Button variant="soft" onClick={clear}>{mode === "semaine" || marker ? "Autre note" : "Refaire"}</Button>}
                 <Button to={tracked ? trackingPath(slug, week) : "/outils/carnet#carnet-liste"}>{tracked ? "Mon suivi" : "Mon carnet"}</Button>
               </div>
             ) : review ? (
@@ -377,6 +408,7 @@ function Activity({ schema, mode, du, source }: {
                 <Terms><p>{after}</p></Terms>
               </div>
             )}
+            {unsure && <p>Je peux garder cette note telle quelle. Je pourrai comparer mes observations plus tard.</p>}
             {social && <p>Je peux répéter ces mots en privé. Je décide ensuite si je veux parler.</p>}
             {appointment && !review && <NoteReader rows={rows} />}
             <p className="small muted">Mon brouillon reste dans ce navigateur. Sur un appareil partagé, quelqu’un pourrait le lire. Je peux éviter les noms.</p>
@@ -403,11 +435,14 @@ function Activity({ schema, mode, du, source }: {
             {tracked && !du && <p><Link to={reviewPath(slug, week)}>Mon bilan de la semaine</Link></p>}
             {(du || mode === "semaine") && <p><Link to={`/outils/plan?schema=${slug}`}>Préparer ma semaine</Link></p>}
             <p><Link to={`/schemas/${slug}`}>Revenir à la fiche</Link></p>
-            {mode === "moment" ? <p><Link to="/outils/gestes">Un exercice par schéma</Link></p>
+            {mode !== "piege" && <p><Link to={trapPath(slug)}>Le piège à éviter</Link></p>}
+            {mode !== "progres" && <p><Link to={signPath(slug)}>Les signes de progrès</Link></p>}
+            {marker ? <p><Link to={mode === "piege" ? "/outils/pieges" : "/outils/progres"}>{directories[mode].title}</Link></p>
+              : mode === "moment" ? <p><Link to="/outils/gestes">Un exercice par schéma</Link></p>
               : social || follow ? <p><Link to="/outils/avec-les-autres">Avec les autres</Link></p>
               : <p><Link to="/outils/semaines">Au fil des semaines</Link></p>}
           </>}
-          {(social || follow || appointment) && <>
+          {(social || follow || appointment || marker) && <>
             <p>Je peux faire une pause à tout moment. Ces exercices ne remplacent pas une consultation.</p>
             <p><Link to="/outils/pause">Faire une pause</Link></p>
             <p><Link to="/soutien">Où trouver un soutien</Link></p>

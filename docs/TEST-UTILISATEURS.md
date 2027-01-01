@@ -35,6 +35,19 @@ Utiliser une situation inventée. Ne demander ni nom ni confidence. La personne 
 
 Vérifier sur téléphone que la question et ses commandes restent visibles en portrait et en paysage. Faire aussi un essai avec le texte agrandi et le clavier ouvert. Relever les commandes masquées et les déplacements involontaires, sans prendre de capture contenant des données personnelles.
 
+## Tester les pièges et les signes de progrès
+
+Garder des exemples inventés. Laisser la personne choisir ses mots et s’arrêter à tout moment.
+
+| Situation à proposer | Ce qu’il faut observer |
+| --- | --- |
+| « Une erreur de calcul vous fait penser que vous ratez tout. Vous aimeriez essayer autre chose la prochaine fois. » | La personne peut retrouver le piège depuis la fiche Échec. Elle distingue le geste envisagé d’un geste réalisé. |
+| « Cette semaine, vous ne savez pas si quelque chose a changé. Comment le garder dans le carnet ? » | La personne peut noter son doute sans choisir un progrès. Elle peut laisser les deux champs suivants vides. |
+| « Vous vous souvenez avoir repris le calcul après une pause. Comment corriger la note ? » | La correction conserve une seule note. La personne peut vérifier le jour et relire le fait noté. |
+| « Comparez avec votre note de la semaine précédente. » | La personne retrouve le même schéma. Elle distingue ses propres observations des exemples proposés. |
+
+Vérifier que la personne peut lire la définition du schéma, revenir à son texte et le retrouver. Observer si elle voit la question, les choix et la suite après avoir tourné son téléphone.
+
 ## Noter, par personne et par tâche
 
 Réussie seul, réussie avec aide ou échouée. Le premier endroit touché. Les mots de la personne quand elle hésite.

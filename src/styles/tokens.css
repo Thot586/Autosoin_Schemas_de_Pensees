@@ -62,11 +62,12 @@
   /* Longueur de ligne du texte courant : 70 signes environ, 80 au plus (recommandation : moins de 80).
      En em, pas en ch : dans cette police, 1ch (la largeur du « 0 ») vaut environ 1,5 signe. */
   --measure: 31em;
+  --wrap-max: 1120px;
   --gutter: clamp(16px, 4.5vw, 36px);
   --header-h: 60px;
   --header-inset: calc(env(safe-area-inset-top, 0px) + 4px);
   --entete-haut: calc(var(--header-h) + var(--header-inset));   /* ce qui reste collé en haut de l'écran */
-  --tabbar-h: 66px;
+  --tabbar-h: calc(74px + env(safe-area-inset-bottom));
   --ease: cubic-bezier(.22, 1, .36, 1);
   --ease-soft: cubic-bezier(.4, 0, .2, 1);
 

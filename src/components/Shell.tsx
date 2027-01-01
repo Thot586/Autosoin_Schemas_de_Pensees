@@ -70,7 +70,7 @@ function Header() {
 function TabBar() {
   const { path } = useLocation();
   return (
-    <nav className="lx-socle tabbar" aria-label="Navigation principale">
+    <nav className="tab-links" aria-label="Navigation principale">
       {TABS.map((t) => {
         const on = t.match(path);
         return (
@@ -119,8 +119,10 @@ export function Shell({ children }: { children: ReactNode }) {
       <Header />
       <main id="contenu" tabIndex={-1}>{children}</main>
       <Footer />
-      <Advance />
-      <TabBar />
+      <div className="lx-socle tabbar">
+        <TabBar />
+        <Advance />
+      </div>
     </>
   );
 }

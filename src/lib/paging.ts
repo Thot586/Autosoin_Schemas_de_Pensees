@@ -1,6 +1,6 @@
 /**
  * Lecture écran par écran, reprise du site « Dysrégulation émotionnelle » et adaptée à deux barres fixes
- * (l'en-tête en haut, le bouton « Avancer » et les onglets en bas).
+ * (l'en-tête en haut et les onglets en bas).
  *
  * Avancer : le premier bloc qui n'était pas entièrement visible remonte juste sous l'en-tête. S'il commence déjà en haut
  * de l'écran, la recherche descend dans ses enfants. Aucun texte n'est donc ni sauté ni coupé.
@@ -13,7 +13,7 @@ const OVERLAP = 64;   // recouvrement quand aucun bloc ne convient
 interface Box { el: HTMLElement; top: number; bottom: number }
 const main = () => document.getElementById("contenu") ?? document.body;
 /**
- * Zone lisible : entre le bas de l'en-tête et le haut du bouton « Avancer ».
+ * Zone lisible : entre le bas de l'en-tête et la barre d'onglets.
  * L'en-tête reste collé en haut, sauf dans une fenêtre basse, où il défile (layout.css). `apres` : la zone après un saut.
  */
 function pageArea(apres = false) {
@@ -22,9 +22,8 @@ function pageArea(apres = false) {
   const colle = !!header && getComputedStyle(header).position === "sticky";
   const top = colle ? r!.height : apres ? 0 : Math.max(0, r?.bottom ?? 0);
   const tabs = document.querySelector(".tabbar")?.getBoundingClientRect();
-  const end = tabs?.height ? tabs.top : window.innerHeight;
-  const low = (document.querySelector(".advance")?.getBoundingClientRect().top ?? end + 6) - 6;
-  return { top, low: low > top + 120 ? low : end };
+  const low = tabs?.height ? Math.min(tabs.top, innerHeight) : innerHeight;
+  return { top, low };
 }
 /** Bas du contenu de la page, pied de page exclu. */
 function contentBottom(root: HTMLElement): number {

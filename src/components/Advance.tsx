@@ -71,17 +71,18 @@ export function Advance() {
 
   if (!on) return null;
   const last = s.end && !s.next;
+  const label = s.end ? s.next : "Avancer";
   return (
     <>
       <div className="read-line" aria-hidden="true" hidden={s.fits}><i ref={bar as React.RefObject<HTMLElement>} /></div>
       {!s.fits && !s.inExercise && (
         <div className="advance" role="group" aria-label="Lecture écran par écran">
           {!s.top && (
-            <button type="button" className="lx-touche btn btn-raised advance-up" onClick={() => pageUp(calm)} aria-label="Reculer d’un écran"><Icon name="arrowLeft" size={22} /></button>
+            <button type="button" className="lx-touche btn btn-raised advance-up" onClick={() => pageUp(calm)} aria-label="Reculer d’un écran" title="Reculer d’un écran"><Icon name="arrowLeft" size={22} /></button>
           )}
           {!last && (
-            <button type="button" className={`lx-touche btn advance-go ${s.end ? `btn-primary is-next${s.pleine ? "" : " lx-touche--pleine"}` : "btn-raised"}`} onClick={forward}>
-              <span>{s.end ? s.next : "Avancer"}</span><Icon name="arrowRight" size={22} />
+            <button type="button" className={`lx-touche btn advance-go ${s.end ? `btn-primary is-next${s.pleine ? "" : " lx-touche--pleine"}` : "btn-raised"}`} onClick={forward} aria-label={label} title={label}>
+              <span>{label}</span><Icon name="arrowRight" size={22} />
             </button>
           )}
         </div>

@@ -32,6 +32,7 @@ export default function CarnetPage() {
   const [open, setOpen] = useState(rows.length === 0);
   const [del, setDel] = useState("");
   const [msg, setMsg] = useState("");
+  const [exported, setExported] = useState(false);
   const set = <K extends keyof ReturnType<typeof blank>>(k: K, v: ReturnType<typeof blank>[K]) => setF((x) => ({ ...x, [k]: v }));
   const sorted = [...rows].sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id));
   const situations = rows.filter((r) => !r.exercice);
@@ -47,6 +48,7 @@ export default function CarnetPage() {
     carnet.set((x) => [...x, row]);
     setF(blank());
     setOpen(false);
+    setExported(false);
     setMsg("Situation notée. Je peux la relire dimanche.");
   };
   const csv = () => {
@@ -58,7 +60,7 @@ export default function CarnetPage() {
     const lines = [head, ...sorted.map((r) => [r.date, r.situation, r.emotion, r.voix, baseLabel(r.base), r.fait, r.adulte, ...(withExercise ? [r.exercice || ""] : []), ...(withOutcome ? [r.suite || ""] : []),
       ...(weekly ? [schemaBySlug(r.suivi?.slug || "")?.name || "", r.suivi?.lundi || "", r.suivi ? noteType(r.suivi) : ""] : [])])].map((l) => l.map(csvCell).join(";"));
     downloadText("mon-carnet-de-schemas.csv", "text/csv;charset=utf-8", "﻿" + lines.join("\r\n"));
-    setMsg("Fichier téléchargé : il s’ouvre dans un tableur ou peut être apporté en séance.");
+    setExported(true);
   };
   const remove = (id: string) => {
     const s = rows.find((r) => r.id === id)?.suivi;
@@ -66,6 +68,7 @@ export default function CarnetPage() {
     if (s?.type === "autres") forgetPractice(scopeFor("retour", s.slug, id), FOLLOWUP.steps);
     carnet.set((x) => x.filter((r) => r.id !== id));
     setDel("");
+    setExported(false);
     setMsg("Ligne supprimée.");
   };
   const edit = (id: string, k: keyof CarnetRow, v: string) => carnet.set((x) => x.map((r) => (r.id === id ? { ...r, [k]: v } : r)));
@@ -140,6 +143,9 @@ export default function CarnetPage() {
           <div className="row noprint">
             <Button variant="soft" icon="download" onClick={csv}>Exporter (.csv)</Button>
             <Button variant="soft" icon="print" onClick={() => printPage("carnet-print")}>Imprimer</Button>
+          </div>
+          <div className="small muted noprint" role="status">
+            {exported && <p className="mt">Fichier téléchargé. Je peux l’ouvrir dans un tableur ou l’apporter en séance.</p>}
           </div>
           <div className="carnet-wrap mt" id="carnet-print">
             <table className="carnet-t">

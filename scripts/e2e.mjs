@@ -88,6 +88,28 @@ task("motifs du glossaire", async (check) => {
   check(!src.includes("(?<=") && !src.includes("(?<!"), "glossaire : motifs lisibles par les anciens Safari (pas de lookbehind)");
 });
 
+// Contrôler tout le trajet du défilement : aucune action de la page ne doit pouvoir
+// passer dans la marge des flèches. Sur mobile, les flèches restent dans la barre.
+function readingControls() {
+  const bar = document.querySelector(".tabbar").getBoundingClientRect();
+  const group = document.querySelector(".advance")?.getBoundingClientRect();
+  if (!group?.height) return [];
+  const errors = [];
+  if (bar.height) {
+    const tabs = document.querySelector(".tab-links").getBoundingClientRect();
+    if (group.top < bar.top || group.bottom > bar.bottom || group.left < tabs.right || group.right > bar.right)
+      errors.push("commandes de lecture hors de leur place dans la barre");
+    for (const label of document.querySelectorAll(".tab-l")) {
+      if (label.scrollWidth > label.clientWidth + 1) errors.push("onglet coupé : " + label.textContent);
+    }
+  } else {
+    for (const el of document.querySelectorAll(":is(main, .footer) :is(a, button, summary, input, select, textarea, [tabindex='0'])")) {
+      if (el.getBoundingClientRect().right > group.left) errors.push("dans la marge de lecture : " + el.outerHTML.slice(0, 70));
+    }
+  }
+  return errors;
+}
+
 // 1. Toutes les pages : pas d'erreur console, pas de débordement horizontal, un titre h1, pas de page 404 ;
 //    et rien qui se chevauche, se colle, déborde ou se cache sous une barre, du petit téléphone à l'écran 4K, texte agrandi compris.
 //    Sur ordinateur et écran géant (thème sombre) : lignes de 80 signes au plus, contrastes du texte suffisants.
@@ -123,6 +145,7 @@ for (const [name, w, h, size, scheme] of [["petit téléphone", 320, 640], ["té
     }));
     if (!SEULES) for (const l of info.links) { const p = l.split("#")[0].split("?")[0]; if (p && !seen.has(p) && !/\.(ics|json|csv|png|svg|webmanifest|pdf|docx)$/.test(p)) queue.push(p); }
     const lay = await layout(page); small += lay.small;
+    lay.bad.push(...await page.evaluate(readingControls));
     if (w >= 1366) for (const p of [...(await page.evaluate(readingProblems, {})).filter((p) => p.type === "ligne longue"), ...(await page.evaluate(contrastProblems))]) lay.bad.push(`${p.type} : ${p.a} / ${p.b}`);
     if (!info.h1 || info.overflow > 1 || info.notFound || info.rawCite || info.nested || info.clipped.length || errs.length || lay.bad.length) { bad++; check(false, `${name} ${r} : ${JSON.stringify({ h1: info.h1, overflow: info.overflow, notFound: info.notFound, citationBrute: info.rawCite, nested: info.nested, clipped: info.clipped, errs: errs.slice(0, 3), mise_en_page: lay.bad.slice(0, 4) })}`); }
   }
@@ -374,7 +397,8 @@ task("lecture écran par écran", async (check) => {
     const page = await ctx.newPage();
     const lines = () => page.evaluate(() => {
       const top = document.querySelector(".header").getBoundingClientRect().bottom - 1;
-      const low = (document.querySelector(".advance")?.getBoundingClientRect().top ?? innerHeight) + 1;
+      const bar = document.querySelector(".tabbar").getBoundingClientRect();
+      const low = (bar.height ? Math.min(bar.top, innerHeight) : innerHeight) + 1;
       const seen = (window.__seen ??= new Set()), miss = []; let i = 0;
       const w = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT), r = document.createRange();
       while (w.nextNode()) {
@@ -1470,6 +1494,42 @@ task("faits, pensées et suite de la discussion", async (check) => {
   await page.click("text=Oui, reprendre ce fichier");
   const restored = await rows();
   check(restored.length === 2 && restored.every((r, i) => r.suite === all[i].suite), "sauvegarde : les deux résultats restent lisibles après restauration");
+  await ctx.close();
+});
+
+task("commandes de lecture et boutons du carnet", async (check) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce", hasTouch: true });
+  const page = await ctx.newPage();
+  await page.addInitScript(() => localStorage.setItem("autosoin:v1:carnet", JSON.stringify([
+    { id: "1", date: "2026-01-05", situation: "Le bus arrive.", emotion: "", voix: "", base: "", fait: "", adulte: "" },
+  ])));
+  await page.goto(origin + "/outils/carnet", { waitUntil: "networkidle" });
+  for (const [width, height] of [[414, 864], [320, 568], [360, 640], [844, 390], [900, 620], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    const actions = page.locator("#carnet-liste .row.noprint button");
+    await actions.last().evaluate((el) => el.scrollIntoView({ block: "end", behavior: "instant" }));
+    await page.locator(".advance-up").waitFor();
+    if (width === 414) {
+      const before = await actions.last().boundingBox();
+      await Promise.all([page.waitForEvent("download"), actions.first().tap()]);
+      await page.locator("#carnet-liste [role=status]").waitFor();
+      const after = await actions.last().boundingBox();
+      check(Math.abs(after.y - before.y) < 1, "carnet : le message d’export ne déplace pas Imprimer");
+    }
+    const visible = await actions.evaluateAll((els) => els.length === 2 && els.every((el) => {
+      const r = el.getBoundingClientRect();
+      return [r.left + 8, r.right - 8].every((x) => [r.top + 8, r.bottom - 8].every((y) => el.contains(document.elementFromPoint(x, y))));
+    }));
+    const errors = await page.evaluate(readingControls);
+    check(visible && !errors.length && await page.locator(".advance-go").isVisible(),
+      `carnet, ${width} px : Exporter, Imprimer et les deux flèches restent accessibles ${errors.join(", ")}`);
+  }
+  await withTextSize(ctx, 1.4);
+  await page.reload({ waitUntil: "networkidle" });
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+  const errors = await page.evaluate(readingControls);
+  check(!errors.length && await page.locator(".advance-up").isVisible(),
+    "ordinateur à 140 % : les liens du pied de page restent hors de la marge de lecture " + errors.join(", "));
   await ctx.close();
 });
 

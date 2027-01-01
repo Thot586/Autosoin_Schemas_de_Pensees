@@ -37,8 +37,12 @@ function distance(el: Element, box: ReturnType<typeof area>) {
   return r.top - box.top - Math.min(42, gap / 2);
 }
 
+// Une rotation peut précéder l'événement de défilement qui confirme l'alignement.
+// Retenir dès le changement d'étape l'outil calé dans la fenêtre.
+let pinned: Element | undefined;
 export function alignTool(el: Element | null, calm: boolean) {
   if (!el) return;
+  if (el.matches(tools)) pinned = el;
   const delta = distance(el, area());
   if (Math.abs(delta) > 2) window.scrollBy({ top: delta, behavior: calm ? "instant" : "smooth" });
 }
@@ -57,18 +61,21 @@ export function useReadingAnchors(path: string, calm: boolean) {
     if (!main) return;
     const html = document.documentElement;
     const view = window.visualViewport;
+    const tabs = document.querySelector<HTMLElement>(".tabbar");
     let timer = 0, frame = 0, touch = false;
     let start: number | null = null, lastY = scrollY;
-    let pinned: Element | undefined;
     let resized = false;
     const clear = () => { clearTimeout(timer); start = null; touch = false; };
     const measure = () => {
       const zoom = parseFloat(getComputedStyle(html).getPropertyValue("--zoom")) || 1;
       const h = Math.floor(area().space / zoom);
       if (h > 0) html.style.setProperty("--reading-h", h + "px");
+      // La hauteur mesurée comprend la zone sûre du téléphone et les commandes de lecture.
+      const fixed = tabs && getComputedStyle(tabs).position === "fixed";
+      html.style.setProperty("--tabbar-h", (fixed ? tabs.offsetHeight : 0) + "px");
       html.dataset.space = h < 320 ? "short" : h < 460 ? "compact" : "normal";
     };
-    const avoidOverlap = () => {
+    const trackTool = () => {
       frame = 0;
       const targets = Array.from(main.querySelectorAll(tools));
       // Ne suivre la rotation que si l'outil était déjà calé à l'écran.
@@ -86,17 +93,8 @@ export function useReadingAnchors(path: string, calm: boolean) {
           return top >= box.top - 10 && top <= box.top + 44;
         });
       } else pinned = undefined;
-      const buttons = document.querySelector<HTMLElement>(".advance");
-      if (!buttons) return;
-      const r = buttons.getBoundingClientRect();
-      // À l'arrêt sur un outil, laisser aussi le texte qui l'accompagne dégagé.
-      const overlap = !!pinned || targets.some((tool) => {
-        const t = tool.getBoundingClientRect();
-        return t.top < r.bottom + 5 && t.bottom > r.top - 5 && t.right > r.left && t.left < r.right;
-      });
-      buttons.toggleAttribute("data-overlap", overlap);
     };
-    const refresh = () => { if (!frame) frame = requestAnimationFrame(avoidOverlap); };
+    const refresh = () => { if (!frame) frame = requestAnimationFrame(trackTool); };
     const resize = () => { measure(); refresh(); };
     const rotate = () => { resized = true; resize(); };
     const observer = new ResizeObserver(resize);
@@ -151,6 +149,7 @@ export function useReadingAnchors(path: string, calm: boolean) {
     window.addEventListener("popstate", clear);
     return () => {
       clear(); cancelAnimationFrame(frame); observer.disconnect();
+      pinned = undefined;
       window.removeEventListener("scroll", scroll);
       window.removeEventListener("resize", rotate);
       view?.removeEventListener("resize", rotate);
@@ -161,9 +160,9 @@ export function useReadingAnchors(path: string, calm: boolean) {
       window.removeEventListener("keydown", clear);
       window.removeEventListener("click", clear, true);
       window.removeEventListener("popstate", clear);
-      document.querySelector(".advance")?.removeAttribute("data-overlap");
       delete html.dataset.space;
       html.style.removeProperty("--reading-h");
+      html.style.removeProperty("--tabbar-h");
     };
   }, [path, calm]);
 }

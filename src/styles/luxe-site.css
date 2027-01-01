@@ -143,8 +143,10 @@
   :is(#lx, .luxe) .pz-steps .lx-onglet[aria-current] span { background: var(--lx-encre-bande); color: #0d4f53; }
 
   /* ── Lecture écran par écran ── */
-  :is(#lx, .luxe) .advance .lx-touche { min-height: 54px; margin: 0 0 8px; padding: 0 20px; animation: rise .2s var(--ease) both; }
-  :is(#lx, .luxe) .advance .advance-up { padding: 0 15px; }
+  :is(#lx, .luxe) .advance .lx-touche { min-width: 44px; min-height: 44px; margin: 0 0 6px; padding: 0 5px; font-size: min(var(--t-chrome), 17px); gap: 4px; animation: rise .2s var(--ease) both; }
+  @media (min-width: 900px) {
+    :is(#lx, .luxe) .advance .lx-touche { min-width: 54px; min-height: 54px; padding: 0 10px; }
+  }
   :is(#lx, .luxe) .advance .advance-go.is-next { animation: nudge .3s var(--ease); }
 }
 

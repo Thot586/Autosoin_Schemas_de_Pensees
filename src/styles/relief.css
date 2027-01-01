@@ -42,17 +42,51 @@
 /* ── Lecture écran par écran ── */
 .read-line { position: fixed; z-index: 51; top: var(--entete-haut); left: 0; right: 0; height: 4px; pointer-events: none; overflow: hidden; }
 .read-line i { display: block; height: 100%; background: var(--lx-laiton-vif); transform: scaleX(0); transform-origin: left; border-radius: 0 3px 3px 0; }
-.advance { position: fixed; z-index: 45; right: max(var(--gutter), calc((100vw / var(--zoom) - 1120px) / 2)); bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px); display: flex; gap: 10px; }
-.advance .btn { animation: rise .2s var(--ease) both; }
-@media (min-width: 900px) { .advance { bottom: 24px; } }
+/* Les deux places restent réservées quand on atteint le début ou la fin de la page. */
+.advance { display: grid; align-items: center; gap: 6px; container: lecture / inline-size; }
+.advance-up { grid-area: 1 / 1; }
+.advance-go { grid-area: 1 / 2; }
+@media (max-width: 899.98px) {
+  .advance { width: clamp(94px, 100vw - 280px, 250px); min-width: 94px; grid-template-columns: 44px 1fr; margin-inline: 6px 2px; }
+  .tabbar:has(.advance) .tab-links { min-width: max-content; }
+  .tabbar:has(.advance) .tab-item { flex: 1 0 auto; }
+  .tabbar:has(.advance) .tab-ic { width: 44px; }
+  @container lecture (width < 124px) { .advance-go span { display: none; } }
+  @container lecture (124px <= width < 152px) {
+    :is(#lx, .luxe) .advance .advance-go { flex-direction: column-reverse; gap: 0; }
+  }
+  @media (max-width: 319px) {
+    .tabbar:has(.advance) .tab-links { min-width: 0; }
+    .tabbar:has(.advance) .tab-item { flex-shrink: 1; }
+  }
+  @media (max-width: 359px) {
+    .advance { width: 44px; min-width: 44px; grid-template-columns: 1fr; grid-template-rows: repeat(2, 50px); }
+    .advance-go { grid-area: 2 / 1; }
+  }
+}
+@media (min-width: 900px) {
+  /* Les commandes tiennent entièrement dans la marge, y compris devant le pied de page. */
+  html:not(.is-focus) body:has(.read-line:not([hidden])) {
+    :is(main, .footer) { --gutter: 86px; }
+    .footer-grid { max-width: var(--wrap-max); }
+  }
+  .advance {
+    position: fixed; z-index: 45; bottom: 24px;
+    --margin: calc((100vw / var(--zoom) - var(--wrap-max)) / 2);
+    width: clamp(54px, var(--margin) - 36px, 250px);
+    right: max(14px, var(--margin) - 20px - 250px);
+    justify-items: end; grid-template-rows: repeat(2, 60px);
+  }
+  .advance-go { grid-area: 2 / 1; }
+  @container lecture (width < 120px) { .advance-go span { display: none; } }
+}
+@container lecture (max-width: 234px) { .advance-go.is-next span { display: none; } }
 .advance-up .icon { transform: rotate(90deg); }
 .advance-go:not(.is-next) .icon { transform: rotate(90deg); }
 @media (hover: hover) { .advance .advance-up:hover .icon { transform: rotate(90deg) translateX(-3px) !important; } .advance .advance-go:not(.is-next):hover .icon { transform: rotate(90deg) translateX(3px) !important; } }
 .advance .advance-go.is-next { animation: nudge .3s var(--ease); }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes nudge { 0% { transform: none; } 45% { transform: translateY(-5px); } 100% { transform: none; } }
-/* la place du bouton au bout de la page ; il s'efface pendant qu'on écrit (clavier du téléphone) et pendant une leçon */
-body:has(.advance) .footer { padding-bottom: calc(3rem + 70px); }
 @media (max-width: 899.98px) { body:has(main :is(input:not([type="range"], [type="checkbox"], [type="radio"]), textarea, select):focus) .advance { display: none; } }
 html.is-focus :is(.advance, .read-line) { display: none; }
 

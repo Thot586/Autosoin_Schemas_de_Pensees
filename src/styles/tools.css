@@ -5,7 +5,6 @@
     body:has(.pause-practice, .dire-outcome) { padding-bottom: 0; }
     body:has(.pause-practice, .dire-outcome) .tabbar { position: static; }
   }
-  .advance[data-overlap] { visibility: hidden; pointer-events: none; }
   .pz, .breath-alone, .player, .w-verre, .w-vague, .w-lens, .dire-step { scroll-margin-block: 4px; }
   .pause-practice .section-head { margin-bottom: 14px; }
   html[data-space="normal"] .pause-practice .section-head { margin-bottom: 32px; }
@@ -96,7 +95,7 @@
   :is(html[data-space="short"], html[data-space="compact"]) .pz-panel { padding-top: 7px; }
   :is(html[data-space="short"], html[data-space="compact"]) .breath-visual { grid-template-columns: auto 1fr; grid-template-rows: 1fr auto; }
   :is(html[data-space="short"], html[data-space="compact"]) .breath-orb { grid-row: 1 / 3; width: 86px; height: 86px; }
-  :is(html[data-space="short"], html[data-space="compact"]) .breath-l { align-self: end; }
+  :is(html[data-space="short"], html[data-space="compact"]) .breath-l { align-self: end; text-align: start; }
   :is(html[data-space="short"], html[data-space="compact"]) .breath-c { align-self: start; margin-bottom: 10px; }
   /* En paysage, le compteur reste à gauche des deux rangées de commandes. */
   @media (min-width: 414px) {

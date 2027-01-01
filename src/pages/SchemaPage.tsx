@@ -69,6 +69,9 @@ function SchemaHub({ slug }: { slug: string }) {
         </div>
         {full && <p className="muted">Votre liste a déjà 3 schémas. <Link to="/schemas">Retirez un schéma de votre liste</Link>.</p>}
 
+        {(slug === "abandon" || slug === "echec") && (
+          <p><Link to="/outils/faits">{slug === "abandon" ? "Distinguer ce que je sais de ce que j’imagine" : "Comparer ce que je crains à ce qui se passe"}</Link></p>
+        )}
         <Terms><p className="lead">Ce dont j’ai besoin : {s.besoin}</p></Terms>
         <h2 className="h-sec">En trois temps</h2>
         <ol className="parts">

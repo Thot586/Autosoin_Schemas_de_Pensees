@@ -68,7 +68,8 @@ export function useReadingAnchors(path: string, calm: boolean) {
       const buttons = document.querySelector<HTMLElement>(".advance");
       if (!buttons) return;
       const r = buttons.getBoundingClientRect();
-      const overlap = targets.some((tool) => {
+      // À l'arrêt sur un outil, laisser aussi le texte qui l'accompagne dégagé.
+      const overlap = !!pinned || targets.some((tool) => {
         const t = tool.getBoundingClientRect();
         return t.top < r.bottom + 5 && t.bottom > r.top - 5 && t.right > r.left && t.left < r.right;
       });

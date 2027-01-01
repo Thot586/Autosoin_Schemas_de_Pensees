@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Page, Section, Reveal, Callout, Invite, NextUp, Pro, Tabs, tabPanelProps, Term } from "../components/ui";
+import { Button, Page, Section, Reveal, Callout, Invite, NextUp, Pro, Tabs, tabPanelProps, Term } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { ToolHead } from "../components/ToolBits";
 import { CONTENT } from "../data/content";
-import { notes } from "../lib/state";
+import { Link, useLocation } from "../lib/router";
+import { noterSuite, notes } from "../lib/state";
 
 const C = CONTENT.p6.dire;
 type Sid = "chef" | "partenaire" | "proche";
@@ -11,9 +12,24 @@ const TABL: Record<Sid, string> = { chef: "Mon chef", partenaire: "Mon (ma) part
 const LABELS = ["Je demande un moment", "Je décris le fait et mon ressenti", "Je fais ma demande", "Je conclus ensemble"];
 
 export default function Dire() {
-  const [sid, setSid] = useState<Sid>("chef");
+  const { search } = useLocation();
+  const initial = new URLSearchParams(search).get("avec");
+  const [sid, setSid] = useState<Sid>(initial === "proche" || initial === "partenaire" ? initial : "chef");
+  const [saved, setSaved] = useState<Sid>();
   const sit = C.situations.find((s) => s.id === sid)!;
   const n = notes.use();
+  const outcomeKey = `dire-suite-${sid}`;
+  const outcome = n[outcomeKey] || "";
+  const save = () => {
+    if (!outcome.trim()) return;
+    noterSuite(`Discussion ${sit.titre.toLowerCase()}`, outcome);
+    notes.set((all) => {
+      const remaining = { ...all };
+      delete remaining[outcomeKey];
+      return remaining;
+    });
+    setSaved(sid);
+  };
   const key = (i: number) => `dire-${sid}-${i}`;
   const [spoken, setSpoken] = useState<Record<string, boolean>>({});
   return (
@@ -35,6 +51,9 @@ export default function Dire() {
         <Tabs<Sid> idBase="dire" label="Situations" value={sid} onChange={setSid} tabs={C.situations.map((s) => ({ id: s.id as Sid, label: TABL[s.id as Sid] }))} />
         <div {...tabPanelProps("dire", sid)} key={sid} className="dire-panel">
           <p className="lead dire-ctx">{sit.contexte}</p>
+          <Callout tone="alert" title="Si je me sens en danger" icon="phone">
+            J’ai peur de l’autre ou je suis sous son <Term id="emprise">emprise</Term> ? Je ne mène pas cette discussion seul(e). <Link to="/aide">Je demande de l’aide</Link>.
+          </Callout>
           <ol className="dire-steps">
             {sit.phrases.map((ph, i) => {
               const k = key(i);
@@ -52,9 +71,26 @@ export default function Dire() {
               );
             })}
           </ol>
+          <div className="lx-carte pz mt dire-outcome">
+            <h3>Après la discussion</h3>
+            <div className="field">
+              <label htmlFor="dire-suite">Que s’est-il passé {sit.titre.toLowerCase()} ?</label>
+              <textarea className="lx-champ" id="dire-suite" rows={2} placeholder="Nous avons fixé un autre rendez-vous."
+                value={outcome} onChange={(e) => {
+                  const value = e.target.value;
+                  notes.set((all) => ({ ...all, [outcomeKey]: value }));
+                  setSaved(undefined);
+                }} />
+            </div>
+            <div className="pz-nav mt">
+              <Button variant="soft" disabled={!outcome.trim()} onClick={save}>Garder au carnet</Button>
+            </div>
+          </div>
+          <p className="small muted mt" role="status">{saved === sid
+            ? <>Discussion notée dans <Link to="/outils/carnet#carnet-liste">mon carnet</Link>.</>
+            : "Mon brouillon reste dans ce navigateur."}</p>
         </div>
         <div className="mt stack" style={{ ["--gap" as string]: "1.2rem" }}>
-          <Callout tone="alert" title="Si je me sens en danger" icon="phone">{C.danger}</Callout>
           <Reveal>
             <div className="card">
               <h3>{C.repetition.titre}</h3>
@@ -62,7 +98,7 @@ export default function Dire() {
               <p className="mb0"><Icon name="pencil" size={16} /> <b>À faire :</b> {C.repetition.faire}</p>
             </div>
           </Reveal>
-          <Invite id="p6-dire" prompt="Choisir une seule situation, puis un moment calme" hint={C.invite} placeholder="J’en parlerai à… le… Ce qui s’est vraiment passé…" />
+          <Invite id="p6-dire" prompt="Choisir une seule situation, puis un moment calme" hint={C.invite} placeholder="J’en parlerai à… le…" />
           <Pro>{C.pro}</Pro>
         </div>
       </Section>

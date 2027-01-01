@@ -44,8 +44,9 @@ export default function CarnetPage() {
     setMsg("Situation notée. Je peux la relire dimanche.");
   };
   const csv = () => {
-    const head = ["Date", ...C.colonnes];
-    const lines = [head, ...sorted.map((r) => [r.date, r.situation, r.emotion, r.voix, baseLabel(r.base), r.fait, r.adulte])].map((l) => l.map(csvCell).join(";"));
+    const withOutcome = sorted.some((r) => r.suite);
+    const head = ["Date", ...C.colonnes, ...(withOutcome ? ["Ce qui s’est passé ensuite"] : [])];
+    const lines = [head, ...sorted.map((r) => [r.date, r.situation, r.emotion, r.voix, baseLabel(r.base), r.fait, r.adulte, ...(withOutcome ? [r.suite || ""] : [])])].map((l) => l.map(csvCell).join(";"));
     downloadText("mon-carnet-de-schemas.csv", "text/csv;charset=utf-8", "﻿" + lines.join("\r\n"));
     setMsg("Fichier téléchargé : il s’ouvre dans un tableur ou peut être apporté en séance.");
   };
@@ -128,7 +129,9 @@ export default function CarnetPage() {
                 {sorted.map((r) => (
                   <tr key={r.id}>
                     <td data-label="Jour">{fmtDate(r.date)}</td>
-                    <td data-label={C.colonnes[0]}>{r.situation}</td>
+                    <td data-label={C.colonnes[0]}>{r.situation}
+                      {r.suite && <div className="mt"><b>Et ensuite ?</b> {r.suite}</div>}
+                    </td>
                     <td data-label={C.colonnes[1]}>{r.emotion || "–"}</td>
                     <td data-label={C.colonnes[2]}>{r.voix || "–"}</td>
                     <td data-label={C.colonnes[3]}>{baseLabel(r.base) || "–"}</td>

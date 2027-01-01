@@ -21,8 +21,12 @@ const LESSON_NOTES: Record<string, NoteMeta> = Object.fromEntries(
 );
 function noteMeta(key: string): NoteMeta | null {
   if (LESSON_NOTES[key]) return LESSON_NOTES[key];
+  if (key.startsWith("dire-suite-")) return { label: "Après la discussion", to: `/outils/dire?avec=${key.slice("dire-suite-".length)}` };
   if (key.startsWith("dire-")) return { label: "Dire ce qui ne va pas, avec mes mots", to: "/outils/dire" };
   const fixed: Record<string, NoteMeta> = {
+    "faits-situation": { label: "Ce que je sais", to: "/outils/faits" },
+    "faits-pensee": { label: "Ce que j’imagine", to: "/outils/faits" },
+    "faits-suite": { label: "Ce qui s’est passé", to: "/outils/faits" },
     "p5-prio": { label: "Mes schémas", to: "/schemas" },
     "p6-carte": { label: "Ma carte-mémo", to: "/outils/carte-memo" },
     "p6-pause": { label: "La pause en trois temps", to: "/outils/pause" },
@@ -152,7 +156,7 @@ export default function MonEspace() {
           <>
             <p>{car.length} situation{car.length > 1 ? "s" : ""} notée{car.length > 1 ? "s" : ""}. Les trois dernières :</p>
             <ul className="me-carnet">
-              {[...car].sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).slice(0, 3).map((r) => <li key={r.id}><b>{r.date.split("-").reverse().join("/")}</b> · {r.situation}{r.emotion ? ` (${r.emotion})` : ""}</li>)}
+              {[...car].sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).slice(0, 3).map((r) => <li key={r.id}><b>{r.date.split("-").reverse().join("/")}</b> · {r.situation}{r.emotion ? ` (${r.emotion})` : ""}{r.suite && <div><b>Et ensuite ?</b> {r.suite}</div>}</li>)}
             </ul>
             <div className="row noprint"><Button to="/outils/carnet" variant="soft" icon="pencil">Ouvrir mon carnet</Button></div>
           </>

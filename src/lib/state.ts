@@ -54,8 +54,16 @@ export interface Plan {
 export const emptyPlan: Plan = { slug: "", geste: "", quand: "", obstacle: "", soutien: "", recompense: "", bilanQu: "", bilanGarde: "", weekOf: "" };
 export const plan = persisted<Plan>("plan", emptyPlan);
 
-export interface CarnetRow { id: string; date: string; situation: string; emotion: string; voix: string; base: string; fait: string; adulte: string }
+export interface CarnetRow { suite?: string; id: string; date: string; situation: string; emotion: string; voix: string; base: string; fait: string; adulte: string }
 export const carnet = persisted<CarnetRow[]>("carnet", []);
+
+/** La suite observée reste distincte de la pensée et du geste envisagé. */
+export function noterSuite(situation: string, suite: string, voix = "") {
+  const d = new Date();
+  const date = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const row: CarnetRow = { id: String(d.getTime()), date, situation: situation.trim(), voix: voix.trim(), suite: suite.trim(), emotion: "", base: "", fait: "", adulte: "" };
+  carnet.set((rows) => [...rows, row]);
+}
 
 export const tickCount = (t: Tick | undefined) => (t ? Number(t.vrai) + Number(t.souvent) + Number(t.cout) : 0);
 

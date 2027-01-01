@@ -337,3 +337,11 @@ Les ajouts pédagogiques à relire avec un professionnel et des lecteurs concern
 - Action. Préparer une réponse à un message et une demande après une critique. Le décompte reste à quatre secondes d’inspiration et six d’expiration. Les trois respirations prennent donc trente secondes. La consigne en cas de gêne reste accessible sous les commandes.
 
 Les trois temps de chacun des quinze parcours utilisent la scène, le besoin et la réponse de la fiche. Les exemples et les signes de progrès reformulés sont des illustrations, sans valeur de test. Les deux exercices guidés gardent leurs conditions d’arrêt. Les définitions ajoutées au glossaire expliquent le vocabulaire du guide et des études. Aucun résultat de recherche supplémentaire n’est revendiqué.
+
+## Deux exercices à partir des supports d’autosoin
+
+Le diaporama du Centre Ressource de Réhabilitation propose deux gestes dans les pages « Dans le moment ». Pour « Abandon », la personne sépare ce qu’elle sait de ce qu’elle imagine. Pour « Échec », elle écrit ce qu’elle redoute avant un essai à faible enjeu. Elle compare ensuite sa crainte avec ce qui est arrivé. L’outil « Les faits et mes pensées » réunit ces gestes. La crainte peut se confirmer ou rester sans réponse. Aucun score n’est calculé.
+
+La fiche « Dire ce qui ne va pas, sans attaquer » propose de reporter la suite de la discussion dans le carnet. Une zone distincte recueille ce que la personne a observé. Les phrases préparées restent dans le brouillon. La consigne de sécurité précède la préparation.
+
+À relire avec les auteurs et avec des personnes concernées, en particulier le passage de la pensée initiale au résultat observé et la possibilité de revenir plus tard.

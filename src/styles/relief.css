@@ -51,6 +51,22 @@
   .tabbar:has(.advance) .tab-links { min-width: max-content; }
   .tabbar:has(.advance) .tab-item { flex: 1 0 auto; }
   .tabbar:has(.advance) .tab-ic { width: 44px; }
+  /* Laisser aussi de l'espace avant Accueil et après Outils, dans la zone tactile. */
+  @media (min-width: 320px) {
+    .tabbar:has(.advance) .tab-item {
+      --marge-onglet: clamp(4px, 5vw - 15px, 6px);
+      padding-inline: var(--marge-onglet);
+      &:first-child { padding-inline-start: calc(var(--marge-onglet) - 2px); }
+      &:last-child { padding-inline-end: calc(var(--marge-onglet) - 2px); }
+    }
+  }
+  /* Les deux flèches côte à côte laissent moins de place aux noms, surtout avec A+. */
+  @media (360px <= width < 520px) {
+    .tabbar:has(.advance) .tab-l { letter-spacing: -.02em; }
+  }
+  @media (360px <= width < 375px) {
+    .advance { margin-inline-end: 0; } /* La barre conserve ses 4 px à droite. */
+  }
   @container lecture (width < 124px) { .advance-go span { display: none; } }
   @container lecture (124px <= width < 152px) {
     :is(#lx, .luxe) .advance .advance-go { flex-direction: column-reverse; gap: 0; }

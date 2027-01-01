@@ -93,16 +93,22 @@ task("motifs du glossaire", async (check) => {
 function readingControls() {
   const bar = document.querySelector(".tabbar").getBoundingClientRect();
   const group = document.querySelector(".advance")?.getBoundingClientRect();
-  if (!group?.height) return [];
   const errors = [];
   if (bar.height) {
-    const tabs = document.querySelector(".tab-links").getBoundingClientRect();
-    if (group.top < bar.top || group.bottom > bar.bottom || group.left < tabs.right || group.right > bar.right)
-      errors.push("commandes de lecture hors de leur place dans la barre");
+    let previous;
     for (const label of document.querySelectorAll(".tab-l")) {
+      const rect = label.getBoundingClientRect();
       if (label.scrollWidth > label.clientWidth + 1) errors.push("onglet coupé : " + label.textContent);
+      if (!previous && rect.left - bar.left < 6) errors.push("moins de 6 px avant le premier onglet");
+      if (previous && rect.left - previous.right < 8) errors.push("moins de 8 px avant l’onglet " + label.textContent);
+      previous = rect;
     }
-  } else {
+    if (group?.height && previous && group.left - previous.right < 8)
+      errors.push("moins de 8 px entre le dernier onglet et les flèches");
+    const tabs = document.querySelector(".tab-links").getBoundingClientRect();
+    if (group?.height && (group.top < bar.top || group.bottom > bar.bottom || group.left < tabs.right || group.right > bar.right - 4))
+      errors.push("commandes de lecture hors de leur place dans la barre");
+  } else if (group?.height) {
     for (const el of document.querySelectorAll(":is(main, .footer) :is(a, button, summary, input, select, textarea, [tabindex='0'])")) {
       if (el.getBoundingClientRect().right > group.left) errors.push("dans la marge de lecture : " + el.outerHTML.slice(0, 70));
     }
@@ -1516,13 +1522,13 @@ task("commandes de lecture et boutons du carnet", async (check) => {
       const after = await actions.last().boundingBox();
       check(Math.abs(after.y - before.y) < 1, "carnet : le message d’export ne déplace pas Imprimer");
     }
-    const visible = await actions.evaluateAll((els) => els.length === 2 && els.every((el) => {
+    const visible = await actions.evaluateAll((els) => els.length === 3 && els.every((el) => {
       const r = el.getBoundingClientRect();
       return [r.left + 8, r.right - 8].every((x) => [r.top + 8, r.bottom - 8].every((y) => el.contains(document.elementFromPoint(x, y))));
     }));
     const errors = await page.evaluate(readingControls);
     check(visible && !errors.length && await page.locator(".advance-go").isVisible(),
-      `carnet, ${width} px : Exporter, Imprimer et les deux flèches restent accessibles ${errors.join(", ")}`);
+      `carnet, ${width} px : Exporter, PDF, Imprimer et les deux flèches restent accessibles ${errors.join(", ")}`);
   }
   await withTextSize(ctx, 1.4);
   await page.reload({ waitUntil: "networkidle" });
@@ -1581,6 +1587,64 @@ task("carnet et sauvegarde", async (check) => {
   const bad = path.join(tmp, "autre.json"); writeFileSync(bad, JSON.stringify({ app: "autre", version: 1, data: {} }));
   await page.setInputFiles("#me-file", bad);
   check(await page.locator("text=ne vient pas de ce site").waitFor({ state: "visible", timeout: 4000 }).then(() => true, () => false), "Mon espace : un fichier étranger est refusé");
+  await ctx.close();
+});
+
+task("modèles sur papier et carnet PDF", async (check) => {
+  const { PDFDocument } = await import("pdf-lib");
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, hasTouch: true, reducedMotion: "reduce", acceptDownloads: true });
+  await withTextSize(ctx, 1.4);
+  const page = await ctx.newPage();
+  await page.addInitScript(() => {
+    window.print = () => {
+      window.sheet = document.querySelector("[data-print-target]")?.textContent;
+      window.dispatchEvent(new Event("afterprint"));
+    };
+  });
+  const download = async (target) => {
+    const [file] = await Promise.all([page.waitForEvent("download"), page.locator(target + " .paper-pdf").click()]);
+    const pdf = await PDFDocument.load(readFileSync(await file.path()));
+    return pdf.getPageCount();
+  };
+  const rows = () => page.evaluate(() => JSON.parse(localStorage.getItem("autosoin:v1:carnet") || "[]"));
+  const modal = page.locator(".paper-modal");
+  await page.goto(origin + "/outils/gestes/carence-affective");
+  await page.locator(".practice [aria-pressed]").first().tap();
+  await page.locator(".practice-next").tap();
+  const field = page.locator(".practice textarea");
+  await field.fill("Brouillon privé");
+  await page.locator(".paper-trigger").tap();
+  await modal.locator(".paper-print").tap();
+  await page.waitForFunction(() => window.sheet);
+  const sheet = await page.evaluate(() => window.sheet);
+  check(sheet.includes("Demander du soutien") && !sheet.includes("Brouillon privé"), "fiche à imprimer sans le brouillon");
+  check(await download(".paper-modal") === 1 && !(await rows()).length, "fiche A4 unique, sans inscription automatique au carnet");
+  await page.keyboard.press("Escape");
+  check(await field.inputValue() === "Brouillon privé", "retour à la même étape sans perdre le brouillon");
+  await page.locator(".paper-trigger").tap();
+  const seen = new Set();
+  for (let i = 0; i < 6 && await modal.locator(".paper-next").count(); i++) {
+    for (const n of await modal.locator('.paper-line[aria-hidden="false"] b span').allTextContents()) seen.add(n);
+    await modal.locator(".paper-next").tap();
+  }
+  check(seen.size === 3, "les trois exemples se lisent à 140 %");
+  await page.setViewportSize({ width: 568, height: 320 });
+  await modal.locator("input").fill("2099-01-02");
+  check(await modal.locator(".paper-save").isDisabled(), "date future refusée");
+  await modal.locator("input").fill("2025-01-02");
+  await modal.locator(".paper-save").tap();
+  await modal.locator("a").tap();
+  await page.locator(".week-entries").waitFor();
+  const notes = await rows();
+  check(notes.length === 1 && notes[0].date === "2025-01-02" && notes[0].suivi.type === "papier" &&
+    !Object.keys(notes[0].suivi.valeurs).length && !JSON.stringify(notes).includes("Brouillon") &&
+    (await page.locator(".week-entries").innerText()).includes("Demander du soutien"), "suivi papier daté dans la semaine choisie, sans réponse");
+  check(await download(".carnet-files") === 1, "les notes personnelles ont leur propre PDF");
+  await page.goto(origin + "/outils");
+  await page.locator("#documents summary").tap();
+  check(await download(".paper-book") === 76, "un cahier de 75 fiches et l’exemple de Luma");
+  await page.locator(".paper-book select").selectOption("abandon");
+  check(await download(".paper-book") === 5, "un seul schéma donne cinq fiches");
   await ctx.close();
 });
 

@@ -1,10 +1,11 @@
+import { isPaper } from "../lib/paper";
 import { AppointmentPrint } from "../components/Appointment";
 import { FOLLOWUP } from "../data/autres";
 import { forgetPractice, practiceFor, scopeFor } from "../lib/gestes";
 import { Suivi, FollowLink, MarkerLink } from "../components/Suivi";
 import { schemaBySlug } from "../data/schemas";
 import { isMarker, today, monday, noteType } from "../lib/semaines";
-import { printPage } from "../lib/print";
+import { PaperActions } from "../components/PaperActions";
 import { useState } from "react";
 import { Page, Section, Callout, Invite, Pro, Button, Card } from "../components/ui";
 import { Icon } from "../components/Icon";
@@ -140,35 +141,37 @@ export default function CarnetPage() {
 
       {rows.length > 0 && (
         <Section id="carnet-liste" eyebrow="Mon carnet" title="Toutes mes notes, de la plus récente à la plus ancienne">
-          <div className="row noprint">
-            <Button variant="soft" icon="download" onClick={csv}>Exporter (.csv)</Button>
-            <Button variant="soft" icon="print" onClick={() => printPage("carnet-print")}>Imprimer</Button>
+          <div className="row noprint carnet-files">
+            <button type="button" className="paper-csv" onClick={csv}><Icon name="download" size={18} />Exporter (.csv)</button>
+            <PaperActions name="mon-carnet" source={() => ({ rows: sorted })} />
           </div>
           <div className="small muted noprint" role="status">
             {exported && <p className="mt">Fichier téléchargé. Je peux l’ouvrir dans un tableur ou l’apporter en séance.</p>}
           </div>
-          <div className="carnet-wrap mt" id="carnet-print">
+          <div className="carnet-wrap mt">
             <table className="carnet-t">
               <thead><tr><th scope="col">Jour</th>{C.colonnes.map((c) => <th scope="col" key={c}>{c}</th>)}<th scope="col"><span className="sr-only">Action</span></th></tr></thead>
               <tbody>
                 {sorted.map((r) => (
                   <tr key={r.id}>
                     <td data-label="Jour">{fmtDate(r.date)}</td>
-                    <td data-label={C.colonnes[0]}>{r.situation}
-                      {r.exercice && <div className="practice-entry">{r.exercice}</div>}
+                    <td data-label={isPaper(r) ? "Sur papier" : C.colonnes[0]} colSpan={isPaper(r) ? C.colonnes.length : 1}>{r.situation}
+                      {r.exercice && !isPaper(r) && <div className="practice-entry">{r.exercice}</div>}
                       <FollowLink row={r} rows={rows} />
                       <MarkerLink row={r} />
                       {r.rendezVous && r.exercice && <AppointmentPrint text={r.exercice} />}
                       {r.suite && <div className="mt"><b>Et ensuite ?</b> {r.suite}</div>}
                     </td>
-                    <td data-label={C.colonnes[1]}>{r.emotion || "–"}</td>
-                    <td data-label={C.colonnes[2]}>{r.voix || "–"}</td>
-                    <td data-label={C.colonnes[3]}>{baseLabel(r.base) || "–"}</td>
-                    <td data-label={C.colonnes[4]}>{r.fait || "–"}</td>
-                    <td data-label={C.colonnes[5]} className="carnet-ad">
-                      <textarea className="lx-champ" rows={2} aria-label={`${C.colonnes[5]}, ligne du ${fmtDate(r.date)}`} value={r.adulte} onChange={(e) => edit(r.id, "adulte", e.target.value)} placeholder="À compléter plus tard" />
-                      <span className="print-only">{r.adulte || "–"}</span>
-                    </td>
+                    {!isPaper(r) && <>
+                      <td data-label={C.colonnes[1]}>{r.emotion || "–"}</td>
+                      <td data-label={C.colonnes[2]}>{r.voix || "–"}</td>
+                      <td data-label={C.colonnes[3]}>{baseLabel(r.base) || "–"}</td>
+                      <td data-label={C.colonnes[4]}>{r.fait || "–"}</td>
+                      <td data-label={C.colonnes[5]} className="carnet-ad">
+                        <textarea className="lx-champ" rows={2} aria-label={`${C.colonnes[5]}, ligne du ${fmtDate(r.date)}`} value={r.adulte} onChange={(e) => edit(r.id, "adulte", e.target.value)} placeholder="À compléter plus tard" />
+                        <span className="print-only">{r.adulte || "–"}</span>
+                      </td>
+                    </>}
                     <td className="carnet-act noprint">
                       {del === r.id
                         ? <>{isMarker(r.suivi?.type) && <p>La correction en cours sera aussi effacée.</p>}
@@ -181,7 +184,7 @@ export default function CarnetPage() {
               </tbody>
             </table>
           </div>
-          <p className="small muted mt"><Icon name="lock" size={14} /> Ce carnet reste sur cet appareil, dans ce navigateur. Personne d’autre ne le lit, pas même nous. Je l’exporte pour l’apporter en séance.</p>
+          <p className="small muted mt"><Icon name="lock" size={14} /> Mon carnet reste dans ce navigateur. Je garde mes fichiers et mes feuilles dans un endroit privé.</p>
         </Section>
       )}
 

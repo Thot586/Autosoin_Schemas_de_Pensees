@@ -50,7 +50,7 @@ export function WeekNotes({ entries, rows }: { entries: CarnetRow[]; rows?: Carn
         <dt>{r.suivi?.bilan ? "Mon bilan" : localDay(r.date).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}
           {r.suivi?.type && " · " + noteType(r.suivi)}
         </dt>
-        <dd>{r.exercice}{rows && <><FollowLink row={r} rows={rows} /><MarkerLink row={r} /></>}</dd>
+        <dd>{r.suivi?.type === "papier" ? r.situation : r.exercice}{rows && <><FollowLink row={r} rows={rows} /><MarkerLink row={r} /></>}</dd>
       </div>)}
     </dl>
   );

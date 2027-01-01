@@ -14,10 +14,12 @@
     "preview": "node scripts/serve.mjs dist",
     "typecheck": "tsc --noEmit",
     "test:e2e": "node scripts/e2e.mjs",
-    "check:text": "node scripts/check-text.mjs src/components/Essentiel.tsx src/learn/content src/learn/lessons.ts src/learn/schemaLessons.ts src/data/content.ts src/data/bases.ts src/data/glossaire.ts src/scenes src/pages/Home.tsx src/pages/APropos.tsx src/pages/Outils.tsx src/pages/Schemas.tsx src/pages/FaireLePoint.tsx src/pages/Faits.tsx src/pages/Dire.tsx src/data/gestes.ts src/data/semaines.ts src/data/autres.ts src/data/reperes.ts src/pages/Gestes.tsx src/nav.ts",
+    "check:text": "node scripts/check-text.mjs src/components/Essentiel.tsx src/learn/content src/learn/lessons.ts src/learn/schemaLessons.ts src/data/content.ts src/data/bases.ts src/data/glossaire.ts src/scenes src/pages/Home.tsx src/pages/APropos.tsx src/pages/Outils.tsx src/pages/Schemas.tsx src/pages/FaireLePoint.tsx src/pages/Faits.tsx src/pages/Dire.tsx src/data/gestes.ts src/data/semaines.ts src/data/autres.ts src/data/reperes.ts src/pages/Gestes.tsx src/lib/paper.ts src/components/PaperModel.tsx src/components/PaperActions.tsx src/nav.ts",
     "docs:questions": "node scripts/export-questions.mjs"
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "pdf-lib": "^1.17.1",
     "react": ">=19.0.0 <20",
     "react-dom": ">=19.0.0 <20"
   },

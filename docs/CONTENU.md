@@ -476,3 +476,13 @@ Le choix de Luma sert à préciser qui pense « elle ne veut plus me voir ». Sa
 - La première page simplifie la notion de schéma de pensées. Le glossaire précise les liens avec les souvenirs, les émotions et les sensations. La scène de l’enfance reste dans les leçons.
 - L’exercice « Les faits et mes pensées » porte sur une situation quotidienne sans danger. On peut attendre avant de comparer avec la suite. Les exemples restent des indications dans les champs vides. Seule la personne décide de garder une comparaison dans son carnet.
 - Un schéma ou une leçon en cours garde la priorité à l’accueil. Sinon, le brouillon de l’exercice peut être repris sans en afficher le texte. Ce brouillon reste accessible à toute personne qui utilise le même profil du navigateur.
+
+## Reproduire les exercices sur papier
+
+Les cinq séries du diaporama sont adaptées en 75 fiches, dans l’ordre des quinze schémas de pensées. Une fiche d’introduction reprend la situation fictive de Luma. Chaque modèle part de l’exercice correspondant, avec ses précautions, ses questions et ses exemples. Une réponse ou une intensité donnée à titre d’exemple ne constitue jamais une valeur attendue. La durée d’une pause reste une proposition.
+
+Un carnet, des cartes, une montre ou un agenda peuvent aider à pratiquer loin de l’écran. Le matériel reste facultatif. Pour les exercices répétés, la feuille réserve de la place aux trois réussites de la semaine, aux dix phrases sur les goûts personnels ou à un mot par soir. Ces adaptations pédagogiques sont à relire avec les lecteurs et un professionnel. Il reste à vérifier que les exemples aident à commencer sans donner l’impression qu’il faut obtenir la même réponse.
+
+La personne décide si elle veut conserver une trace de son exercice sur papier. Le carnet garde la date et l’intitulé, avec le schéma et la rubrique quand ils existent. Pour un même exercice, il ne crée qu’une trace par jour. Le calendrier distingue ces dates des essais détaillés, des échanges et des signes de progrès. La consultation, l’impression et le téléchargement d’un modèle laissent le carnet intact.
+
+Les fiches à remplir ne contiennent ni brouillons ni notes personnelles. L’export du carnet réunit en revanche toutes les notes enregistrées, y compris les traces des exercices sur papier. Le navigateur prépare le document localement. Les fichiers téléchargés et les feuilles imprimées restent à protéger, même après l’effacement des données dans l’application.

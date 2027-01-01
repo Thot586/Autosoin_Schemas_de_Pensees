@@ -88,6 +88,7 @@ export function PremierEcran() {
 export function PourContinuer() {
   return (
     <section className="es-suite" aria-labelledby="suite-h">
+      <p className="es-paper"><b>Un carnet et un stylo suffisent.</b> Vous pouvez garder le modèle à l’écran et écrire sur papier. Rangez vos notes dans un endroit privé.</p>
       <h2 id="suite-h">Pour mieux comprendre mes réactions</h2>
       <div className="es-choix">
         <Link to="/schemas" className="lx-carte lx-carte--touche act-card">

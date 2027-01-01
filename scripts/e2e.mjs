@@ -555,7 +555,7 @@ task("toutes les cartes, téléphone", async (check) => {
   await ctx.close();
 });
 
-// 3 ter. Les mots posés dans une image peinte ([data-image]) : ni sur Lina, ni sur une marche, ni sur un rond du cercle.
+// 3 ter. Les mots posés dans une image peinte ([data-image]) : ni sur Luma, ni sur une marche, ni sur un rond du cercle.
 task("scènes peintes", async (check) => {
   let vus = 0; const touche = [];
   for (const [name, w, h, size] of [["petit téléphone", 320, 640], ["petit téléphone, texte agrandi", 320, 568, 1.4], ["téléphone bas", 375, 553], ["téléphone", 390, 844], ["téléphone, texte agrandi", 390, 844, 1.4], ["ordinateur", 1366, 768]]) {
@@ -572,9 +572,9 @@ task("scènes peintes", async (check) => {
           const range = document.createRange(); range.selectNodeContents(mot);
           const sur = [];
           for (const m of range.getClientRects()) {
-          // un rond : la distance de son centre au mot ; Lina : la moitié du milieu de son image, le reste est vide
+          // un rond : la distance de son centre au mot ; Luma : la moitié du milieu de son image, le reste est vide
           for (const c of s.querySelectorAll(".ce-n .ce-bord")) { const b = c.getBoundingClientRect(), x = (b.left + b.right) / 2, y = (b.top + b.bottom) / 2; if (Math.hypot(Math.max(m.left - x, 0, x - m.right), Math.max(m.top - y, 0, y - m.bottom)) < b.width / 2) sur.push("un rond"); }
-          for (const c of s.querySelectorAll(".ma-m, .ma-fig")) { const b = c.getBoundingClientRect(), v = c.matches(".ma-fig") ? b.width / 4 : 0; if (m.right > b.left + v && m.left < b.right - v && m.bottom > b.top && m.top < b.bottom) sur.push(v ? "Lina" : "une marche"); }
+          for (const c of s.querySelectorAll(".ma-m, .ma-fig")) { const b = c.getBoundingClientRect(), v = c.matches(".ma-fig") ? b.width / 4 : 0; if (m.right > b.left + v && m.left < b.right - v && m.bottom > b.top && m.top < b.bottom) sur.push(v ? "Luma" : "une marche"); }
           }
           return [[mot.textContent, sur]];
         }, scene);
@@ -699,7 +699,7 @@ task("accueil et glossaire au toucher", async (check) => {
       check(await page.locator(".next-lesson").isVisible() && !await page.locator(".es-scene").count(),
         "accueil : une leçon commencée passe avant l’exemple");
     } else {
-      check((await header.innerText()).includes("Lina") && await insideScreen(page, ".es-scene, .pe-sens, .pe-recul, .pe-a .btn"),
+      check((await header.innerText()).includes("Luma") && await insideScreen(page, ".es-scene, .pe-sens, .pe-recul, .pe-a .btn"),
         "accueil : exemple et deux actions visibles dès le premier écran à 360 × 640");
     }
     await header.locator(".term").tap();

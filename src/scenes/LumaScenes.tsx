@@ -3,8 +3,8 @@ import { Player } from "../components/Player";
 import { href } from "../lib/router";
 import { deepFr } from "../lib/typo";
 
-/* Les scènes peintes : une image de Lina par étape, l'une remplace l'autre en fondu.
-   Images à la gouache, 1080 × 810, dans public/img ; Lina est une personne inventée. */
+/* Les scènes peintes : une image de Luma par étape, l'une remplace l'autre en fondu.
+   Images à la gouache, 1080 × 810, dans public/img ; Luma est une personne inventée. */
 
 /** Les images d'une scène, superposées : celle de l'étape se montre. `noms` : le nom de l'étape, posé sur l'image. */
 function Fondu({ step, images, noms }: { step: number; images: string[]; noms?: string[] }) {
@@ -24,11 +24,11 @@ const texte = (caps: ReactNode[]) => <ol>{caps.map((c, i) => <li key={i}>{c}</li
 
 /* ═════════ D'où vient un schéma : le parapluie ═════════ */
 const PARAPLUIE: ReactNode[] = deepFr([
-  "Enfant, Lina a besoin de savoir qui viendra la chercher.",
+  "Enfant, Luma a besoin de savoir qui viendra la chercher.",
   "Elle attend souvent seule, sans savoir quand un adulte reviendra.",
   "Elle se prépare à rester seule pour éviter une nouvelle déception. Son parapluie représente cette façon de se protéger.",
-  "Adulte, Lina pense encore « Personne ne viendra ». Elle remarque moins les amis qui tiennent leurs promesses.",
-  "Ce schéma de pensées ressemble à un parapluie ouvert au soleil. Lina peut se rappeler qui est venu la dernière fois.",
+  "Adulte, Luma pense encore « Personne ne viendra ». Elle remarque moins les amis qui tiennent leurs promesses.",
+  "Ce schéma de pensées ressemble à un parapluie ouvert au soleil. Luma peut se rappeler qui est venu la dernière fois.",
 ]);
 const PARAPLUIE_IMG = ["parapluie-1", "parapluie-2", "parapluie-3", "parapluie-4", "parapluie-5"];
 
@@ -38,13 +38,13 @@ export function ParapluieAnimation() {
 
 /* ═════════ Le cercle qui entretient un schéma ═════════ */
 const CERCLE: ReactNode[] = deepFr([
-  "Lina craint que son amie l’abandonne. Comment cette peur peut-elle revenir chaque fois que Lina écrit un message ?",
-  "Son amie tarde à répondre. Cela rappelle à Lina les moments où elle attendait seule, enfant.",
-  "Lina pense « Elle va me laisser ». Elle sent son cœur battre plus vite. Elle a peur.",
-  "Lina envoie dix messages sans attendre de réponse. C’est sa réaction automatique.",
-  "Son amie s’agace de recevoir autant de messages. Lina pense « Je le savais, elle ne veut plus me parler ».",
-  "La prochaine fois que son amie tarde à répondre, Lina risque de craindre encore plus un rejet.",
-  "Lina peut reconnaître sa peur et se dire « J’ignore pourquoi elle tarde. Je vais attendre ce soir ».",
+  "Luma craint que son amie l’abandonne. Comment cette peur peut-elle revenir chaque fois que Luma écrit un message ?",
+  "Son amie tarde à répondre. Cela rappelle à Luma les moments où elle attendait seule, enfant.",
+  "Luma pense « Elle va me laisser ». Elle sent son cœur battre plus vite. Elle a peur.",
+  "Luma envoie dix messages sans attendre de réponse. C’est sa réaction automatique.",
+  "Son amie s’agace de recevoir autant de messages. Luma pense « Je le savais, elle ne veut plus me parler ».",
+  "La prochaine fois que son amie tarde à répondre, Luma risque de craindre encore plus un rejet.",
+  "Luma peut reconnaître sa peur et se dire « J’ignore pourquoi elle tarde. Je vais attendre ce soir ».",
 ]);
 // num : le côté où se pose le numéro ; celui de droite est dehors, pour laisser le centre au mot. Les lignes du mot sont
 // choisies : la plus longue doit tenir entre les 2 ronds sur un petit téléphone.
@@ -104,7 +104,7 @@ const ADULTE: ReactNode[] = deepFr([
   "Quand je me sens aussi démuni qu’un enfant, je peux me demander « Que puis-je choisir aujourd’hui ? »",
   "Ce que l’adulte sain dit à l’enfant, je l’écris sur ma carte-mémo, ma fiche personnelle : « Je peux y aller, et repartir quand je veux. »",
 ]);
-const ADULTE_IMG = ["adulte-1", "adulte-2", "adulte-3", "adulte-4", "lina-4", "adulte-6"];
+const ADULTE_IMG = ["adulte-1", "adulte-2", "adulte-3", "adulte-4", "luma-4", "adulte-6"];
 
 export function AdulteAnimation() {
   return <Player className="player-peint" label="L’adulte sain" captions={ADULTE} render={(s) => <Fondu step={s} images={ADULTE_IMG} />} transcript={texte(ADULTE)} />;
@@ -171,7 +171,7 @@ const PAS = deepFr([
   { m: 4, fig: "choisir", niveau: 0.93, mot: "Faire un trajet sans vérifier" },
   { m: 4, fig: "choisir", niveau: 0.93, mot: "" },
 ]);
-const MA_X = 48, MA_L = 78, MA_H = 20, MA_SOL = 212, MA_LINA = 124;   // début, largeur et hauteur d'une marche, sol, taille de Lina
+const MA_X = 48, MA_L = 78, MA_H = 20, MA_SOL = 212, MA_LUMA = 124;   // début, largeur et hauteur d'une marche, sol, taille de Luma
 
 export function Marches({ step }: { step: number }) {
   const { m, fig, niveau, mot } = PAS[step];
@@ -191,8 +191,8 @@ export function Marches({ step }: { step: number }) {
               <path d={`M${MA_X + (k - 1) * MA_L} ${MA_SOL - k * MA_H} h${MA_L}`} className="ma-sol" />
             </g>
           ))}
-          <g className="ma-lina" style={{ transform: `translate(${x}px, ${y}px)` }}>
-            <image key={fig} href={href(`/img/figure-${fig}.webp`)} x={-MA_LINA * 0.2} y={-MA_LINA * 0.977} width={MA_LINA * 0.4} height={MA_LINA} className="ma-fig" />
+          <g className="ma-luma" style={{ transform: `translate(${x}px, ${y}px)` }}>
+            <image key={fig} href={href(`/img/figure-${fig}.webp`)} x={-MA_LUMA * 0.2} y={-MA_LUMA * 0.977} width={MA_LUMA * 0.4} height={MA_LUMA} className="ma-fig" />
           </g>
         </svg>
         {mot && <p className={`ma-mot ${m >= 3 ? "a-gauche" : m === 2 ? "a-droite" : m === 0 ? "au-debut" : ""}`} key={step}>{mot}</p>}
@@ -211,7 +211,7 @@ const THERAPIE: ReactNode[] = deepFr([
   <><b>La relation</b> compte aussi : le thérapeute offre un lien fiable, dans le cadre des séances. Ensuite, on en construit d’autres, avec des proches sûrs.</>,
   <>Pas à pas, <b>l’adulte sain</b> grandit : cette part de moi qui sait prendre soin de mes besoins.</>,
 ]);
-const THERAPIE_IMG = ["seance-1", "lina-1", "seance-2", "lina-4", "seance-1", "adulte-6"];
+const THERAPIE_IMG = ["seance-1", "luma-1", "seance-2", "luma-4", "seance-1", "adulte-6"];
 
 export function TherapieAnimation() {
   return <Player className="player-peint" label="Le chemin d’une thérapie des schémas" captions={THERAPIE} render={(s) => <Fondu step={s} images={THERAPIE_IMG} />} transcript={texte(THERAPIE)} />;

@@ -19,11 +19,11 @@ function Exemple() {
   return (
     <div className="es">
       <div className="es-scene">
-        <img className="pe-img" src={href("/img/lina-0.webp")} width={1080} height={810}
-          alt="Lina regarde son téléphone avec inquiétude." fetchPriority="high" />
+        <img className="pe-img" src={href("/img/luma-0.webp")} width={1080} height={810}
+          alt="Luma regarde son téléphone avec inquiétude." fetchPriority="high" />
         <div className="es-voix">
           <p>Une amie tarde à répondre.</p>
-          <p className="es-pensee">Lina se dit
+          <p className="es-pensee">Luma se dit
             <strong>« Elle ne veut plus me voir. »</strong>
           </p>
         </div>
@@ -73,11 +73,11 @@ export function PremierEcran() {
       <Exemple />
       {place === "scene" && actions}
       <div className="pe-sens">
-        <p>Si son amie annule une sortie, Lina craint aussi un rejet.</p>
+        <p>Si son amie annule une sortie, Luma craint aussi un rejet.</p>
         <p>Cette façon de penser qui revient, c’est un <Term id="schema">schéma de pensées</Term>.</p>
       </div>
       <div className="pe-recul">
-        <p>Que sait Lina au juste ?</p>
+        <p>Que sait Luma au juste ?</p>
         <strong>« Mon amie n’a pas répondu. J’ignore pourquoi. »</strong>
       </div>
       {place === "fin" && actions}
@@ -101,7 +101,7 @@ export function PourContinuer() {
           <Icon name="chevronRight" className="act-go" size={23} />
         </Link>
       </div>
-      <p className="es-note">Lina est une personne inventée. Ce guide peut vous aider avant ou pendant une thérapie. Il ne remplace pas une consultation.</p>
+      <p className="es-note">Luma et son histoire sont inventées. Ce guide peut vous aider avant ou pendant une thérapie. Il ne remplace pas une consultation.</p>
     </section>
   );
 }

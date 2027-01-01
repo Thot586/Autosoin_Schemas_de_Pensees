@@ -52,7 +52,7 @@ export default function Home() {
     <Page title="">
       <div className="wrap page-pad home">
         <header className="home-hero">
-          <img className="home-art" src={href("/img/lina-buste.webp")} width={312} height={312} alt="" decoding="async" />
+          <img className="home-art" src={href("/img/luma-buste.webp")} width={312} height={312} alt="" decoding="async" />
           <div>
             <Introduction />
           </div>

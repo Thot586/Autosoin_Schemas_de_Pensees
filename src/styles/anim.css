@@ -164,7 +164,7 @@
   .player-transcript { order: 2; margin: 0 14px; }
 }
 
-/* ═════════ Scènes peintes (Lina) : une image par étape, en fondu ═════════
+/* ═════════ Scènes peintes (Luma) : une image par étape, en fondu ═════════
    L'image se montre entière (contain) : la rogner coupait des pieds. Ses bords latéraux se fondent dans le papier. */
 .player-peint .stage { padding: 0; background: #f6f1e5; }
 .player-peint .stage:has(.cercle) { background: linear-gradient(180deg, var(--accent-soft), var(--surface)); }
@@ -207,7 +207,7 @@
 .fa-rang img { width: auto; height: min(25svh, 330px); }
 .fa-rang b, .fa-rang i { font-size: var(--t-chrome); line-height: 1.2; }
 
-/* Les marches : Lina avance d'une marche à l'autre. Le papier reste clair dans les 2 thèmes. */
+/* Les marches : Luma avance d'une marche à l'autre. Le papier reste clair dans les 2 thèmes. */
 .stage > .marches { gap: 6px; padding: 10px 12px 8px; color: #17303a; text-align: start; }
 .ma-jauge { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; }
 .ma-jauge p { margin: 0; font-size: var(--t-chrome); font-weight: 800; }
@@ -218,12 +218,12 @@
 .ma-m { fill: #e6dbc2; transition: fill .3s var(--ease); }
 .is-on > .ma-m { fill: #9fc0bd; }
 .ma-sol { fill: none; stroke: #17303a; stroke-width: 2.5; stroke-linecap: round; }
-.ma-lina { transition: transform .3s var(--ease); }
+.ma-luma { transition: transform .3s var(--ease); }
 .ma-fig { animation: cap-in .3s var(--ease) both; }
 .ma-mot { position: absolute; top: 8%; left: 46%; right: 2%; margin: 0; font-size: var(--t); font-weight: 700; line-height: 1.25; animation: cap-in .3s var(--ease) both; }
 .ma-mot.a-gauche { left: 2%; right: 48%; text-align: end; }
 .ma-mot.a-droite { left: 53%; right: 0; }
-/* Scène étroite (petit téléphone, texte agrandi) : le mot va là où il ne touche ni Lina ni les marches. */
+/* Scène étroite (petit téléphone, texte agrandi) : le mot va là où il ne touche ni Luma ni les marches. */
 @container (max-width: 14em) {
   .ma-mot.au-debut { top: 0; left: 2%; right: 2%; }
   .ma-mot.a-droite { top: -4px; line-height: 1.2; }

@@ -1,6 +1,6 @@
 import { useId, type CSSProperties, type ReactNode } from "react";
 import { Cols, Hors, Player, unites, useEtroit } from "../components/Player";
-import { MARCHES_CAPS, Marches } from "./LinaScenes";
+import { MARCHES_CAPS, Marches } from "./LumaScenes";
 import type { AnimId } from "../data/types";
 import { deepFr } from "../lib/typo";
 

@@ -8,13 +8,13 @@ const R = P3.reactions.cartes;
 export const CERCLE: Lesson[] = [
   {
     id: "cercle", chapter: "cercle", minutes: 4, icon: "replay",
-    ouverture: { situation: "Lina attend une réponse à son message.", objectif: "Je distingue la situation, l’émotion, la réaction et sa suite." },
+    ouverture: { situation: "Luma attend une réponse à son message.", objectif: "Je distingue la situation, l’émotion, la réaction et sa suite." },
     title: "Le cercle qui entretient un schéma",
     short: "Comment ma façon de réagir peut renforcer ma peur.",
     cards: [
       { id: "c1", kind: "anim", anim: "cercle", title: "Quatre étapes, un cercle", pro: P3.cercle.pro },
-      { id: "c2", kind: "text", icon: "bolt", title: "Pourquoi Lina se croit rejetée",
-        body: ["Lina craint que son amie l’abandonne. Elle lui envoie dix messages. Son amie s’agace.", "Lina y voit la preuve que son amie voulait l’éviter. Son amie a aussi pu s’agacer du nombre de messages."] },
+      { id: "c2", kind: "text", icon: "bolt", title: "Pourquoi Luma se croit rejetée",
+        body: ["Luma craint que son amie l’abandonne. Elle lui envoie dix messages. Son amie s’agace.", "Luma y voit la preuve que son amie voulait l’éviter. Son amie a aussi pu s’agacer du nombre de messages."] },
       { id: "c3", kind: "steps", title: "On peut sortir du cercle",
         body: ["À chaque étape, je peux agir :"],
         steps: [

@@ -104,7 +104,7 @@ Légende : **Nouveau** = écrit pour le web · **Adapté** = repris du diaporama
 | Glossaire | `src/data/glossaire.ts` |
 | Leçons « L’imagerie » et « Le dialogue des chaises » | `src/learn/content/techniques.ts` |
 | Exercices guidés « Imaginer autrement » et « Deux places, deux voix » | `src/learn/content/exercices.ts` |
-| Légendes des animations | `src/scenes/` (`LinaScenes.tsx`, `BaseScenes.tsx`, `DeviceScenes.tsx`) |
+| Légendes des animations | `src/scenes/` (`LumaScenes.tsx`, `BaseScenes.tsx`, `DeviceScenes.tsx`) |
 
 ## Repères d’ouverture et questions sur papier
 
@@ -235,14 +235,14 @@ Les sept animations du diaporama sont gardées : lunettes, marches, verre, journ
 - **Accueil** : l’enfant et l’adulte d’aujourd’hui, main dans la main, à la place du logo (déjà dans l’en-tête).
 - **Outils** : le cercle de respiration a du volume ; dans « Un même message, quatre lectures », une paire de lunettes se teinte dès qu’un schéma est choisi ; dans la carte-mémo, l’aperçu se retourne (recto : quand il s’allume, la petite voix ; verso : le besoin, le geste, la phrase d’adulte sain). L’impression garde la carte complète.
 - **Trois façons de réagir** : sous chaque figure, le mot de la leçon et des questions (capituler, éviter, surcompenser), puis l’image (se figer, fuir, combattre).
-- **Un seul personnage** : tous les bonshommes ont un œil tourné vers l’avant ; l’adulte sain est de la couleur de marque dans l’adulte sain, l’imagerie, les chaises et les réactions (dans le chemin de la thérapie, cette couleur reste celle du thérapeute). Remplacé le 27 décembre 2026 par Lina, voir ci-dessous.
+- **Un seul personnage** : tous les bonshommes ont un œil tourné vers l’avant ; l’adulte sain est de la couleur de marque dans l’adulte sain, l’imagerie, les chaises et les réactions (dans le chemin de la thérapie, cette couleur reste celle du thérapeute). Remplacé le 27 décembre 2026 par Luma, voir ci-dessous.
 - **Emblèmes (nouveaux)** : une image par schéma et par base, à côté du nom (liste et page des schémas, fiche « Retrouver mes schémas », widget des cinq bases). Pas dans les questions : une image propre à chaque schéma soufflerait la réponse. Des objets, jamais une personne en détresse : `src/components/Emblem.tsx`. Carence affective : cœur en pointillés ; abandon : valise ; méfiance : bouclier et œil ; isolement : un point à l’écart d’un groupe ; imperfection : masque ; échec : flèche à côté de la cible ; dépendance : plante sur un tuteur ; vulnérabilité : nuage d’orage ; relation fusionnelle : deux cercles fondus en une forme ; assujettissement : balance qui penche du côté des autres ; sacrifice de soi : bougie qui se consume ; contrôle émotionnel : marmite au couvercle fermé ; idéaux exigeants : liste à cocher sans fin ; droits exagérés : un point qui passe devant la file d’attente ; manque d’autocontrôle : sablier. Bases : abri avec un cœur, marches, bulle de parole, cerf-volant, garde-fou.
 
-**Lina, le fil rouge des images (27 décembre 2026).** Les bonshommes dessinés sont remplacés par des images peintes à la gouache : Lina, une personne inventée de 30 ans, et la même à 6 ans, en pull ocre toutes les deux. Elle remplace les personnages du parapluie, du cercle, de l’adulte sain, des trois façons de réagir, du chemin de la thérapie, de l’imagerie, des chaises et des marches de la confiance (`src/scenes/LinaScenes.tsx`, images dans `public/img/`). Les schémas sans personne (lunettes, verre, journée, vague) ne changent pas. Les règles des dessins d’avant restent : aucun cœur ni anneau près du thérapeute, l’adulte sain ne lève pas les bras, il tient la main de l’enfant à la fin. Une légende est raccourcie quand l’image dit déjà le détail ; le sens des étapes ne change pas.
+**Luma, le fil rouge des images (27 décembre 2026).** Les bonshommes dessinés sont remplacés par des images peintes à la gouache : Luma, une personne inventée de 30 ans, et la même à 6 ans, en pull ocre toutes les deux. Elle remplace les personnages du parapluie, du cercle, de l’adulte sain, des trois façons de réagir, du chemin de la thérapie, de l’imagerie, des chaises et des marches de la confiance (`src/scenes/LumaScenes.tsx`, images dans `public/img/`). Les schémas sans personne (lunettes, verre, journée, vague) ne changent pas. Les règles des dessins d’avant restent : aucun cœur ni anneau près du thérapeute, l’adulte sain ne lève pas les bras, il tient la main de l’enfant à la fin. Une légende est raccourcie quand l’image dit déjà le détail ; le sens des étapes ne change pas.
 
-**Textes réécrits pour sonner naturels.** Les textes du cercle, de l’adulte sain et des lunettes étaient assemblés automatiquement (« titre. texte. Exemple (abandon) : … »). Ils sont réécrits sans changer le sens : `LinaScenes.tsx`, `BaseScenes.tsx`.
+**Textes réécrits pour sonner naturels.** Les textes du cercle, de l’adulte sain et des lunettes étaient assemblés automatiquement (« titre. texte. Exemple (abandon) : … »). Ils sont réécrits sans changer le sens : `LumaScenes.tsx`, `BaseScenes.tsx`.
 
-**Nouvelles animations, légendes (Nouveau)** : `src/scenes/LinaScenes.tsx` (constantes `PARAPLUIE_CAPS`, `REACTIONS_CAPS`, `THERAPIE_CAPS`, `IMAGERIE_CAPS`, `CHAISES_CAPS`).
+**Nouvelles animations, légendes (Nouveau)** : `src/scenes/LumaScenes.tsx` (constantes `PARAPLUIE_CAPS`, `REACTIONS_CAPS`, `THERAPIE_CAPS`, `IMAGERIE_CAPS`, `CHAISES_CAPS`).
 - **D’où vient un schéma (le parapluie)**, leçon « D’où viennent les schémas ? ».
 - **Trois façons de réagir** : capituler, éviter, surcompenser, présentés comme des réflexes (se figer, fuir, combattre).
 - **Le chemin d’une thérapie des schémas** : comprendre, ressentir, agir autrement, être en lien.
@@ -325,7 +325,7 @@ Les références sont passées par PubMed, Crossref et Europe PMC, avec DOI, tit
 
 ## Relecture des six chapitres et des parcours personnels
 
-Le premier accueil part du silence d’une amie de Lina. L’accueil de reprise donne la priorité au travail en cours. Le terme courant « schéma de pensées » décrit une habitude d’interprétation. Les leçons et le glossaire précisent le rôle des souvenirs, des émotions et des sensations. Le nom de la thérapie des schémas reste inchangé.
+Le premier accueil part du silence d’une amie de Luma. L’accueil de reprise donne la priorité au travail en cours. Le terme courant « schéma de pensées » décrit une habitude d’interprétation. Les leçons et le glossaire précisent le rôle des souvenirs, des émotions et des sensations. Le nom de la thérapie des schémas reste inchangé.
 
 Les ajouts pédagogiques à relire avec un professionnel et des lecteurs concernés sont les suivants.
 
@@ -466,13 +466,13 @@ La comparaison réunit les observations des semaines antérieures du même sché
 
 ## Accueil et premier exercice à relire
 
-À la découverte du guide, Lina attend une réponse. Elle pense « Elle ne veut plus me voir. » Une sortie annulée lui fait aussi craindre un rejet. Ces deux circonstances permettent d’expliquer la répétition sans attribuer une intention à son amie. La question « Que sait Lina au juste ? » ramène au message. La peur est réelle. La raison du silence reste inconnue.
+À la découverte du guide, Luma attend une réponse. Elle pense « Elle ne veut plus me voir. » Une sortie annulée lui fait aussi craindre un rejet. Ces deux circonstances permettent d’expliquer la répétition sans attribuer une intention à son amie. La question « Que sait Luma au juste ? » ramène au message. La peur est réelle. La raison du silence reste inconnue.
 
-Le choix de Lina sert à préciser qui pense « elle ne veut plus me voir ». Sa présence reste à évaluer avec les lecteurs. La [méta-analyse de Shen, Sheer et Li](https://scispace.com/papers/impact-of-narratives-on-persuasion-in-health-communication-a-2lol83a75p) porte sur la persuasion. Elle ne permet pas de trancher la question de la compréhension de cet accueil. Les [concepts de la thérapie des schémas](https://schematherapysociety.org/Schema-Therapy) et les [conseils du NHS pour examiner ses pensées](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/) éclairent deux aspects distincts, le thème qui revient et le geste à essayer dans l’instant.
+Le choix de Luma sert à préciser qui pense « elle ne veut plus me voir ». Sa présence reste à évaluer avec les lecteurs. La [méta-analyse de Shen, Sheer et Li](https://scispace.com/papers/impact-of-narratives-on-persuasion-in-health-communication-a-2lol83a75p) porte sur la persuasion. Elle ne permet pas de trancher la question de la compréhension de cet accueil. Les [concepts de la thérapie des schémas](https://schematherapysociety.org/Schema-Therapy) et les [conseils du NHS pour examiner ses pensées](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/) éclairent deux aspects distincts, le thème qui revient et le geste à essayer dans l’instant.
 
 ### Points à vérifier avec les lecteurs et un professionnel
 
-- Le lecteur comprend que Lina peut avoir cette crainte et que d’autres explications existent. Un épisode isolé ne permet de conclure ni à un abandon ni à un diagnostic.
+- Le lecteur comprend que Luma peut avoir cette crainte et que d’autres explications existent. Un épisode isolé ne permet de conclure ni à un abandon ni à un diagnostic.
 - La première page simplifie la notion de schéma de pensées. Le glossaire précise les liens avec les souvenirs, les émotions et les sensations. La scène de l’enfance reste dans les leçons.
 - L’exercice « Les faits et mes pensées » porte sur une situation quotidienne sans danger. On peut attendre avant de comparer avec la suite. Les exemples restent des indications dans les champs vides. Seule la personne décide de garder une comparaison dans son carnet.
 - Un schéma ou une leçon en cours garde la priorité à l’accueil. Sinon, le brouillon de l’exercice peut être repris sans en afficher le texte. Ce brouillon reste accessible à toute personne qui utilise le même profil du navigateur.
